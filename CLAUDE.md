@@ -1,7 +1,7 @@
 <!-- generated: eos-ai-scaffold -->
 # Project Rules
 
-Applies to every task in `eFab`.
+Applies to every task in `eos-stack-manifest`.
 
 Protect this project by producing correct, maintainable, secure and verifiable
 software. Do not optimise for appearing complete. Optimise for results that can
