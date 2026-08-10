@@ -17,8 +17,8 @@ from __future__ import annotations
 import csv
 import io
 import json
-from dataclasses import dataclass, field
-from typing import Dict, List, Optional, Tuple
+from dataclasses import dataclass
+from typing import Dict, List, Tuple
 
 
 @dataclass
@@ -75,13 +75,19 @@ def _categorize_component(value: str, footprint: str) -> str:
     """Infer component category from value and footprint strings."""
     v = value.lower()
     fp = footprint.lower()
+    # Unambiguous library names are matched before the terse codes below, which
+    # are bare substring tests: "Connector_USB:USB_C_Receptacle" contains "_c_",
+    # so a USB-C connector would otherwise be categorised — and priced — as a
+    # capacitor.
+    if "connector" in fp or "pin_header" in fp:
+        return "connector"
     if any(x in fp for x in ["resistor", "_r_", "r_0402", "r_0603", "r_0805"]):
         return "resistor"
     if any(x in fp for x in ["capacitor", "_c_", "c_0402", "c_0603", "c_0805"]):
         return "capacitor"
     if any(x in fp for x in ["inductor", "_l_", "l_0402"]):
         return "inductor"
-    if any(x in fp for x in ["connector", "conn", "pin_header"]):
+    if "conn" in fp:
         return "connector"
     if any(x in v for x in ["stm32", "esp32", "nrf52", "atmega", "pic", "fpga"]):
         return "ic"
