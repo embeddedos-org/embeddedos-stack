@@ -215,8 +215,8 @@ class ManufacturingValidator:
         # Warn if copper layers have no draw commands
         for layer in [GerberLayer.COPPER_TOP, GerberLayer.COPPER_BOTTOM]:
             if layer in package.layers:
-                stats = layer_stats.get(layer.value)
-                if stats and stats.draw_command_count == 0 and stats.flash_count == 0:
+                copper_stats = layer_stats.get(layer.value)
+                if copper_stats and copper_stats.draw_command_count == 0 and copper_stats.flash_count == 0:
                     warnings.append(
                         f"Layer {layer.value} has no draw or flash commands — "
                         "may be an empty copper layer"
