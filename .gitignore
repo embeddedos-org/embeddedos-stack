@@ -4,6 +4,9 @@ build-*/
 _deps/
 out/
 dist/
+*.egg-info/
+.coverage
+coverage.xml
 *.log
 
 # CMake

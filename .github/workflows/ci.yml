@@ -2,10 +2,10 @@ name: CI — eFab
 
 on:
   push:
-    branches: [main, develop]
+    branches: [master, develop]
     tags: ["v*"]
   pull_request:
-    branches: [main]
+    branches: [master]
 
 jobs:
   # ── Test Matrix ───────────────────────────────────────────────────────────
@@ -30,8 +30,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
-          pip install pytest pytest-cov pytest-benchmark mypy ruff
+          pip install -e ".[dev]"
 
       - name: Lint (ruff)
         run: ruff check . --select=E,F,W --ignore=E501
