@@ -11,10 +11,10 @@ import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 
-from efab.bom import BOMGenerator, Component, BOMResult
+from efab.bom import BOMGenerator, Component
 from efab.gerber import (
     GerberParser, ManufacturingValidator, ManufacturingPackage,
-    GerberLayer, GerberStats
+    GerberLayer
 )
 
 
@@ -111,8 +111,33 @@ class TestBOMGenerator(unittest.TestCase):
     def test_total_cost_line_sum_matches_result(self):
         """Sum of line total_costs should equal result.estimated_cost."""
         result = self.gen.generate(self._make_components())
-        line_total = sum(l.total_cost for l in result.lines if not l.dnp)
+        line_total = sum(line.total_cost for line in result.lines if not line.dnp)
         self.assertAlmostEqual(line_total, result.estimated_cost, places=4)
+
+    def test_inductor_footprint_priced_as_inductor(self):
+        """An inductor footprint should use the inductor price break, not the default."""
+        result = self.gen.generate([Component("L1", "10uH", "Inductor_SMD:L_0402")])
+        self.assertEqual(len(result.lines), 1)
+        # inductor qty-1 break is 0.05; the default break at qty 1 is 0.10
+        self.assertAlmostEqual(result.lines[0].unit_cost, 0.05, places=4)
+
+    def test_connector_footprint_priced_as_connector(self):
+        """A connector footprint should use the connector price break.
+
+        Regression: "Connector_USB:USB_C_Receptacle" lowercases to a string
+        containing "_c_", which the capacitor rule matches. The connector rule
+        must win, or a USB-C receptacle is costed at 0.02 instead of 0.30.
+        """
+        result = self.gen.generate([Component("J1", "USB-C", "Connector_USB:USB_C_Receptacle")])
+        self.assertEqual(len(result.lines), 1)
+        # connector qty-1 break is 0.30; the capacitor break at qty 1 is 0.02
+        self.assertAlmostEqual(result.lines[0].unit_cost, 0.30, places=4)
+
+    def test_abbreviated_conn_footprint_priced_as_connector(self):
+        """The abbreviated "Conn_" footprint prefix should also price as a connector."""
+        result = self.gen.generate([Component("J2", "2-pin", "Conn_01x02_Pitch2.54mm")])
+        self.assertEqual(len(result.lines), 1)
+        self.assertAlmostEqual(result.lines[0].unit_cost, 0.30, places=4)
 
 
 # ─── Gerber Tests ─────────────────────────────────────────────────────────────
@@ -141,6 +166,19 @@ _INVALID_GERBER_BAD_APERTURE = """%FSLAX46Y46*%
 %MOMM*%
 %ADD5C,0.100000*%
 X0Y0D03*
+M02*
+"""
+
+_INVALID_GERBER_NO_UNITS = """%FSLAX46Y46*%
+%ADD10C,0.100000*%
+X0Y0D02*
+X1000000Y0D01*
+M02*
+"""
+
+_INVALID_GERBER_FLASH_NO_APERTURE = """%FSLAX46Y46*%
+%MOMM*%
+X500000Y500000D03*
 M02*
 """
 
@@ -192,6 +230,23 @@ class TestGerberParser(unittest.TestCase):
         """has_format_spec should be True for valid Gerber."""
         stats = self.parser.parse(_VALID_GERBER)
         self.assertTrue(stats.has_format_spec)
+
+    def test_missing_unit_spec_is_error(self):
+        """A Gerber with no %MO directive should report a unit-specification error."""
+        stats = self.parser.parse(_INVALID_GERBER_NO_UNITS)
+        self.assertFalse(stats.is_valid)
+        self.assertFalse(stats.has_units)
+        self.assertTrue(any("%MO" in e for e in stats.errors))
+        # unit still defaults to MM so downstream consistency checks stay total
+        self.assertEqual(stats.unit, "MM")
+
+    def test_flash_without_aperture_is_error(self):
+        """Flash commands with no aperture definitions should be an error."""
+        stats = self.parser.parse(_INVALID_GERBER_FLASH_NO_APERTURE)
+        self.assertFalse(stats.is_valid)
+        self.assertEqual(stats.aperture_count, 0)
+        self.assertEqual(stats.flash_count, 1)
+        self.assertTrue(any("aperture" in e.lower() for e in stats.errors))
 
     def test_has_units_true_for_valid(self):
         """has_units should be True for valid Gerber."""
@@ -256,6 +311,27 @@ class TestManufacturingValidator(unittest.TestCase):
         package = self._make_valid_package()
         result = self.validator.validate(package)
         self.assertIn(GerberLayer.COPPER_TOP.value, result.layer_stats)
+
+    def test_layer_without_units_does_not_register_a_unit(self):
+        """A layer missing %MO must not contribute to the unit-consistency set."""
+        package = self._make_valid_package()
+        package.layers[GerberLayer.MASK_TOP] = _INVALID_GERBER_NO_UNITS
+        result = self.validator.validate(package)
+        # The missing %MO is an error, but it must not be reported as a unit clash:
+        # every layer that *did* declare a unit declared MM.
+        self.assertFalse(result.is_valid)
+        self.assertTrue(any("%MO" in e for e in result.errors))
+        self.assertFalse(any("Inconsistent units" in e for e in result.errors))
+
+    def test_package_without_bottom_copper_skips_its_empty_check(self):
+        """The empty-copper warning must tolerate a package that omits a copper layer."""
+        package = self._make_valid_package()
+        del package.layers[GerberLayer.COPPER_BOTTOM]
+        result = self.validator.validate(package)
+        self.assertFalse(result.is_valid)
+        self.assertIn(GerberLayer.COPPER_BOTTOM, result.missing_layers)
+        # absence must not be reported as an empty copper layer
+        self.assertFalse(any("empty copper" in w.lower() for w in result.warnings))
 
     def test_inconsistent_units_fails(self):
         """Package with MM and IN layers should fail unit consistency check."""
