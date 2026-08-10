@@ -4,19 +4,19 @@ Real unit tests for eFab BOM generator and Gerber validator.
 Run: python3 -m pytest tests/ -v
 """
 
-import sys
-import os
 import json
+import os
+import sys
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 
-from efab.bom import BOMGenerator, Component
-from efab.gerber import (
-    GerberParser, ManufacturingValidator, ManufacturingPackage,
-    GerberLayer
-)
+import pytest
 
+from efab.bom import BOMGenerator, Component
+from efab.gerber import GerberLayer, GerberParser, ManufacturingPackage, ManufacturingValidator
+
+pytestmark = pytest.mark.unit
 
 # ─── BOM Tests ────────────────────────────────────────────────────────────────
 
@@ -121,6 +121,7 @@ class TestBOMGenerator(unittest.TestCase):
         # inductor qty-1 break is 0.05; the default break at qty 1 is 0.10
         self.assertAlmostEqual(result.lines[0].unit_cost, 0.05, places=4)
 
+    @pytest.mark.regression
     def test_connector_footprint_priced_as_connector(self):
         """A connector footprint should use the connector price break.
 

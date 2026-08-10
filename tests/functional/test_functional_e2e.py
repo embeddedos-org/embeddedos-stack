@@ -1,4 +1,10 @@
 import unittest
+
+import pytest
+
+pytestmark = [pytest.mark.functional, pytest.mark.e2e]
+
+
 class TestEFabFunctional(unittest.TestCase):
     def test_pick_and_place_nozzle_pipeline(self):
         pipeline = ["home", "pick", "verify", "place"]

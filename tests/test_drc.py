@@ -5,15 +5,17 @@ All assertions call real DRC functions with real PCB data.
 Run: python3 -m pytest tests/ -v
 """
 
-import sys
 import os
+import sys
 import unittest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 
-from efab.drc import (
-    DRCEngine, DRCRules, PCBDesign, TraceSegment, Via, Pad, Severity
-)
+import pytest
+
+from efab.drc import DRCEngine, DRCRules, Pad, PCBDesign, Severity, TraceSegment, Via
+
+pytestmark = pytest.mark.unit
 
 
 class TestDRCTraceWidth(unittest.TestCase):

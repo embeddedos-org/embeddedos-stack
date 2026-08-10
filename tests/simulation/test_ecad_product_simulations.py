@@ -31,6 +31,10 @@ import unittest
 from pathlib import Path
 from typing import Optional
 
+import pytest
+
+pytestmark = pytest.mark.functional
+
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------

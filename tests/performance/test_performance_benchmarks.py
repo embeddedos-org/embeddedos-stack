@@ -1,5 +1,11 @@
-import unittest
 import time
+import unittest
+
+import pytest
+
+pytestmark = pytest.mark.performance
+
+
 class TestEFabPerformance(unittest.TestCase):
     def test_pick_and_place_throughput(self):
         start = time.perf_counter()
