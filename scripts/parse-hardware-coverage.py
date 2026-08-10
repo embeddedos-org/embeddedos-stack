@@ -3,6 +3,7 @@
 import re
 import sys
 
+
 def parse_coverage(output_file):
     try:
         with open(output_file) as f:
@@ -20,7 +21,11 @@ def parse_coverage(output_file):
     failed = len(re.findall(r' FAILED', txt))
     errors = len(re.findall(r' ERROR', txt))
 
-    print(f"| eCAD-Hardware-Products | pytest | {cov}% | {passed} passed / {failed} failed / {errors} errors | {'✓' if failed == 0 else '✗'} |")
+    status = '✓' if failed == 0 else '✗'
+    print(
+        f"| eCAD-Hardware-Products | pytest | {cov}% | "
+        f"{passed} passed / {failed} failed / {errors} errors | {status} |"
+    )
 
 if __name__ == "__main__":
     output_file = sys.argv[1] if len(sys.argv) > 1 else "output/sim/pytest_output.txt"

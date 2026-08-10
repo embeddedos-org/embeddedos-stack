@@ -41,7 +41,8 @@ RESET  = "\033[0m"  if _USE_COLOUR else ""
 # ── Known divisions and their product sub-categories ──────────────────────
 DIVISIONS: dict[str, list[str]] = {
     "eAerospace_CAD_Design":     ["avionics", "aircraft_components", "uav_drone_systems", "space_systems"],
-    "eMedical_CAD_Design":       ["medical_devices", "surgical_robotics", "diagnostic_equipment", "implantable_devices"],
+    "eMedical_CAD_Design":       ["medical_devices", "surgical_robotics", "diagnostic_equipment",
+                                  "implantable_devices"],
     "eIndustrial_CAD_Design":    ["industrial_automation", "process_control", "industrial_iot"],
     "eDefense_CAD_Design":       ["military_electronics", "surveillance_systems", "communication_systems"],
     "eRobotics_CAD_Design":      ["autonomous_systems", "industrial_robots", "robot_components"],

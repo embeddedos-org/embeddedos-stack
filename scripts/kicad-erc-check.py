@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Parse a KiCad schematic file and report basic structural validity (ERC fallback)."""
-import re
-import sys
 import json
 import os
+import re
+import sys
+
 
 def check_schematic(sch_path):
     try:

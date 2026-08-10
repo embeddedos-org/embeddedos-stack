@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Convert a Markdown file to PDF using weasyprint, with fallback to .md copy."""
-import sys
 import os
 import shutil
+import sys
+
 
 def convert(md_path, out_path):
     os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)

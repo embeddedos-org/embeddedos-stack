@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Generate a fabrication readiness report for a KiCad schematic (pre-PCB layout stage)."""
-import re
-import sys
 import json
 import os
+import re
+import sys
+
 
 def fab_readiness(sch_path, out_dir):
     design = os.path.basename(os.path.dirname(sch_path))
