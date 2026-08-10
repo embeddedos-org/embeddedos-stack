@@ -17,7 +17,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Dict, List, Optional, Set, Tuple
+from typing import Dict, List, Optional, Set
 
 
 class GerberLayer(Enum):
@@ -121,7 +121,6 @@ class GerberParser:
 
         apertures   = self._RE_ADD.findall(content)
         draws       = self._RE_D01.findall(content)
-        moves       = self._RE_D02.findall(content)
         flashes     = self._RE_D03.findall(content)
         arcs        = self._RE_ARC.findall(content)
         fs_matches  = self._RE_FS.findall(content)
@@ -189,7 +188,7 @@ class ManufacturingValidator:
         warnings: List[str] = []
 
         present_layers = list(package.layers.keys())
-        missing_layers = [l for l in self._required if l not in package.layers]
+        missing_layers = [layer for layer in self._required if layer not in package.layers]
 
         if missing_layers:
             for layer in missing_layers:

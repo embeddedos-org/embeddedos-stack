@@ -2,7 +2,6 @@
 """Parse pytest coverage output and print a Markdown summary for GitHub Step Summary."""
 import re
 import sys
-import os
 
 def parse_coverage(output_file):
     try:

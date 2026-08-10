@@ -26,6 +26,7 @@ import socket
 import sys
 import time
 from pathlib import Path
+from typing import Any
 
 
 HERE = Path(__file__).resolve().parent
@@ -147,7 +148,7 @@ def run_smoke(timeout_s: float) -> int:
         print(f"    import   {mod:6s} = {'OK' if m else 'not present (ok)'}")
 
     # Stage 1
-    queue = []
+    queue: list[dict[str, Any]] = []
     stage_eni_mock(queue)
     assert queue, "eNI mock did not emit an event"
     intent = queue[0]

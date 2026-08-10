@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Parse coverage.xml and print a markdown table row."""
-import sys, xml.etree.ElementTree as ET
+import xml.etree.ElementTree as ET
 try:
     tree = ET.parse('coverage.xml')
     root = tree.getroot()
