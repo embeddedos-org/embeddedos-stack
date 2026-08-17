@@ -66,7 +66,7 @@ jobs:
       matrix_web:      ${{ steps.build-matrix.outputs.matrix_web }}
       total:           ${{ steps.build-matrix.outputs.total }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-node@v4
         with:
@@ -140,7 +140,7 @@ jobs:
         repo: [eos, eBoot, eAI, eosllm, ebuild, eNI]
     steps:
       - name: Checkout ${{ matrix.repo }}
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ${{ needs.discover.outputs.source_org }}/${{ matrix.repo }}
           token: ${{ env.GH_TOKEN }}
@@ -239,7 +239,7 @@ jobs:
         repo: [eDB, EoSim, EoStudio, eVera]
     steps:
       - name: Checkout ${{ matrix.repo }}
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ${{ needs.discover.outputs.source_org }}/${{ matrix.repo }}
           token: ${{ env.GH_TOKEN }}
@@ -310,7 +310,7 @@ jobs:
     if: ${{ github.event.inputs.dry_run != 'true' }}
     steps:
       - name: Checkout eIPC
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ${{ needs.discover.outputs.source_org }}/eIPC
           token: ${{ env.GH_TOKEN }}
@@ -383,7 +383,7 @@ jobs:
         repo: [eApps, www.embeddedos.org, eOffice]
     steps:
       - name: Checkout ${{ matrix.repo }}
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ${{ needs.discover.outputs.source_org }}/${{ matrix.repo }}
           token: ${{ env.GH_TOKEN }}
@@ -443,7 +443,7 @@ jobs:
     steps:
       # ── 1. Checkout ──────────────────────────────────────────────────────
       - name: Checkout eCAD-Hardware-Products
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ${{ needs.discover.outputs.source_org }}/eCAD-Hardware-Products
           token: ${{ env.GH_TOKEN }}
@@ -715,7 +715,7 @@ jobs:
     if: ${{ github.event.inputs.dry_run != 'true' }}
     steps:
       - name: Checkout eos-health (sparse — firmware/health-band-neuro)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ${{ needs.discover.outputs.source_org }}/eos-health
           token: ${{ env.GH_TOKEN }}
@@ -761,7 +761,7 @@ jobs:
     if: ${{ github.event.inputs.dry_run != 'true' }}
     steps:
       - name: Checkout eos-health (sparse — apps/mobile-app/health-key-ultra)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ${{ needs.discover.outputs.source_org }}/eos-health
           token: ${{ env.GH_TOKEN }}
@@ -832,7 +832,7 @@ jobs:
             app_name: evera
     steps:
       - name: Checkout ${{ matrix.repo }}
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ${{ needs.discover.outputs.source_org }}/${{ matrix.repo }}
           token: ${{ env.GH_TOKEN }}
@@ -925,7 +925,7 @@ jobs:
             ext_name: evera-extension
     steps:
       - name: Checkout ${{ matrix.repo }}
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ${{ needs.discover.outputs.source_org }}/${{ matrix.repo }}
           token: ${{ env.GH_TOKEN }}
@@ -1010,7 +1010,7 @@ jobs:
     if: ${{ github.event.inputs.dry_run != 'true' }}
     steps:
       - name: Checkout eVera
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ${{ needs.discover.outputs.source_org }}/eVera
           token: ${{ env.GH_TOKEN }}
@@ -1075,7 +1075,7 @@ jobs:
     if: ${{ github.event.inputs.dry_run != 'true' }}
     steps:
       - name: Checkout eVera
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ${{ needs.discover.outputs.source_org }}/eVera
           token: ${{ env.GH_TOKEN }}
@@ -1146,7 +1146,7 @@ jobs:
             sim_type: firmware
     steps:
       - name: Checkout ${{ matrix.repo }}
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: ${{ needs.discover.outputs.source_org }}/${{ matrix.repo }}
           token: ${{ env.GH_TOKEN }}
@@ -1239,7 +1239,7 @@ jobs:
     runs-on: ubuntu-latest
     if: always()
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-node@v4
         with:
@@ -1286,7 +1286,7 @@ jobs:
     runs-on: ubuntu-latest
     if: github.event_name == 'schedule' || github.event.inputs.dry_run == 'false'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           token: ${{ env.GH_TOKEN }}
 
@@ -1332,7 +1332,7 @@ jobs:
     runs-on: ubuntu-latest
     if: startsWith(github.ref, 'refs/tags/v') || github.event.inputs.release == 'true'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-node@v4
         with:

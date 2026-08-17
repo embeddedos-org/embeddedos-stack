@@ -43,7 +43,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout eos-stack-manifest
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python ${{ env.PYTHON_VERSION }}
         uses: actions/setup-python@v5
@@ -80,10 +80,10 @@ jobs:
     if: ${{ github.event.inputs.with_ecad_checkout != 'false' }}
     steps:
       - name: Checkout eos-stack-manifest
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Checkout eCAD-Hardware-Products
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: embeddedos-org/eCAD-Hardware-Products
           token: ${{ secrets.GH_TOKEN || github.token }}
