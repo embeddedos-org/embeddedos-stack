@@ -245,7 +245,7 @@ jobs:
           token: ${{ env.GH_TOKEN }}
           ref: master
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           cache: pip
@@ -450,7 +450,7 @@ jobs:
           ref: master
 
       # ── 2. Python environment ────────────────────────────────────────────
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           # No cache:pip — eCAD-Hardware-Products has no requirements.txt/pyproject.toml
@@ -1152,7 +1152,7 @@ jobs:
           token: ${{ env.GH_TOKEN }}
           ref: master
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         if: matrix.sim_type == 'python'
         with:
           python-version: ${{ env.PYTHON_VERSION }}
