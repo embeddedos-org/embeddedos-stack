@@ -2,7 +2,7 @@
   "version": "1.0.0",
   "org": "embeddedos-org",
   "generatedAt": "2026-06-01T00:00:00.000Z",
-  "totalRepos": 22,
+  "totalRepos": 25,
   "lastUpdated": "2026-08-29",
   "defaults": {
     "branch": "master",
@@ -685,6 +685,87 @@
         "solution"
       ],
       "eosConfig": false
+    },
+    {
+      "name": "eSec",
+      "repo": "embeddedos-org/eSec",
+      "path": "platform/eSec",
+      "type": "platform",
+      "platform": "firmware",
+      "stack": [
+        "c"
+      ],
+      "tier": 2,
+      "description": "eSec \u2014 security framework. Planned; implementation lives in eos/services/security and eos/services/crypto (\u00a711, ADR-012).",
+      "language": "C",
+      "defaultBranch": "master",
+      "testCommand": "",
+      "buildCommand": "",
+      "installCommand": "",
+      "releaseTarget": [],
+      "ciRunner": "ubuntu-latest",
+      "requiresSecrets": [],
+      "tags": [
+        "platform",
+        "planned"
+      ],
+      "eosConfig": false,
+      "status": "planned",
+      "implementedIn": "eos"
+    },
+    {
+      "name": "eNet",
+      "repo": "embeddedos-org/eNet",
+      "path": "platform/eNet",
+      "type": "platform",
+      "platform": "firmware",
+      "stack": [
+        "c"
+      ],
+      "tier": 2,
+      "description": "eNet \u2014 networking subsystem. Planned; implementation lives in eos/net (\u00a712, ADR-014).",
+      "language": "C",
+      "defaultBranch": "master",
+      "testCommand": "",
+      "buildCommand": "",
+      "installCommand": "",
+      "releaseTarget": [],
+      "ciRunner": "ubuntu-latest",
+      "requiresSecrets": [],
+      "tags": [
+        "platform",
+        "planned"
+      ],
+      "eosConfig": false,
+      "status": "planned",
+      "implementedIn": "eos"
+    },
+    {
+      "name": "eFlow",
+      "repo": "embeddedos-org/eFlow",
+      "path": "tooling/eFlow",
+      "type": "tooling",
+      "platform": "firmware",
+      "stack": [
+        "c"
+      ],
+      "tier": 3,
+      "description": "eFlow \u2014 visual programming, layered on EoStudio and eBuild. Planned; no implementation yet (\u00a722, deferred by \u00a729).",
+      "language": "C",
+      "defaultBranch": "master",
+      "testCommand": "",
+      "buildCommand": "",
+      "installCommand": "",
+      "releaseTarget": [],
+      "ciRunner": "ubuntu-latest",
+      "requiresSecrets": [],
+      "tags": [
+        "tooling",
+        "planned"
+      ],
+      "eosConfig": false,
+      "status": "planned",
+      "implementedIn": "eos"
     }
   ]
 }

@@ -122,21 +122,43 @@ class TestOfflineChecks:
         assert check_offline(_minimal(projects=[], totalRepos=0)) != []
 
 
-class TestNamedButNonexistentComponents:
-    """The architecture document lists eSec and eNet among the platform
-    components. Neither is a repo, and neither is in the manifest — their
-    functionality lives inside eos today (net/ and services/security/).
+class TestPlaceholderComponents:
+    """eSec, eNet and eFlow now have repositories, and each is a placeholder.
 
-    This is not a defect to fix here; it is a fact worth pinning so that
-    'the manifest is missing eNet' is never mistaken for the reason a build
-    failed.
+    §11, §12 and §24 all say the code should stay where it is until the
+    component has a stable interface and an independent release cycle. A
+    placeholder entry that named a build command would make build-all.sh fail
+    on a repo that is Planned by design, so they declare none — and that is
+    the property worth pinning.
     """
 
-    @pytest.mark.parametrize("component", ["eNet", "eSec"])
-    def test_they_are_not_claimed_by_the_manifest(self, manifest, component):
-        names = {p["name"] for p in manifest["projects"]}
-        assert component not in names, (
-            f"{component} is now in the manifest — if the repo was created, "
-            f"delete this test; if not, the manifest promises something that "
-            f"cannot be cloned"
+    PLACEHOLDERS = ("eSec", "eNet", "eFlow")
+
+    @pytest.mark.parametrize("component", PLACEHOLDERS)
+    def test_the_manifest_tracks_it(self, manifest, component):
+        assert component in {p["name"] for p in manifest["projects"]}
+
+    @pytest.mark.parametrize("component", PLACEHOLDERS)
+    def test_it_is_marked_planned(self, manifest, component):
+        entry = next(p for p in manifest["projects"] if p["name"] == component)
+        assert entry.get("status") == "planned", (
+            f"{component} lost its planned status — if it now carries code, "
+            f"give it real build and test commands and move it out of this test"
         )
+
+    @pytest.mark.parametrize("component", PLACEHOLDERS)
+    def test_it_declares_no_build(self, manifest, component):
+        """build-all.sh runs what the manifest lists. A placeholder that names
+        a command it does not have turns a deliberate deferral into a red
+        build."""
+        entry = next(p for p in manifest["projects"] if p["name"] == component)
+        assert not entry["buildCommand"]
+        assert not entry["testCommand"]
+
+    def test_the_two_extracted_ones_say_where_the_code_is(self, manifest):
+        for component in ("eSec", "eNet"):
+            entry = next(p for p in manifest["projects"] if p["name"] == component)
+            assert entry.get("implementedIn") == "eos", (
+                f"{component} is a placeholder for code that lives in eos; "
+                f"losing that pointer is how a reader concludes it has none"
+            )
