@@ -52,8 +52,8 @@ sudo apt-get install -y kicad
 ## Building the Full Stack
 
 ```bash
-git clone https://github.com/embeddedos-org/eos-stack-manifest.git
-cd eos-stack-manifest
+git clone https://github.com/embeddedos-org/embeddedos-stack.git
+cd embeddedos-stack
 npm install
 bash scripts/build-all.sh
 ```

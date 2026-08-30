@@ -1,7 +1,7 @@
 <!-- generated: eos-ai-scaffold -->
 # Tasks
 
-Working ledger for `eos-stack-manifest`. The planner writes entries; each owning role
+Working ledger for `embeddedos-stack`. The planner writes entries; each owning role
 updates its own row. Roles are in [AGENTS.md](./AGENTS.md), the workflow in
 [ORCHESTRATION.md](./ORCHESTRATION.md), the gate in [VERIFY.md](./VERIFY.md).
 
@@ -18,7 +18,7 @@ Status is one of: `todo`, `in-progress`, `blocked`, `review`, `done`.
 
 | ID | Task | Owner | Verified by | Evidence |
 |----|------|-------|-------------|----------|
-| T-001 | Document the `efab/` package, which the README omitted entirely | docs | reviewer | `git@github.com:embeddedos-org/eFab.git` is a **redirect** to `eos-stack-manifest.git` — one GitHub repo, renamed. Confirmed: `git ls-remote` on both URLs returns the same HEAD. The README described only the manifest tooling and never mentioned the BOM/DRC/Gerber toolkit or the eai-edge profile that ship in the same tree. |
+| T-001 | Document the `efab/` package, which the README omitted entirely | docs | reviewer | `git@github.com:embeddedos-org/eFab.git` is a **redirect** to `embeddedos-stack.git` — one GitHub repo, renamed. Confirmed: `git ls-remote` on both URLs returns the same HEAD. The README described only the manifest tooling and never mentioned the BOM/DRC/Gerber toolkit or the eai-edge profile that ship in the same tree. |
 | T-002 | Add `pyproject.toml` — `ci.yml` build job ran `python -m build` with no backend present | architect | reviewer | `uv build` → exit 0, produced `efab-1.0.0-py3-none-any.whl` + sdist. Previously no pyproject.toml/setup.py/setup.cfg existed. |
 | T-003 | Fix `ci.yml` install step referencing a non-existent `requirements.txt` | backend | reviewer | `ls requirements.txt` → missing; `ci.yml:33` ran `pip install -r requirements.txt` unguarded, failing all 9 matrix legs. Replaced with `pip install -e ".[dev]"`. |
 | T-004 | Clear 11 ruff violations | backend | reviewer | `ruff check . --select=E,F,W --ignore=E501` → 11 errors before, `All checks passed!` exit 0 after. |

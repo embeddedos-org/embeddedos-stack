@@ -1,9 +1,9 @@
-# eos-stack-manifest
+# embeddedos-stack
 
 **EmbeddedOS Unified Build, Test & Release Manifest**
 
-[![Unified Build](https://github.com/embeddedos-org/eos-stack-manifest/actions/workflows/unified-build.yml/badge.svg)](https://github.com/embeddedos-org/eos-stack-manifest/actions/workflows/unified-build.yml)
-[![CI](https://github.com/embeddedos-org/eos-stack-manifest/actions/workflows/ci.yml/badge.svg)](https://github.com/embeddedos-org/eos-stack-manifest/actions/workflows/ci.yml)
+[![Unified Build](https://github.com/embeddedos-org/embeddedos-stack/actions/workflows/unified-build.yml/badge.svg)](https://github.com/embeddedos-org/embeddedos-stack/actions/workflows/unified-build.yml)
+[![CI](https://github.com/embeddedos-org/embeddedos-stack/actions/workflows/ci.yml/badge.svg)](https://github.com/embeddedos-org/embeddedos-stack/actions/workflows/ci.yml)
 [![Repos](https://img.shields.io/badge/repos-22-blue)](ecosystem.json)
 [![Platforms](https://img.shields.io/badge/platforms-firmware%20%7C%20desktop%20%7C%20mobile%20%7C%20web%20%7C%20hardware-green)](ecosystem.json)
 [![License](https://img.shields.io/badge/license-MIT-orange)](LICENSE)
@@ -18,7 +18,7 @@
 
 ## What is this?
 
-`eos-stack-manifest` is the **single source of truth** for building, testing, and releasing every project in the [embeddedos-org](https://github.com/embeddedos-org) GitHub organization. It is modeled after the [AGL Unified Manifest](https://github.com/AmericanGroupLLC/agl-manifest) pattern but built specifically for the EmbeddedOS stack — covering firmware, desktop tools, AI agents, mobile apps, web services, and hardware designs.
+`embeddedos-stack` is the **single source of truth** for building, testing, and releasing every project in the [embeddedos-org](https://github.com/embeddedos-org) GitHub organization. It is modeled after the [AGL Unified Manifest](https://github.com/AmericanGroupLLC/agl-manifest) pattern but built specifically for the EmbeddedOS stack — covering firmware, desktop tools, AI agents, mobile apps, web services, and hardware designs.
 
 One manifest file. One CI workflow. Every repo. Every platform.
 
@@ -32,15 +32,15 @@ One manifest file. One CI workflow. Every repo. Every platform.
 | **2 — Platform Tools** | `EoSim`, `EoStudio`, `eVera`, `eBrowser`, `eCAD` | Simulator, IDE, AI agent, browser, hardware CAD |
 | **3 — Applications** | `eOffice`, `eApps`, `HEALTH-BAND-Neuro`, `HealthKey-Ulta`, `eNI` | Office suite, app store, health wearable, neural interface |
 | **4 — Web & Docs** | `www.embeddedos.org`, `embeddedos-org.github.io` | Foundation website, developer docs |
-| **5 — Meta** | `.github`, `eos-stack-manifest` | Org config, this manifest |
+| **5 — Meta** | `.github`, `embeddedos-stack` | Org config, this manifest |
 
 ---
 
 ## Quick Start
 
 ```bash
-git clone https://github.com/embeddedos-org/eos-stack-manifest.git
-cd eos-stack-manifest
+git clone https://github.com/embeddedos-org/embeddedos-stack.git
+cd embeddedos-stack
 npm install
 
 # Build everything
@@ -132,7 +132,7 @@ Fork this repo and set `source_org` in `manifest-config.json` to build the entir
 
 ## Comparison with agl-manifest
 
-| Feature | agl-manifest | eos-stack-manifest |
+| Feature | agl-manifest | embeddedos-stack |
 |---------|-------------|-------------------|
 | Auto-discovery | Manual | **Automatic via GitHub API** |
 | Schema validation | None | **JSON schema + CI validation** |

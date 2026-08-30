@@ -576,9 +576,9 @@
       "eosConfig": false
     },
     {
-      "name": "eos-stack-manifest",
-      "repo": "embeddedos-org/eos-stack-manifest",
-      "path": "meta/eos-stack-manifest",
+      "name": "embeddedos-stack",
+      "repo": "embeddedos-org/embeddedos-stack",
+      "path": "infra/embeddedos-stack",
       "type": "meta",
       "platform": "meta",
       "stack": [
@@ -587,7 +587,7 @@
         "javascript"
       ],
       "tier": 5,
-      "description": "EmbeddedOS unified build, test, and release manifest \u2014 orchestrates all repos in the embeddedos-org organization.",
+      "description": "EmbeddedOS Stack \u2014 the ecosystem declaration and the build, release and validation control plane for every repository in the org.",
       "language": "JavaScript",
       "defaultBranch": "master",
       "testCommand": "node scripts/discover.mjs --dry-run",

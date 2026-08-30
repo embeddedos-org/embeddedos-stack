@@ -11,7 +11,7 @@ Each test:
   4. Validates key numeric outputs (total power > 0, runtime > 0 where applicable)
 
 The tests are self-contained: they embed the simulation logic directly so
-the suite can run inside eos-stack-manifest CI without requiring a full
+the suite can run inside embeddedos-stack CI without requiring a full
 checkout of eCAD-Hardware-Products.  When eCAD-Hardware-Products IS checked
 out (e.g. during a full-stack build), the ECAD_ROOT env-var can point to it
 and the tests will execute the real files instead.

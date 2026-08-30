@@ -1,6 +1,6 @@
 {
   "source_org": "embeddedos-org",
-  "manifest_repo": "embeddedos-org/eos-stack-manifest",
+  "manifest_repo": "embeddedos-org/embeddedos-stack",
   "default_branch": "master",
   "_comment": "This file tells the unified-build workflow which org contains the source repos. When you fork this manifest repo, this file travels with it automatically — no manual setup needed.",
   "override_org": "",
@@ -9,7 +9,7 @@
     "enabled": true,
     "description": "Fork this repo to any org. Set source_org to the org that owns the repos you want to build. Set override_org to force a different org at runtime.",
     "how_to_fork": [
-      "1. Fork https://github.com/embeddedos-org/eos-stack-manifest to your org",
+      "1. Fork https://github.com/embeddedos-org/embeddedos-stack to your org",
       "2. Edit manifest-config.json: set source_org to your org name",
       "3. Add GH_TOKEN secret with read access to your repos",
       "4. Push to master — CI will build from your org automatically",
@@ -21,7 +21,7 @@
     "2": "Platform tools — EoSim, EoStudio, eVera, eBrowser, eCAD",
     "3": "Application layer — eOffice, eApps, HEALTH-BAND-Neuro, HealthKey-Ulta, eNI",
     "4": "Web & docs — www.embeddedos.org, embeddedos-org.github.io, eApps",
-    "5": "Meta — embeddedos-org profile, eos-stack-manifest"
+    "5": "Meta — embeddedos-org profile, embeddedos-stack"
   },
   "platforms": ["firmware", "rtos", "desktop", "mobile", "web", "ai", "hardware", "meta"],
   "node_version": "22",

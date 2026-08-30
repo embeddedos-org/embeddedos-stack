@@ -1,7 +1,7 @@
 name: EoS Stack -- Unified Build, Test & Release
 
 # HOW FORK SUPPORT WORKS
-# 1. Fork this repo to any GitHub org (e.g. my-company/eos-stack-manifest)
+# 1. Fork this repo to any GitHub org (e.g. my-company/embeddedos-stack)
 # 2. Edit manifest-config.json -> set "source_org" to your org name
 # 3. Push -- the workflow reads source_org at runtime, never hardcodes it
 

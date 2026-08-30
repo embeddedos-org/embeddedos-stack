@@ -20,7 +20,7 @@ const MANIFEST_PATH = 'ecosystem.json';
 const MATRIX_PATH = 'build-matrix.json';
 
 // Meta repos that should never appear in the build matrix
-const META_REPOS = new Set(['.github', 'embeddedos-org', 'eos-stack-manifest']);
+const META_REPOS = new Set(['.github', 'embeddedos-org', 'embeddedos-stack']);
 
 // Language → platform mapping
 const LANG_PLATFORM = {
