@@ -25,7 +25,7 @@ echo ""
 
 # Sync each repo
 node -e "
-const m = JSON.parse(require('fs').readFileSync('$ROOT/manifest.json','utf8'));
+const m = JSON.parse(require('fs').readFileSync('$ROOT/ecosystem.json','utf8'));
 m.projects.filter(p => p.platform !== 'meta').forEach(p => {
   console.log(p.name + '|' + p.repo + '|' + p.defaultBranch);
 });

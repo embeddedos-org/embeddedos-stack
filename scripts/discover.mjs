@@ -3,7 +3,7 @@
  * discover.mjs — EoS Stack Manifest Auto-Discovery
  *
  * Queries the GitHub API for all repos in embeddedos-org, detects each
- * repo's platform/stack/tier, and updates manifest.json + build-matrix.json.
+ * repo's platform/stack/tier, and updates ecosystem.json + build-matrix.json.
  *
  * Usage:
  *   node scripts/discover.mjs              # live update
@@ -16,7 +16,7 @@ import { execSync } from 'child_process';
 const DRY_RUN = process.argv.includes('--dry-run');
 const TOKEN = process.env.GH_TOKEN || process.env.GITHUB_TOKEN || '';
 const ORG = 'embeddedos-org';
-const MANIFEST_PATH = 'manifest.json';
+const MANIFEST_PATH = 'ecosystem.json';
 const MATRIX_PATH = 'build-matrix.json';
 
 // Meta repos that should never appear in the build matrix
@@ -162,7 +162,7 @@ async function main() {
     return;
   }
 
-  // Write manifest.json
+  // Write ecosystem.json
   const manifest = {
     version: '1.0.0',
     org: ORG,

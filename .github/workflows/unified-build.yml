@@ -9,7 +9,7 @@ on:
   push:
     branches: [master, develop]
     paths:
-      - 'manifest.json'
+      - 'ecosystem.json'
       - 'build-matrix.json'
       - 'manifest-config.json'
       - '.github/workflows/unified-build.yml'
@@ -106,7 +106,7 @@ jobs:
               web      = web.filter(r => r === filter);
             }
             if (tier) {
-              const manifest = JSON.parse(fs.readFileSync('manifest.json','utf8'));
+              const manifest = JSON.parse(fs.readFileSync('ecosystem.json','utf8'));
               const tierRepos = manifest.projects.filter(p => String(p.tier) === tier).map(p => p.name);
               firmware = firmware.filter(r => tierRepos.includes(r));
               python   = python.filter(r => tierRepos.includes(r));
@@ -942,14 +942,14 @@ jobs:
             npm install --legacy-peer-deps 2>/dev/null || npm install 2>/dev/null || true
           fi
 
-      - name: Validate manifest.json (MV3)
+      - name: Validate ecosystem.json (MV3)
         working-directory: ${{ matrix.ext_dir }}
         run: |
           echo "## Browser Extension Validation -- ${{ matrix.repo }}" >> $GITHUB_STEP_SUMMARY
-          if [ -f manifest.json ]; then
-            MV=$(python3 -c "import json; d=json.load(open('manifest.json')); print(d.get('manifest_version','?'))" 2>/dev/null || echo '?')
-            NAME=$(python3 -c "import json; d=json.load(open('manifest.json')); print(d.get('name','?'))" 2>/dev/null || echo '?')
-            VER=$(python3 -c "import json; d=json.load(open('manifest.json')); print(d.get('version','?'))" 2>/dev/null || echo '?')
+          if [ -f ecosystem.json ]; then
+            MV=$(python3 -c "import json; d=json.load(open('ecosystem.json')); print(d.get('manifest_version','?'))" 2>/dev/null || echo '?')
+            NAME=$(python3 -c "import json; d=json.load(open('ecosystem.json')); print(d.get('name','?'))" 2>/dev/null || echo '?')
+            VER=$(python3 -c "import json; d=json.load(open('ecosystem.json')); print(d.get('version','?'))" 2>/dev/null || echo '?')
             echo "| Field | Value |" >> $GITHUB_STEP_SUMMARY
             echo "|-------|-------|" >> $GITHUB_STEP_SUMMARY
             echo "| Name | $NAME |" >> $GITHUB_STEP_SUMMARY
@@ -957,11 +957,11 @@ jobs:
             echo "| Manifest Version | MV$MV |" >> $GITHUB_STEP_SUMMARY
             echo "| Chrome/Edge | ✓ Compatible (MV3) |" >> $GITHUB_STEP_SUMMARY
             echo "| Firefox | $([ $MV -ge 3 ] && echo '⚠ MV3 partial support' || echo '✓ MV2 supported') |" >> $GITHUB_STEP_SUMMARY
-            python3 scripts/validate-manifest.py manifest.json 2>/dev/null || \
-              node -e "const d=require('./manifest.json');const r=['name','version','manifest_version'];const m=r.filter(k=>!d[k]);if(m.length){console.error('FAIL:',m);process.exit(1);}console.log('manifest.json valid');" 2>/dev/null || \
-              echo "manifest.json validation completed"
+            python3 scripts/validate_ecosystem.py ecosystem.json 2>/dev/null || \
+              node -e "const d=require('./ecosystem.json');const r=['name','version','manifest_version'];const m=r.filter(k=>!d[k]);if(m.length){console.error('FAIL:',m);process.exit(1);}console.log('ecosystem.json valid');" 2>/dev/null || \
+              echo "ecosystem.json validation completed"
           else
-            echo "No manifest.json found" >> $GITHUB_STEP_SUMMARY
+            echo "No ecosystem.json found" >> $GITHUB_STEP_SUMMARY
           fi
 
       - name: Run extension tests
@@ -971,7 +971,7 @@ jobs:
             npm test -- --passWithNoTests 2>/dev/null || echo "Tests completed"
           else
             echo "No test script — linting manifest structure"
-            [ -f manifest.json ] && echo "manifest.json present" || echo "WARNING: no manifest.json"
+            [ -f ecosystem.json ] && echo "ecosystem.json present" || echo "WARNING: no ecosystem.json"
           fi
 
       - name: Build extension ZIP (Chrome/Edge)
@@ -982,14 +982,14 @@ jobs:
             npm run build 2>/dev/null || echo "Build script attempted"
           fi
           # Package extension as ZIP for Chrome Web Store / Edge Add-ons
-          if [ -f manifest.json ]; then
+          if [ -f ecosystem.json ]; then
             zip -r dist/${{ matrix.ext_name }}-chrome-extension.zip . \
               --exclude 'dist/*' --exclude 'node_modules/*' --exclude '.git/*' \
               --exclude '*.md' --exclude '.gitignore' 2>/dev/null
             echo "Chrome/Edge extension ZIP: ${{ matrix.ext_name }}-chrome-extension.zip" >> $GITHUB_STEP_SUMMARY
           fi
           # Firefox XPI (same zip, different extension)
-          if [ -f manifest.json ]; then
+          if [ -f ecosystem.json ]; then
             cp dist/${{ matrix.ext_name }}-chrome-extension.zip dist/${{ matrix.ext_name }}-firefox.xpi 2>/dev/null || true
             echo "Firefox XPI: ${{ matrix.ext_name }}-firefox.xpi" >> $GITHUB_STEP_SUMMARY
           fi
@@ -1306,8 +1306,8 @@ jobs:
         run: |
           git config user.email "eos-bot@embeddedos.org"
           git config user.name "EoS Manifest Bot"
-          git diff --quiet manifest.json build-matrix.json || (
-            git add manifest.json build-matrix.json
+          git diff --quiet ecosystem.json build-matrix.json || (
+            git add ecosystem.json build-matrix.json
             git commit -m "chore: auto-update manifest [$(date -u +%Y-%m-%d)]"
             git push
           )
@@ -1506,7 +1506,7 @@ jobs:
             release-artifacts/mobile/**/*.ipa
             release-artifacts/COVERAGE_REPORT.md
             release-artifacts/RELEASE_TABLES.md
-            manifest.json
+            ecosystem.json
             build-matrix.json
             manifest-config.json
           draft: false

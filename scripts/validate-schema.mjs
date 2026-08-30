@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * validate-schema.mjs — Validates manifest.json against the JSON schema.
+ * validate-schema.mjs — Validates ecosystem.json against the JSON schema.
  */
 import { readFileSync } from 'fs';
 
@@ -17,9 +17,9 @@ function fail(msg) {
   errors++;
 }
 
-const manifest = JSON.parse(readFileSync('manifest.json', 'utf8'));
+const manifest = JSON.parse(readFileSync('ecosystem.json', 'utf8'));
 
-console.log('\n🔎 Validating manifest.json...\n');
+console.log('\n🔎 Validating ecosystem.json...\n');
 
 if (!manifest.version) fail('Missing top-level "version" field');
 if (!manifest.org) fail('Missing top-level "org" field');
@@ -47,8 +47,8 @@ for (const p of manifest.projects || []) {
 }
 
 if (errors === 0) {
-  console.log(`  ✅ manifest.json is valid (${manifest.projects.length} projects, 0 errors)\n`);
+  console.log(`  ✅ ecosystem.json is valid (${manifest.projects.length} projects, 0 errors)\n`);
 } else {
-  console.error(`\n  Found ${errors} error(s) in manifest.json\n`);
+  console.error(`\n  Found ${errors} error(s) in ecosystem.json\n`);
   process.exit(1);
 }

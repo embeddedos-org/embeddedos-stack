@@ -5,7 +5,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$SCRIPT_DIR/.."
-MANIFEST="$ROOT/manifest.json"
+MANIFEST="$ROOT/ecosystem.json"
 WORKDIR="${EOS_WORKDIR:-$HOME/eos-build}"
 DRY_RUN=false
 TIER_FILTER=""
@@ -42,7 +42,7 @@ mkdir -p "$WORKDIR"
 # ── Read manifest ─────────────────────────────────────────────────────────────
 node - <<'EOF'
 const fs = require('fs');
-const m = JSON.parse(fs.readFileSync('manifest.json','utf8'));
+const m = JSON.parse(fs.readFileSync('ecosystem.json','utf8'));
 const repos = m.projects.filter(p => p.platform !== 'meta');
 fs.writeFileSync('/tmp/eos_build_list.json', JSON.stringify(repos));
 EOF

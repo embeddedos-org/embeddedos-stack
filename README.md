@@ -4,8 +4,8 @@
 
 [![Unified Build](https://github.com/embeddedos-org/eos-stack-manifest/actions/workflows/unified-build.yml/badge.svg)](https://github.com/embeddedos-org/eos-stack-manifest/actions/workflows/unified-build.yml)
 [![CI](https://github.com/embeddedos-org/eos-stack-manifest/actions/workflows/ci.yml/badge.svg)](https://github.com/embeddedos-org/eos-stack-manifest/actions/workflows/ci.yml)
-[![Repos](https://img.shields.io/badge/repos-22-blue)](manifest.json)
-[![Platforms](https://img.shields.io/badge/platforms-firmware%20%7C%20desktop%20%7C%20mobile%20%7C%20web%20%7C%20hardware-green)](manifest.json)
+[![Repos](https://img.shields.io/badge/repos-22-blue)](ecosystem.json)
+[![Platforms](https://img.shields.io/badge/platforms-firmware%20%7C%20desktop%20%7C%20mobile%20%7C%20web%20%7C%20hardware-green)](ecosystem.json)
 [![License](https://img.shields.io/badge/license-MIT-orange)](LICENSE)
 
 > **On the name.** This repository began as **eFab** and was renamed in commit
@@ -72,7 +72,7 @@ node scripts/discover.mjs
 
 ## Manifest Structure
 
-Each project entry in [`manifest.json`](manifest.json):
+Each project entry in [`ecosystem.json`](ecosystem.json):
 
 ```json
 {
@@ -114,8 +114,8 @@ push to master  →  discover + validate
 
 | Script | Description |
 |--------|-------------|
-| `scripts/discover.mjs` | Auto-discovers all org repos, detects platform/stack/tier, updates `manifest.json` |
-| `scripts/validate-schema.mjs` | Validates `manifest.json` — runs in CI on every push |
+| `scripts/discover.mjs` | Auto-discovers all org repos, detects platform/stack/tier, updates `ecosystem.json` |
+| `scripts/validate-schema.mjs` | Validates `ecosystem.json` — runs in CI on every push |
 | `scripts/stats.mjs` | Prints repo summary by platform, tier, and language |
 | `scripts/build-all.sh` | Builds all repos locally (supports `--tier`, `--repo`, `--dry-run`) |
 | `scripts/sync.sh` | Syncs all repos to latest master |

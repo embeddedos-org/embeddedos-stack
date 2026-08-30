@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 EoS Project
 
-"""manifest.json — the org's list of what exists.
+"""ecosystem.json — the org's list of what exists.
 
-Nothing validated it. `scripts/validate-manifest.py` is a Chrome MV3
+Nothing validated it. `scripts/validate-extension-manifest.py` is a Chrome MV3
 browser-extension validator that happens to share the filename; run against
 this file it fails on `manifest_version`, which is correct behaviour for a
 different kind of manifest and no coverage at all for this one.
@@ -22,7 +22,7 @@ import pytest
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from validate_stack_manifest import (  # noqa: E402
+from validate_ecosystem import (  # noqa: E402
     REQUIRED_PROJECT_FIELDS,
     check_offline,
     load,
@@ -31,7 +31,7 @@ from validate_stack_manifest import (  # noqa: E402
 
 @pytest.fixture
 def manifest():
-    return load(ROOT / "manifest.json")
+    return load(ROOT / "ecosystem.json")
 
 
 def _minimal(**over):

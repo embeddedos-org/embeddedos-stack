@@ -14,7 +14,7 @@ const TOKEN = process.env.GH_TOKEN || process.env.GITHUB_TOKEN || '';
 const TAG   = process.env.RELEASE_TAG || `build-${Date.now()}`;
 const ORG   = process.env.SOURCE_ORG || 'embeddedos-org';
 
-const manifest = JSON.parse(readFileSync('manifest.json', 'utf8'));
+const manifest = JSON.parse(readFileSync('ecosystem.json', 'utf8'));
 
 async function getLatestCommit(repo) {
   if (!TOKEN) return null;
@@ -210,7 +210,7 @@ async function main() {
   lines.push(``);
   lines.push(`## Manifest`);
   lines.push(``);
-  lines.push(`The full build manifest (\`manifest.json\`) and build matrix (\`build-matrix.json\`) are attached.`);
+  lines.push(`The full build manifest (\`ecosystem.json\`) and build matrix (\`build-matrix.json\`) are attached.`);
   lines.push(`They describe every project, its build commands, release targets, and CI configuration.`);
   lines.push(``);
   lines.push(`---`);

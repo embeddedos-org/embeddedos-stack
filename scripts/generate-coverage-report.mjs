@@ -7,7 +7,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'fs';
 import path from 'path';
 
-const manifest = JSON.parse(readFileSync('manifest.json', 'utf8'));
+const manifest = JSON.parse(readFileSync('ecosystem.json', 'utf8'));
 const date = new Date().toISOString().split('T')[0];
 
 function parsePythonCoverage(dir) {

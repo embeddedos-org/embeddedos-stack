@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 EoS Project
-"""Validate manifest.json — the EmbeddedOS stack manifest.
+"""Validate ecosystem.json — the EmbeddedOS stack manifest.
 
-Not to be confused with `scripts/validate-manifest.py`, which validates a
+Not to be confused with `scripts/validate-extension-manifest.py`, which validates a
 Chrome MV3 browser-extension manifest that happens to share the filename. That
 script fails on this file by design; the two describe different things and
 nothing was checking this one.
@@ -133,7 +133,7 @@ def check_online(m: dict) -> Tuple[List[str], bool]:
 
 def main(argv: List[str]) -> int:
     args = [a for a in argv[1:] if not a.startswith("-")]
-    path = Path(args[0] if args else "manifest.json")
+    path = Path(args[0] if args else "ecosystem.json")
     check_network = "--offline" not in argv
 
     try:
