@@ -1248,7 +1248,7 @@ jobs:
       - run: npm install
 
       - name: Download all coverage artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: coverage-*
           path: all-coverage/
@@ -1341,68 +1341,68 @@ jobs:
       - run: npm install
 
       - name: Download firmware artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: firmware-*
           path: release-artifacts/firmware/
           merge-multiple: false
 
       - name: Download Python artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: python-*
           path: release-artifacts/python/
           merge-multiple: false
 
       - name: Download Go artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: go-*
           path: release-artifacts/go/
           merge-multiple: false
 
       - name: Download Web artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: web-*
           path: release-artifacts/web/
           merge-multiple: false
 
       - name: Download Mobile artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: mobile-*
           path: release-artifacts/mobile/
           merge-multiple: false
 
       - name: Download Browser Extension artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: browser-ext-*
           path: release-artifacts/browser-extensions/
           merge-multiple: false
 
       - name: Download VS Code Extension artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: vscode-ext-eVera
           path: release-artifacts/vscode-extension/
 
       - name: Download Electron Desktop artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: electron-desktop-eVera
           path: release-artifacts/electron-desktop/
 
       - name: Download Simulation results
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           pattern: simulation-*
           path: release-artifacts/simulation/
           merge-multiple: false
 
       - name: Download coverage report
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: coverage-summary-report
           path: release-artifacts/
