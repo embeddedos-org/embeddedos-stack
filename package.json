@@ -1,5 +1,5 @@
 {
-  "name": "eos-stack-manifest",
+  "name": "embeddedos-stack",
   "version": "1.0.0",
   "description": "EmbeddedOS unified build chain manifest — CI/CD for all embeddedos-org repos",
   "type": "module",

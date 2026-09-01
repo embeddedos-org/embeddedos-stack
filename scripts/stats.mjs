@@ -4,7 +4,7 @@
  */
 import { readFileSync } from 'fs';
 
-const manifest = JSON.parse(readFileSync('manifest.json', 'utf8'));
+const manifest = JSON.parse(readFileSync('ecosystem.json', 'utf8'));
 const { projects } = manifest;
 
 const byPlatform = {};

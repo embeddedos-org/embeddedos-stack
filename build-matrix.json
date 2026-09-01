@@ -26,6 +26,6 @@
   "excluded": [
     ".github",
     "embeddedos-org",
-    "eos-stack-manifest"
+    "embeddedos-stack"
   ]
 }
