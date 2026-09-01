@@ -1,0 +1,41 @@
+# EmbeddedOS component — enet/wifi
+#
+# A worked example of the §10.1 component contract. It describes a component
+# that lives inside the `eos` repository, at `net/`, which is the point §10
+# makes: "Repositories should not be the dependency API." eNet has its own
+# repository and no code in it; the code is here, and this is how something
+# depends on it.
+
+apiVersion: component.embeddedos.org/v1
+kind: Component
+
+metadata:
+  name: enet/wifi
+  version: 0.1.0
+  namespace: embeddedos
+  publisher: embeddedos-org
+  description: |
+    Wi-Fi link support for the eNet networking subsystem. Implemented in the
+    eos repository under net/; see embeddedos-org/eNet for why that repository
+    is intentionally empty.
+
+compatibility:
+  api: embeddedos/1.x
+  arch: [armv7e-m, armv8-m, x86_64]
+  soc: [generic]
+
+dependencies:
+  eos: ">=0.1.0"
+  esec/tls: ">=0.1.0"
+
+capabilities:
+  - wifi.station
+  - wifi.scan
+
+permissions:
+  - network
+  - crypto
+
+resources:
+  flash_max: 64KB
+  ram_max: 16KB
