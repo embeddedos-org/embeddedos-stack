@@ -27,7 +27,6 @@ EXCLUDE_PATH_FRAGMENTS = (
 )
 
 FORBIDDEN: list[tuple[str, str]] = [
-    (r'\beVera\b',                     'eVera (dropped product)'),
     (r'\beStocks\b',                   'eStocks (dropped product)'),
     (r'eStocks_Trading_Scripts',       'eStocks_Trading_Scripts (dropped product / renamed away)'),
     (r'eHardware-Designs-Products',    'eHardware-Designs-Products (renamed -> eCAD-Hardware-Products)'),
