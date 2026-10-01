@@ -395,7 +395,13 @@ jobs:
 
       - name: Install
         run: |
-          if [ -f yarn.lock ]; then
+          if [ -f pnpm-lock.yaml ]; then
+            # pnpm workspaces (e.g. www.embeddedos.org): npm hard-fails on
+            # peer-dep conflicts that pnpm resolves fine (ERESOLVE), and the
+            # lockfile is pnpm's -- npm install ignores it.
+            corepack enable 2>/dev/null || true
+            pnpm install --frozen-lockfile 2>/dev/null || pnpm install
+          elif [ -f yarn.lock ]; then
             yarn install --frozen-lockfile 2>/dev/null || yarn install
           elif [ -f package.json ]; then
             npm install
@@ -719,7 +725,7 @@ jobs:
         with:
           repository: ${{ needs.discover.outputs.source_org }}/eos-health
           token: ${{ env.GH_TOKEN }}
-          ref: master
+          ref: main
           sparse-checkout: |
             devices/health-band-neuro/firmware
             devices/health-band-neuro/hardware
@@ -765,7 +771,7 @@ jobs:
         with:
           repository: ${{ needs.discover.outputs.source_org }}/eos-health
           token: ${{ env.GH_TOKEN }}
-          ref: master
+          ref: main
           sparse-checkout: |
             apps/mobile-app/health-key-ultra
             apps/mobile-app/health-band-neuro
@@ -1285,6 +1291,9 @@ jobs:
     needs: discover
     runs-on: ubuntu-latest
     if: github.event_name == 'schedule' || github.event.inputs.dry_run == 'false'
+    permissions:
+      contents: write
+      pull-requests: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -1302,15 +1311,23 @@ jobs:
           GH_TOKEN: ${{ env.GH_TOKEN }}
           SOURCE_ORG: ${{ needs.discover.outputs.source_org }}
 
-      - name: Commit manifest updates
-        run: |
-          git config user.email "eos-bot@embeddedos.org"
-          git config user.name "EoS Manifest Bot"
-          git diff --quiet ecosystem.json build-matrix.json || (
-            git add ecosystem.json build-matrix.json
-            git commit -m "chore: auto-update manifest [$(date -u +%Y-%m-%d)]"
-            git push
-          )
+      - name: Open manifest update PR
+        # master is branch-protected: direct `git push` fails with GH006,
+        # so manifest refreshes go through a pull request instead.
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: "chore: auto-update manifest"
+          title: "chore: auto-update manifest"
+          body: |
+            Automated manifest refresh from the scheduled unified build
+            (`update-manifest` job). Merging keeps `ecosystem.json` and
+            `build-matrix.json` in sync with the org's repos.
+          branch: automation/manifest-update
+          delete-branch: true
+          add-paths: |
+            ecosystem.json
+            build-matrix.json
 
   # 9. Release (on v* tag OR release=true dispatch)
   release:
