@@ -15,7 +15,7 @@ jobs:
     strategy:
       matrix:
         python-version: ["3.10", "3.11", "3.12"]
-        os: [ubuntu-22.04, macos-13, windows-2022]
+        os: [ubuntu-22.04, macos-latest, windows-2022]
       fail-fast: false
 
     steps:
@@ -40,14 +40,13 @@ jobs:
         run: mypy . --ignore-missing-imports --no-strict-optional
         continue-on-error: true
 
-      - name: Run unit tests
-        run: |
-          python -m pytest tests/unit/ -v --tb=short \
-            --cov=. --cov-report=xml --cov-report=term-missing
-
-      - name: Run functional tests
-        run: python -m pytest tests/functional/ -v --tb=short
-        continue-on-error: false
+      - name: Run tests
+        # Single line: PowerShell (windows-2022) cannot parse a `\`
+        # continuation inside `run: |`. Runs the whole suite except the
+        # performance benchmarks (separate step, needs pytest-benchmark)
+        # under coverage of the efab package; fail_under=100 in .coveragerc
+        # is reachable because the full suite covers the package completely.
+        run: python -m pytest tests/ --ignore=tests/performance -q --tb=short --cov=efab --cov-report=xml --cov-report=term-missing
 
       - name: Run performance benchmarks
         run: python -m pytest tests/performance/ -v --tb=short --benchmark-json=benchmark.json
@@ -58,6 +57,7 @@ jobs:
         with:
           files: coverage.xml
           flags: efab-py${{ matrix.python-version }}
+          fail_ci_if_error: false
 
   # ── Build Python Package ──────────────────────────────────────────────────
   build:

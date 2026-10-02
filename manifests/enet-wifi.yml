@@ -1,0 +1,43 @@
+# eNet Wi-Fi component manifest (worked example for schemas/component-v1.md).
+#
+# The eNet repository itself carries no code; the implementation lives in
+# `eos` under `net/` (Wi-Fi station/AP management). This manifest is how a
+# product depends on that capability without the repository being the API
+# (v2.0 §10: "Repositories should not be the dependency API").
+#
+# Dev manifest: validates without --publication. Add `integrity` and
+# `compliance` to publish.
+
+apiVersion: components.embeddedos.org/v1
+kind: Component
+metadata:
+  name: enet/wifi
+  version: 0.1.0
+  license: MIT
+  description: |
+    Wi-Fi station/AP component: scan, join, and manage 802.11 links on
+    ESP32-class targets. Implemented in eos under net/.
+  maintainers:
+    - name: EmbeddedOS Project
+      org: embeddedos-org
+
+# Compatibility: runs on the ESP32-S3 generic target (has 802.11).
+target:
+  board: generic-esp32s3
+  arch: xtensa
+
+# Capabilities: what this component provides to its consumers.
+capabilities:
+  - net/wifi
+
+# Permissions: closed vocabulary (schemas/component-v1.md). Wi-Fi needs the
+# radio and the network stack, nothing else.
+permissions:
+  - wifi
+  - network
+
+# Resources: budgets, not measurements (shape, not truth). The build
+# enforces these against linker output once ebuild#71/#74 land.
+resources:
+  flash_max: 256KB
+  ram_max: 64KB

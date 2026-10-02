@@ -29,7 +29,7 @@ dependencies = []
 # scripts/md-to-pdf.py imports these inside a try/except and falls back to
 # copying the markdown when they are absent, so they are not required.
 docs = ["markdown", "weasyprint"]
-dev = ["pytest", "pytest-cov", "pytest-benchmark", "mypy", "ruff"]
+dev = ["pytest", "pytest-cov", "pytest-benchmark", "mypy", "ruff", "pyyaml"]
 
 [tool.setuptools]
 packages = ["efab"]
