@@ -78,7 +78,7 @@ jobs:
         with:
           name: efab-wheel
           path: dist/*.whl
-          retention-days: 90
+          retention-days: 7
 
   # ── Release ───────────────────────────────────────────────────────────────
   release:
@@ -100,3 +100,4 @@ jobs:
         with:
           files: dist/*
           generate_release_notes: true
+
