@@ -288,7 +288,12 @@ jobs:
           name: python-${{ matrix.repo }}
           path: dist/
           if-no-files-found: warn
-          retention-days: 90
+          # PyInstaller bundles are large (eVera's is ~4.2 GB) and are rebuilt
+          # on every run. At 90 days, daily runs kept 17 copies, 71 GB, which
+          # used up the organisation's artifact quota, so every upload in
+          # every repository failed. Releases carry the binaries that are
+          # meant to last.
+          retention-days: 3
 
       - name: Upload coverage
         uses: actions/upload-artifact@v4
@@ -1134,7 +1139,7 @@ jobs:
           name: electron-desktop-eVera
           path: electron/dist/
           if-no-files-found: warn
-          retention-days: 90
+          retention-days: 3
 
   # 6f. Simulation tests — EoSim headless + eNI signal simulation
   build-simulation:
