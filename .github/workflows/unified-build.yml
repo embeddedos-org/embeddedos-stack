@@ -1302,7 +1302,9 @@ jobs:
         with:
           name: sbom-unified-build
           path: sbom.cyclonedx.json
-          retention-days: 90
+          # 7 days, like every other artifact here: the org's artifact storage
+          # quota is exhausted and daily 90-day SBOMs pile up fast.
+          retention-days: 7
 
   # 8. Manifest auto-update
   update-manifest:
