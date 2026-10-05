@@ -55,6 +55,25 @@ env:
 
 jobs:
 
+  # 0. CISA KEV gate — fail when a dependency matches a Known Exploited
+  # Vulnerability. Runs on the daily schedule (KEV updates frequently).
+  # NOTE: no artifact upload here — the org artifact quota is exhausted;
+  # the SBOM is generated and scanned in this job only.
+  kev-gate:
+    name: CISA KEV gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate CycloneDX SBOM
+        uses: anchore/sbom-action@v0
+        with:
+          path: ./
+          format: cyclonedx-json
+          output-file: sbom.cyclonedx.json
+      - name: Scan SBOM against CISA KEV catalog
+        run: python3 scripts/kev_scan.py sbom.cyclonedx.json
+
+
   # 1. Resolve source org & validate manifest
   discover:
     name: Discover & Validate Manifest
