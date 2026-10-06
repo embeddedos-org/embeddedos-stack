@@ -55,6 +55,25 @@ env:
 
 jobs:
 
+  # 0. CISA KEV gate — fail when a dependency matches a Known Exploited
+  # Vulnerability. Runs on the daily schedule (KEV updates frequently).
+  # NOTE: no artifact upload here — the org artifact quota is exhausted;
+  # the SBOM is generated and scanned in this job only.
+  kev-gate:
+    name: CISA KEV gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate CycloneDX SBOM
+        uses: anchore/sbom-action@v0
+        with:
+          path: ./
+          format: cyclonedx-json
+          output-file: sbom.cyclonedx.json
+      - name: Scan SBOM against CISA KEV catalog
+        run: python3 scripts/kev_scan.py sbom.cyclonedx.json
+
+
   # 1. Resolve source org & validate manifest
   discover:
     name: Discover & Validate Manifest
@@ -213,7 +232,7 @@ jobs:
             build/**/*.so
             dist/
           if-no-files-found: warn
-          retention-days: 90
+          retention-days: 7
 
       - name: Upload coverage
         uses: actions/upload-artifact@v4
@@ -225,7 +244,7 @@ jobs:
             coverage.xml
             coverage-html/
           if-no-files-found: ignore
-          retention-days: 30
+          retention-days: 7
 
   # 3. Python / Backend builds
   build-python:
@@ -288,7 +307,12 @@ jobs:
           name: python-${{ matrix.repo }}
           path: dist/
           if-no-files-found: warn
-          retention-days: 90
+          # PyInstaller bundles are large (eVera's is ~4.2 GB) and are rebuilt
+          # on every run. At 90 days, daily runs kept 17 copies, 71 GB, which
+          # used up the organisation's artifact quota, so every upload in
+          # every repository failed. Releases carry the binaries that are
+          # meant to last.
+          retention-days: 3
 
       - name: Upload coverage
         uses: actions/upload-artifact@v4
@@ -300,7 +324,7 @@ jobs:
             coverage-html/
             .coverage
           if-no-files-found: ignore
-          retention-days: 30
+          retention-days: 7
 
   # 4. Go builds
   build-go:
@@ -358,7 +382,7 @@ jobs:
           name: go-eIPC
           path: dist/
           if-no-files-found: warn
-          retention-days: 90
+          retention-days: 7
 
       - name: Upload coverage
         uses: actions/upload-artifact@v4
@@ -369,7 +393,7 @@ jobs:
             coverage.out
             coverage-html/
           if-no-files-found: ignore
-          retention-days: 30
+          retention-days: 7
 
   # 5. Web / TypeScript builds
   build-web:
@@ -429,7 +453,7 @@ jobs:
             build/
             out/
           if-no-files-found: warn
-          retention-days: 90
+          retention-days: 7
 
       - name: Upload coverage
         uses: actions/upload-artifact@v4
@@ -438,7 +462,7 @@ jobs:
           name: coverage-web-${{ matrix.repo }}
           path: coverage/
           if-no-files-found: ignore
-          retention-days: 30
+          retention-days: 7
 
   # 6. Hardware / KiCad builds
   build-hardware:
@@ -702,7 +726,7 @@ jobs:
           path: |
             output/
           if-no-files-found: warn
-          retention-days: 90
+          retention-days: 7
 
       - name: Upload Coverage Report
         uses: actions/upload-artifact@v4
@@ -711,7 +735,7 @@ jobs:
           name: coverage-hardware-cad
           path: output/sim/coverage.xml
           if-no-files-found: ignore
-          retention-days: 30
+          retention-days: 7
 
   # 6b-health. HEALTH-BAND-Neuro firmware — from eos-health monorepo (private)
   build-health-firmware:
@@ -757,7 +781,7 @@ jobs:
           name: firmware-health-band-neuro
           path: devices/health-band-neuro/firmware/build/
           if-no-files-found: ignore
-          retention-days: 90
+          retention-days: 7
 
   # 6b-healthkey. HealthKey-Ulta mobile app — from eos-health monorepo (private)
   build-healthkey-app:
@@ -818,7 +842,7 @@ jobs:
             apps/mobile-app/health-key-ultra/
             apps/mobile/
           if-no-files-found: ignore
-          retention-days: 90
+          retention-days: 7
 
   # 6b. Mobile builds — React Native / Expo (EoSim, eVera/mobile)
   build-mobile:
@@ -901,7 +925,7 @@ jobs:
           name: mobile-${{ matrix.repo }}
           path: ${{ matrix.mobile_dir }}/dist/
           if-no-files-found: warn
-          retention-days: 90
+          retention-days: 7
 
       - name: Upload mobile coverage
         if: always()
@@ -911,7 +935,7 @@ jobs:
           path: |
             ${{ matrix.mobile_dir }}/coverage/
           if-no-files-found: ignore
-          retention-days: 30
+          retention-days: 7
 
   # 6c. Browser Extension builds — eBrowser (Chrome/Edge MV3), eVera/extension
   build-browser-extension:
@@ -1006,7 +1030,7 @@ jobs:
           name: browser-ext-${{ matrix.repo }}
           path: ${{ matrix.ext_dir }}/dist/
           if-no-files-found: warn
-          retention-days: 90
+          retention-days: 7
 
   # 6d. VS Code Extension builds — eVera/vscode-extension
   build-vscode-extension:
@@ -1071,7 +1095,7 @@ jobs:
           name: vscode-ext-eVera
           path: vscode-extension/dist/
           if-no-files-found: warn
-          retention-days: 90
+          retention-days: 7
 
   # 6e. Electron desktop builds — eVera/electron
   build-electron-desktop:
@@ -1134,7 +1158,7 @@ jobs:
           name: electron-desktop-eVera
           path: electron/dist/
           if-no-files-found: warn
-          retention-days: 90
+          retention-days: 3
 
   # 6f. Simulation tests — EoSim headless + eNI signal simulation
   build-simulation:
@@ -1224,7 +1248,7 @@ jobs:
             sim-build/
             simulation-results/
           if-no-files-found: ignore
-          retention-days: 30
+          retention-days: 7
 
   # 7. Coverage Summary & Release Table
   coverage-summary:
@@ -1283,7 +1307,23 @@ jobs:
           path: |
             COVERAGE_REPORT.md
             RELEASE_TABLES.md
-          retention-days: 90
+          retention-days: 7
+
+      - name: Generate SBOM (CycloneDX)
+        uses: anchore/sbom-action@v0
+        with:
+          path: ./
+          format: cyclonedx-json
+          output-file: sbom.cyclonedx.json
+
+      - name: Upload SBOM
+        uses: actions/upload-artifact@v4
+        with:
+          name: sbom-unified-build
+          path: sbom.cyclonedx.json
+          # 7 days, like every other artifact here: the org's artifact storage
+          # quota is exhausted and daily 90-day SBOMs pile up fast.
+          retention-days: 7
 
   # 8. Manifest auto-update
   update-manifest:
@@ -1531,3 +1571,4 @@ jobs:
           make_latest: true
         env:
           GITHUB_TOKEN: ${{ env.GH_TOKEN }}
+
