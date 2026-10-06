@@ -18,12 +18,13 @@ pip install mujoco pillow \
   "embeddedos-ebuild @ git+https://github.com/embeddedos-org/ebuild" \
   "embeddedos-eosim @ git+https://github.com/embeddedos-org/EoSim"
 ebuild setup
+ebuild repos update   # setup never pulls an existing ~/.ebuild/repos clone (ebuild#180)
 git clone https://github.com/embeddedos-org/eCAD-Hardware-Products
 git clone https://github.com/embeddedos-org/eNI && cmake -S eNI -B eNI/build && cmake --build eNI/build -j
 python3 scripts/mvp_pipeline.py --ecad eCAD-Hardware-Products --eni-bin eNI/build/cli/eni --out /tmp/mvp --strict
 ```
 
-Output from one verified run (Ubuntu 20.04 WSL2, 2026-10-01):
+Output from verified runs (Ubuntu 20.04 WSL2, 2026-10-01; re-run 2026-10-06 against eos dc13c59, eNI 1667dce, ebuild 3.0.1, identical verdicts):
 ```
 PASS     ecad.golden  holding torque 1.682279813 N*m vs closed form 1.682279813
 PASS     firmware     EoS kernel booted on QEMU and the app printed its output
