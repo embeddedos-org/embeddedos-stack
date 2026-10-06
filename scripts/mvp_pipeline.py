@@ -94,9 +94,22 @@ def load_joint_script(ecad: Path):
     return module
 
 
+class MissingEntryError(LookupError):
+    """An eCAD record the pipeline depends on is not in the file it should be in."""
+
+
+def find_entry(records: List[Dict[str, Any]], key: str, wanted: str, source: Path) -> Dict[str, Any]:
+    """Return the record whose ``key`` equals ``wanted``, naming what is missing if none does."""
+    for record in records:
+        if record.get(key) == wanted:
+            return record
+    raise MissingEntryError(f"{key} {wanted} not found in {source}")
+
+
 def tracking_scenario(ecad: Path, intents: List[str]) -> Dict[str, Any]:
-    requirements = json.loads((ecad / JOINT_ITEM / "requirements" / "requirements.json").read_text(encoding="utf-8"))
-    entry = next(r for r in requirements["requirements"] if r["requirement_id"] == "REQ-MECH-006")
+    path = ecad / JOINT_ITEM / "requirements" / "requirements.json"
+    requirements = json.loads(path.read_text(encoding="utf-8"))
+    entry = find_entry(requirements["requirements"], "requirement_id", "REQ-MECH-006", path)
     scenario = dict(entry["scenario"])
     scenario["intents"] = intents
     return scenario
@@ -112,8 +125,9 @@ def stage_ecad(args) -> Stage:
     script = load_joint_script(args.ecad)
     model = str(args.ecad / JOINT_ITEM / "derived" / "mechanical" / "robotic_joint_001.mjcf.xml")
     metrics = script.static_sweep(script.load(model, {"name": "static_sweep"}), {"name": "static_sweep"})
-    golden = json.loads((args.ecad / JOINT_ITEM / "validation" / "golden" / "cases.json").read_text(encoding="utf-8"))
-    case = next(c for c in golden["cases"] if c["id"] == "REF-MECH-001")
+    golden_path = args.ecad / JOINT_ITEM / "validation" / "golden" / "cases.json"
+    golden = json.loads(golden_path.read_text(encoding="utf-8"))
+    case = find_entry(golden["cases"], "id", "REF-MECH-001", golden_path)
     expected = case["expected_metrics"]["static_torque_at_zero_nm"]
     got = metrics["static_torque_at_zero_nm"]
     st.evidence = {"static_torque_at_zero_nm": got, "expected": expected["value"],

@@ -1,5 +1,6 @@
 """scripts/mvp_pipeline.py: the parts that decide verdicts, without the tools."""
 import importlib.util
+import json
 import sys
 from pathlib import Path
 
@@ -53,3 +54,44 @@ def test_blocked_fails_only_under_strict(tmp_path, monkeypatch):
     monkeypatch.setattr(mvp, "STAGES", [lambda args: mvp.Stage("x", mvp.BLOCKED, "no tool")])
     assert mvp.main(["--ecad", str(tmp_path), "--out", str(tmp_path / "a")]) == 0
     assert mvp.main(["--ecad", str(tmp_path), "--out", str(tmp_path / "b"), "--strict"]) == 1
+
+
+def test_find_entry_returns_the_matching_record(tmp_path):
+    records = [{"id": "REF-MECH-000"}, {"id": "REF-MECH-001", "value": 7}]
+    assert mvp.find_entry(records, "id", "REF-MECH-001", tmp_path / "cases.json") == records[1]
+
+
+def test_find_entry_names_what_is_missing_and_where(tmp_path):
+    source = tmp_path / "cases.json"
+    with pytest.raises(mvp.MissingEntryError, match=r"id REF-MECH-001 not found in .*cases\.json"):
+        mvp.find_entry([{"id": "REF-MECH-000"}], "id", "REF-MECH-001", source)
+
+
+def _write_requirements(ecad: Path, requirements: list) -> None:
+    path = ecad / mvp.JOINT_ITEM / "requirements" / "requirements.json"
+    path.parent.mkdir(parents=True)
+    path.write_text(json.dumps({"requirements": requirements}), encoding="utf-8")
+
+
+def test_tracking_scenario_without_its_requirement_says_which_one(tmp_path):
+    _write_requirements(tmp_path, [{"requirement_id": "REQ-MECH-001", "scenario": {}}])
+    with pytest.raises(mvp.MissingEntryError, match="requirement_id REQ-MECH-006 not found"):
+        mvp.tracking_scenario(tmp_path, ["move_left"])
+
+
+def test_tracking_scenario_copies_the_scenario_and_adds_the_intents(tmp_path):
+    scenario = {"setpoints_rad": [0.1, -0.1]}
+    _write_requirements(tmp_path, [{"requirement_id": "REQ-MECH-006", "scenario": scenario}])
+    assert mvp.tracking_scenario(tmp_path, ["move_left"]) == {**scenario, "intents": ["move_left"]}
+    assert "intents" not in scenario
+
+
+def test_a_missing_entry_fails_its_stage_with_a_readable_summary(tmp_path, monkeypatch):
+    def stage_lookup(args):
+        return mvp.find_entry([], "id", "REF-MECH-001", Path("cases.json"))
+    monkeypatch.setattr(mvp, "STAGES", [stage_lookup])
+    out = tmp_path / "out"
+    assert mvp.main(["--ecad", str(tmp_path), "--out", str(out)]) == 1
+    [stage] = json.loads((out / "mvp-evidence.json").read_text(encoding="utf-8"))
+    assert stage["verdict"] == mvp.FAIL
+    assert stage["summary"] == "MissingEntryError: id REF-MECH-001 not found in cases.json"
