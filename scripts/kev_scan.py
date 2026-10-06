@@ -17,9 +17,12 @@ Usage: python3 scripts/kev_scan.py <sbom.cyclonedx.json | sbom.spdx.json>
 Exit 0 when no KEV matches, 1 with the CVE IDs when matches are found,
 2 on usage/IO errors.
 
-Matching is intentionally conservative (normalized substring in either
-direction); false positives are possible and should be triaged, not
-silenced.
+Matching is intentionally conservative (a KEV product's word tokens
+appearing contiguously in a dependency's tokens, or vice versa); false
+positives are possible and should be triaged, not silenced. Raw character
+substrings are not used: they matched this repo's own `efab` package to
+"Brocade Fabric OS" (brocad-efab-ricos) and `actions/github-script` to
+"Git" on every run.
 """
 import csv
 import io
@@ -35,8 +38,27 @@ KEV_URL = (
 )
 
 
-def norm(s):
-    return re.sub(r"[^a-z0-9]+", "", s.lower())
+def tokens(s):
+    return tuple(re.findall(r"[a-z0-9]+", s.lower()))
+
+
+def contains_run(haystack, needle):
+    n = len(needle)
+    return any(haystack[i:i + n] == needle for i in range(len(haystack) - n + 1))
+
+
+def find_hits(entries, deps):
+    toks = {d: tokens(d) for d in deps}
+    hits = []
+    for cve, product in entries:
+        pt = tokens(product)
+        if not pt or len("".join(pt)) < 3:
+            continue
+        for dep, dt in toks.items():
+            if dt and (contains_run(dt, pt) or contains_run(pt, dt)):
+                hits.append((cve, product, dep))
+                break
+    return hits
 
 
 def component_names(sbom_path):
@@ -80,17 +102,7 @@ def main(sbom_path):
     entries = kev_entries()
     print(f"KEV catalog: {len(entries)} entries")
 
-    normed = {d: norm(d) for d in deps}
-    hits = []
-    for cve, product in entries:
-        pn = norm(product)
-        if not pn or len(pn) < 3:
-            continue
-        for dep, dn in normed.items():
-            if pn in dn or dn in pn:
-                hits.append((cve, product, dep))
-                break
-
+    hits = find_hits(entries, deps)
     if hits:
         print("::error::CISA KEV matches found:")
         for cve, product, dep in sorted(set(hits)):
