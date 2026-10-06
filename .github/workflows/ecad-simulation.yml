@@ -55,6 +55,7 @@ jobs:
 
       - name: Run inline CAD product simulations
         run: |
+          mkdir -p output/sim
           python -m pytest tests/simulation/test_ecad_product_simulations.py \
             -v --tb=short \
             --junitxml=output/sim/junit-ecad-inline.xml \
