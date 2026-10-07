@@ -96,12 +96,14 @@ def test_wrong_apiversion_rejected():
 
 
 def test_missing_kind_rejected():
-    m = good_manifest(); del m["kind"]
+    m = good_manifest()
+    del m["kind"]
     assert validate_manifest(m) != []
 
 
 def test_missing_metadata_rejected():
-    m = good_manifest(); del m["metadata"]
+    m = good_manifest()
+    del m["metadata"]
     assert validate_manifest(m) != []
 
 
@@ -110,7 +112,8 @@ def test_bad_name_rejected():
 
 
 def test_missing_version_rejected():
-    m = good_manifest(); del m["metadata"]["version"]
+    m = good_manifest()
+    del m["metadata"]["version"]
     assert validate_manifest(m) != []
 
 
@@ -190,7 +193,8 @@ def test_target_board_nonstring_rejected():
 
 
 def test_missing_target_ok():
-    m = good_manifest(); del m["target"]
+    m = good_manifest()
+    del m["target"]
     assert validate_manifest(m) == []
 
 
@@ -206,23 +210,27 @@ def test_publication_requires_integrity():
 
 
 def test_publication_requires_compliance():
-    m = good_published(); del m["compliance"]
+    m = good_published()
+    del m["compliance"]
     errs = validate_for_publication(m)
     assert any("compliance" in e for e in errs)
 
 
 def test_publication_rejects_short_sha():
-    m = good_published(); m["integrity"]["sha256"] = "abc123"
+    m = good_published()
+    m["integrity"]["sha256"] = "abc123"
     assert validate_for_publication(m) != []
 
 
 def test_publication_rejects_nonhex_sha():
-    m = good_published(); m["integrity"]["sha256"] = "z" * 64
+    m = good_published()
+    m["integrity"]["sha256"] = "z" * 64
     assert validate_for_publication(m) != []
 
 
 def test_publication_rejects_empty_licenses():
-    m = good_published(); m["compliance"]["licenses"] = []
+    m = good_published()
+    m["compliance"]["licenses"] = []
     assert validate_for_publication(m) != []
 
 

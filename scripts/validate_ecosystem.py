@@ -28,7 +28,7 @@ import json
 import subprocess
 import sys
 from pathlib import Path
-from typing import Dict, List, Optional, Set, Tuple
+from typing import List, Optional, Set, Tuple
 
 #: Fields every project entry must carry for the consumers in scripts/ to work.
 REQUIRED_PROJECT_FIELDS = ("name", "repo", "path", "type", "tier")
