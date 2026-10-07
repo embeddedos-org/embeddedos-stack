@@ -13,7 +13,6 @@ that no longer exist, build-all.sh skips repos nobody added, and the release
 docs describe a stack that is not the one shipping.
 """
 
-import json
 import pathlib
 import sys
 
