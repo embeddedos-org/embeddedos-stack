@@ -23,6 +23,22 @@ workflow:
   network-boot fixes landed in 2026.10-rc3..rc5 (eBoot's audit baseline must
   re-baseline on 2026.10); SQLite checked clean for September.
 
+## The legacy-CPE class
+
+The KEV gate needs a rule for **legacy CPEs**: devices that are
+end-of-life, unpatchable, and still deployed. The canonical example:
+
+- **D-Link DAP-1360 — CVE-2026-95675 (CVSS 9.8, unauthenticated root).**
+  The device was retired in 2020; there is no patch and never will be.
+  A KEV match on a legacy CPE cannot mean "patch it" — it must mean
+  "isolate it": the gate's response for this class is a network-
+  segmentation / retirement recommendation, not a version bump.
+
+Rule: when a KEV catalog entry's CPE is EOL/retired, the gate reports
+it under the legacy-CPE class with the isolation recommendation, so a
+red gate on unpatchable hardware never blocks a build that cannot fix
+it — it routes the finding to the network plan instead.
+
 ## Notes
 
 - The reusable workflow (`embeddedos-org/.github`, `reusable-kev-scan.yml`)
