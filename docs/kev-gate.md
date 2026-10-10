@@ -39,6 +39,20 @@ it under the legacy-CPE class with the isolation recommendation, so a
 red gate on unpatchable hardware never blocks a build that cannot fix
 it — it routes the finding to the network plan instead.
 
+October 2026 datapoints:
+
+- **TOTOLINK X6000R — CVE-2026-105484 (CVSS 10.0, unauthenticated
+  RCE).** No patched firmware confirmed at disclosure: the "no
+  firmware fix" class — same response as the D-Link row,
+  isolate/retire, not patch.
+- **MikroTik RouterOS — CVE-2026-84411 (CVSS 9.8, unauthenticated RCE
+  via integer underflow in the HTTP login, single crafted request).**
+  Patched in RouterOS 7.24, but adoption was ~zero as of Oct 5. This
+  is the distinct **patch-available-but-undeployed** class: a KEV
+  match here means "upgrade to 7.24", not "isolate" — the gate must
+  distinguish fix-available from unpatchable, or every unpatched
+  router reads as legacy.
+
 ## Notes
 
 - The reusable workflow (`embeddedos-org/.github`, `reusable-kev-scan.yml`)
