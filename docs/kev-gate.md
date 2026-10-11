@@ -53,6 +53,31 @@ October 2026 datapoints:
   distinguish fix-available from unpatchable, or every unpatched
   router reads as legacy.
 
+## October 2026 datapoints (week 2)
+
+The second week of the October feed lands entirely in the
+**patch-available-but-undeployed** class: every one of these has a vendor
+fix, so a KEV match means "upgrade", not "isolate".
+
+- **Citrix NetScaler — CVE-2026-88779 (KEV Oct 4, active exploitation).**
+  Patch available; the CISA catalog entry carries the federal remediation
+  deadline (BOD 22-01, 21 days from cataloging), so the gate's response is
+  upgrade-before-deadline.
+- **Fortinet FortiMail — CVE-2026-104286 (KEV Oct 1, path traversal).**
+  Patch available; "upgrade", same class.
+- **Cisco — CVE-2026-76504 (KEV Sep 30).** Patch available; "upgrade",
+  same class.
+- **SonicWall — CVE-2026-83548 (KEV early September).** Patch available;
+  "upgrade". Paired with **CVE-2026-102255 (disclosed Oct 7, CVSS 10.0,
+  not yet in KEV)**: a watchlist entry — it is classified as
+  patch-available-but-undeployed on the day CISA lists it, and the gate
+  treats it as such from that listing onward.
+
+Pattern: perimeter-appliance zero-day density — the week's KEV additions
+skew to internet-facing security appliances (ADC, mail gateway,
+VPN/firewall). This pairs with the eSec threat-model note on hardening
+the trust boundary.
+
 ## Notes
 
 - The reusable workflow (`embeddedos-org/.github`, `reusable-kev-scan.yml`)
