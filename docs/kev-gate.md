@@ -78,6 +78,34 @@ skew to internet-facing security appliances (ADC, mail gateway,
 VPN/firewall). This pairs with the eSec threat-model note on hardening
 the trust boundary.
 
+## October 2026 datapoints (week 3) — legacy bundled components
+
+CISA's Oct 8 KEV batch is a different shape from week 2's perimeter
+appliances: five *old* vulnerabilities in bundled components, listed
+with a 3-day federal deadline and attributed to Flax Typhoon /
+Integrity Technology Group; four of the five require forensic triage
+before patching (patching alone does not evict an actor already in).
+
+- **ProFTPD — CVE-2015-3306 (CVSS 10.0).** A 2015 mod_copy flaw,
+  still shipping in appliances that bundle an ancient FTP server.
+- **ONLYOFFICE Docs — CVE-2021-3199 (CVSS 9.8).** Cross-ref: eOffice
+  checked against this entry today (the suite does not bundle
+  ONLYOFFICE Docs; recorded here so the check is repeatable).
+- **Apache Struts — CVE-2016-3081.** OGNL injection, 2016.
+- **ISC BIND — CVE-2015-5477.** Cross-ref: eNet owns the DNS surface;
+  the question for the gate is which BIND vintage, if any, a stack
+  component vendors.
+- **Strapi — CVE-2023-22894.** The newest of the five, still 2023.
+
+Gate class: **legacy bundled components** — the operative question
+changes from "is it patched?" to "what old servers do we vendor at
+all?" Any stack component bundling FTP/DNS/web-framework servers of
+this vintage is a finding regardless of patch state.
+
+Watchlist: **WSO2 API Control Plane — CVE-2026-5430** (JWT auth
+bypass, CVSS 9.8, reported Oct 12) — classify on KEV confirmation,
+not before.
+
 ## Notes
 
 - The reusable workflow (`embeddedos-org/.github`, `reusable-kev-scan.yml`)
