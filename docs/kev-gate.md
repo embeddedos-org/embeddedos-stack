@@ -106,6 +106,17 @@ Watchlist: **WSO2 API Control Plane — CVE-2026-5430** (JWT auth
 bypass, CVSS 9.8, reported Oct 12) — classify on KEV confirmation,
 not before.
 
+## KEV check — 2026-10-13: CVE-2026-9780 (libcap)
+
+- **CVE-2026-9780 — libcap `crlfmt`.** Disposition: **checked, not
+  vendored.** A full-tree search of `eos` (1044 files) and `eNet` on
+  2026-10-13 found no vendored libcap, and no org component builds
+  against it. Watch-only: re-check if a libcap dependency is ever
+  introduced.
+- Entries in this gate are now time-stamped because the CRA's
+  24 h / 72 h reporting clock runs from awareness — a dated
+  disposition is the record that the check happened inside it.
+
 ## Notes
 
 - The reusable workflow (`embeddedos-org/.github`, `reusable-kev-scan.yml`)
