@@ -117,6 +117,22 @@ not before.
   24 h / 72 h reporting clock runs from awareness — a dated
   disposition is the record that the check happened inside it.
 
+## KEV check — 2026-10-14: two additions, neither applicable
+
+- **CVE-2026-104935 — Ivanti Connect Secure** (auth bypass by
+  spoofing, CWE-290, CVSS 8.6; KEV 2026-10-13, due 2026-10-16).
+  Disposition: **checked, not applicable** — no Ivanti component
+  exists in the stack manifest or any org repo. The CWE-290 shape
+  is noted for the Agent fabric: an endpoint accepting an asserted
+  identity/capability without proof is this CVE's pattern (see
+  eNI audit phase 2, F-register, and the eIPC descriptor work).
+- **CVE-2026-96951 — Microsoft Windows Shell** (command injection,
+  CWE-77, CVSS 8.8; KEV 2026-10-13). Disposition: **checked, not
+  applicable** — no Windows Shell component exists in the stack or
+  any org repo.
+- Both dispositions are time-stamped per the CRA-clock practice
+  established 2026-10-13.
+
 ## Notes
 
 - The reusable workflow (`embeddedos-org/.github`, `reusable-kev-scan.yml`)
