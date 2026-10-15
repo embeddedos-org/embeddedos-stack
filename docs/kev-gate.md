@@ -133,6 +133,38 @@ not before.
 - Both dispositions are time-stamped per the CRA-clock practice
   established 2026-10-13.
 
+## KEV check — 2026-10-15: five additions, none applicable
+
+Checked against the CISA catalog itself (version 2026.10.15,
+released 2026-10-15), not secondary coverage. Additions dated
+2026-10-14 and 2026-10-15:
+
+- **CVE-2026-21589 — Atlassian Data Center products** (files or
+  directories accessible to external parties, CWE-552; KEV
+  2026-10-15, due 2026-10-18). Disposition: **checked, not
+  applicable** — no Atlassian component in the stack manifest or
+  any org repo.
+- **CVE-2026-105134 — Ahsay AhsayCBS** (OS command injection,
+  CWE-77/78; KEV 2026-10-14, due 2026-10-17) and its chain partner
+  **CVE-2026-105133** (improper authentication, CWE-287; same
+  dates). Disposition: **checked, not applicable** — no Ahsay
+  component. The CWE-287 half is the asserted-identity pattern
+  already tracked under the CWE-290 notes below.
+- **CVE-2026-76519 — Cisco Secure Email Gateway** (relative path
+  traversal, CWE-23; KEV 2026-10-14, due 2026-10-17).
+  Disposition: **checked, not applicable** — no Cisco mail-gateway
+  component; the traversal class itself is covered by the org's
+  storage/path hardening work.
+- **CVE-2026-0322 — Palo Alto Networks PAN-OS** (code injection,
+  CWE-94; KEV 2026-10-14, due 2026-10-17). Disposition:
+  **checked, not applicable** — no PAN-OS component in the stack.
+
+All dispositions time-stamped per the CRA-clock practice. CI
+status for this commit: **CI-UNVERIFIED** — the org Actions
+spending-limit block on this private repo is unchanged (jobs
+fail with zero steps); the change is documentation-only and the
+queued runs execute when the limit is raised.
+
 ## Notes
 
 - The reusable workflow (`embeddedos-org/.github`, `reusable-kev-scan.yml`)
