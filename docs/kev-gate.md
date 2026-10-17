@@ -165,6 +165,30 @@ spending-limit block on this private repo is unchanged (jobs
 fail with zero steps); the change is documentation-only and the
 queued runs execute when the limit is raised.
 
+## KEV check — 2026-10-17: two additions, neither applicable
+
+Checked against the CISA catalog itself (version 2026.10.16,
+released 2026-10-16), not secondary coverage. Additions dated
+2026-10-16:
+
+- **CVE-2026-102764 — BeyondTrust Remote Support** (authentication
+  bypass by spoofing, CWE-290; KEV 2026-10-16, due 2026-10-19).
+  Disposition: **checked, not applicable** — no BeyondTrust
+  component in the stack manifest or any org repo. The CWE-290
+  class itself is the asserted-identity pattern already tracked
+  in this file's notes and in eSec's MCP gateway hardening work.
+- **CVE-2025-61624 — Fortinet multiple products** (path traversal,
+  CWE-22; KEV 2026-10-16, due 2026-10-19). Disposition:
+  **checked, not applicable** — no Fortinet component in the
+  stack; the traversal class is covered by the org's storage/path
+  hardening work.
+
+All dispositions time-stamped per the CRA-clock practice. CI
+status for this commit: **CI-UNVERIFIED** — the org Actions
+spending-limit block on this private repo is unchanged (jobs
+fail with zero steps); the change is documentation-only and the
+queued runs execute when the limit is raised.
+
 ## Notes
 
 - The reusable workflow (`embeddedos-org/.github`, `reusable-kev-scan.yml`)
@@ -173,3 +197,4 @@ queued runs execute when the limit is raised.
 - Billing-blocked per Aswin's 2026-10-06 policy: gate jobs queue and execute
   automatically once the org spending limit is raised; commits land
   CI-unverified meanwhile.
+
