@@ -1,0 +1,27 @@
+# embeddedos-stack
+
+> llms.txt for the embeddedos-stack repository (embeddedos-org/embeddedos-stack).
+> Status: the unified EmbeddedOS stack —
+> the manifest and build/test/release orchestration that ties
+> all of the org's repos into one verifiable release.
+
+embeddedos-stack is the org's integration point: a manifest of
+every component repo, a unified build/test/release pipeline,
+the CISA KEV gate applied to the stack, and the release tables
+that record what shipped together.
+
+
+## Docs
+
+- [EoS Stack — Build Guide](BUILD_GUIDE.md)
+- [eFab — Architecture Note](docs/architecture.md)
+- [EmbeddedOS MVP pipeline](docs/mvp.md)
+- [eFab — Profile Roadmap](docs/roadmap.md)
+- [KEV gate — unified build](docs/kev-gate.md)
+- [Token-scope runbook: EOS_GITHUB_TOKEN vs private eVera](docs/token-scope-runbook.md)
+- [EoS Stack — Release Tables](RELEASE_TABLES.md)
+
+## Machine-readable
+
+- [llms.txt](llms.txt) — this file
+- [llms-full.txt](llms-full.txt) — the docs above concatenated as one document
