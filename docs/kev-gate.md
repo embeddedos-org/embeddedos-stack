@@ -200,6 +200,18 @@ private repo is unchanged (today's runs at the previous head
 again failed with zero steps); the queued runs execute when the
 limit is raised.
 
+## KEV check — 2026-10-19: catalog unchanged, no additions
+
+Checked against the CISA catalog itself: still version
+2026.10.16 (released 2026-10-16), count 1,748 — the same
+version dispositioned in the 2026-10-17 entry above. No new
+entries since that check — nothing to disposition today. CI
+status for this commit: **CI-UNVERIFIED** — the org Actions
+spending-limit block on this private repo is unchanged
+(today's runs at the current head a7592c05 again failed with
+zero steps across every job); the queued runs execute when
+the limit is raised.
+
 ## Notes
 
 - The reusable workflow (`embeddedos-org/.github`, `reusable-kev-scan.yml`)
