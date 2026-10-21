@@ -224,6 +224,34 @@ spending-limit block on this private repo is unchanged
 zero steps across every job); the queued runs execute when
 the limit is raised.
 
+## KEV check — 2026-10-21: catalog advanced, 6 additions, none applicable
+
+Checked against the CISA catalog itself: version **2026.10.21**,
+count **1,754** — the first advance since 2026.10.16 (1,748).
+Six entries were added, all dated 2026-10-20:
+
+- CVE-2026-106931 — EG Secure Solutions SiteGuard Server Edition,
+  OS command injection (federal due 2026-10-23).
+- CVE-2026-96656 — Plex Media Server, external control of file
+  name or path (due 2026-10-23).
+- CVE-2026-96655 — Plex Media Server, SSRF (due 2026-11-03).
+- CVE-2026-96654 — Plex Media Server, improper neutralization of
+  encoded URI schemes (due 2026-10-23).
+- CVE-2026-96652 — Plex Media Server, SSRF (due 2026-11-03).
+- CVE-2026-110936 — Siemens Software Center, uncontrolled search
+  path element (due 2026-11-03).
+
+Disposition: **none applicable to the stack.** All six are
+consumer/server products (a media server, a site-security server
+appliance, a desktop software-distribution client); no EmbeddedOS
+component, dependency, or SBOM entry embeds or derives from any of
+them, and none is in the device verticals this gate tracks. No
+tracking issues filed. CI status for this commit:
+**CI-UNVERIFIED** — the org Actions spending-limit block on this
+private repo is unchanged (today's runs at the current head
+48abba58 again failed with zero steps across every job); the
+queued runs execute when the limit is raised.
+
 ## Notes
 
 - The reusable workflow (`embeddedos-org/.github`, `reusable-kev-scan.yml`)
