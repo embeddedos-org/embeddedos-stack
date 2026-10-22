@@ -252,6 +252,28 @@ private repo is unchanged (today's runs at the current head
 48abba58 again failed with zero steps across every job); the
 queued runs execute when the limit is raised.
 
+## KEV check — 2026-10-22: catalog unchanged, no additions; PHP2Shell re-checked by name — absent
+
+Checked against the CISA catalog itself today: still version
+**2026.10.21**, count **1,754** — the same version dispositioned
+in the 2026-10-21 entry above (independently re-derived from the
+feed's `dateAdded = 2026-10-22` counter, which reads zero). No
+new entries since that check — nothing to disposition today.
+
+**Named watch (carried from 2026-10-21):** CVE-2026-109618 and
+CVE-2026-109619 (PHP2Shell, critical unauthenticated RCE in PHP
+itself, fixes released 2026-10-21) were re-checked **by name**
+against the current catalog and are **still absent** from it.
+The watch stays open: the entry for the day they are added must
+disposition them by name, and the production-PHP check for
+www.embeddedos.org remains a host-level action for Aswin in the
+meantime (patching is the only complete fix; KEV listing is not
+the gate for that). CI status for this commit:
+**CI-UNVERIFIED** — the org Actions spending-limit block on this
+private repo is unchanged (today's runs at the previous head
+04944d6a again failed with zero steps across every job); the
+queued runs execute when the limit is raised.
+
 ## Notes
 
 - The reusable workflow (`embeddedos-org/.github`, `reusable-kev-scan.yml`)
