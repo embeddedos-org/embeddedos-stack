@@ -319,6 +319,43 @@ execute when the limit is raised. This commit also regenerates
 landed in this doc without a regeneration); the drift check
 passes on this tree.
 
+## KEV check — 2026-10-23 CORRECTION: the entry above misstates the catalog; the true advance is 2026.10.23 / 1,755, one addition
+
+**Correction, same day.** The 2026-10-23 entry above was
+written from a secondary summary that had not been verified
+against the feed, and its central facts are wrong: there is
+no catalog version 2026.10.22, the count never reached
+1,762, and none of the nine additions it names (Cisco
+Catalyst SD-WAN, Rails, GitHub Enterprise Server, Oracle
+E-Business Suite, SolarWinds, Dassault, Veeam, Splunk,
+Fortinet) exists in the catalog — a by-name and by-date
+search of the current feed finds **zero entries with
+`dateAdded` 2026-10-22**. That entry is retained above for
+the record and is superseded in full by this one; do not
+cite it.
+
+**The true state, re-checked first-party against the CISA
+feed itself today:** catalog version **2026.10.23**, count
+**1,755** (`dateReleased` 2026-10-23T17:00:09Z) — up exactly
+one from 2026.10.21 / 1,754. The single addition:
+
+- CVE-2026-114625 — Arista VeloCloud Orchestrator, SQL
+  injection (dateAdded 2026-10-23, federal due 2026-10-26).
+
+Disposition: **not applicable to the stack** — an on-prem
+network-orchestration server product; no EmbeddedOS
+component, dependency, or SBOM entry embeds or derives from
+it. No tracking issue filed.
+
+**Named watch (unchanged, re-verified in the current
+feed):** CVE-2026-109618 / CVE-2026-109619 (PHP2Shell) and
+CVE-2026-9098 are **still absent by name**. The watch stays
+open; the production-PHP check for www.embeddedos.org
+remains a host-level action for Aswin. CI status for this
+commit: **CI-UNVERIFIED** (billing block unchanged; queued
+runs execute when the limit is raised). `llms-full.txt`
+regenerated again in this commit; drift check passes.
+
 ## Notes
 
 - The reusable workflow (`embeddedos-org/.github`, `reusable-kev-scan.yml`)
