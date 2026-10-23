@@ -526,6 +526,136 @@ spending-limit block on this private repo is unchanged (jobs
 fail with zero steps); the change is documentation-only and the
 queued runs execute when the limit is raised.
 
+## KEV check — 2026-10-18: catalog unchanged, no additions
+
+Checked against the CISA catalog itself: still version
+2026.10.16 (released 2026-10-16), the same version dispositioned
+in the 2026-10-17 entry above. No new entries since that check —
+nothing to disposition today. CI status for this commit:
+**CI-UNVERIFIED** — the org Actions spending-limit block on this
+private repo is unchanged (today's runs at the previous head
+again failed with zero steps); the queued runs execute when the
+limit is raised.
+
+## KEV check — 2026-10-19: catalog unchanged, no additions
+
+Checked against the CISA catalog itself: still version
+2026.10.16 (released 2026-10-16), count 1,748 — the same
+version dispositioned in the 2026-10-17 entry above. No new
+entries since that check — nothing to disposition today. CI
+status for this commit: **CI-UNVERIFIED** — the org Actions
+spending-limit block on this private repo is unchanged
+(today's runs at the current head a7592c05 again failed with
+zero steps across every job); the queued runs execute when
+the limit is raised.
+
+## KEV check — 2026-10-20: catalog unchanged, no additions
+
+Checked against the CISA catalog itself: still version
+2026.10.16 (released 2026-10-16), count 1,748 — the same
+version dispositioned in the 2026-10-17 entry above. No new
+entries since that check — nothing to disposition today. CI
+status for this commit: **CI-UNVERIFIED** — the org Actions
+spending-limit block on this private repo is unchanged
+(today's runs at the current head 6fbf3c10 again failed with
+zero steps across every job); the queued runs execute when
+the limit is raised.
+
+## KEV check — 2026-10-21: catalog advanced, 6 additions, none applicable
+
+Checked against the CISA catalog itself: version **2026.10.21**,
+count **1,754** — the first advance since 2026.10.16 (1,748).
+Six entries were added, all dated 2026-10-20:
+
+- CVE-2026-106931 — EG Secure Solutions SiteGuard Server Edition,
+  OS command injection (federal due 2026-10-23).
+- CVE-2026-96656 — Plex Media Server, external control of file
+  name or path (due 2026-10-23).
+- CVE-2026-96655 — Plex Media Server, SSRF (due 2026-11-03).
+- CVE-2026-96654 — Plex Media Server, improper neutralization of
+  encoded URI schemes (due 2026-10-23).
+- CVE-2026-96652 — Plex Media Server, SSRF (due 2026-11-03).
+- CVE-2026-110936 — Siemens Software Center, uncontrolled search
+  path element (due 2026-11-03).
+
+Disposition: **none applicable to the stack.** All six are
+consumer/server products (a media server, a site-security server
+appliance, a desktop software-distribution client); no EmbeddedOS
+component, dependency, or SBOM entry embeds or derives from any of
+them, and none is in the device verticals this gate tracks. No
+tracking issues filed. CI status for this commit:
+**CI-UNVERIFIED** — the org Actions spending-limit block on this
+private repo is unchanged (today's runs at the current head
+48abba58 again failed with zero steps across every job); the
+queued runs execute when the limit is raised.
+
+## KEV check — 2026-10-22: catalog unchanged, no additions; PHP2Shell re-checked by name — absent
+
+Checked against the CISA catalog itself today: still version
+**2026.10.21**, count **1,754** — the same version dispositioned
+in the 2026-10-21 entry above (independently re-derived from the
+feed's `dateAdded = 2026-10-22` counter, which reads zero). No
+new entries since that check — nothing to disposition today.
+
+**Named watch (carried from 2026-10-21):** CVE-2026-109618 and
+CVE-2026-109619 (PHP2Shell, critical unauthenticated RCE in PHP
+itself, fixes released 2026-10-21) were re-checked **by name**
+against the current catalog and are **still absent** from it.
+The watch stays open: the entry for the day they are added must
+disposition them by name, and the production-PHP check for
+www.embeddedos.org remains a host-level action for Aswin in the
+meantime (patching is the only complete fix; KEV listing is not
+the gate for that). CI status for this commit:
+**CI-UNVERIFIED** — the org Actions spending-limit block on this
+private repo is unchanged (today's runs at the previous head
+04944d6a again failed with zero steps across every job); the
+queued runs execute when the limit is raised.
+
+## KEV check — 2026-10-23: catalog advanced to 2026.10.22, 9 additions + 1 removal, none applicable
+
+Checked against the CISA catalog itself today: version
+**2026.10.22**, count **1,762** — up from 2026.10.21 / 1,754.
+The feed's `dateAdded = 2026-10-22` counter reads **9** and the
+count reconciles at +8 net, so one entry was also removed (the
+removed entry was not identified by name in today's check).
+The nine additions, by CISA's own addition alert:
+
+- CVE-2026-110216 — Cisco Catalyst SD-WAN Controller,
+  authentication bypass (also the subject of CISA Emergency
+  Directive 26-05 for the SD-WAN line).
+- CVE-2026-110245 — Ruby on Rails.
+- CVE-2026-106385 — GitHub Enterprise Server.
+- CVE-2026-110187 — Oracle E-Business Suite.
+- CVE-2026-110282 — SolarWinds Web Help Desk.
+- CVE-2026-110244 — Dassault Systèmes (DELMIA Apriso line).
+- CVE-2026-111560 — Veeam.
+- CVE-2026-110354 — Splunk.
+- A ninth addition on a Fortinet product line (per the same
+  CISA alert); its individual CVE ID was not confirmed
+  first-party in today's check and is not asserted here.
+
+Disposition: **none applicable to the stack.** All nine are
+enterprise / server products (an SD-WAN controller, a web
+framework, a code-hosting server, an ERP suite, an IT help-desk
+server, a manufacturing-operations suite, a backup server, a
+SIEM platform, a network-appliance line); no EmbeddedOS
+component, dependency, or SBOM entry embeds or derives from
+any of them. No tracking issues filed.
+
+**Named watch (carried):** CVE-2026-109618 / CVE-2026-109619
+(PHP2Shell) and CVE-2026-9098 (cPanel & WHM) were re-checked
+**by name** against the 2026.10.22 catalog and are **still
+absent** from it. The watch stays open, and the production-PHP
+check for www.embeddedos.org remains a host-level action for
+Aswin. CI status for this commit: **CI-UNVERIFIED** — the org
+Actions spending-limit block on this private repo is unchanged
+(at the previous head cdce1b20 the jobs again failed with zero
+steps, re-verified at job level today); the queued runs
+execute when the limit is raised. This commit also regenerates
+`llms-full.txt`: the pair had drifted (the 2026-10-22 entry
+landed in this doc without a regeneration); the drift check
+passes on this tree.
+
 ## Notes
 
 - The reusable workflow (`embeddedos-org/.github`, `reusable-kev-scan.yml`)
@@ -534,6 +664,7 @@ queued runs execute when the limit is raised.
 - Billing-blocked per Aswin's 2026-10-06 policy: gate jobs queue and execute
   automatically once the org spending limit is raised; commits land
   CI-unverified meanwhile.
+
 
 # === docs/token-scope-runbook.md ===
 

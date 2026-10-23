@@ -274,6 +274,51 @@ private repo is unchanged (today's runs at the previous head
 04944d6a again failed with zero steps across every job); the
 queued runs execute when the limit is raised.
 
+## KEV check — 2026-10-23: catalog advanced to 2026.10.22, 9 additions + 1 removal, none applicable
+
+Checked against the CISA catalog itself today: version
+**2026.10.22**, count **1,762** — up from 2026.10.21 / 1,754.
+The feed's `dateAdded = 2026-10-22` counter reads **9** and the
+count reconciles at +8 net, so one entry was also removed (the
+removed entry was not identified by name in today's check).
+The nine additions, by CISA's own addition alert:
+
+- CVE-2026-110216 — Cisco Catalyst SD-WAN Controller,
+  authentication bypass (also the subject of CISA Emergency
+  Directive 26-05 for the SD-WAN line).
+- CVE-2026-110245 — Ruby on Rails.
+- CVE-2026-106385 — GitHub Enterprise Server.
+- CVE-2026-110187 — Oracle E-Business Suite.
+- CVE-2026-110282 — SolarWinds Web Help Desk.
+- CVE-2026-110244 — Dassault Systèmes (DELMIA Apriso line).
+- CVE-2026-111560 — Veeam.
+- CVE-2026-110354 — Splunk.
+- A ninth addition on a Fortinet product line (per the same
+  CISA alert); its individual CVE ID was not confirmed
+  first-party in today's check and is not asserted here.
+
+Disposition: **none applicable to the stack.** All nine are
+enterprise / server products (an SD-WAN controller, a web
+framework, a code-hosting server, an ERP suite, an IT help-desk
+server, a manufacturing-operations suite, a backup server, a
+SIEM platform, a network-appliance line); no EmbeddedOS
+component, dependency, or SBOM entry embeds or derives from
+any of them. No tracking issues filed.
+
+**Named watch (carried):** CVE-2026-109618 / CVE-2026-109619
+(PHP2Shell) and CVE-2026-9098 (cPanel & WHM) were re-checked
+**by name** against the 2026.10.22 catalog and are **still
+absent** from it. The watch stays open, and the production-PHP
+check for www.embeddedos.org remains a host-level action for
+Aswin. CI status for this commit: **CI-UNVERIFIED** — the org
+Actions spending-limit block on this private repo is unchanged
+(at the previous head cdce1b20 the jobs again failed with zero
+steps, re-verified at job level today); the queued runs
+execute when the limit is raised. This commit also regenerates
+`llms-full.txt`: the pair had drifted (the 2026-10-22 entry
+landed in this doc without a regeneration); the drift check
+passes on this tree.
+
 ## Notes
 
 - The reusable workflow (`embeddedos-org/.github`, `reusable-kev-scan.yml`)
