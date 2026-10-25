@@ -390,6 +390,36 @@ Aswin. CI status for this commit: **CI-UNVERIFIED**
 limit is raised). `llms-full.txt` regenerated in this
 commit; drift check passes.
 
+## KEV check — 2026-10-25: catalog unchanged (2026.10.23, 1,756) — no new release since yesterday's entry
+
+Checked first-party against the CISA feed itself today:
+catalog **2026.10.23**, count **1,756**, feed `dateReleased`
+**2026-10-23T19:30:18.9209Z** — the identical release recorded
+in yesterday's entry, byte for byte the same catalog state.
+There are **no additions to disposition** today. (A secondary
+claim circulating today of a 2026.10.24 catalog at 1,778
+entries was checked against the feed and is **not borne out**
+by it; the feed is the only source this gate records from.)
+
+**Correction to the retained 2026-10-23 entry above:**
+CVE-2026-9098 is not a cPanel & WHM vulnerability — it is a
+**Casdoor SAML** vulnerability (per NVD and the Casdoor
+advisory); the "(cPanel & WHM)" label in that retained entry
+was wrong and is not used in the current watch. The retained
+entry is superseded by this note, not edited (the 2026-10-23
+correction precedent).
+
+**Named watch (unchanged, re-verified by name in the
+current feed):** CVE-2026-109618 / CVE-2026-109619
+(PHP2Shell) and CVE-2026-9098 (Casdoor SAML) are **still
+absent by name**. The watch stays open; the production-PHP
+check for www.embeddedos.org remains a host-level action
+for Aswin. CI status for this commit: **CI-UNVERIFIED**
+(billing block re-verified at job level this morning at
+yesterday's head — all jobs 0 steps; queued runs execute
+when the limit is raised). `llms-full.txt` regenerated in
+this commit; drift check passes.
+
 ## Notes
 
 - The reusable workflow (`embeddedos-org/.github`, `reusable-kev-scan.yml`)
