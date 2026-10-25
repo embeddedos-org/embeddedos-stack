@@ -356,6 +356,40 @@ commit: **CI-UNVERIFIED** (billing block unchanged; queued
 runs execute when the limit is raised). `llms-full.txt`
 regenerated again in this commit; drift check passes.
 
+## KEV check — 2026-10-24: catalog version unchanged (2026.10.23), count 1,755 → 1,756 — one same-day addition since yesterday's entry
+
+Checked first-party against the CISA feed itself today
+(feed `dateReleased` 2026-10-23T19:30:18Z — a second,
+same-day release of catalog **2026.10.23**). The version
+string did not move, but the count did: **1,756**, up one
+from the 1,755 recorded in yesterday's correction entry.
+The one addition since that entry (dateAdded 2026-10-23,
+in the later same-day release):
+
+- CVE-2026-110447 — Collabora Online – Built-in CODE
+  Server, OS command injection (CWE-78; RCE when the CODE
+  server isn't running, in its Nextcloud integration;
+  federal due 2026-10-26).
+
+Disposition: **not applicable to the stack** — Collabora
+Online / CODE Server is a distinct product from the
+ONLYOFFICE-lineage engine eOffice relates to; no
+EmbeddedOS component, dependency, or SBOM entry embeds
+Collabora Online, the CODE server, or Nextcloud. No
+tracking issue filed. (Yesterday's other 2026-10-23
+addition, CVE-2026-114625 Arista VeloCloud, was
+dispositioned in the correction entry above.)
+
+**Named watch (unchanged, re-verified by name in the
+current feed):** CVE-2026-109618 / CVE-2026-109619
+(PHP2Shell) and CVE-2026-9098 are **still absent by
+name**. The watch stays open; the production-PHP check
+for www.embeddedos.org remains a host-level action for
+Aswin. CI status for this commit: **CI-UNVERIFIED**
+(billing block unchanged; queued runs execute when the
+limit is raised). `llms-full.txt` regenerated in this
+commit; drift check passes.
+
 ## Notes
 
 - The reusable workflow (`embeddedos-org/.github`, `reusable-kev-scan.yml`)
