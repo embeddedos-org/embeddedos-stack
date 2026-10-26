@@ -757,6 +757,30 @@ yesterday's head — all jobs 0 steps; queued runs execute
 when the limit is raised). `llms-full.txt` regenerated in
 this commit; drift check passes.
 
+## KEV check — 2026-10-26: catalog unchanged (2026.10.23, 1,756) — same release for a third consecutive check
+
+Checked first-party against the CISA feed itself today:
+catalog **2026.10.23**, count **1,756**, feed `dateReleased`
+**2026-10-23T19:30:18.9209Z** — the identical release recorded
+in the 2026-10-24 and 2026-10-25 entries, with the same
+release timestamp down to the millisecond. There are **no
+additions to disposition** today, and no new correction is
+needed: the CVE-2026-9098 supersession (Casdoor SAML, not
+cPanel & WHM) already stands in yesterday's entry.
+
+**Named watch (unchanged, re-verified by name in the
+current feed):** CVE-2026-109618 / CVE-2026-109619
+(PHP2Shell) and CVE-2026-9098 (Casdoor SAML) are **still
+absent by name**. The watch stays open; the production-PHP
+check for www.embeddedos.org remains a host-level action
+for Aswin. CI status for this commit: **CI-UNVERIFIED**
+(billing block re-verified at job level this morning at
+`1e33082f` — the Unified Build run's jobs completed in
+~3 seconds with no steps executed, the standing signature;
+queued runs execute when the limit is raised).
+`llms-full.txt` regenerated in this commit; drift check
+passes.
+
 ## Notes
 
 - The reusable workflow (`embeddedos-org/.github`, `reusable-kev-scan.yml`)
