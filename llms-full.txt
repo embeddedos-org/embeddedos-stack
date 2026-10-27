@@ -781,6 +781,55 @@ queued runs execute when the limit is raised).
 `llms-full.txt` regenerated in this commit; drift check
 passes.
 
+## 2026-10-27 — KEV catalog 2026.10.26: PHP pair now KEV-listed (CVE-2026-109618 / CVE-2026-109619)
+
+First-party check of the CISA Known Exploited Vulnerabilities
+catalog on 2026-10-27: catalogVersion 2026.10.26, count 1,758,
+dateReleased 2026-10-26T22:24:24.6101Z. Change since the
+2026-10-26 entry (catalog 2026.10.23, 1,756): +2 entries,
+both added 2026-10-26 — the complete change in this catalog
+release.
+
+| CVE | Name | Vendor / product | dateAdded | CISA dueDate |
+|---|---|---|---|---|
+| CVE-2026-109618 | PHP Memory Corruption Vulnerability | PHP Group / PHP | 2026-10-26 | 2026-10-29 |
+| CVE-2026-109619 | PHP Stale Internal Request-State Vulnerability | PHP Group / PHP | 2026-10-26 | 2026-10-29 |
+
+Both entries describe unauthenticated remote code execution;
+forensicTriage: Yes; knownRansomwareCampaignUse: Unknown;
+the required action invokes BOD 26-04 risk-based patching
+and the Forensics Triage Requirements. CWEs (both): 416,
+755, 824, 1325, 1419.
+
+Disposition for this org:
+
+- The PHP pair's "absent by name" watch is CLOSED by entry
+  into KEV. Any host running PHP in the affected range must
+  be patched on the CISA timeline — due 2026-10-29.
+- www.embeddedos.org production PHP is the org's known PHP
+  exposure and it is host-managed only: the production PHP
+  version/SAPI is still unrecorded, and this loop cannot
+  check or patch the host (cPanel). Escalated to Aswin as a
+  host action due 2026-10-29 (see the daily standup's
+  blocked register). No repository code change follows from
+  this entry for www — its php-tests CI job tests the site
+  code, not the host's PHP build.
+- embeddedos-stack itself ships no PHP runtime; this gate
+  records the catalog state and no code disposition arises
+  in this repo. No other org repo is known to run a
+  production PHP service.
+- Named watch, verified by name against catalog 2026.10.26:
+  CVE-2026-109618 PRESENT · CVE-2026-109619 PRESENT ·
+  CVE-2026-9098 ABSENT (Casdoor SAML; the retained
+  2026-10-23 entry's product label for it was superseded on
+  2026-10-25 and is not repeated here).
+
+CI note: this commit is CI-UNVERIFIED under the standing
+billing policy — embeddedos-stack Actions jobs at the
+parent head fail in ~3 s with 0 steps (spending-limit
+signature, re-verified at job level before landing); queued
+runs execute automatically once the limit is raised.
+
 ## Notes
 
 - The reusable workflow (`embeddedos-org/.github`, `reusable-kev-scan.yml`)
