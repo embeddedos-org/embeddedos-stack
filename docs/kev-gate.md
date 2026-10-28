@@ -493,6 +493,57 @@ parent head fail in ~3 s with 0 steps (spending-limit
 signature, re-verified at job level before landing); queued
 runs execute automatically once the limit is raised.
 
+## 2026-10-28 — KEV catalog 2026.10.27: +2 (Adobe Commerce/Magento upload; Google Brotli — the Node-runtime CVE)
+
+First-party check of the CISA Known Exploited Vulnerabilities
+catalog on 2026-10-28: catalogVersion 2026.10.27, count 1,760,
+dateReleased 2026-10-27T19:00:02.2307Z. Change since the
+2026-10-27 entry (catalog 2026.10.26, 1,758): +2 entries,
+both added 2026-10-27 — the complete change in this catalog
+release.
+
+| CVE | Name | Vendor / product | dateAdded | CISA dueDate |
+|---|---|---|---|---|
+| CVE-2026-48356 | Adobe Commerce and Magento Unrestricted Upload of File with Dangerous Type Vulnerability | Adobe / Commerce and Magento | 2026-10-27 | 2026-11-10 |
+| CVE-2026-111497 | Google Brotli Unchecked Return Value Vulnerability | Google / Brotli | 2026-10-27 | 2026-11-10 |
+
+Disposition for this org:
+
+- CVE-2026-48356 (Adobe Commerce / Magento): the org runs
+  neither product; no exposure, no action.
+- CVE-2026-111497 (Brotli): Brotli ships inside the Node.js
+  runtime, and this CVE is the defect behind the reported
+  Node denial-of-service / code-execution demonstrations.
+  Its KEV listing confirms exploitation in the wild. The
+  org's exposure is its Node pins (Dockerfiles on
+  node:20 / node:20-alpine; workflow `node-version: '20'`
+  pins; last census 2026-10-24) — and Node 20 is end-of-life
+  and received NO fix in the 2026-10-21 Node security
+  release, so pinned Node 20 runtimes stay exposed
+  permanently. The remedy is the already-queued Node
+  action-majors sweep (Node 26 vs 24), which remains
+  Aswin's decision; this entry records that the sweep's
+  security basis is now a KEV-listed, confirmed-exploited
+  CVE rather than secondary reporting. No repository code
+  change follows from this entry today.
+- PHP pair watch: CVE-2026-109618 / CVE-2026-109619 remain
+  KEV-listed (added 2026-10-26) with CISA dueDate
+  **2026-10-29 — tomorrow**. www.embeddedos.org production
+  PHP is host-managed only (cPanel); the production
+  version/SAPI is still unrecorded and this loop cannot
+  check or patch the host. Escalated to Aswin as a host
+  action due 2026-10-29.
+- Named watch, verified by name against catalog 2026.10.27:
+  CVE-2026-109618 PRESENT · CVE-2026-109619 PRESENT ·
+  CVE-2026-111497 PRESENT · CVE-2026-48356 PRESENT ·
+  CVE-2026-9098 ABSENT (Casdoor SAML).
+
+CI note: this commit is CI-UNVERIFIED under the standing
+billing policy — embeddedos-stack Actions jobs at the
+parent head fail in ~3 s with 0 steps (spending-limit
+signature, re-verified at job level before landing); queued
+runs execute automatically once the limit is raised.
+
 ## Notes
 
 - The reusable workflow (`embeddedos-org/.github`, `reusable-kev-scan.yml`)
