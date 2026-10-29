@@ -544,6 +544,54 @@ parent head fail in ~3 s with 0 steps (spending-limit
 signature, re-verified at job level before landing); queued
 runs execute automatically once the limit is raised.
 
+## 2026-10-29 — KEV catalog 2026.10.28: +2 (Broadcom VMware ESX logging; Linux kernel uninitialized variable)
+
+First-party check of the CISA Known Exploited Vulnerabilities
+catalog on 2026-10-29: catalogVersion 2026.10.28, count 1,762,
+dateReleased 2026-10-28T19:00:04.8077Z. Change since the
+2026-10-28 entry (catalog 2026.10.27, 1,760): +2 entries,
+both added 2026-10-28 — the complete change in this catalog
+release.
+
+| CVE | Name | Vendor / product | dateAdded | CISA dueDate |
+|---|---|---|---|---|
+| CVE-2026-41709 | Broadcom VMware ESX Insufficient Logging Vulnerability | Broadcom / VMware ESX | 2026-10-28 | 2026-11-11 |
+| CVE-2026-46300 | Linux Kernel Missing Initialization of a Variable Vulnerability | Linux / Kernel | 2026-10-28 | 2026-10-31 |
+
+Disposition for this org:
+
+- CVE-2026-41709 (VMware ESX insufficient logging): the org
+  runs no VMware ESX hypervisor; no exposure, no action.
+- CVE-2026-46300 (Linux kernel missing initialization):
+  the org ships its own OS (eos), not the Linux kernel;
+  Linux appears only as a host/build platform and as an
+  interop target (ebuild buildroot/kbuild backends), never
+  as a shipped kernel on EoS devices. No direct exposure,
+  no action; noted for the embedded-Linux interop track
+  only.
+
+- PHP pair watch: CVE-2026-109618 / CVE-2026-109619 remain
+  KEV-listed (added 2026-10-26) with CISA dueDate
+  **2026-10-29 — today**. www.embeddedos.org production
+  PHP is host-managed only (cPanel); the production
+  version/SAPI is still unrecorded and this loop cannot
+  check or patch the host. Escalated to Aswin as a host
+  action due today.
+- Brotli watch: CVE-2026-111497 remains KEV-listed (due
+  2026-11-10); the queued Node action-majors sweep
+  (Node 26 vs 24) remains Aswin's decision.
+- Named watch, verified by name against catalog 2026.10.28:
+  CVE-2026-109618 PRESENT · CVE-2026-109619 PRESENT ·
+  CVE-2026-111497 PRESENT · CVE-2026-48356 PRESENT ·
+  CVE-2026-41709 PRESENT · CVE-2026-46300 PRESENT ·
+  CVE-2026-9098 ABSENT (Casdoor SAML).
+
+CI note: this commit is CI-UNVERIFIED under the standing
+billing policy — embeddedos-stack Actions jobs at the
+parent head fail in ~3 s with 0 steps (spending-limit
+signature, re-verified at job level before landing); queued
+runs execute automatically once the limit is raised.
+
 ## Notes
 
 - The reusable workflow (`embeddedos-org/.github`, `reusable-kev-scan.yml`)
