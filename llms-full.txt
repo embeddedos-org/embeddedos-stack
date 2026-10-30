@@ -929,6 +929,61 @@ parent head fail in ~3 s with 0 steps (spending-limit
 signature, re-verified at job level before landing); queued
 runs execute automatically once the limit is raised.
 
+## 2026-10-30 — KEV catalog 2026.10.30: +4 (Ivanti Connect Secure x2; GitLab; Cisco ASA/FTD)
+
+First-party check of the CISA Known Exploited Vulnerabilities
+catalog on 2026-10-30: catalogVersion 2026.10.30, count 1,766,
+dateReleased 2026-10-30T17:02:45.3665Z. Change since the
+2026-10-29 entry (catalog 2026.10.28, 1,762): +4 entries,
+added 2026-10-29 (2) and 2026-10-30 (2) — the complete change
+in this catalog release.
+
+| CVE | Name | Vendor / product | dateAdded | CISA dueDate |
+|---|---|---|---|---|
+| CVE-2026-118527 | Ivanti Connect Secure Generation of Predictable Numbers or Identifiers Vulnerability | Ivanti / Connect Secure | 2026-10-30 | 2026-11-13 |
+| CVE-2026-111357 | Ivanti Connect Secure Missing Authentication for Critical Function Vulnerability | Ivanti / Connect Secure | 2026-10-30 | 2026-11-02 |
+| CVE-2026-97229 | GitLab Community Edition and Enterprise Edition Integer Overflow or Wraparound Vulnerability | GitLab / Community and Enterprise Edition | 2026-10-29 | 2026-11-01 |
+| CVE-2026-76418 | Cisco Secure Firewall ASA Software and Cisco Secure FTD Software Unchecked Return Value to NULL Pointer Dereference Vulnerability | Cisco / Secure Firewall ASA and Secure FTD | 2026-10-29 | 2026-11-01 |
+
+Disposition for this org:
+
+- CVE-2026-118527 / CVE-2026-111357 (Ivanti Connect
+  Secure): the org runs no Ivanti Connect Secure; no
+  exposure, no action.
+- CVE-2026-97229 (GitLab integer overflow, unauthenticated
+  RCE via a CI/CD regular expression): the org's code lives
+  on GitHub and it runs no GitLab server; no exposure, no
+  action.
+- CVE-2026-76418 (Cisco ASA/FTD NULL-pointer DoS): the org
+  runs no Cisco ASA/FTD; no exposure, no action.
+
+- PHP pair watch: CVE-2026-109618 / CVE-2026-109619 remain
+  KEV-listed (added 2026-10-26) with CISA dueDate
+  **2026-10-29 — OVERDUE since yesterday**. www.embeddedos.org
+  production PHP is host-managed only (cPanel); the production
+  version/SAPI is still unrecorded and this loop cannot
+  check or patch the host. Escalation to Aswin stands.
+- Linux kernel watch: CVE-2026-46300 dueDate **2026-10-31 —
+  tomorrow**; the org ships its own OS (eos), not the Linux
+  kernel, so no direct exposure (see the 2026-10-29 entry).
+- Brotli watch: CVE-2026-111497 remains KEV-listed (due
+  2026-11-10). Note for the record: today's feed names this
+  CVE's vendor/product as Google / Brotli; the plan's blocked
+  register calls it "Node2Shell". That label does not match
+  the feed and must be re-checked before the Node sweep
+  cites it — the due date matches, the name does not.
+- Named watch, verified against catalog 2026.10.30:
+  CVE-2026-109618 PRESENT · CVE-2026-109619 PRESENT ·
+  CVE-2026-111497 PRESENT · CVE-2026-48356 PRESENT ·
+  CVE-2026-41709 PRESENT · CVE-2026-46300 PRESENT ·
+  CVE-2026-9098 ABSENT (Casdoor SAML).
+
+CI note: this commit is CI-UNVERIFIED under the standing
+billing policy — embeddedos-stack Actions jobs at the
+parent head fail in ~3 s with 0 steps (spending-limit
+signature, re-verified at job level before landing); queued
+runs execute automatically once the limit is raised.
+
 ## Notes
 
 - The reusable workflow (`embeddedos-org/.github`, `reusable-kev-scan.yml`)
