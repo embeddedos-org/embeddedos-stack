@@ -1354,7 +1354,7 @@ jobs:
       - name: Open manifest update PR
         # master is branch-protected: direct `git push` fails with GH006,
         # so manifest refreshes go through a pull request instead.
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           commit-message: "chore: auto-update manifest"
