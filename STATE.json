@@ -1008,14 +1008,16 @@
   "2026-11-15": {
    "slot": "main",
    "started": "2026-11-15T20:50:34Z",
-   "wall_clock": null,
+   "wall_clock": "12:50-18:05 PT incl. a 1 h 53 min pause",
    "cost": "unmeasured (no token meter in the session); subagents ~1.05M tokens by their own reports",
-   "status": "closing",
+   "status": "complete",
    "paused": "15:57-17:50 PT mid-turn, cause unknown; resumed in the same session",
    "prs_opened": 4,
    "prs_merged": 0,
    "issues_opened": 8,
-   "reviews": "1 second look (eBoot #177); 4 independent reviews of own PRs (3 NEEDS-WORK fixed, 1 PASS)"
+   "reviews": "1 second look (eBoot #177); 4 independent reviews of own PRs (3 NEEDS-WORK fixed, 1 PASS)",
+   "ended": "2026-11-16T02:05Z",
+   "standup": "briefs/2026-11-15-standup.md"
   }
  },
  "inventory": {
