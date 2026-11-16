@@ -11,14 +11,14 @@ Run: 2026-11-16 main · Status: complete (standup delivered; `briefs/2026-11-16-
 - domain step — sustainable-electronics (index 37): brief §D, STATE.domains, backlog G-SUS-01/02. Pointer → 35.
 
 ## In progress
-Nothing.
+Nothing. After the standup: 86 PR notifications read. Only actionable ones were three Sourcery threads on eCAD #88 (design band still wider in the checklist row - intended; scripts -> #87; NHTSA + sensor-matrix docs still say DSRC - no issue yet). Replied on each thread, no push. Stack #50 upload failures are the quota ones already commented. Sourcery approved eBoot #185.
 
 ## Next (next main run, in this order)
 1. Resume protocol. Verify #50, #185, #88 live (heads, CI, whether the other loop merged them).
 2. Merge train, each after a fresh look at its fix commit: stack #50 (stamp `Integration-unverified: infra` if uploads still fail), eBoot #185 (if #181 merged first: merge master in, re-run `python3 tools/board_ops_status.py`, push — no force), eCAD #88.
 3. Deep slot 1: eos #264 — `<sys/types.h>` in posix_ipc.h (check MSVC), plus a standalone-compile test for every tracked public header beside `eos_include_guards`; test must fail on today's tree first.
 4. Deep slot 2: top of backlog — G-DX-01 next slice (classifier evasions in eBoot `tools/board_ops_status.py`; uart stubs) or G-SUS-02 / G-UAS-02.
-5. Queue, no issue filed: eBoot `boards/stm32mp1/board_stm32mp1.h:22` 4 GiB constant truncates to 0; eBoot uart_init/uart_send success stubs (am64x, esp32, samd51); eBoot and ebuild guide PDFs header/footer; ebuild vendored `config.h` old guard; eos llms-full.txt drift (G-KB-02); eIPC #72; eCAD #87; two more BOMs mention DSRC (ePAM AeroSwift, eSmartCity urban_infrastructure).
+5. Queue, no issue filed: eCAD remaining eRadar360 DSRC documents (NHTSA note, sensor coverage matrix, bring-up guide, compliance report, schematic sources) - file one issue or extend #88; eBoot `boards/stm32mp1/board_stm32mp1.h:22` 4 GiB constant truncates to 0; eBoot uart_init/uart_send success stubs (am64x, esp32, samd51); eBoot and ebuild guide PDFs header/footer; ebuild vendored `config.h` old guard; eos llms-full.txt drift (G-KB-02); eIPC #72; eCAD #87; two more BOMs mention DSRC (ePAM AeroSwift, eSmartCity urban_infrastructure).
 6. Stewardship not done today: ebuild #195 #196 #197, eBrowser #58, eDB #119, eos #240 — check what the other loop already said before reviewing.
 7. Domains: pointer 35 (bioelectronics), walking back from the end.
 
