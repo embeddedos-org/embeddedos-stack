@@ -70,6 +70,12 @@ jobs:
           path: ./
           format: cyclonedx-json
           output-file: sbom.cyclonedx.json
+          # The action uploads the SBOM as a workflow artifact unless told
+          # not to (upload-artifact defaults to "true"). With the quota full
+          # that upload failed this step, and the scan below was skipped in
+          # every nightly from 2026-11-02 to 2026-11-15 (#46). The scan reads
+          # output-file from the workspace; it needs no artifact.
+          upload-artifact: false
       - name: Scan SBOM against CISA KEV catalog
         run: python3 scripts/kev_scan.py sbom.cyclonedx.json
 
