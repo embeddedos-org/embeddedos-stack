@@ -78,7 +78,9 @@ def test_main_passes_when_both_sides_were_read(monkeypatch, tmp_path, capsys):
     "cveId,vendorProject,product\nCVE-0000-0001,ExampleVendor,ExampleProduct\n",
     "cveID,vendorProject,product\n",
     "cveID,vendorProject,product\n,ExampleVendor,\n",
-], ids=["html-page", "empty-body", "renamed-column", "header-only", "blank-rows"])
+    "cveID,vendorProject,product\nCVE-0000-0002,ExampleVendor,OS\nCVE-0000-0003,ExampleVendor,***\n",
+], ids=["html-page", "empty-body", "renamed-column", "header-only", "blank-rows",
+        "no-matchable-product"])
 def test_main_fails_when_the_download_is_not_the_catalog(monkeypatch, tmp_path, capsys, body):
     assert run_main(monkeypatch, tmp_path, body, ["exampleproduct"]) == 2
     out = capsys.readouterr().out
@@ -86,8 +88,14 @@ def test_main_fails_when_the_download_is_not_the_catalog(monkeypatch, tmp_path, 
     assert "no CISA KEV matches" not in out
 
 
-def test_main_fails_when_the_sbom_names_no_component(monkeypatch, tmp_path, capsys):
-    assert run_main(monkeypatch, tmp_path, CATALOG, []) == 2
+def test_main_reads_a_catalog_that_starts_with_a_byte_order_mark(monkeypatch, tmp_path, capsys):
+    assert run_main(monkeypatch, tmp_path, "\ufeff" + CATALOG, ["exampleproduct"]) == 1
+    assert "CVE-0000-0001" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("components", [[], ["---"]], ids=["none", "no-tokens"])
+def test_main_fails_when_the_sbom_names_no_component(monkeypatch, tmp_path, capsys, components):
+    assert run_main(monkeypatch, tmp_path, CATALOG, components) == 2
     out = capsys.readouterr().out
     assert "::error::SBOM names no component" in out
     assert "no CISA KEV matches" not in out

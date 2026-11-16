@@ -9,8 +9,8 @@ readiness posture — known-exploited components never ship silently.
 
 A green `CISA KEV gate` job means: the SBOM generated in that job named at
 least one component, the download had the catalog's `cveID` and `product`
-columns and at least one usable row, and no catalog product matched a
-component name. The script exits 2, with an `::error::` line, when either side
+columns and at least one row with a product name long enough to match, and no
+catalog product matched a component name. The script exits 2, with an `::error::` line, when either side
 is empty — a download that is not the catalog (an HTML page, an empty body,
 renamed columns) or an SBOM that names no component. Before #48 both cases
 printed `no CISA KEV matches` and passed.
@@ -18,8 +18,15 @@ printed `no CISA KEV matches` and passed.
 It does not show that the catalog was complete (a truncated download with some
 valid rows still passes; there is no minimum size), that the match is exact
 (matching is by product-name tokens, see the script header), or anything about
-a repository other than this one. The log lines `scanning N SBOM components`
-and `KEV catalog: N entries` say how much was compared.
+a repository other than this one. An SPDX SBOM that lists only its own document
+package still counts as one component. The log lines `scanning N SBOM
+components` and `KEV catalog: N entries` are counts of what was read, an upper
+bound on what was compared: products shorter than three characters are read
+and skipped.
+
+Exit codes: 0 no match, 1 match, 2 nothing to compare or a usage error. An
+SBOM that is not the expected JSON, or a failed download, ends in a Python
+traceback and exit code 1 — the gate fails, but with the same code as a match.
 
 ## Monthly device-CVE feed subscription (2026-10-07)
 
