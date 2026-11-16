@@ -5,6 +5,22 @@ The unified-build workflow gates on the CISA Known Exploited Vulnerabilities
 live CSV feed) and fails the gate on a KEV match. This is the org's EU CRA
 readiness posture — known-exploited components never ship silently.
 
+## What a green gate shows, and what it does not
+
+A green `CISA KEV gate` job means: the SBOM generated in that job named at
+least one component, the download had the catalog's `cveID` and `product`
+columns and at least one usable row, and no catalog product matched a
+component name. The script exits 2, with an `::error::` line, when either side
+is empty — a download that is not the catalog (an HTML page, an empty body,
+renamed columns) or an SBOM that names no component. Before #48 both cases
+printed `no CISA KEV matches` and passed.
+
+It does not show that the catalog was complete (a truncated download with some
+valid rows still passes; there is no minimum size), that the match is exact
+(matching is by product-name tokens, see the script header), or anything about
+a repository other than this one. The log lines `scanning N SBOM components`
+and `KEV catalog: N entries` say how much was compared.
+
 ## Monthly device-CVE feed subscription (2026-10-07)
 
 The KEV CSV is the machine-readable source of truth. Its human-readable layer
