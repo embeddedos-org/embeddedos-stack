@@ -27,18 +27,26 @@
    "commits": [
     "3771a63 fix(headers)",
     "4be0e5c test(headers)",
-    "02ad827 docs(architecture)"
+    "02ad827 docs(architecture)",
+    "ebf4910 test(headers): compare the #define name, and read tracked headers only",
+    "3f62702 docs(architecture): say what the guard check covers, and date its numbers"
    ],
    "prs": [
     {
      "n": 261,
      "branch": "loop/2026-11-15-eos-include-guards",
-     "head": "02ad82714e",
+     "head": "3f627023",
      "opened": "2026-11-15",
      "lane": "deep-slot-1-foundation",
      "closes": 260,
-     "ci": "35 success, 2 skipped (Linux 62 tests, Windows 57 tests incl. the two new ones)",
-     "state": "open"
+     "ci": "green 10/10 on 3f627023; both new tests Passed in CI logs (57/57 and 62/62)",
+     "state": "open - merge next day, after an independent review of the fix commits",
+     "commits": 5,
+     "review": "independent review of 02ad827: NEEDS-WORK (CMAKE_MATCH_1 never compared; verdict depended on untracked files) -> fixed in ebf4910 + 3f62702; fix NOT independently reviewed",
+     "leads": [
+      "sourcery-ai (bot): a guard line with a trailing comment is read as 'no guard' -> a collision between two such headers would pass",
+      "coderabbitai (bot): GIT_DIR/GIT_WORK_TREE exported by the caller would point git ls-files elsewhere"
+     ]
     }
    ],
    "notes": "G-1 fix PR #261. Follow-ups recorded in arch doc: duplicate eos/package.h (orphan pkg/include copy), G-2 GPS duplicate; llms-full.txt drift vs docs/architecture.md in 3 places (pre-existing).",
@@ -69,21 +77,28 @@
    ],
    "commits": [
     "114c4e9 docs(boards): generate what each board port's ops table provides",
-    "6271b25 docs(readme): link the status page"
+    "6271b25 docs(readme): link the status page",
+    "f7a07a3 fix(tools): board_ops_status - definitions at file scope only, and a true legend",
+    "c63b225 docs: keep llms.txt true, and tell a port author to regenerate the status"
    ],
    "prs": [
     {
      "n": 180,
      "branch": "loop/2026-11-15-eboot-board-ops-status",
-     "head": "6271b25f20",
+     "head": "c63b225c",
      "opened": "2026-11-15",
      "lane": "deep-slot-2-growth (G-DX-01)",
      "closes": 178,
-     "ci": "33 success, 3 skipped",
-     "state": "open - merge next day after independent review"
+     "ci": "green 8/8 on c63b225c; pytest step ends '276 passed, 1 xfailed'",
+     "state": "open - merge next day, after an independent review of the fix commits",
+     "commits": 4,
+     "review": "independent review of 6271b25: NEEDS-WORK (call read as definition; legend wrong; llms.txt false) -> fixed in f7a07a3 + c63b225; fix NOT independently reviewed. Classification of the 83 ports unchanged.",
+     "leads": [
+      "github-code-quality (bot): 6 'implicit string concatenation in a list' notes in render_markdown (intentional wraps; parenthesise)"
+     ]
     }
    ],
-   "notes": "#177 (other loop, anti-rollback fail-closed) reviewed, not merged by me. NEXT: fix #179 (stubs -> NULL + gate over all int ops incl. monotonic_*), regenerate board-ops-status. Follow-up idea: release-time check from board-ops-status.json; first monotonic counter.",
+   "notes": "#177 (other loop, anti-rollback fail-closed) reviewed, not merged by me. NEXT: fix #179 (stubs -> NULL + gate over all int ops incl. monotonic_*), regenerate board-ops-status. Follow-up idea: release-time check from board-ops-status.json; first monotonic counter. | 2026-11-15 review pass: published dev-latest guide PDF (48 pages, built 2026-10-02 UTC) has header 'Contents' on 47 pages and an overprinted footer - same workflow as ebuild; no issue filed yet. hal/hal_core.c: absent int ops return an error, void ops are skipped silently, system_reset halts, hw_sha256/hw_aes_decrypt have no wrapper and no caller.",
    "issues_filed": [
     {
      "n": 178,
@@ -127,7 +142,7 @@
    "loop_branches": [],
    "commits": [],
    "prs": [],
-   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: PR #191 (rsasuresh) blocked only on its body lacking 'Closes #192'; two nudges by the other loop (11-10, 11-11), no response. Vendors a copy of eos under core/eos."
+   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: PR #191 (rsasuresh) blocked only on its body lacking 'Closes #192'; two nudges by the other loop (11-10, 11-11), no response. Vendors a copy of eos under core/eos. | 2026-11-15: vendors core/eos/core/include/eos/config.h with the old guard EOS_CONFIG_H; eos_ai/eos_project_generator.py:1084 emits a header guarded EOS_CONFIG_H; book workflow carries the header/footer defect seen in eBoot's PDF."
   },
   "eIPC": {
    "last_worked": "2026-11-15",
@@ -143,26 +158,39 @@
    "open_issues": [],
    "loop_branches": [],
    "commits": [
-    "0d9939e1 ci(book): build the guide PDF again (SIGNED by session key -> GitHub shows unknown_key; all later commits unsigned)"
+    "0d9939e1 ci(book): build the guide PDF again (SIGNED by session key -> GitHub shows unknown_key; all later commits unsigned)",
+    "147afd2 fix(ci): book header shows the title, and the footer no longer overprints",
+    "386a1b2 docs(ci): count the runs before the change, not the change's own run"
    ],
    "prs": [
     {
      "n": 71,
      "branch": "loop/2026-11-15-eipc-book-build",
-     "head": "0d9939e1067c3959307bed2672711e2dcc394901",
+     "head": "386a1b29",
      "opened": "2026-11-15",
      "lane": "fast",
      "closes": 70,
-     "ci": "green incl. Build PDF (run 43763130721)",
-     "state": "open - merge next day after independent review"
+     "ci": "green 7/7 on 386a1b29; Build PDF run 43775924949 built 37 pages, 597,834 bytes",
+     "state": "open - merge next day, after an independent review of the fix commits",
+     "commits": 3,
+     "review": "independent review of 0d9939e1: NEEDS-WORK (header 'Contents', footer overprint) -> fixed in 147afd2 + 386a1b2; fix NOT independently reviewed",
+     "merge_note": "MERGE CREATES tag dev-latest and a public pre-release in eIPC for the first time (dev-release job). Disclosed in the PR body. mergeable_state=clean because sourcery-ai[bot] approved."
     }
    ],
-   "notes": "master red at 4b1b21b6 on Build PDF (pre-existing since 2026-05-27); fix PR #71 green.",
+   "notes": "master red at 4b1b21b6 on Build PDF. Measured 2026-11-15: before PR #71 the Build PDF job had never succeeded (56 runs: skipped 6, failed 24, cancelled 26); the two failed runs with logs both show \\chead. 18 releases, no dev-latest tag.",
    "issues_filed": [
     {
      "n": 70,
      "title": "Book PDF build fails on every run (\\chead clash)",
      "by": "av_grogu"
+    },
+    {
+     "n": 72,
+     "title": "docs/book: citation markers inside terms, a link and another citation key",
+     "by": "av_grogu",
+     "filed": "2026-11-15",
+     "state": "open",
+     "note": "4 of the book's 5 citations; 4 edits; not claimed"
     }
    ]
   },
@@ -289,7 +317,7 @@
    "loop_branches": [],
    "commits": [],
    "prs": [],
-   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run."
+   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run. | 2026-11-15: eostudio/codegen/hardware.py:178 emits a header guarded EOS_CONFIG_H."
   },
   "eDB": {
    "last_worked": null,
@@ -519,16 +547,26 @@
      "opened": "2026-11-15",
      "lane": "fast",
      "closes": 46,
-     "ci": "KEV gate job success (scan ran: 20 components, 1781 KEV entries, no matches); 17 other jobs fail at Upload steps (quota) - Integration-unverified: infra",
-     "state": "open"
+     "ci": "RED for infrastructure only: run 43763508467 has 19 failed jobs / 21 failed steps, every one an 'Upload ...' step; CI-eFab run 43763508481 fails at 'Upload wheel'. CISA KEV gate job: success (20 SBOM components, catalog 1781 rows by the script's count, no matches)",
+     "state": "open - merge next day",
+     "review": "independent review: PASS; correction comment 2026-11-15 (I had written 17 failed jobs)",
+     "merge_note": "merge with the stamp 'Integration-unverified: infra' (mission s14); mergeable_state=blocked (needs 1 approving review)"
     }
    ],
-   "notes": "nightly red = artifact storage quota (Aswin, billing). KEV scan last ran 2026-11-01 (run 41267522681); skipped 2026-11-02..15. docs/kev-gate.md (other loop's KEV log) last entry 2026-10-30.",
+   "notes": "KEV gate history, measured 2026-11-15: gate first in a run 2026-10-05; scan step has run in 2 runs since (nightly 2026-11-01 run 41267522681; PR #47 run). 2026-10-06..10-31 (26 nightlies): job failed with 0 steps - annotation read on run 39362202783: 'not started because recent account payments have failed or your spending limit needs to be increased'. 2026-11-02..11-15 (14 nightlies): SBOM step failed on the artifact upload, scan skipped. master protection: 1 approving review, no required status checks, enforce_admins off. Repo is PRIVATE. State branch av/grogu-state lives here (PLAN.md A3).",
    "issues_filed": [
     {
      "n": 46,
      "title": "KEV gate scan step skipped for 14 nightlies",
      "by": "av_grogu"
+    },
+    {
+     "n": 48,
+     "title": "kev_scan.py passes when it could not read the catalog or the SBOM (fail-open)",
+     "by": "av_grogu",
+     "filed": "2026-11-15",
+     "state": "open",
+     "note": "claimed by av_grogu: fix PR next main run fast lane; reproduced with a stubbed download"
     }
    ]
   },
@@ -940,7 +978,8 @@
    "since": "pre-2026-11-15",
    "source": "mission s20",
    "verified_live": true,
-   "evidence": "stack run 43670456675: 'Failed to CreateArtifact: Artifact storage quota has been hit'; 30/30 scheduled runs failed 2026-10-17..2026-11-15"
+   "evidence": "stack run 43670456675: 'Failed to CreateArtifact: Artifact storage quota has been hit' (read 2026-11-15). On PR #47: 19 jobs / 21 'Upload ...' steps fail. Separate, earlier symptom: 26 nightlies 2026-10-06..10-31 where jobs were not started - annotation on run 39362202783 names failed payments / spending limit.",
+   "note": "Aswin's decision; not re-nudged. Affected merges carry 'Integration-unverified: infra'."
   },
   {
    "item": "PHP host patch, routed via www issue #128",
@@ -970,8 +1009,13 @@
    "slot": "main",
    "started": "2026-11-15T20:50:34Z",
    "wall_clock": null,
-   "cost": "unmeasured",
-   "status": "in-progress"
+   "cost": "unmeasured (no token meter in the session); subagents ~1.05M tokens by their own reports",
+   "status": "closing",
+   "paused": "15:57-17:50 PT mid-turn, cause unknown; resumed in the same session",
+   "prs_opened": 4,
+   "prs_merged": 0,
+   "issues_opened": 8,
+   "reviews": "1 second look (eBoot #177); 4 independent reviews of own PRs (3 NEEDS-WORK fixed, 1 PASS)"
   }
  },
  "inventory": {
@@ -979,5 +1023,36 @@
   "path": "inventory/2026-11-15/summary.json",
   "api_calls": 192,
   "method": "REST per repo; GraphQL unavailable in this session"
+ },
+ "automation": {
+  "_signed": "Signed: av_grogu",
+  "state_home": {
+   "repo": "embeddedos-org/embeddedos-stack",
+   "private": true,
+   "branch": "av/grogu-state",
+   "first_commit": "1102fbe9d8283faf449bf9351547a1013bc82140",
+   "first_push": "2026-11-16T01:56Z",
+   "decided_by": "Aswin, 2026-11-15 15:54 PT (PLAN.md A3)"
+  },
+  "scheduled_tasks": [
+   {
+    "id": "trig_01KHQFFB7QkHjiitQUijraim",
+    "name": "Grogu — main daily run (av_grogu)",
+    "cron": "CRON_TZ=America/Los_Angeles 43 12 * * *",
+    "first_run": "2026-11-16T20:43:00Z",
+    "approval": "auto",
+    "created": "2026-11-16T01:57Z"
+   },
+   {
+    "id": "trig_0172hEejDvd7tZmvXA4x7jXY",
+    "name": "Grogu — afternoon domain run (av_grogu)",
+    "cron": "CRON_TZ=America/Los_Angeles 17 17 * * *",
+    "first_run": "2026-11-17T01:17:00Z",
+    "approval": "auto",
+    "created": "2026-11-16T01:57Z"
+   }
+  ],
+  "untested": "whether a fresh scheduled session can attach repositories and push unattended; first evidence is the 2026-11-16 12:43 PT run",
+  "note": "the tasks inherited this session's connectors (Drive, Docs, Sheets, Slides, Gmail, Calendar, Slack, Meetings); the prompts use none of them"
  }
 }
