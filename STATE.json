@@ -2,13 +2,13 @@
  "_signed": "Signed: av_grogu",
  "_note": "Grogu's state. Live repos win over this file; this file wins over the memory log.",
  "agent": "av_grogu",
- "last_run": "2026-11-15",
+ "last_run": "2026-11-16",
  "repos": {
   "eos": {
-   "last_worked": "2026-11-15",
-   "last_swept": "2026-11-15",
+   "last_worked": "2026-11-16",
+   "last_swept": "2026-11-16",
    "default_branch": "master",
-   "head": "dc4a40ed2a771ded4d5a22300b08b4871a1980a4",
+   "head": "e5da0f598b821c4d30ba000ed254c392a1bf3cba",
    "head_date": "2026-11-15T18:52:27Z",
    "ci_head": "green",
    "ci_culprits": [],
@@ -49,25 +49,27 @@
      ]
     }
    ],
-   "notes": "G-1 fix PR #261. Follow-ups recorded in arch doc: duplicate eos/package.h (orphan pkg/include copy), G-2 GPS duplicate; llms-full.txt drift vs docs/architecture.md in 3 places (pre-existing).",
+   "notes": "2026-11-16: #261 merged a7489b6 by the other loop (issue #260 closed). Issue #264 filed (posix_ipc.h ssize_t; claimed, next run slot 1 = G-API-01 slice 2 with a standalone-compile test). Measured: 59/60 public headers compile alone; 22/60 lack extern C.",
    "issues_filed": [
     {
      "n": 260,
      "title": "Three include guards are each used by two headers (G-1)",
      "by": "av_grogu"
-    }
+    },
+    264
    ]
   },
   "eBoot": {
-   "last_worked": "2026-11-15",
-   "last_swept": "2026-11-15",
+   "last_worked": "2026-11-16",
+   "last_swept": "2026-11-16",
    "default_branch": "master",
-   "head": "01a6b3a7e483a73ce4962ede4156f5aa5e25c55b",
+   "head": "5a5374667442b92ad2e70ac3ce1e10d77bf3b462",
    "head_date": "2026-11-13T18:55:49Z",
    "ci_head": "green",
    "ci_culprits": [],
    "open_prs": [
-    177
+    181,
+    185
    ],
    "open_issues": [
     176
@@ -98,7 +100,7 @@
      ]
     }
    ],
-   "notes": "#177 (other loop, anti-rollback fail-closed) reviewed, not merged by me. NEXT: fix #179 (stubs -> NULL + gate over all int ops incl. monotonic_*), regenerate board-ops-status. Follow-up idea: release-time check from board-ops-status.json; first monotonic counter. | 2026-11-15 review pass: published dev-latest guide PDF (48 pages, built 2026-10-02 UTC) has header 'Contents' on 47 pages and an overprinted footer - same workflow as ebuild; no issue filed yet. hal/hal_core.c: absent int ops return an error, void ops are skipped silently, system_reset halts, hw_sha256/hw_aes_decrypt have no wrapper and no caller.",
+   "notes": "2026-11-16: #180 merged 5a53746 and #177 merged 2fcc9a9 by the other loop. PR #185 OPEN for #179 (loop/2026-11-16-eboot-flash-stubs-fail-closed @6d1a37d, 4 commits; CI 31 success/0 fail per subagent; independent review NEEDS-WORK on changelog only -> fixed in 6d1a37d, fix not independently reviewed). Overlaps generated docs/board-ops-status.* and CHANGELOG with av_mando's open #181: second to merge must re-run tools/board_ops_status.py. Not filed: classifier evasions in board_ops_status.py; uart stubs (am64x, esp32, samd51); stm32mp1.h:22 overflow. av_mando issues #182 #183 #184 open.",
    "issues_filed": [
     {
      "n": 178,
@@ -125,7 +127,7 @@
   },
   "ebuild": {
    "last_worked": null,
-   "last_swept": "2026-11-15",
+   "last_swept": "2026-11-16",
    "default_branch": "master",
    "head": "92a71380d784a88d166ba8b06f30e49c7cf06da1",
    "head_date": "2026-11-13T19:00:18Z",
@@ -142,18 +144,16 @@
    "loop_branches": [],
    "commits": [],
    "prs": [],
-   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: PR #191 (rsasuresh) blocked only on its body lacking 'Closes #192'; two nudges by the other loop (11-10, 11-11), no response. Vendors a copy of eos under core/eos. | 2026-11-15: vendors core/eos/core/include/eos/config.h with the old guard EOS_CONFIG_H; eos_ai/eos_project_generator.py:1084 emits a header guarded EOS_CONFIG_H; book workflow carries the header/footer defect seen in eBoot's PDF."
+   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: PR #191 (rsasuresh) blocked only on its body lacking 'Closes #192'; two nudges by the other loop (11-10, 11-11), no response. Vendors a copy of eos under core/eos. | 2026-11-15: vendors core/eos/core/include/eos/config.h with the old guard EOS_CONFIG_H; eos_ai/eos_project_generator.py:1084 emits a header guarded EOS_CONFIG_H; book workflow carries the header/footer defect seen in eBoot's PDF. | 2026-11-16: new contributor PRs #195 #196 #197 (harshini-5040), not reviewed by me."
   },
   "eIPC": {
    "last_worked": "2026-11-15",
-   "last_swept": "2026-11-15",
+   "last_swept": "2026-11-16",
    "default_branch": "master",
-   "head": "4b1b21b6a44ddd6baa06d7491da06bfc343d9177",
+   "head": "d8686cc09cdeb93c78d7bb445f09e61360ead54c",
    "head_date": "2026-11-15T19:07:59Z",
-   "ci_head": "red",
-   "ci_culprits": [
-    "Build PDF"
-   ],
+   "ci_head": "green",
+   "ci_culprits": [],
    "open_prs": [],
    "open_issues": [],
    "loop_branches": [],
@@ -177,7 +177,7 @@
      "merge_note": "MERGE CREATES tag dev-latest and a public pre-release in eIPC for the first time (dev-release job). Disclosed in the PR body. mergeable_state=clean because sourcery-ai[bot] approved."
     }
    ],
-   "notes": "master red at 4b1b21b6 on Build PDF. Measured 2026-11-15: before PR #71 the Build PDF job had never succeeded (56 runs: skipped 6, failed 24, cancelled 26); the two failed runs with logs both show \\chead. 18 releases, no dev-latest tag.",
+   "notes": "2026-11-16: #71 merged 1a3918c by the other loop; release dev-latest (prerelease, eIPC-guide.pdf) published 18:58Z per subagent. Issue #72 open (mine, 4 doc edits, not done).",
    "issues_filed": [
     {
      "n": 70,
@@ -196,7 +196,7 @@
   },
   "eSec": {
    "last_worked": null,
-   "last_swept": "2026-11-15",
+   "last_swept": "2026-11-16",
    "default_branch": "master",
    "head": "045f2984b240bb534a18fa315681b15b53f9a12a",
    "head_date": "2026-11-09T19:15:50Z",
@@ -213,9 +213,9 @@
   },
   "eNet": {
    "last_worked": null,
-   "last_swept": "2026-11-15",
+   "last_swept": "2026-11-16",
    "default_branch": "master",
-   "head": "c174dd7c921b45f4daecf1afff80896af26f1b7c",
+   "head": "32e8e18a5ee7f91c5423ea743af94c6478754356",
    "head_date": "2026-11-14T18:54:25Z",
    "ci_head": "green",
    "ci_culprits": [],
@@ -238,7 +238,7 @@
   },
   "eAI": {
    "last_worked": null,
-   "last_swept": "2026-11-15",
+   "last_swept": "2026-11-16",
    "default_branch": "master",
    "head": "f5bdae85dc8c0d34fb0dbf17becc9ac0ec4785b2",
    "head_date": "2026-11-15T18:56:24Z",
@@ -253,9 +253,9 @@
   },
   "eNI": {
    "last_worked": null,
-   "last_swept": "2026-11-15",
+   "last_swept": "2026-11-16",
    "default_branch": "master",
-   "head": "663ed2f4782831b1bc22c8982d60aa00db091f72",
+   "head": "b6a135056a24e7e306edc1fa7889d532a8e42a3e",
    "head_date": "2026-11-14T18:55:14Z",
    "ci_head": "green",
    "ci_culprits": [],
@@ -270,7 +270,7 @@
   },
   "eosllm": {
    "last_worked": null,
-   "last_swept": "2026-11-15",
+   "last_swept": "2026-11-16",
    "default_branch": "master",
    "head": "18f51394c21682863d5d3710006098c28bf1bfa3",
    "head_date": "2026-11-15T18:58:20Z",
@@ -285,7 +285,7 @@
   },
   "EoSim": {
    "last_worked": null,
-   "last_swept": "2026-11-15",
+   "last_swept": "2026-11-16",
    "default_branch": "master",
    "head": "b6e574dbe0f520f73eac5d97f80cc882da548c12",
    "head_date": "2026-11-15T18:55:40Z",
@@ -304,9 +304,9 @@
   },
   "EoStudio": {
    "last_worked": null,
-   "last_swept": "2026-11-15",
+   "last_swept": "2026-11-16",
    "default_branch": "master",
-   "head": "259834728aed4d94e0d55c3ba58746c68e7ee482",
+   "head": "07b473de6a3eb27c98620acf179e004319aa58d7",
    "head_date": "2026-11-15T18:56:07Z",
    "ci_head": "green",
    "ci_culprits": [],
@@ -321,7 +321,7 @@
   },
   "eDB": {
    "last_worked": null,
-   "last_swept": "2026-11-15",
+   "last_swept": "2026-11-16",
    "default_branch": "master",
    "head": "3cd831d40aa60513548e70468639365f86f5da06",
    "head_date": "2026-11-15T18:56:34Z",
@@ -347,12 +347,14 @@
   },
   "eApps": {
    "last_worked": null,
-   "last_swept": "2026-11-15",
+   "last_swept": "2026-11-16",
    "default_branch": "master",
    "head": "6e430aa479a86fdec7252a835fc08327ecdd20c4",
    "head_date": "2026-11-15T18:57:41Z",
-   "ci_head": "green",
-   "ci_culprits": [],
+   "ci_head": "red",
+   "ci_culprits": [
+    "Mobile Platform Tests (scheduled): Android Emulator Test / Setup Android SDK - issue #53"
+   ],
    "open_prs": [],
    "open_issues": [
     53
@@ -364,9 +366,9 @@
   },
   "eOffice": {
    "last_worked": null,
-   "last_swept": "2026-11-15",
+   "last_swept": "2026-11-16",
    "default_branch": "master",
-   "head": "78619f76fd80c23302bc241132463b642fb963cf",
+   "head": "b356265602085cedb60c33ef2aa5fb1802cc1eb5",
    "head_date": "2026-11-13T18:56:10Z",
    "ci_head": "green",
    "ci_culprits": [],
@@ -379,9 +381,9 @@
   },
   "eBrowser": {
    "last_worked": null,
-   "last_swept": "2026-11-15",
+   "last_swept": "2026-11-16",
    "default_branch": "master",
-   "head": "9d3c00bb3564803ef1ad7bd892685d3815cde535",
+   "head": "a4af1d8c845fe566e141eb58e7a361b48e97c78a",
    "head_date": "2026-11-13T18:56:14Z",
    "ci_head": "green",
    "ci_culprits": [],
@@ -402,7 +404,7 @@
   },
   "eFlow": {
    "last_worked": null,
-   "last_swept": "2026-11-15",
+   "last_swept": "2026-11-16",
    "default_branch": "master",
    "head": "f1de5e300f124de515abea7d98079ccdd5fe7b4c",
    "head_date": "2026-11-11T18:51:47Z",
@@ -417,9 +419,9 @@
   },
   "eVera": {
    "last_worked": null,
-   "last_swept": "2026-11-15",
+   "last_swept": "2026-11-16",
    "default_branch": "master",
-   "head": "2679b439c3a7634ac0b46013f75ba49aca3a0cd4",
+   "head": "b841968b7152ea3aa3d58caff81e4beae072d4c5",
    "head_date": "2026-11-15T18:59:42Z",
    "ci_head": "green",
    "ci_culprits": [],
@@ -435,11 +437,11 @@
    ],
    "commits": [],
    "prs": [],
-   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: LiteLLM is NOT pinned exactly. All four install paths (requirements.txt:14, pyproject.toml:27, setup_vera.py:125, setup.sh:112) say litellm>=1.106.6,<1.107.0; PyPI today lists 1.106.6..1.106.10 (no 1.107.x), so a fresh install resolves to 1.106.10. Mission states the standing decision as ==1.106.6. Not touched. PR #65 (loop, coverage config) held since 2026-11-01 on the fail_under number (45 vs measured 19.49%)."
+   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: LiteLLM is NOT pinned exactly. All four install paths (requirements.txt:14, pyproject.toml:27, setup_vera.py:125, setup.sh:112) say litellm>=1.106.6,<1.107.0; PyPI today lists 1.106.6..1.106.10 (no 1.107.x), so a fresh install resolves to 1.106.10. Mission states the standing decision as ==1.106.6. Not touched. PR #65 (loop, coverage config) held since 2026-11-01 on the fail_under number (45 vs measured 19.49%). | 2026-11-16: av_mando PR #103 / issue #104 (LiteLLM >=1.106.9,<1.107.0) open; dependabot #97-#101 open incl. #99 litellm range. Not touched by me."
   },
   "eFirmware": {
    "last_worked": null,
-   "last_swept": "2026-11-15",
+   "last_swept": "2026-11-16",
    "default_branch": "master",
    "head": "1f072ed950bf21b5e33ba476432f48aa8b36bbf1",
    "head_date": "2026-11-12T19:09:16Z",
@@ -454,7 +456,7 @@
   },
   "eos-health": {
    "last_worked": null,
-   "last_swept": "2026-11-15",
+   "last_swept": "2026-11-16",
    "default_branch": "main",
    "head": "a7e45f290a72e84d8d7265e795a3611ea79bebb1",
    "head_date": "2026-11-15T18:58:47Z",
@@ -471,7 +473,7 @@
   },
   "eos-aero": {
    "last_worked": null,
-   "last_swept": "2026-11-15",
+   "last_swept": "2026-11-16",
    "default_branch": "master",
    "head": "eba01d285fa434e193a6f13c300b3b2dc6883ae8",
    "head_date": "2026-10-17T17:53:31Z",
@@ -485,10 +487,10 @@
    "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run."
   },
   "eCAD-Hardware-Products": {
-   "last_worked": "2026-11-15",
-   "last_swept": "2026-11-15",
+   "last_worked": "2026-11-16",
+   "last_swept": "2026-11-16",
    "default_branch": "master",
-   "head": "20f1ebb605d85c8e02b3117d2952201cd61771c8",
+   "head": "ea488fab885ffc2f12dffbbf7250b58fabac79ca",
    "head_date": "2026-11-09T19:16:25Z",
    "ci_head": "green",
    "ci_culprits": [],
@@ -501,7 +503,7 @@
    "loop_branches": [],
    "commits": [],
    "prs": [],
-   "notes": "5.2 GB clone. Issue #85 open (DSRC). NEXT: docs PR for #85; G-UAS-02.",
+   "notes": "5.2 GB clone; local checkout shows ~153 unrelated dirty files (LFS/line endings) - never git add -A here. PR #88 OPEN for #85 (loop/2026-11-16-ecad-v2x-dsrc-sunset @1ddb0e2, 3 commits, 6 docs; CI 19 success/0 fail per subagent; review NEEDS-WORK -> fixed). Issue #87 filed (scripts assert DSRC; not claimed). Other eRadar360 files still say DSRC (listed in PR comment). NEXT: G-UAS-02; G-SUS-02.",
    "issues_filed": [
     {
      "n": 85,
@@ -512,10 +514,10 @@
    ]
   },
   "embeddedos-stack": {
-   "last_worked": "2026-11-15",
-   "last_swept": "2026-11-15",
+   "last_worked": "2026-11-16",
+   "last_swept": "2026-11-16",
    "default_branch": "master",
-   "head": "fbe2f5269717a7d93c345c54473d49db3716fee1",
+   "head": "274aefb537e111c6bd401ef193cd585ccb5a19e0",
    "head_date": "2026-11-09T19:16:32Z",
    "ci_head": "red",
    "ci_culprits": [
@@ -553,7 +555,7 @@
      "merge_note": "merge with the stamp 'Integration-unverified: infra' (mission s14); mergeable_state=blocked (needs 1 approving review)"
     }
    ],
-   "notes": "KEV gate history, measured 2026-11-15: gate first in a run 2026-10-05; scan step has run in 2 runs since (nightly 2026-11-01 run 41267522681; PR #47 run). 2026-10-06..10-31 (26 nightlies): job failed with 0 steps - annotation read on run 39362202783: 'not started because recent account payments have failed or your spending limit needs to be increased'. 2026-11-02..11-15 (14 nightlies): SBOM step failed on the artifact upload, scan skipped. master protection: 1 approving review, no required status checks, enforce_admins off. Repo is PRIVATE. State branch av/grogu-state lives here (PLAN.md A3).",
+   "notes": "2026-11-16: #47 merged 274aefb by av_mando (stamped Integration-unverified: infra). PR #50 OPEN for #48 (loop/2026-11-16-stack-kev-scan-fail-closed @244bcc9, 3 commits; KEV gate job green on live feed - log read by me; 20 jobs red at Upload steps = quota; independent review PASS + 2 should-fix -> fixed in 244bcc9, fix not independently reviewed). Merge needs stamp Integration-unverified: infra. State branch av/grogu-state lives here.",
    "issues_filed": [
     {
      "n": 46,
@@ -572,7 +574,7 @@
   },
   "www.embeddedos.org": {
    "last_worked": null,
-   "last_swept": "2026-11-15",
+   "last_swept": "2026-11-16",
    "default_branch": "master",
    "head": "ebf7328c9c0911ab91ecad892fa07b2bb3318d4f",
    "head_date": "2026-11-07T17:25:54Z",
@@ -601,12 +603,14 @@
   },
   "embeddedos-org": {
    "last_worked": null,
-   "last_swept": "2026-11-15",
+   "last_swept": "2026-11-16",
    "default_branch": "master",
    "head": "9311399e0f094ef1aef9a6113e1862c331ebe52a",
    "head_date": "2026-11-10T19:05:43Z",
-   "ci_head": "green",
-   "ci_culprits": [],
+   "ci_head": "red",
+   "ci_culprits": [
+    "health-check (scheduled): Crawl developer portal - issue #16"
+   ],
    "open_prs": [],
    "open_issues": [
     16
@@ -642,7 +646,7 @@
   }
  },
  "domains": {
-  "pointer": 37,
+  "pointer": 35,
   "roster": [
    "aerospace",
    "space-satellite",
@@ -957,11 +961,20 @@
     }
    },
    "sustainable-electronics": {
-    "pipeline_stage": "inherited-unverified:selected",
+    "pipeline_stage": "researched",
     "reference_product": null,
-    "hardware_use_case": null,
-    "last_researched": null,
-    "outputs": []
+    "hardware_use_case": "none yet - the catalog names no reference design (industries.ts:639 referenceDesign: null). PROPOSED by av_grogu: select one from eCAD (candidate: eSmartCity humanitarian field kit) - G-SUS-02",
+    "last_researched": "2026-11-16 (av_grogu, main run, cycle 2)",
+    "outputs": [
+     "brief 2026-11-16 section D",
+     "backlog G-SUS-01",
+     "backlog G-SUS-02"
+    ],
+    "regulatory": {
+     "battery_passport": "Reg (EU) 2023/1542 Art. 77(1): 18 Feb 2027, LMT / industrial >2 kWh / EV batteries - verified first-party by av_grogu 2026-11-16 (EUR-Lex consolidated 13.08.2026)",
+     "qr_code": "Art. 13(6): all batteries from 18 Feb 2027 - verified first-party 2026-11-16",
+     "other": "Art. 11 removability, 2025/1561, 2026/1770, ESPR working plan, Directive 2024/1799: subagent-read only"
+    }
    }
   },
   "walk": "av_grogu walks the roster from the END backwards (the other loop walks forward from medical-devices) so the two meet in the middle; a hard regulatory date inside 30 days jumps the queue.",
@@ -969,7 +982,8 @@
   "coverage": {
    "verified_bundles": 0,
    "note": "0/38 covered (a domain counts only with a verified bundle). Stage values are inherited-unverified except where last_researched names av_grogu."
-  }
+  },
+  "_pointer_note": "2026-11-16: index 37 done; I walk backwards from the end to stay clear of the other loop (forward from medical-devices). Next: 35 bioelectronics (36 done 2026-11-15)."
  },
  "blocked": [
   {
@@ -1018,13 +1032,25 @@
    "reviews": "1 second look (eBoot #177); 4 independent reviews of own PRs (3 NEEDS-WORK fixed, 1 PASS)",
    "ended": "2026-11-16T02:01Z",
    "standup": "briefs/2026-11-15-standup.md"
+  },
+  "2026-11-16": {
+   "slot": "main",
+   "started": "2026-11-16T20:44Z",
+   "status": "complete",
+   "prs_opened": 3,
+   "prs_merged": 0,
+   "issues_opened": 2,
+   "cost": "unmeasured (no token meter); subagents ~1.0M tokens by the harness's own usage lines",
+   "wall_clock": "12:44-13:45 PT",
+   "ended": "2026-11-16T21:45Z",
+   "standup": "briefs/2026-11-16-standup.md",
+   "reviews": "3 independent reviews of own PRs (1 PASS + 2 findings, 2 NEEDS-WORK; all fixed, fixes not re-reviewed)"
   }
  },
  "inventory": {
-  "taken_at": "2026-11-15T20:57:52Z",
-  "path": "inventory/2026-11-15/summary.json",
-  "api_calls": 192,
-  "method": "REST per repo; GraphQL unavailable in this session"
+  "taken_at": "2026-11-16T20:50Z",
+  "path": "inventory/2026-11-16/",
+  "method": "git fetch of 24 clones + 2 org-wide searches (gh search) + subagent CI read via MCP. scripts/inventory.py NOT usable: it calls gh api for non-search reads, which this session's rules disallow; it made a handful of such calls before I stopped it"
  },
  "automation": {
   "_signed": "Signed: av_grogu",
@@ -1054,7 +1080,7 @@
     "created": "2026-11-16T01:57Z"
    }
   ],
-  "untested": "whether a fresh scheduled session can attach repositories and push unattended; first evidence is the 2026-11-16 12:43 PT run",
+  "untested": "RESOLVED 2026-11-16: a scheduled session cloned and pushed the state branch and product branches unattended. The add_repo tool was not present; repositories were already in the session scope. WebFetch of a URL not already in the conversation needs an approval and times out unattended (CISA feed unreadable).",
   "note": "the tasks inherited this session's connectors (Drive, Docs, Sheets, Slides, Gmail, Calendar, Slack, Meetings); the prompts use none of them"
  }
 }
