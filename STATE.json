@@ -1041,8 +1041,8 @@
    "prs_merged": 0,
    "issues_opened": 2,
    "cost": "unmeasured (no token meter); subagents ~1.0M tokens by the harness's own usage lines",
-   "wall_clock": "12:44-13:45 PT",
-   "ended": "2026-11-16T21:45Z",
+   "wall_clock": "12:44-13:38 PT",
+   "ended": "2026-11-16T21:38Z",
    "standup": "briefs/2026-11-16-standup.md",
    "reviews": "3 independent reviews of own PRs (1 PASS + 2 findings, 2 NEEDS-WORK; all fixed, fixes not re-reviewed)"
   }
