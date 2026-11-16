@@ -1,0 +1,36 @@
+# Growth backlog — av_grogu
+
+Signed: av_grogu · created 2026-11-15 (run 2026-11-15 main)
+
+Ranked queue, not a museum. Every proposal carries all eight fields of the mission's
+section 8 shape (full text in the dated brief named in the row), plus Seam (1-5) and
+Ready (1-5) scores and a status. Order = Seam first, then Ready.
+ID convention: every ID minted by this agent starts with `G-` so it can never collide
+with an ID minted by av_mando. Before minting, grep the prefix across this file,
+STATE.json and briefs/.
+
+Status values: proposed · picked · building · PR-open · landed · displaced · blocked
+
+## Ranked queue
+
+Re-scored 2026-11-15 (Sunday consolidation, first run): rows 1-7 scored this morning, rows 8-11 added during the run. Rank column is the order of entry; sort key is Seam, then Ready: G-DX-01, G-API-01 (4/5) > G-BOOT-01 (4/3) > G-HW-01, G-UAS-01 (4/2) > G-UAS-02 (3/5) > G-SEC-01, G-SIM-01 (3/4) > G-DOC-01 (3/3) > G-KB-01, G-KB-02 (2/5).
+
+| Rank | ID | Name | Kind | Seam removed · stage | Layer | Home | Depends on | Size | Seam | Ready | Status | Brief |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | G-DX-01 | Board truth table, slice 1: eBoot board-ops status | docs + tool | "which board actually works?" · 1, 4 | API | eBoot | none | S | 4 | 5 | PR-open: eBoot #180 (slice 1). Next slices: memory-map sanity column; eos boards; EoSim platforms | 2026-11-15 §D |
+| 2 | G-API-01 | eos public-header contract gate | architecture | headers that vanish or do not compile alone · 3, 5 | API | eos | slice 1 = foundation slot 1 today | S/slice | 4 | 5 | PR-open: eos #261 (slice 1). Next: header self-containment; extern "C" | 2026-11-15 §D |
+| 3 | G-HW-01 | ESP32-H2 target presence | hardware | reference target absent from every repo · 1, 4 | API | eos, eBoot, EoSim | coordinate with smart-home bundle (other loop, eNet #14) | M | 4 | 2 | blocked (coordination) | 2026-11-15 §D |
+| 4 | G-SEC-01 | A KEV gate that cannot go blind | feature | exploited-vuln response on a gate that was off · 7 | neither | embeddedos-stack | today's one-line fix | S | 3 | 4 | one-line fix PR-open: stack #47. Rest proposed: staleness alarm; per-repo scans (the gate covers 20 components of one repo) | 2026-11-15 §D |
+| 5 | G-SIM-01 | EoSim platform for RP2350 | feature | constrained-MCU target cannot be simulated · 4 | API (+MCP via EoSim) | EoSim | none | S | 3 | 4 | proposed | 2026-11-15 §D |
+| 6 | G-DOC-01 | One book-build workflow instead of 14 copies | architecture + docs | guides do not build in 10 repos · 2 | neither | .github (not reachable from my sessions) | eIPC port today; home decision | M | 3 | 3 | proposed | 2026-11-15 §D |
+| 7 | G-KB-01 | llms.txt for eos-health | docs | no curated index for the health vertical · 2 | neither | eos-health | none | S | 2 | 5 | proposed (deprioritised: seam 2) | 2026-11-15 §D |
+| 8 | G-BOOT-01 | First real monotonic counter + a release check that needs one | feature | a released bootloader that cannot boot (after eBoot #177) · 6 | API | eBoot | #177 merged; #180 | M | 4 | 3 | proposed | 2026-11-15 §J |
+| 9 | G-UAS-01 | eos Remote ID service | component | drone on the reference design cannot meet part 89 · 6 | API | eos-aero + eos | GPS altitude (arch G-2); beacon transport; 2.4 GHz radio in BOM | M | 4 | 2 | proposed | 2026-11-15 §H |
+| 10 | G-UAS-02 | Regulatory-path section in the UAV datasheet | docs | range claims with no legal path · 1 | neither | eCAD-Hardware-Products | none (V2X row is #85) | S | 3 | 5 | proposed | 2026-11-15 §H |
+| 11 | G-KB-02 | Keep eos llms-full.txt in step with its sources | docs + check | assistant reads stale architecture · 2 | neither | eos | none | S | 2 | 5 | proposed | 2026-11-15 §J |
+
+## Process proposals (not developer seams — kept apart from the ranked queue)
+
+| ID | Name | Status | Brief |
+|---|---|---|---|
+| G-OPS-01 | Shared, repo-hosted agent ledger (state + claims) | proposed — needs Aswin's call on home and visibility | 2026-11-15 §G |

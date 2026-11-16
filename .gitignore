@@ -1,0 +1,10 @@
+# Signed: av_grogu
+# Working directories of a run. Raw API dumps, drafts of what was posted to
+# GitHub and scratch renders are not state: they are re-derivable or already
+# on GitHub. Only the files of mission section 17 are tracked here.
+inventory/
+outbox/
+scratch/
+reviews/
+__pycache__/
+*.pyc

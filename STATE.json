@@ -1,0 +1,983 @@
+{
+ "_signed": "Signed: av_grogu",
+ "_note": "Grogu's state. Live repos win over this file; this file wins over the memory log.",
+ "agent": "av_grogu",
+ "last_run": "2026-11-15",
+ "repos": {
+  "eos": {
+   "last_worked": "2026-11-15",
+   "last_swept": "2026-11-15",
+   "default_branch": "master",
+   "head": "dc4a40ed2a771ded4d5a22300b08b4871a1980a4",
+   "head_date": "2026-11-15T18:52:27Z",
+   "ci_head": "green",
+   "ci_culprits": [],
+   "open_prs": [
+    240,
+    237,
+    202
+   ],
+   "open_issues": [
+    259,
+    243,
+    194,
+    148
+   ],
+   "loop_branches": [],
+   "commits": [
+    "3771a63 fix(headers)",
+    "4be0e5c test(headers)",
+    "02ad827 docs(architecture)"
+   ],
+   "prs": [
+    {
+     "n": 261,
+     "branch": "loop/2026-11-15-eos-include-guards",
+     "head": "02ad82714e",
+     "opened": "2026-11-15",
+     "lane": "deep-slot-1-foundation",
+     "closes": 260,
+     "ci": "35 success, 2 skipped (Linux 62 tests, Windows 57 tests incl. the two new ones)",
+     "state": "open"
+    }
+   ],
+   "notes": "G-1 fix PR #261. Follow-ups recorded in arch doc: duplicate eos/package.h (orphan pkg/include copy), G-2 GPS duplicate; llms-full.txt drift vs docs/architecture.md in 3 places (pre-existing).",
+   "issues_filed": [
+    {
+     "n": 260,
+     "title": "Three include guards are each used by two headers (G-1)",
+     "by": "av_grogu"
+    }
+   ]
+  },
+  "eBoot": {
+   "last_worked": "2026-11-15",
+   "last_swept": "2026-11-15",
+   "default_branch": "master",
+   "head": "01a6b3a7e483a73ce4962ede4156f5aa5e25c55b",
+   "head_date": "2026-11-13T18:55:49Z",
+   "ci_head": "green",
+   "ci_culprits": [],
+   "open_prs": [
+    177
+   ],
+   "open_issues": [
+    176
+   ],
+   "loop_branches": [
+    "loop/2026-11-15-ebt2-anti-rollback"
+   ],
+   "commits": [
+    "114c4e9 docs(boards): generate what each board port's ops table provides",
+    "6271b25 docs(readme): link the status page"
+   ],
+   "prs": [
+    {
+     "n": 180,
+     "branch": "loop/2026-11-15-eboot-board-ops-status",
+     "head": "6271b25f20",
+     "opened": "2026-11-15",
+     "lane": "deep-slot-2-growth (G-DX-01)",
+     "closes": 178,
+     "ci": "33 success, 3 skipped",
+     "state": "open - merge next day after independent review"
+    }
+   ],
+   "notes": "#177 (other loop, anti-rollback fail-closed) reviewed, not merged by me. NEXT: fix #179 (stubs -> NULL + gate over all int ops incl. monotonic_*), regenerate board-ops-status. Follow-up idea: release-time check from board-ops-status.json; first monotonic counter.",
+   "issues_filed": [
+    {
+     "n": 178,
+     "title": "No record of what each board port implements",
+     "by": "av_grogu",
+     "closed_by_pr": 180
+    },
+    {
+     "n": 179,
+     "title": "Eight board ports register success-returning flash stubs",
+     "by": "av_grogu",
+     "claimed": "av_grogu; fix PR next main run after #177 lands"
+    }
+   ],
+   "reviews": [
+    {
+     "pr": 177,
+     "kind": "second look (independent)",
+     "verdict": "PASS + release.yml consequence flagged",
+     "comment": 6901895404,
+     "head": "7029f07aff"
+    }
+   ]
+  },
+  "ebuild": {
+   "last_worked": null,
+   "last_swept": "2026-11-15",
+   "default_branch": "master",
+   "head": "92a71380d784a88d166ba8b06f30e49c7cf06da1",
+   "head_date": "2026-11-13T19:00:18Z",
+   "ci_head": "green",
+   "ci_culprits": [],
+   "open_prs": [
+    191
+   ],
+   "open_issues": [
+    192,
+    156,
+    128
+   ],
+   "loop_branches": [],
+   "commits": [],
+   "prs": [],
+   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: PR #191 (rsasuresh) blocked only on its body lacking 'Closes #192'; two nudges by the other loop (11-10, 11-11), no response. Vendors a copy of eos under core/eos."
+  },
+  "eIPC": {
+   "last_worked": "2026-11-15",
+   "last_swept": "2026-11-15",
+   "default_branch": "master",
+   "head": "4b1b21b6a44ddd6baa06d7491da06bfc343d9177",
+   "head_date": "2026-11-15T19:07:59Z",
+   "ci_head": "red",
+   "ci_culprits": [
+    "Build PDF"
+   ],
+   "open_prs": [],
+   "open_issues": [],
+   "loop_branches": [],
+   "commits": [
+    "0d9939e1 ci(book): build the guide PDF again (SIGNED by session key -> GitHub shows unknown_key; all later commits unsigned)"
+   ],
+   "prs": [
+    {
+     "n": 71,
+     "branch": "loop/2026-11-15-eipc-book-build",
+     "head": "0d9939e1067c3959307bed2672711e2dcc394901",
+     "opened": "2026-11-15",
+     "lane": "fast",
+     "closes": 70,
+     "ci": "green incl. Build PDF (run 43763130721)",
+     "state": "open - merge next day after independent review"
+    }
+   ],
+   "notes": "master red at 4b1b21b6 on Build PDF (pre-existing since 2026-05-27); fix PR #71 green.",
+   "issues_filed": [
+    {
+     "n": 70,
+     "title": "Book PDF build fails on every run (\\chead clash)",
+     "by": "av_grogu"
+    }
+   ]
+  },
+  "eSec": {
+   "last_worked": null,
+   "last_swept": "2026-11-15",
+   "default_branch": "master",
+   "head": "045f2984b240bb534a18fa315681b15b53f9a12a",
+   "head_date": "2026-11-09T19:15:50Z",
+   "ci_head": "green",
+   "ci_culprits": [],
+   "open_prs": [],
+   "open_issues": [
+    5
+   ],
+   "loop_branches": [],
+   "commits": [],
+   "prs": [],
+   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run."
+  },
+  "eNet": {
+   "last_worked": null,
+   "last_swept": "2026-11-15",
+   "default_branch": "master",
+   "head": "c174dd7c921b45f4daecf1afff80896af26f1b7c",
+   "head_date": "2026-11-14T18:54:25Z",
+   "ci_head": "green",
+   "ci_culprits": [],
+   "open_prs": [
+    14
+   ],
+   "open_issues": [
+    15,
+    7
+   ],
+   "loop_branches": [
+    "loop/2026-11-08-enet-ble-audit",
+    "loop/2026-11-11-enet-pin-refresh",
+    "loop/2026-11-13-hub-voice-split",
+    "loop/2026-11-15-enet-sh4-gapmap"
+   ],
+   "commits": [],
+   "prs": [],
+   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: PR #14 (other loop, today): Linked Issue policy red at inventory time."
+  },
+  "eAI": {
+   "last_worked": null,
+   "last_swept": "2026-11-15",
+   "default_branch": "master",
+   "head": "f5bdae85dc8c0d34fb0dbf17becc9ac0ec4785b2",
+   "head_date": "2026-11-15T18:56:24Z",
+   "ci_head": "green",
+   "ci_culprits": [],
+   "open_prs": [],
+   "open_issues": [],
+   "loop_branches": [],
+   "commits": [],
+   "prs": [],
+   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run."
+  },
+  "eNI": {
+   "last_worked": null,
+   "last_swept": "2026-11-15",
+   "default_branch": "master",
+   "head": "663ed2f4782831b1bc22c8982d60aa00db091f72",
+   "head_date": "2026-11-14T18:55:14Z",
+   "ci_head": "green",
+   "ci_culprits": [],
+   "open_prs": [],
+   "open_issues": [
+    38
+   ],
+   "loop_branches": [],
+   "commits": [],
+   "prs": [],
+   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run."
+  },
+  "eosllm": {
+   "last_worked": null,
+   "last_swept": "2026-11-15",
+   "default_branch": "master",
+   "head": "18f51394c21682863d5d3710006098c28bf1bfa3",
+   "head_date": "2026-11-15T18:58:20Z",
+   "ci_head": "green",
+   "ci_culprits": [],
+   "open_prs": [],
+   "open_issues": [],
+   "loop_branches": [],
+   "commits": [],
+   "prs": [],
+   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run."
+  },
+  "EoSim": {
+   "last_worked": null,
+   "last_swept": "2026-11-15",
+   "default_branch": "master",
+   "head": "b6e574dbe0f520f73eac5d97f80cc882da548c12",
+   "head_date": "2026-11-15T18:55:40Z",
+   "ci_head": "green",
+   "ci_culprits": [],
+   "open_prs": [
+    16
+   ],
+   "open_issues": [
+    37
+   ],
+   "loop_branches": [],
+   "commits": [],
+   "prs": [],
+   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: PR #16 (srpatcha, from 2026-08-28) held: needs rebase + lint; guidance posted 2026-11-01 and 2026-11-06. Platforms: 161 dirs; rp2040 yes, rp2350 no; esp32-h2 no."
+  },
+  "EoStudio": {
+   "last_worked": null,
+   "last_swept": "2026-11-15",
+   "default_branch": "master",
+   "head": "259834728aed4d94e0d55c3ba58746c68e7ee482",
+   "head_date": "2026-11-15T18:56:07Z",
+   "ci_head": "green",
+   "ci_culprits": [],
+   "open_prs": [],
+   "open_issues": [
+    44
+   ],
+   "loop_branches": [],
+   "commits": [],
+   "prs": [],
+   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run."
+  },
+  "eDB": {
+   "last_worked": null,
+   "last_swept": "2026-11-15",
+   "default_branch": "master",
+   "head": "3cd831d40aa60513548e70468639365f86f5da06",
+   "head_date": "2026-11-15T18:56:34Z",
+   "ci_head": "green",
+   "ci_culprits": [],
+   "open_prs": [
+    130,
+    119,
+    117,
+    107
+   ],
+   "open_issues": [
+    129,
+    118,
+    116,
+    110,
+    88
+   ],
+   "loop_branches": [],
+   "commits": [],
+   "prs": [],
+   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: 4 contributor PRs (#130, #119, #117, #107) held by the other loop on conflict/rebase/CI; guidance already posted 2026-11-13 and 2026-11-15. Not re-nudged."
+  },
+  "eApps": {
+   "last_worked": null,
+   "last_swept": "2026-11-15",
+   "default_branch": "master",
+   "head": "6e430aa479a86fdec7252a835fc08327ecdd20c4",
+   "head_date": "2026-11-15T18:57:41Z",
+   "ci_head": "green",
+   "ci_culprits": [],
+   "open_prs": [],
+   "open_issues": [
+    53
+   ],
+   "loop_branches": [],
+   "commits": [],
+   "prs": [],
+   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run."
+  },
+  "eOffice": {
+   "last_worked": null,
+   "last_swept": "2026-11-15",
+   "default_branch": "master",
+   "head": "78619f76fd80c23302bc241132463b642fb963cf",
+   "head_date": "2026-11-13T18:56:10Z",
+   "ci_head": "green",
+   "ci_culprits": [],
+   "open_prs": [],
+   "open_issues": [],
+   "loop_branches": [],
+   "commits": [],
+   "prs": [],
+   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run."
+  },
+  "eBrowser": {
+   "last_worked": null,
+   "last_swept": "2026-11-15",
+   "default_branch": "master",
+   "head": "9d3c00bb3564803ef1ad7bd892685d3815cde535",
+   "head_date": "2026-11-13T18:56:14Z",
+   "ci_head": "green",
+   "ci_culprits": [],
+   "open_prs": [
+    59,
+    58
+   ],
+   "open_issues": [
+    60,
+    57
+   ],
+   "loop_branches": [
+    "loop/2026-11-15-ebrowser-perf-fork"
+   ],
+   "commits": [],
+   "prs": [],
+   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: PR #59 (other loop, today) fixes perf workflow on fork PRs; #58 (Greeva48) held on that."
+  },
+  "eFlow": {
+   "last_worked": null,
+   "last_swept": "2026-11-15",
+   "default_branch": "master",
+   "head": "f1de5e300f124de515abea7d98079ccdd5fe7b4c",
+   "head_date": "2026-11-11T18:51:47Z",
+   "ci_head": "green",
+   "ci_culprits": [],
+   "open_prs": [],
+   "open_issues": [],
+   "loop_branches": [],
+   "commits": [],
+   "prs": [],
+   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run."
+  },
+  "eVera": {
+   "last_worked": null,
+   "last_swept": "2026-11-15",
+   "default_branch": "master",
+   "head": "2679b439c3a7634ac0b46013f75ba49aca3a0cd4",
+   "head_date": "2026-11-15T18:59:42Z",
+   "ci_head": "green",
+   "ci_culprits": [],
+   "open_prs": [
+    65
+   ],
+   "open_issues": [
+    60,
+    46
+   ],
+   "loop_branches": [
+    "loop/2026-11-01-coverage-config"
+   ],
+   "commits": [],
+   "prs": [],
+   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: LiteLLM is NOT pinned exactly. All four install paths (requirements.txt:14, pyproject.toml:27, setup_vera.py:125, setup.sh:112) say litellm>=1.106.6,<1.107.0; PyPI today lists 1.106.6..1.106.10 (no 1.107.x), so a fresh install resolves to 1.106.10. Mission states the standing decision as ==1.106.6. Not touched. PR #65 (loop, coverage config) held since 2026-11-01 on the fail_under number (45 vs measured 19.49%)."
+  },
+  "eFirmware": {
+   "last_worked": null,
+   "last_swept": "2026-11-15",
+   "default_branch": "master",
+   "head": "1f072ed950bf21b5e33ba476432f48aa8b36bbf1",
+   "head_date": "2026-11-12T19:09:16Z",
+   "ci_head": "green",
+   "ci_culprits": [],
+   "open_prs": [],
+   "open_issues": [],
+   "loop_branches": [],
+   "commits": [],
+   "prs": [],
+   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run."
+  },
+  "eos-health": {
+   "last_worked": null,
+   "last_swept": "2026-11-15",
+   "default_branch": "main",
+   "head": "a7e45f290a72e84d8d7265e795a3611ea79bebb1",
+   "head_date": "2026-11-15T18:58:47Z",
+   "ci_head": "none",
+   "ci_culprits": [],
+   "open_prs": [],
+   "open_issues": [
+    2
+   ],
+   "loop_branches": [],
+   "commits": [],
+   "prs": [],
+   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: Only workflow is linked-issue.yml: no build or test CI at all; head a7e45f29 has 0 check runs. Issue #2 (three CMake trees fail to configure) open since 2026-08-30. No llms.txt."
+  },
+  "eos-aero": {
+   "last_worked": null,
+   "last_swept": "2026-11-15",
+   "default_branch": "master",
+   "head": "eba01d285fa434e193a6f13c300b3b2dc6883ae8",
+   "head_date": "2026-10-17T17:53:31Z",
+   "ci_head": "green",
+   "ci_culprits": [],
+   "open_prs": [],
+   "open_issues": [],
+   "loop_branches": [],
+   "commits": [],
+   "prs": [],
+   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run."
+  },
+  "eCAD-Hardware-Products": {
+   "last_worked": "2026-11-15",
+   "last_swept": "2026-11-15",
+   "default_branch": "master",
+   "head": "20f1ebb605d85c8e02b3117d2952201cd61771c8",
+   "head_date": "2026-11-09T19:16:25Z",
+   "ci_head": "green",
+   "ci_culprits": [],
+   "open_prs": [],
+   "open_issues": [
+    55,
+    28,
+    27
+   ],
+   "loop_branches": [],
+   "commits": [],
+   "prs": [],
+   "notes": "5.2 GB clone. Issue #85 open (DSRC). NEXT: docs PR for #85; G-UAS-02.",
+   "issues_filed": [
+    {
+     "n": 85,
+     "title": "DSRC presented as compliant US V2X mode; authority ends 2026-12-14",
+     "by": "av_grogu",
+     "claimed": "av_grogu; PR next main run"
+    }
+   ]
+  },
+  "embeddedos-stack": {
+   "last_worked": "2026-11-15",
+   "last_swept": "2026-11-15",
+   "default_branch": "master",
+   "head": "fbe2f5269717a7d93c345c54473d49db3716fee1",
+   "head_date": "2026-11-09T19:16:32Z",
+   "ci_head": "red",
+   "ci_culprits": [
+    "Coverage Summary & Release Table",
+    "Build Firmware -- ebuild",
+    "Build Firmware -- eNI",
+    "Build Firmware -- eAI",
+    "Build Electron Desktop -- eVera",
+    "Simulate -- eNI",
+    "Build Web -- www.embeddedos.org",
+    "Build Web -- eOffice"
+   ],
+   "open_prs": [
+    34
+   ],
+   "open_issues": [
+    26,
+    19
+   ],
+   "loop_branches": [],
+   "commits": [
+    "67958d9f ci(kev-gate): scan without an artifact upload"
+   ],
+   "prs": [
+    {
+     "n": 47,
+     "branch": "loop/2026-11-15-stack-kev-gate-no-upload",
+     "head": "67958d9fb7",
+     "opened": "2026-11-15",
+     "lane": "fast",
+     "closes": 46,
+     "ci": "KEV gate job success (scan ran: 20 components, 1781 KEV entries, no matches); 17 other jobs fail at Upload steps (quota) - Integration-unverified: infra",
+     "state": "open"
+    }
+   ],
+   "notes": "nightly red = artifact storage quota (Aswin, billing). KEV scan last ran 2026-11-01 (run 41267522681); skipped 2026-11-02..15. docs/kev-gate.md (other loop's KEV log) last entry 2026-10-30.",
+   "issues_filed": [
+    {
+     "n": 46,
+     "title": "KEV gate scan step skipped for 14 nightlies",
+     "by": "av_grogu"
+    }
+   ]
+  },
+  "www.embeddedos.org": {
+   "last_worked": null,
+   "last_swept": "2026-11-15",
+   "default_branch": "master",
+   "head": "ebf7328c9c0911ab91ecad892fa07b2bb3318d4f",
+   "head_date": "2026-11-07T17:25:54Z",
+   "ci_head": "red",
+   "ci_culprits": [
+    "build-and-test"
+   ],
+   "open_prs": [
+    144,
+    127
+   ],
+   "open_issues": [
+    131,
+    128,
+    126,
+    125,
+    103,
+    26
+   ],
+   "loop_branches": [
+    "loop/2026-11-01-www-follow-redirects"
+   ],
+   "commits": [],
+   "prs": [],
+   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: Srikanth's. master red at ebf7328c: step 'Security tests', tests/security/security.test.ts 'has no critical or high advisories in production dependencies' -> 1 high. PR #127 (loop, follow-redirects bump) and #144 (contributor) await him. Issue #128 (PHP host patch) open. No action by me."
+  },
+  "embeddedos-org": {
+   "last_worked": null,
+   "last_swept": "2026-11-15",
+   "default_branch": "master",
+   "head": "9311399e0f094ef1aef9a6113e1862c331ebe52a",
+   "head_date": "2026-11-10T19:05:43Z",
+   "ci_head": "green",
+   "ci_culprits": [],
+   "open_prs": [],
+   "open_issues": [
+    16
+   ],
+   "loop_branches": [],
+   "commits": [],
+   "prs": [],
+   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: Scheduled health-check failing since at least 2026-11-09 (issue #16, 22 broken links). Head CI green. No llms.txt."
+  },
+  ".github": {
+   "last_worked": null,
+   "last_swept": "2026-11-15",
+   "default_branch": "HEAD",
+   "head": "770218853132105384523952797816622ee6dca3",
+   "ci_head": "unknown",
+   "open_prs": null,
+   "open_issues": null,
+   "commits": [],
+   "prs": [],
+   "notes": "NOT attachable in this session (platform refuses repo names starting with '.'); head read by git ls-remote only; no API reads, no PRs possible from this session."
+  },
+  "embeddedos-org.github.io": {
+   "last_worked": null,
+   "last_swept": "2026-11-15",
+   "default_branch": "HEAD",
+   "head": "8368cd0051fff327b4fd0a65fc50c2f0fb8ebfef",
+   "ci_head": "not-read",
+   "open_prs": null,
+   "open_issues": null,
+   "commits": [],
+   "prs": [],
+   "notes": "PARKED - report-only. Deliberately not attached (no credentials held). Head via git ls-remote; last push 2026-10-08 per repo listing."
+  }
+ },
+ "domains": {
+  "pointer": 37,
+  "roster": [
+   "aerospace",
+   "space-satellite",
+   "defence",
+   "naval-maritime",
+   "radar-sensing",
+   "automotive",
+   "ev-charging",
+   "rail-transit",
+   "transport-logistics",
+   "medical-devices",
+   "digital-health",
+   "energy-power",
+   "smart-grid",
+   "renewables-storage",
+   "oil-gas",
+   "mining",
+   "industrial-automation",
+   "robotics",
+   "manufacturing",
+   "semiconductors",
+   "cybersecurity",
+   "telecommunications",
+   "agriculture",
+   "food-cold-chain",
+   "water-wastewater",
+   "environment-climate",
+   "disaster-resilience",
+   "smart-cities",
+   "construction-infrastructure",
+   "building-automation",
+   "consumer-electronics",
+   "smart-home-iot",
+   "edge-ai",
+   "research-education",
+   "quantum-photonics",
+   "bioelectronics",
+   "autonomous-drones",
+   "sustainable-electronics"
+  ],
+  "_provenance": "Roster order and ids = www.embeddedos.org client/src/data/industries.ts at ebf7328c (read 2026-11-15). reference_product is read from that file (null where the catalog has none). pipeline_stage values prefixed 'inherited-unverified:' come from the mission's dated 2026-11-14 snapshot of the other loop's register and were NOT read live by av_grogu.",
+  "items": {
+   "aerospace": {
+    "pipeline_stage": "inherited-unverified:researched",
+    "reference_product": "eFC-1000 Primary Flight Computer",
+    "hardware_use_case": null,
+    "last_researched": null,
+    "outputs": []
+   },
+   "space-satellite": {
+    "pipeline_stage": "inherited-unverified:selected",
+    "reference_product": "eCUBE-3U-OBC",
+    "hardware_use_case": null,
+    "last_researched": null,
+    "outputs": []
+   },
+   "defence": {
+    "pipeline_stage": "inherited-unverified:selected",
+    "reference_product": "eC4I-7000",
+    "hardware_use_case": null,
+    "last_researched": null,
+    "outputs": []
+   },
+   "naval-maritime": {
+    "pipeline_stage": "inherited-unverified:selected",
+    "reference_product": "eNav-ECDIS",
+    "hardware_use_case": null,
+    "last_researched": null,
+    "outputs": []
+   },
+   "radar-sensing": {
+    "pipeline_stage": "inherited-unverified:selected",
+    "reference_product": "eRadar360 hardware",
+    "hardware_use_case": null,
+    "last_researched": null,
+    "outputs": [
+     "eCAD-Hardware-Products issue #85 (DSRC sunset 2026-12-14; filed by av_grogu 2026-11-15 from the drone step)"
+    ]
+   },
+   "automotive": {
+    "pipeline_stage": "inherited-unverified:selected",
+    "reference_product": "eVCU-Pro",
+    "hardware_use_case": null,
+    "last_researched": null,
+    "outputs": []
+   },
+   "ev-charging": {
+    "pipeline_stage": "inherited-unverified:selected",
+    "reference_product": "eBMS-100A",
+    "hardware_use_case": null,
+    "last_researched": null,
+    "outputs": []
+   },
+   "rail-transit": {
+    "pipeline_stage": "inherited-unverified:selected",
+    "reference_product": "eTCU-Pro",
+    "hardware_use_case": null,
+    "last_researched": null,
+    "outputs": []
+   },
+   "transport-logistics": {
+    "pipeline_stage": "inherited-unverified:selected",
+    "reference_product": "eWarehouse-1T",
+    "hardware_use_case": null,
+    "last_researched": null,
+    "outputs": []
+   },
+   "medical-devices": {
+    "pipeline_stage": "inherited-unverified:selected",
+    "reference_product": "eVent-Pro",
+    "hardware_use_case": null,
+    "last_researched": null,
+    "outputs": []
+   },
+   "digital-health": {
+    "pipeline_stage": "inherited-unverified:selected",
+    "reference_product": "HEALTH-KEY ULTRA",
+    "hardware_use_case": null,
+    "last_researched": null,
+    "outputs": []
+   },
+   "energy-power": {
+    "pipeline_stage": "inherited-unverified:selected",
+    "reference_product": "eDCDC-5kW",
+    "hardware_use_case": null,
+    "last_researched": null,
+    "outputs": []
+   },
+   "smart-grid": {
+    "pipeline_stage": "inherited-unverified:selected",
+    "reference_product": "eSM-3P",
+    "hardware_use_case": null,
+    "last_researched": null,
+    "outputs": []
+   },
+   "renewables-storage": {
+    "pipeline_stage": "inherited-unverified:selected",
+    "reference_product": "eSolarInv-10kW",
+    "hardware_use_case": null,
+    "last_researched": null,
+    "outputs": []
+   },
+   "oil-gas": {
+    "pipeline_stage": "inherited-unverified:selected",
+    "reference_product": "eEnv-ATEX",
+    "hardware_use_case": null,
+    "last_researched": null,
+    "outputs": []
+   },
+   "mining": {
+    "pipeline_stage": "inherited-unverified:selected",
+    "reference_product": "eHaul-Auto",
+    "hardware_use_case": null,
+    "last_researched": null,
+    "outputs": []
+   },
+   "industrial-automation": {
+    "pipeline_stage": "inherited-unverified:selected",
+    "reference_product": "ePLC-1000",
+    "hardware_use_case": null,
+    "last_researched": null,
+    "outputs": []
+   },
+   "robotics": {
+    "pipeline_stage": "inherited-unverified:selected",
+    "reference_product": "eArm-7",
+    "hardware_use_case": null,
+    "last_researched": null,
+    "outputs": []
+   },
+   "manufacturing": {
+    "pipeline_stage": "inherited-unverified:selected",
+    "reference_product": "eGW-500",
+    "hardware_use_case": null,
+    "last_researched": null,
+    "outputs": []
+   },
+   "semiconductors": {
+    "pipeline_stage": "inherited-unverified:selected",
+    "reference_product": "eMCU-Ultra",
+    "hardware_use_case": null,
+    "last_researched": null,
+    "outputs": []
+   },
+   "cybersecurity": {
+    "pipeline_stage": "inherited-unverified:selected",
+    "reference_product": "eHSM-Pro",
+    "hardware_use_case": null,
+    "last_researched": null,
+    "outputs": []
+   },
+   "telecommunications": {
+    "pipeline_stage": "inherited-unverified:selected",
+    "reference_product": "e5G-Small",
+    "hardware_use_case": null,
+    "last_researched": null,
+    "outputs": []
+   },
+   "agriculture": {
+    "pipeline_stage": "inherited-unverified:selected",
+    "reference_product": "eFarm",
+    "hardware_use_case": null,
+    "last_researched": null,
+    "outputs": []
+   },
+   "food-cold-chain": {
+    "pipeline_stage": "inherited-unverified:selected",
+    "reference_product": null,
+    "hardware_use_case": null,
+    "last_researched": null,
+    "outputs": []
+   },
+   "water-wastewater": {
+    "pipeline_stage": "inherited-unverified:selected",
+    "reference_product": "eWM-DN50 and eLeakDetect",
+    "hardware_use_case": null,
+    "last_researched": null,
+    "outputs": []
+   },
+   "environment-climate": {
+    "pipeline_stage": "inherited-unverified:selected",
+    "reference_product": "eEnvStation",
+    "hardware_use_case": null,
+    "last_researched": null,
+    "outputs": []
+   },
+   "disaster-resilience": {
+    "pipeline_stage": "inherited-unverified:selected",
+    "reference_product": "eHydro",
+    "hardware_use_case": null,
+    "last_researched": null,
+    "outputs": []
+   },
+   "smart-cities": {
+    "pipeline_stage": "inherited-unverified:selected",
+    "reference_product": "eTrafficCtrl",
+    "hardware_use_case": null,
+    "last_researched": null,
+    "outputs": []
+   },
+   "construction-infrastructure": {
+    "pipeline_stage": "inherited-unverified:selected",
+    "reference_product": "eInspect-Site",
+    "hardware_use_case": null,
+    "last_researched": null,
+    "outputs": []
+   },
+   "building-automation": {
+    "pipeline_stage": "inherited-unverified:selected",
+    "reference_product": "eAccess-Pro",
+    "hardware_use_case": null,
+    "last_researched": null,
+    "outputs": []
+   },
+   "consumer-electronics": {
+    "pipeline_stage": "inherited-unverified:selected",
+    "reference_product": "eWatch-Pro",
+    "hardware_use_case": null,
+    "last_researched": null,
+    "outputs": []
+   },
+   "smart-home-iot": {
+    "pipeline_stage": "inherited-unverified:specified",
+    "reference_product": "eHub-Pro",
+    "hardware_use_case": null,
+    "last_researched": null,
+    "outputs": []
+   },
+   "edge-ai": {
+    "pipeline_stage": "inherited-unverified:selected",
+    "reference_product": "TinyML platform boards",
+    "hardware_use_case": null,
+    "last_researched": null,
+    "outputs": []
+   },
+   "research-education": {
+    "pipeline_stage": "inherited-unverified:selected",
+    "reference_product": "eEdu-Kit",
+    "hardware_use_case": null,
+    "last_researched": null,
+    "outputs": []
+   },
+   "quantum-photonics": {
+    "pipeline_stage": "inherited-unverified:selected",
+    "reference_product": "eQuantum-Sense and eCryo-Ctrl",
+    "hardware_use_case": null,
+    "last_researched": null,
+    "outputs": []
+   },
+   "bioelectronics": {
+    "pipeline_stage": "inherited-unverified:selected",
+    "reference_product": "eBCI-Lite",
+    "hardware_use_case": null,
+    "last_researched": null,
+    "outputs": []
+   },
+   "autonomous-drones": {
+    "pipeline_stage": "inherited-unverified:selected",
+    "reference_product": "eVT-5000 and eSwarm-10",
+    "hardware_use_case": "PROPOSED by av_grogu, pending reconciliation with the other loop's register: eVT-5000 flight controller - STM32H7 control/safety tier under an RK3588S brain, Remote ID broadcast, C2 over LTE with LoRa fallback",
+    "last_researched": "2026-11-15 (av_grogu, main run, cycle 2)",
+    "outputs": [
+     "brief 2026-11-15 section H",
+     "eCAD-Hardware-Products issue #85 (DSRC; claimed av_grogu)",
+     "backlog G-UAS-01",
+     "backlog G-UAS-02",
+     "watch: re-read reginfo.gov RIN 2120-AL82 and Federal Register on/after 2026-12-08"
+    ],
+    "regulatory": {
+     "part108": "at OIRA since 2026-07-10, Pending Review (reginfo.gov read 2026-11-15); statutory date 2026-12-07",
+     "remote_id": "14 CFR part 89 in force; reference design has no Remote ID function"
+    }
+   },
+   "sustainable-electronics": {
+    "pipeline_stage": "inherited-unverified:selected",
+    "reference_product": null,
+    "hardware_use_case": null,
+    "last_researched": null,
+    "outputs": []
+   }
+  },
+  "walk": "av_grogu walks the roster from the END backwards (the other loop walks forward from medical-devices) so the two meet in the middle; a hard regulatory date inside 30 days jumps the queue.",
+  "pointer_note": "index into roster. 36 (autonomous-drones) done 2026-11-15. Next: 37 sustainable-electronics, then 35 downward.",
+  "coverage": {
+   "verified_bundles": 0,
+   "note": "0/38 covered (a domain counts only with a verified bundle). Stage values are inherited-unverified except where last_researched names av_grogu."
+  }
+ },
+ "blocked": [
+  {
+   "item": "Org artifact-storage quota (embeddedos-stack nightly failing)",
+   "court": "Aswin (org billing)",
+   "since": "pre-2026-11-15",
+   "source": "mission s20",
+   "verified_live": true,
+   "evidence": "stack run 43670456675: 'Failed to CreateArtifact: Artifact storage quota has been hit'; 30/30 scheduled runs failed 2026-10-17..2026-11-15"
+  },
+  {
+   "item": "PHP host patch, routed via www issue #128",
+   "court": "Srikanth",
+   "since": "pre-2026-11-15",
+   "source": "mission s20",
+   "verified_live": true,
+   "evidence": "www issue #128 open, 1 comment (read 2026-11-15); CVE facts in it NOT verified by av_grogu"
+  },
+  {
+   "item": "Node version sweep: pick 26 vs 24 pending; org stays on EOL Node 20 in several repos",
+   "court": "Aswin",
+   "since": "pre-2026-11-15",
+   "source": "mission s20",
+   "verified_live": false
+  },
+  {
+   "item": "Repo merge/split proposals",
+   "court": "Aswin approves; av_grogu proposes concretely",
+   "since": "standing",
+   "source": "mission s20",
+   "verified_live": null
+  }
+ ],
+ "runs": {
+  "2026-11-15": {
+   "slot": "main",
+   "started": "2026-11-15T20:50:34Z",
+   "wall_clock": null,
+   "cost": "unmeasured",
+   "status": "in-progress"
+  }
+ },
+ "inventory": {
+  "taken_at": "2026-11-15T20:57:52Z",
+  "path": "inventory/2026-11-15/summary.json",
+  "api_calls": 192,
+  "method": "REST per repo; GraphQL unavailable in this session"
+ }
+}
