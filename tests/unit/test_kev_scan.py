@@ -1,14 +1,19 @@
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 EoS Project
 
-"""scripts/kev_scan.py matching — no network; the catalog is passed in."""
+"""scripts/kev_scan.py — no network; the catalog is passed in or the download is stubbed."""
 
+import io
+import json
 import pathlib
 import sys
+
+import pytest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import kev_scan  # noqa: E402
 from kev_scan import find_hits  # noqa: E402
 
 
@@ -38,3 +43,51 @@ def test_multi_word_product_matches_contiguously_only():
 
 def test_products_shorter_than_three_chars_are_skipped():
     assert find_hits([("CVE-Y", "OS")], {"os"}) == []
+
+
+# --- main(): a scan with nothing to compare must not pass (#48) -------------
+# The catalog rows below are fixtures, not statements about the real catalog.
+
+CATALOG = "cveID,vendorProject,product\nCVE-0000-0001,ExampleVendor,ExampleProduct\n"
+
+
+def run_main(monkeypatch, tmp_path, catalog_body, components):
+    """Run kev_scan.main() on a CycloneDX SBOM with the download stubbed."""
+    monkeypatch.setattr(
+        kev_scan.urllib.request, "urlopen",
+        lambda req, timeout=None: io.BytesIO(catalog_body.encode("utf-8")),
+    )
+    sbom = tmp_path / "sbom.cyclonedx.json"
+    sbom.write_text(json.dumps({"components": [{"name": n} for n in components]}))
+    return kev_scan.main(str(sbom))
+
+
+def test_main_reports_a_match(monkeypatch, tmp_path, capsys):
+    assert run_main(monkeypatch, tmp_path, CATALOG, ["exampleproduct"]) == 1
+    assert "CVE-0000-0001" in capsys.readouterr().out
+
+
+def test_main_passes_when_both_sides_were_read(monkeypatch, tmp_path, capsys):
+    assert run_main(monkeypatch, tmp_path, CATALOG, ["unrelated"]) == 0
+    assert "no CISA KEV matches" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("body", [
+    "<!DOCTYPE html><html><body>Access denied</body></html>",
+    "",
+    "cveId,vendorProject,product\nCVE-0000-0001,ExampleVendor,ExampleProduct\n",
+    "cveID,vendorProject,product\n",
+    "cveID,vendorProject,product\n,ExampleVendor,\n",
+], ids=["html-page", "empty-body", "renamed-column", "header-only", "blank-rows"])
+def test_main_fails_when_the_download_is_not_the_catalog(monkeypatch, tmp_path, capsys, body):
+    assert run_main(monkeypatch, tmp_path, body, ["exampleproduct"]) == 2
+    out = capsys.readouterr().out
+    assert "::error::" in out
+    assert "no CISA KEV matches" not in out
+
+
+def test_main_fails_when_the_sbom_names_no_component(monkeypatch, tmp_path, capsys):
+    assert run_main(monkeypatch, tmp_path, CATALOG, []) == 2
+    out = capsys.readouterr().out
+    assert "::error::SBOM names no component" in out
+    assert "no CISA KEV matches" not in out
