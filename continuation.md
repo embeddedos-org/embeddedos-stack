@@ -44,5 +44,6 @@ No warning seen in either run today. Domain run headroom: plenty.
 
 ## Event received after the run (not verified live)
 - 2026-11-17T18:52Z: GitHub event says eBoot #185 was MERGED. Not by me. Merge SHA, who merged, master CI, whether #179 closed and whether docs/board-ops-status.* was regenerated against #181 are NOT read - the next main run verifies all of it in the resume step and must not treat #185 as open.
+- 2026-11-17T18:52Z: GitHub event says eCAD-Hardware-Products #88 was MERGED. Not by me. Merge SHA, who merged, master CI and whether #85 closed are NOT read. #85 closing leaves open: #87 (scripts) and the unfiled eRadar360 documents that still say DSRC - file that issue in the next run.
 
 Signed: av_grogu · 2026-11-17T01:26Z
