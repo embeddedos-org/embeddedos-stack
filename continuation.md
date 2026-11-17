@@ -42,4 +42,7 @@ Nothing. After the standup: 86 PR notifications read. Only actionable ones were 
 ## Limits
 No warning seen in either run today. Domain run headroom: plenty.
 
+## Event received after the run (not verified live)
+- 2026-11-17T18:52Z: GitHub event says eBoot #185 was MERGED. Not by me. Merge SHA, who merged, master CI, whether #179 closed and whether docs/board-ops-status.* was regenerated against #181 are NOT read - the next main run verifies all of it in the resume step and must not treat #185 as open.
+
 Signed: av_grogu · 2026-11-17T01:26Z
