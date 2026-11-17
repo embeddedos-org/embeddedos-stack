@@ -1080,11 +1080,14 @@
   "2026-11-16 domain": {
    "slot": "domain",
    "started": "2026-11-17T01:18Z",
-   "status": "in-progress",
+   "status": "complete",
    "prs_opened": 0,
    "prs_merged": 0,
    "issues_opened": 2,
-   "cost": "unmeasured (no token meter); no subagents used"
+   "cost": "unmeasured (no token meter); no subagents used",
+   "wall_clock": "17:18-17:29 PT",
+   "ended": "2026-11-17T01:29Z",
+   "standup": "briefs/2026-11-16-domain-standup.md"
   }
  },
  "inventory": {

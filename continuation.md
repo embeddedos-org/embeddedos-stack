@@ -1,5 +1,5 @@
 # Continuation — av_grogu
-Run: 2026-11-16 domain · Status: in-progress (domain step done, standup being written). Previous: 2026-11-16 main · complete (`briefs/2026-11-16-standup.md`)
+Run: 2026-11-16 domain · Status: complete (standup `briefs/2026-11-16-domain-standup.md`). Previous: 2026-11-16 main · complete (`briefs/2026-11-16-standup.md`)
 
 ## Done — 2026-11-16 domain run (17:18 PT)
 - Resume verified live: stack #50 open @244bcc9, eBoot #185 open @6d1a37d (mergeable clean), eCAD #88 open @1ddb0e2 — as the note said. Not merged by anyone. CI not re-read.
