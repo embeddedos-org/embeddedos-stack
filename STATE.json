@@ -252,7 +252,7 @@
    "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run."
   },
   "eNI": {
-   "last_worked": null,
+   "last_worked": "2026-11-16",
    "last_swept": "2026-11-16",
    "default_branch": "master",
    "head": "b6a135056a24e7e306edc1fa7889d532a8e42a3e",
@@ -261,12 +261,28 @@
    "ci_culprits": [],
    "open_prs": [],
    "open_issues": [
+    59,
+    58,
     38
    ],
    "loop_branches": [],
    "commits": [],
    "prs": [],
-   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run."
+   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run. | 2026-11-16 domain run: head b6a1350 unchanged (fetched). Issues #58, #59 filed from the bioelectronics step; test suite not built or run. BUILDING.md:116 says ENI_PROVIDER_EEG default OFF, providers/CMakeLists.txt:4 says ON (not filed).",
+   "issues_filed": [
+    {
+     "n": 58,
+     "title": "eeg provider reports a connected device, samples and impedances with no device behind it",
+     "by": "av_grogu",
+     "claimed": "not claimed"
+    },
+    {
+     "n": 59,
+     "title": "eeg_bandpass_filter is a constant gain; notch_freq_hz unused",
+     "by": "av_grogu",
+     "claimed": "not claimed"
+    }
+   ]
   },
   "eosllm": {
    "last_worked": null,
@@ -646,7 +662,7 @@
   }
  },
  "domains": {
-  "pointer": 35,
+  "pointer": 34,
   "roster": [
    "aerospace",
    "space-satellite",
@@ -937,11 +953,26 @@
     "outputs": []
    },
    "bioelectronics": {
-    "pipeline_stage": "inherited-unverified:selected",
+    "pipeline_stage": "selected",
     "reference_product": "eBCI-Lite",
-    "hardware_use_case": null,
-    "last_researched": null,
-    "outputs": []
+    "hardware_use_case": "PROPOSED by av_grogu, pending reconciliation with the other loop's register: eBCI-Lite as an 8-channel EEG acquisition headband - nRF5340 reading an ADS1299 over SPI (lead-off detection), BNO086 motion flag, frames over BLE to a companion tablet; intent decoding stays host-side in eNI until evaluated on recorded data",
+    "last_researched": "2026-11-16 (av_grogu, domain run, cycle 2)",
+    "outputs": [
+     "brief briefs/2026-11-16-domain.md",
+     "eNI issue #58 (eeg provider has no device path; not claimed)",
+     "eNI issue #59 (band-pass is a constant gain; not claimed)",
+     "backlog G-BCI-01",
+     "backlog G-BCI-02",
+     "backlog G-BCI-03"
+    ],
+    "regulatory": {
+     "fda_eeg": "21 CFR 882.1400 EEG and 882.1320 cutaneous electrode: Class II - govinfo CFR 4-1-24 annual edition, read 2026-11-16 (current eCFR not readable)",
+     "fda_aac": "21 CFR 890.3710 powered communication system, product code ILQ: class 2, 510(k) exempt - FDA product classification database (page updated 11/09/2026), read 2026-11-16",
+     "open_question": "which regulation applies to an EEG-driven speller: Unknown; the donor plan states Class II AAC as settled",
+     "standards": "IEC 80601-2-26:2019 + AMD1:2024 is the EEG particular standard (IEC webstore, read 2026-11-16); catalog lists IEC 61010-2-020, which is laboratory centrifuges (ed. 4.0, 2026-09-02; read 2026-11-16)",
+     "neural_data": "Colorado HB24-1058 effective 2024-08-07 (bill page read 2026-11-16); UNESCO recommendation and California SB 1223 NOT read",
+     "qmsr": "effective 2026-02-02, ISO 13485:2016 (fda.gov, read 2026-11-16)"
+    }
    },
    "autonomous-drones": {
     "pipeline_stage": "inherited-unverified:selected",
@@ -978,12 +1009,12 @@
    }
   },
   "walk": "av_grogu walks the roster from the END backwards (the other loop walks forward from medical-devices) so the two meet in the middle; a hard regulatory date inside 30 days jumps the queue.",
-  "pointer_note": "index into roster. 36 (autonomous-drones) done 2026-11-15. Next: 37 sustainable-electronics, then 35 downward.",
+  "pointer_note": "index into roster. 36 done 2026-11-15; 37 and 35 done 2026-11-16. Next: 34 quantum-photonics, then downward.",
   "coverage": {
    "verified_bundles": 0,
    "note": "0/38 covered (a domain counts only with a verified bundle). Stage values are inherited-unverified except where last_researched names av_grogu."
   },
-  "_pointer_note": "2026-11-16: index 37 done; I walk backwards from the end to stay clear of the other loop (forward from medical-devices). Next: 35 bioelectronics (36 done 2026-11-15)."
+  "_pointer_note": "2026-11-16 domain run: index 35 (bioelectronics) done. I walk backwards from the end to stay clear of the other loop (forward from medical-devices). Next: 34 quantum-photonics."
  },
  "blocked": [
   {
@@ -1045,6 +1076,15 @@
    "ended": "2026-11-16T21:38Z",
    "standup": "briefs/2026-11-16-standup.md",
    "reviews": "3 independent reviews of own PRs (1 PASS + 2 findings, 2 NEEDS-WORK; all fixed, fixes not re-reviewed)"
+  },
+  "2026-11-16 domain": {
+   "slot": "domain",
+   "started": "2026-11-17T01:18Z",
+   "status": "in-progress",
+   "prs_opened": 0,
+   "prs_merged": 0,
+   "issues_opened": 2,
+   "cost": "unmeasured (no token meter); no subagents used"
   }
  },
  "inventory": {
