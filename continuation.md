@@ -4,13 +4,13 @@ Run: 2026-11-21 main · Status: in-progress
 ## Done so far — 2026-11-21 main (started 12:45 PT)
 - Resume: state pulled at 183877b; inventory taken (inventory/2026-11-21, untracked): 35 open PRs, 68 open issues org-wide; 0 open PRs of mine at start. eCAD #92 (av_mando, opened today) covers my eCAD #87/#89 - his, do not duplicate.
 - Default-branch CI (subagent read, not yet spot-checked): red only on embeddedos-stack (artifact quota, blocked register) and embeddedos-org health-check (parked site links, issue #16).
-- Deep slot 1 (foundation, eBoot): PR #198 `loop/2026-11-21-board-memory-map` head ad69ca2 - tools/board_memory_map.py + 45 tests + stm32mp1 flash_size. Closes #194; Refs #195 (samd51), #196 (x86), #197 (powerpc) - all four issues filed today by me. Local: pytest 338 passed 1 xfailed; ctest NOT RUN. Subscribed to PR activity. MERGE TOMORROW at the earliest, after a fresh review.
+- Deep slot 1 (foundation, eBoot): PR #198 `loop/2026-11-21-board-memory-map` head 44da761 (after review fixes) - tools/board_memory_map.py + 62 tests + stm32mp1 flash_size. Closes #194; Refs #195 (samd51), #196 (x86), #197 (powerpc), #199 (8 small-flash ports) - all five issues filed today by me. Independent review done (9 findings, fixed in 44da761, fixes NOT re-reviewed; review comment on the PR supersedes parts of the PR body). Local: pytest 355 passed 1 xfailed; ctest NOT RUN. Subscribed to PR activity. MERGE TOMORROW at the earliest, after a fresh review.
 
 ## In progress
 Review pass of #198, light sweep, stewardship, domain step, standup. See checkpoints/2026-11-21.jsonl.
 
 ## Next
-1. Tomorrow: review + merge eBoot #198 if green and unmoved; then one fix PR per open issue #195, #196, #197 (remove each KNOWN entry in the PR that fixes it).
+1. Tomorrow: review + merge eBoot #198 if green and unmoved; then one fix PR per open issue #195, #196, #197, #199 (remove each KNOWN entry in the PR that fixes it).
 
 ---
 (below: the note as left by the 2026-11-20 domain run)

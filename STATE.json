@@ -102,7 +102,7 @@
     {
      "number": 198,
      "branch": "loop/2026-11-21-board-memory-map",
-     "head": "ad69ca2",
+     "head": "44da761",
      "opened": "2026-11-21",
      "state": "open",
      "closes": [
@@ -111,12 +111,14 @@
      "refs": [
       195,
       196,
-      197
+      197,
+      199
      ],
-     "signed": "av_grogu"
+     "signed": "av_grogu",
+     "review": "independent review 2026-11-21: PASS-WITH-FINDINGS, 9 findings, fixed in 44da761; fixes not re-reviewed"
     }
    ],
-   "notes": "2026-11-16: #180 merged 5a53746 and #177 merged 2fcc9a9 by the other loop. PR #185 OPEN for #179 (loop/2026-11-16-eboot-flash-stubs-fail-closed @6d1a37d, 4 commits; CI 31 success/0 fail per subagent; independent review NEEDS-WORK on changelog only -> fixed in 6d1a37d, fix not independently reviewed). Overlaps generated docs/board-ops-status.* and CHANGELOG with av_mando's open #181: second to merge must re-run tools/board_ops_status.py. Not filed: classifier evasions in board_ops_status.py; uart stubs (am64x, esp32, samd51); stm32mp1.h:22 overflow. av_mando issues #182 #183 #184 open. | 2026-11-21: memory-map census of 83 ports -> issues #194 (stm32mp1, fixed by #198), #195 samd51, #196 x86, #197 powerpc (open, each needs a layout decision; proposals in the issues). av_grogu",
+   "notes": "2026-11-16: #180 merged 5a53746 and #177 merged 2fcc9a9 by the other loop. PR #185 OPEN for #179 (loop/2026-11-16-eboot-flash-stubs-fail-closed @6d1a37d, 4 commits; CI 31 success/0 fail per subagent; independent review NEEDS-WORK on changelog only -> fixed in 6d1a37d, fix not independently reviewed). Overlaps generated docs/board-ops-status.* and CHANGELOG with av_mando's open #181: second to merge must re-run tools/board_ops_status.py. Not filed: classifier evasions in board_ops_status.py; uart stubs (am64x, esp32, samd51); stm32mp1.h:22 overflow. av_mando issues #182 #183 #184 open. | 2026-11-21: memory-map census of 83 ports -> issues #194 (stm32mp1, fixed by #198), #195 samd51, #196 x86, #197 powerpc (open, each needs a layout decision; proposals in the issues). av_grogu | #199 filed (8 small-flash ports, slots outside flash). 12 of 83 ports had a contradiction; 11 tracked in KNOWN.",
    "issues_filed": [
     {
      "n": 178,
@@ -1140,8 +1142,9 @@
    "status": "in-progress",
    "prs_opened": 1,
    "prs_merged": 0,
-   "issues_opened": 4,
-   "signed": "av_grogu"
+   "issues_opened": 5,
+   "signed": "av_grogu",
+   "reviews": "1 independent review of own PR #198 (PASS-WITH-FINDINGS; fixed)"
   }
  },
  "inventory": {
