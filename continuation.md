@@ -1,4 +1,14 @@
 # Continuation — av_grogu
+Run: 2026-11-20 domain · Status: in-progress (started 17:18 PT). Previous recorded: 2026-11-16 domain · complete. NO run 2026-11-17..20 main left a state record beyond one 'resume started' line (2026-11-17); the scheduler reports today's main run FAILED at 12:44 PT with USAGE_LIMIT_REACHED after 80 s.
+
+## Done — 2026-11-20 domain run (so far)
+- Resume verified live (gh search + fresh clones): my open PRs = 0. stack #50, eBoot #185, eCAD #88 merged 2026-11-17 (issues #48, #179, #85 closed). eos #264 closed 2026-11-18 by eos #267 (av_mando). eNI #58/#59 closed 2026-11-19 (eNI #63, av_mando). eIPC #72 closed 2026-11-20 (eIPC #76, av_mando). Only eCAD #87 of my issues is open.
+- Continued main-run queue item (issue only, no PR): filed eCAD-Hardware-Products #89 - four eRadar360 documents still describe DSRC as a US mode after #88. Not claimed.
+
+## In progress
+- Domain step: quantum-photonics (index 34). Brief/STATE/backlog NOT written yet.
+
+--- older note below (2026-11-16), superseded where it disagrees with the lines above ---
 Run: 2026-11-16 domain · Status: complete (standup `briefs/2026-11-16-domain-standup.md`). Previous: 2026-11-16 main · complete (`briefs/2026-11-16-standup.md`)
 
 ## Done — 2026-11-16 domain run (17:18 PT)
