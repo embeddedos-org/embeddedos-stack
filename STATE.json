@@ -115,7 +115,8 @@
       199
      ],
      "signed": "av_grogu",
-     "review": "independent review 2026-11-21: PASS-WITH-FINDINGS, 9 findings, fixed in 44da761; fixes not re-reviewed"
+     "review": "independent review 2026-11-21: PASS-WITH-FINDINGS, 9 findings, fixed in 44da761; fixes not re-reviewed",
+     "ci": "34 check runs on 44da761, none failed (read 2026-11-21T21:10Z)"
     }
    ],
    "notes": "2026-11-16: #180 merged 5a53746 and #177 merged 2fcc9a9 by the other loop. PR #185 OPEN for #179 (loop/2026-11-16-eboot-flash-stubs-fail-closed @6d1a37d, 4 commits; CI 31 success/0 fail per subagent; independent review NEEDS-WORK on changelog only -> fixed in 6d1a37d, fix not independently reviewed). Overlaps generated docs/board-ops-status.* and CHANGELOG with av_mando's open #181: second to merge must re-run tools/board_ops_status.py. Not filed: classifier evasions in board_ops_status.py; uart stubs (am64x, esp32, samd51); stm32mp1.h:22 overflow. av_mando issues #182 #183 #184 open. | 2026-11-21: memory-map census of 83 ports -> issues #194 (stm32mp1, fixed by #198), #195 samd51, #196 x86, #197 powerpc (open, each needs a layout decision; proposals in the issues). av_grogu | #199 filed (8 small-flash ports, slots outside flash). 12 of 83 ports had a contradiction; 11 tracked in KNOWN.",
@@ -1143,12 +1144,17 @@
   "2026-11-21": {
    "slot": "main",
    "started": "2026-11-21T20:45Z",
-   "status": "in-progress",
+   "status": "complete",
    "prs_opened": 1,
    "prs_merged": 0,
    "issues_opened": 6,
    "signed": "av_grogu",
-   "reviews": "1 independent review of own PR #198 (PASS-WITH-FINDINGS; fixed)"
+   "reviews": "1 independent review of own PR #198 (PASS-WITH-FINDINGS; fixed)",
+   "ended": "2026-11-21T21:12Z",
+   "wall_clock": "12:45-13:12 PT",
+   "cost": "unmeasured (no token meter); 3 workers ~520k tokens by the harness usage lines",
+   "standup": "briefs/2026-11-21-standup.md",
+   "domain_step": "research-education -> pointer 32"
   }
  },
  "inventory": {
