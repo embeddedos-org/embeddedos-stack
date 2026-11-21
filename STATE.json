@@ -1106,11 +1106,13 @@
   "2026-11-20 domain": {
    "slot": "domain",
    "started": "2026-11-21T01:18Z",
-   "status": "in-progress",
+   "status": "complete",
    "prs_opened": 0,
    "prs_merged": 0,
    "issues_opened": 3,
-   "cost": "unmeasured (no token meter); 5 fetch subagents ~166k tokens by the harness usage lines"
+   "cost": "unmeasured (no token meter); 5 fetch subagents ~166k tokens by the harness usage lines",
+   "wall_clock": "17:18-17:50 PT (approx.)",
+   "standup": "briefs/2026-11-20-domain-standup.md"
   },
   "2026-11-17..20 main": {
    "status": "no state record",
