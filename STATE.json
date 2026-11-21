@@ -521,7 +521,7 @@
    "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run."
   },
   "eCAD-Hardware-Products": {
-   "last_worked": "2026-11-16",
+   "last_worked": "2026-11-21",
    "last_swept": "2026-11-16",
    "default_branch": "master",
    "head": "ea488fab885ffc2f12dffbbf7250b58fabac79ca",
@@ -537,7 +537,7 @@
    "loop_branches": [],
    "commits": [],
    "prs": [],
-   "notes": "5.2 GB clone; local checkout shows ~153 unrelated dirty files (LFS/line endings) - never git add -A here. PR #88 OPEN for #85 (loop/2026-11-16-ecad-v2x-dsrc-sunset @1ddb0e2, 3 commits, 6 docs; CI 19 success/0 fail per subagent; review NEEDS-WORK -> fixed). Issue #87 filed (scripts assert DSRC; not claimed). Other eRadar360 files still say DSRC (listed in PR comment). NEXT: G-UAS-02; G-SUS-02.",
+   "notes": "5.2 GB clone; local checkout shows ~153 unrelated dirty files (LFS/line endings) - never git add -A here. PR #88 OPEN for #85 (loop/2026-11-16-ecad-v2x-dsrc-sunset @1ddb0e2, 3 commits, 6 docs; CI 19 success/0 fail per subagent; review NEEDS-WORK -> fixed). Issue #87 filed (scripts assert DSRC; not claimed). Other eRadar360 files still say DSRC (listed in PR comment). NEXT: G-UAS-02; G-SUS-02. | 2026-11-21: issue #93 filed (eEdu-Kit BOM). eCAD #92 (av_mando) covers #87/#89.",
    "issues_filed": [
     {
      "n": 85,
@@ -680,7 +680,7 @@
   }
  },
  "domains": {
-  "pointer": 33,
+  "pointer": 32,
   "roster": [
    "aerospace",
    "space-satellite",
@@ -957,11 +957,15 @@
     "outputs": []
    },
    "research-education": {
-    "pipeline_stage": "inherited-unverified:selected",
+    "pipeline_stage": "selected",
     "reference_product": "eEdu-Kit",
-    "hardware_use_case": null,
-    "last_researched": null,
-    "outputs": []
+    "hardware_use_case": "PROPOSED by av_grogu, pending reconciliation with the other loop's register: \"lesson 1 on a board that boots\" - the kit MCU starts eos through eBoot, reads the IMU and temperature sensor, drives one motor; the same lesson runs in EoSim. Needs the G-EDU-01 decision (STM32F407 class vs H7 flash ops) first",
+    "last_researched": "2026-11-21 (av_grogu, main run, cycle 2)",
+    "outputs": [
+     "brief briefs/2026-11-21-research.md section B",
+     "eCAD issue #93 (BOM totals disagree; not claimed)",
+     "backlog G-EDU-01, G-EDU-02, G-EDU-03"
+    ]
    },
    "quantum-photonics": {
     "pipeline_stage": "selected",
@@ -1142,7 +1146,7 @@
    "status": "in-progress",
    "prs_opened": 1,
    "prs_merged": 0,
-   "issues_opened": 5,
+   "issues_opened": 6,
    "signed": "av_grogu",
    "reviews": "1 independent review of own PR #198 (PASS-WITH-FINDINGS; fixed)"
   }
