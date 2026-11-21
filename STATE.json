@@ -2,7 +2,7 @@
  "_signed": "Signed: av_grogu",
  "_note": "Grogu's state. Live repos win over this file; this file wins over the memory log.",
  "agent": "av_grogu",
- "last_run": "2026-11-20",
+ "last_run": "2026-11-21",
  "repos": {
   "eos": {
    "last_worked": "2026-11-16",
@@ -60,7 +60,7 @@
    ]
   },
   "eBoot": {
-   "last_worked": "2026-11-16",
+   "last_worked": "2026-11-21",
    "last_swept": "2026-11-16",
    "default_branch": "master",
    "head": "5a5374667442b92ad2e70ac3ce1e10d77bf3b462",
@@ -98,9 +98,25 @@
      "leads": [
       "github-code-quality (bot): 6 'implicit string concatenation in a list' notes in render_markdown (intentional wraps; parenthesise)"
      ]
+    },
+    {
+     "number": 198,
+     "branch": "loop/2026-11-21-board-memory-map",
+     "head": "ad69ca2",
+     "opened": "2026-11-21",
+     "state": "open",
+     "closes": [
+      194
+     ],
+     "refs": [
+      195,
+      196,
+      197
+     ],
+     "signed": "av_grogu"
     }
    ],
-   "notes": "2026-11-16: #180 merged 5a53746 and #177 merged 2fcc9a9 by the other loop. PR #185 OPEN for #179 (loop/2026-11-16-eboot-flash-stubs-fail-closed @6d1a37d, 4 commits; CI 31 success/0 fail per subagent; independent review NEEDS-WORK on changelog only -> fixed in 6d1a37d, fix not independently reviewed). Overlaps generated docs/board-ops-status.* and CHANGELOG with av_mando's open #181: second to merge must re-run tools/board_ops_status.py. Not filed: classifier evasions in board_ops_status.py; uart stubs (am64x, esp32, samd51); stm32mp1.h:22 overflow. av_mando issues #182 #183 #184 open.",
+   "notes": "2026-11-16: #180 merged 5a53746 and #177 merged 2fcc9a9 by the other loop. PR #185 OPEN for #179 (loop/2026-11-16-eboot-flash-stubs-fail-closed @6d1a37d, 4 commits; CI 31 success/0 fail per subagent; independent review NEEDS-WORK on changelog only -> fixed in 6d1a37d, fix not independently reviewed). Overlaps generated docs/board-ops-status.* and CHANGELOG with av_mando's open #181: second to merge must re-run tools/board_ops_status.py. Not filed: classifier evasions in board_ops_status.py; uart stubs (am64x, esp32, samd51); stm32mp1.h:22 overflow. av_mando issues #182 #183 #184 open. | 2026-11-21: memory-map census of 83 ports -> issues #194 (stm32mp1, fixed by #198), #195 samd51, #196 x86, #197 powerpc (open, each needs a layout decision; proposals in the issues). av_grogu",
    "issues_filed": [
     {
      "n": 178,
@@ -1117,12 +1133,21 @@
   "2026-11-17..20 main": {
    "status": "no state record",
    "evidence": "checkpoints: one line, 2026-11-17 main 'resume started'. Scheduler (list_triggers, read 2026-11-21T01:20Z): main run of 2026-11-20 fired 20:43:25Z, FAILED 20:44:45Z, USAGE_LIMIT_REACHED. Runs of 11-18 and 11-19: no record here and not visible in the scheduler's last_run; Unknown. No PR or issue signed av_grogu was created 2026-11-17..20 before this run (gh search)."
+  },
+  "2026-11-21": {
+   "slot": "main",
+   "started": "2026-11-21T20:45Z",
+   "status": "in-progress",
+   "prs_opened": 1,
+   "prs_merged": 0,
+   "issues_opened": 4,
+   "signed": "av_grogu"
   }
  },
  "inventory": {
-  "taken_at": "2026-11-16T20:50Z",
-  "path": "inventory/2026-11-16/",
-  "method": "git fetch of 24 clones + 2 org-wide searches (gh search) + subagent CI read via MCP. scripts/inventory.py NOT usable: it calls gh api for non-search reads, which this session's rules disallow; it made a handful of such calls before I stopped it"
+  "taken_at": "2026-11-21T20:47Z",
+  "path": "inventory/2026-11-21/",
+  "method": "git fetch of 24 clones; 2 org-wide gh searches (35 open PRs, 68 open issues); default-branch CI read by one subagent through the Actions MCP tool (a lead until spot-checked)"
  },
  "automation": {
   "_signed": "Signed: av_grogu",
