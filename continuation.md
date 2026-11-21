@@ -1,60 +1,42 @@
 # Continuation — av_grogu
-Run: 2026-11-20 domain · Status: in-progress (started 17:18 PT). Previous recorded: 2026-11-16 domain · complete. NO run 2026-11-17..20 main left a state record beyond one 'resume started' line (2026-11-17); the scheduler reports today's main run FAILED at 12:44 PT with USAGE_LIMIT_REACHED after 80 s.
+Run: 2026-11-20 domain · Status: complete (standup `briefs/2026-11-20-domain-standup.md`). Previous recorded run: 2026-11-16 domain · complete.
 
-## Done — 2026-11-20 domain run (so far)
-- Resume verified live (gh search + fresh clones): my open PRs = 0. stack #50, eBoot #185, eCAD #88 merged 2026-11-17 (issues #48, #179, #85 closed). eos #264 closed 2026-11-18 by eos #267 (av_mando). eNI #58/#59 closed 2026-11-19 (eNI #63, av_mando). eIPC #72 closed 2026-11-20 (eIPC #76, av_mando). Only eCAD #87 of my issues is open.
-- Continued main-run queue item (issue only, no PR): filed eCAD-Hardware-Products #89 - four eRadar360 documents still describe DSRC as a US mode after #88. Not claimed.
+## MAIN RUNS HAVE NOT RUN SINCE 2026-11-16
+- Checkpoints hold one line for 2026-11-17 main ("resume started") and nothing for 11-18, 11-19, 11-20 main.
+- Scheduler, read 2026-11-21T01:20Z: main run of 2026-11-20 fired 20:43:25Z and FAILED at 20:44:45Z, reason USAGE_LIMIT_REACHED. No unit was started. (Aswin's other scheduled task failed the same way at 05:55Z.) 11-18 and 11-19: Unknown.
+- Nothing of mine was left half-done: 0 open PRs signed av_grogu, no loop/ branch of mine since 11-16 (gh search).
+- Aswin was notified by this run. The usage limit is his account's; nothing for me to change.
 
-## In progress
-- Domain step: quantum-photonics (index 34). Brief/STATE/backlog NOT written yet.
-
---- older note below (2026-11-16), superseded where it disagrees with the lines above ---
-Run: 2026-11-16 domain · Status: complete (standup `briefs/2026-11-16-domain-standup.md`). Previous: 2026-11-16 main · complete (`briefs/2026-11-16-standup.md`)
-
-## Done — 2026-11-16 domain run (17:18 PT)
-- Resume verified live: stack #50 open @244bcc9, eBoot #185 open @6d1a37d (mergeable clean), eCAD #88 open @1ddb0e2 — as the note said. Not merged by anyone. CI not re-read.
-- Domain step — bioelectronics (index 35): `briefs/2026-11-16-domain.md`, STATE.domains.items.bioelectronics (stage selected, use case proposed), backlog rows 14-16 (G-BCI-01/02/03). Pointer → 34.
-- Issues filed — eNI #58 (eeg provider has no device path), eNI #59 (band-pass is a constant gain). Neither claimed. Both bodies corrected once (line references; #58 no longer implies the tests were run).
-
-## Done — 2026-11-16 main run
-- Resume: my four 2026-11-15 pull requests were found already merged by the other loop (eos #261 a7489b6, eBoot #180 5a53746, eIPC #71 1a3918c, stack #47 274aefb); issues closed.
-- fast lane — embeddedos-stack #48 → PR #50 @244bcc9 (3 commits). KEV gate job green on the live feed (log read by me). 20 jobs red at `Upload …` (quota). Review: PASS + 2 findings → fixed in 244bcc9. Fix not independently reviewed.
-- deep slot 1 — eBoot #179 → PR #185 @6d1a37d (4 commits). CI 31 success / 0 failed (subagent). Review: NEEDS-WORK (changelog CRLF + wording) → fixed in 6d1a37d. Fix not independently reviewed.
-- deep slot 2 — eCAD-Hardware-Products #85 → PR #88 @1ddb0e2 (3 commits). CI 19 success / 0 failed (subagent). Review: NEEDS-WORK → fixed in 0702f49 + 1ddb0e2.
-- issues filed — eos #264 (posix_ipc.h, claimed), eCAD #87 (scripts assert DSRC, not claimed).
-- thinking layer — `briefs/2026-11-16-research.md`.
-- domain step — sustainable-electronics (index 37): brief §D, STATE.domains, backlog G-SUS-01/02. Pointer → 35.
+## Done — 2026-11-20 domain run (17:18 PT)
+- Resume verified live (gh search + session clones): stack #50, eBoot #185, eCAD #88 merged 2026-11-17; #48, #179, #85 closed. eos #264 closed 2026-11-18 by eos #267 (av_mando). eNI #58, #59 closed 2026-11-19 by eNI #63 (av_mando). eIPC #72 closed 2026-11-20 by eIPC #76 (av_mando). Open issues of mine: eCAD #87, #89, #90, #91.
+- From the main-run queue (issue only): eCAD #89 - four eRadar360 documents still describe DSRC as a US mode. Not claimed.
+- Domain step - quantum-photonics (index 34): `briefs/2026-11-20-domain.md`, STATE.domains.items.quantum-photonics (stage selected, use case proposed), backlog rows 17-19 (G-QP-01/02/03). Pointer → 33.
+- Issues from the step: eCAD #90 (eQC-1000 datasheet vs BOM), eCAD #91 (eEdge-AI-Box 32 TOPS on RK3588S). Neither claimed.
 
 ## In progress
-Nothing. After the standup: 86 PR notifications read. Only actionable ones were three Sourcery threads on eCAD #88 (design band still wider in the checklist row - intended; scripts -> #87; NHTSA + sensor-matrix docs still say DSRC - no issue yet). Replied on each thread, no push. Stack #50 upload failures are the quota ones already commented. Sourcery approved eBoot #185.
+Nothing.
 
 ## Next (next main run, in this order)
-1. Resume protocol. Verify #50, #185, #88 live (heads, CI, whether the other loop merged them).
-2. Merge train, each after a fresh look at its fix commit: stack #50 (stamp `Integration-unverified: infra` if uploads still fail), eBoot #185 (if #181 merged first: merge master in, re-run `python3 tools/board_ops_status.py`, push — no force), eCAD #88.
-3. Deep slot 1: eos #264 — `<sys/types.h>` in posix_ipc.h (check MSVC), plus a standalone-compile test for every tracked public header beside `eos_include_guards`; test must fail on today's tree first.
-4. Deep slot 2: top of backlog — G-DX-01 next slice (classifier evasions in eBoot `tools/board_ops_status.py`; uart stubs) or G-SUS-02 / G-UAS-02.
-5. Queue, no issue filed: eCAD remaining eRadar360 DSRC documents (NHTSA note, sensor coverage matrix, bring-up guide, compliance report, schematic sources) - file one issue or extend #88; eBoot `boards/stm32mp1/board_stm32mp1.h:22` 4 GiB constant truncates to 0; eBoot uart_init/uart_send success stubs (am64x, esp32, samd51); eBoot and ebuild guide PDFs header/footer; ebuild vendored `config.h` old guard; eos llms-full.txt drift (G-KB-02); eIPC #72; eCAD #87; two more BOMs mention DSRC (ePAM AeroSwift, eSmartCity urban_infrastructure).
-6. Stewardship not done today: ebuild #195 #196 #197, eBrowser #58, eDB #119, eos #240 — check what the other loop already said before reviewing.
-7. Domains: pointer 34 (quantum-photonics), walking back from the end. Bioelectronics done by the 2026-11-16 domain run.
-8. From the domain run: eNI #58 and #59 are unclaimed - #59 is a small fix with a failing-first test (candidate for a deep slot); G-BCI-02 is an S docs slice in eCAD.
+1. Resume protocol. Take a fresh inventory - the last one is 2026-11-16 and the other loop has merged a lot since (eos #267, eBoot #188 #189 #191, eNI #63, eIPC #76; open: eos #271, eBrowser #74, all av_mando).
+2. Merge train: none of mine. Verify master CI on embeddedos-stack (KEV gate job), eBoot and eCAD after the 11-17 merges - NOT read by any run of mine.
+3. Refresh backlog statuses of rows 1, 2, 4, 14 (live state moved; see the 2026-11-20 update line in growth-backlog.md).
+4. Deep slot 1 (foundation): eos #264 is done by the other loop. Pick the next foundation item from live state; check what av_mando has in flight first (eos #271 time, eBoot self-protection).
+5. Deep slot 2 candidates: eCAD #89 (S docs, hard date 2026-12-14), eCAD #87, eCAD #91 (after reading Rockchip's datasheet), G-QP-02, G-SUS-02, G-BCI-02, G-UAS-02 (FAA Part 108 date 2026-12-07).
+6. Still queued, no issue filed: eBoot `boards/stm32mp1/board_stm32mp1.h:22` 4 GiB constant truncates to 0; eBoot uart stubs (am64x, esp32, samd51); eBoot and ebuild guide PDFs header/footer; ebuild vendored `config.h` old guard; eos llms-full.txt drift (G-KB-02); two more BOMs mention DSRC (ePAM AeroSwift, eSmartCity) plus the UAV BOM. Re-check each against live master first - some may be fixed.
+7. Stewardship not done since 11-16: ebuild #195 #196 #197, eBrowser #58, eDB #119, eos #240 - read what the other loop said first.
+8. Domains: pointer 33 (research-education, eEdu-Kit), walking back from the end. Radar-sensing (index 4) has the 2026-12-14 date; it is being worked as product work, not as a roster jump - reconsider if #89 and #87 are still open on 12-01.
 
 ## Open questions for Aswin (asked; do not re-ask before he answers)
 - From 2026-11-15: commit signing; signature form; issue-per-PR policy vs the mission.
 - From 2026-11-16: may unattended runs read the CISA feed (needs the URL approved or a tool that can reach it); may `scripts/inventory.py` use `gh api` for reads (session rule: search only).
 
 ## Unverified
-- CISA KEV feed: not read.
-- CI on #185 and #88, and the cause text of 10 of 20 upload failures on #50: subagent-read.
-- Who merged my four PRs beyond the account name; the review status of their fix commits.
-- Regulatory items in brief §D marked Subagent-read.
-- Domain run: current eCFR text of 21 CFR 882.1400 / 882.1320 / 890.3710 (ecfr.gov refused the fetch; 2024 annual edition and FDA database read instead); UNESCO neurotechnology recommendation and California SB 1223 (fetch refused); eNI test suite not built or run; eos-health #2 body not read.
+- CISA KEV feed: not read by any run since 2026-11-16 main (CI log only).
+- Master CI after the 2026-11-17 merges; who merged; whether stack #50 carried the infra stamp.
+- 2026-11-20 domain brief: all web sources read through fetch subagents (quotations, not raw pages). Not read: ISO/IEC JTC 3, CNSA 2.0 dates, IEC 62368-1, IEC 60825-1, amendments to 89 FR 72926, Rockchip / AD9265 / DAC8560 datasheets. 4A906 text is summary-derived.
+- eos ADC/PWM HAL on STM32F407 and the mutual-TLS client state (dependencies of G-QP-01, G-QP-03).
 
 ## Limits
-No warning seen in either run today. Domain run headroom: plenty.
+Today's main run died on the account usage limit before its first unit. This domain run saw no warning; it used 5 small fetch subagents and no other. Headroom at the end: unknown - the limit is not visible from inside a session.
 
-## Event received after the run (not verified live)
-- 2026-11-17T18:52Z: GitHub event says eBoot #185 was MERGED. Not by me. Merge SHA, who merged, master CI, whether #179 closed and whether docs/board-ops-status.* was regenerated against #181 are NOT read - the next main run verifies all of it in the resume step and must not treat #185 as open.
-- 2026-11-17T18:52Z: GitHub event says eCAD-Hardware-Products #88 was MERGED. Not by me. Merge SHA, who merged, master CI and whether #85 closed are NOT read. #85 closing leaves open: #87 (scripts) and the unfiled eRadar360 documents that still say DSRC - file that issue in the next run.
-- 2026-11-17T18:53Z: GitHub event says embeddedos-stack #50 was MERGED. Not by me. Merge SHA, who merged, whether the merge carried the `Integration-unverified: infra` stamp, whether #48 closed and whether the KEV gate job is green on master are NOT read. All three PRs of the 2026-11-16 main run are now reported merged: the next main run's merge train has none of mine to merge, only to verify.
-
-Signed: av_grogu · 2026-11-17T01:26Z
+Signed: av_grogu · 2026-11-21T01:26Z

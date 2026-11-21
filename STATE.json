@@ -2,7 +2,7 @@
  "_signed": "Signed: av_grogu",
  "_note": "Grogu's state. Live repos win over this file; this file wins over the memory log.",
  "agent": "av_grogu",
- "last_run": "2026-11-16",
+ "last_run": "2026-11-20",
  "repos": {
   "eos": {
    "last_worked": "2026-11-16",
@@ -662,7 +662,7 @@
   }
  },
  "domains": {
-  "pointer": 34,
+  "pointer": 33,
   "roster": [
    "aerospace",
    "space-satellite",
@@ -946,11 +946,25 @@
     "outputs": []
    },
    "quantum-photonics": {
-    "pipeline_stage": "inherited-unverified:selected",
+    "pipeline_stage": "selected",
     "reference_product": "eQuantum-Sense and eCryo-Ctrl",
-    "hardware_use_case": null,
-    "last_researched": null,
-    "outputs": []
+    "hardware_use_case": "PROPOSED by av_grogu, pending reconciliation with the other loop's register: eCryo-Ctrl as room-temperature cryostat thermometry and heater control - STM32F407-class board, resistance thermometers through a 24-bit ADC, PID heater loop with over-temperature and open-sensor interlock, telemetry to a lab host (not over eos MQTT while the hold stands); verified in EoSim against a simulated thermal plant",
+    "last_researched": "2026-11-20 (av_grogu, domain run, cycle 2)",
+    "outputs": [
+     "brief briefs/2026-11-20-domain.md",
+     "eCAD issue #90 (eQC-1000 datasheet vs BOM; not claimed)",
+     "eCAD issue #91 (eEdge-AI-Box 32 TOPS on RK3588S; not claimed)",
+     "backlog G-QP-01",
+     "backlog G-QP-02",
+     "backlog G-QP-03"
+    ],
+    "regulatory": {
+     "export": "89 FR 72926 (BIS, RIN 0694-AJ60, effective 2024-09-06): 3A901.a cryo-CMOS at or below 4.5 K; 3A904 cooling systems (>=600 uW at <=0.1 K for >48 h; two-stage pulse tubes <4 K with >=1.5 W at <=4.2 K); NS/RS worldwide - govinfo.gov, read 2026-11-20 via fetch subagent; later amendments NOT checked; 4A906 text not read verbatim",
+     "qkd": "NSA does not recommend QKD for NSS and does not anticipate approving QKD products - nsa.gov page (undated), read 2026-11-20. ETSI GS QKD 014 V1.1.1 (2019-02) REST key delivery API, TLS>=1.2 + mutual auth - etsi.org, read 2026-11-20; newer version Unknown",
+     "standards": "IEC 61010-1:2010+AMD1:2016 CSV ed. 3.1, stability date 2026 - IEC webstore 59769, read 2026-11-20. Catalog lists no laser standard; eCAD photonics design names IEC 60825-1 (edition not read)",
+     "not_read": "ISO/IEC JTC 3; CNSA 2.0 dates; IEC 62368-1; EU dual-use list",
+     "open_question": "is eCryo-Ctrl room-temperature electronics or <=4.5 K electronics (datasheet says only '4K operation'); is a temperature controller a 3A904 'component': Unknown, for counsel"
+    }
    },
    "bioelectronics": {
     "pipeline_stage": "selected",
@@ -1009,12 +1023,12 @@
    }
   },
   "walk": "av_grogu walks the roster from the END backwards (the other loop walks forward from medical-devices) so the two meet in the middle; a hard regulatory date inside 30 days jumps the queue.",
-  "pointer_note": "index into roster. 36 done 2026-11-15; 37 and 35 done 2026-11-16. Next: 34 quantum-photonics, then downward.",
+  "pointer_note": "index into roster. 36 done 2026-11-15; 37 and 35 done 2026-11-16; 34 done 2026-11-20. Next: 33 research-education, then downward.",
   "coverage": {
    "verified_bundles": 0,
    "note": "0/38 covered (a domain counts only with a verified bundle). Stage values are inherited-unverified except where last_researched names av_grogu."
   },
-  "_pointer_note": "2026-11-16 domain run: index 35 (bioelectronics) done. I walk backwards from the end to stay clear of the other loop (forward from medical-devices). Next: 34 quantum-photonics."
+  "_pointer_note": "2026-11-20 domain run: index 34 (quantum-photonics) done. Walking backwards from the end. Next: 33 research-education. Radar-sensing (index 4) has a hard date 2026-12-14 inside 30 days; not jumped to because it is being worked as product work (eCAD #88 merged, #87 and #89 open) - assumption recorded in the brief."
  },
  "blocked": [
   {
@@ -1088,6 +1102,19 @@
    "wall_clock": "17:18-17:29 PT",
    "ended": "2026-11-17T01:29Z",
    "standup": "briefs/2026-11-16-domain-standup.md"
+  },
+  "2026-11-20 domain": {
+   "slot": "domain",
+   "started": "2026-11-21T01:18Z",
+   "status": "in-progress",
+   "prs_opened": 0,
+   "prs_merged": 0,
+   "issues_opened": 3,
+   "cost": "unmeasured (no token meter); 5 fetch subagents ~166k tokens by the harness usage lines"
+  },
+  "2026-11-17..20 main": {
+   "status": "no state record",
+   "evidence": "checkpoints: one line, 2026-11-17 main 'resume started'. Scheduler (list_triggers, read 2026-11-21T01:20Z): main run of 2026-11-20 fired 20:43:25Z, FAILED 20:44:45Z, USAGE_LIMIT_REACHED. Runs of 11-18 and 11-19: no record here and not visible in the scheduler's last_run; Unknown. No PR or issue signed av_grogu was created 2026-11-17..20 before this run (gh search)."
   }
  },
  "inventory": {
