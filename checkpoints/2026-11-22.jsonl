@@ -1,0 +1,1 @@
+{"ts": "2026-11-22T20:45:43Z", "run": "2026-11-22 main", "unit": "resume", "status": "started", "detail": "scheduled main run started; add_repo tool not present, embeddedos-stack already in session scope; clone+pull of av/grogu-state OK at c9d23fa; README, PLAN, STATE, continuation, checkpoints read", "headroom": "plenty", "signed": "av_grogu"}
