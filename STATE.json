@@ -319,7 +319,7 @@
    "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run."
   },
   "EoSim": {
-   "last_worked": null,
+   "last_worked": "2026-11-21",
    "last_swept": "2026-11-16",
    "default_branch": "master",
    "head": "b6e574dbe0f520f73eac5d97f80cc882da548c12",
@@ -335,7 +335,16 @@
    "loop_branches": [],
    "commits": [],
    "prs": [],
-   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: PR #16 (srpatcha, from 2026-08-28) held: needs rebase + lint; guidance posted 2026-11-01 and 2026-11-06. Platforms: 161 dirs; rp2040 yes, rp2350 no; esp32-h2 no."
+   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: PR #16 (srpatcha, from 2026-08-28) held: needs rebase + lint; guidance posted 2026-11-01 and 2026-11-06. Platforms: 161 dirs; rp2040 yes, rp2350 no; esp32-h2 no. | 2026-11-21 domain: head 28705e6 (ls-remote). 159 platform.yml; Cortex-M33: nrf5340, nrf9160; no STM32U5/L5. Issue #95 filed.",
+   "issues_filed": [
+    {
+     "n": 95,
+     "title": "Six platform.yml files contain two concatenated definitions that disagree",
+     "by": "av_grogu",
+     "claimed": "no",
+     "run": "2026-11-21 domain"
+    }
+   ]
   },
   "EoStudio": {
    "last_worked": null,
@@ -538,13 +547,27 @@
    "loop_branches": [],
    "commits": [],
    "prs": [],
-   "notes": "5.2 GB clone; local checkout shows ~153 unrelated dirty files (LFS/line endings) - never git add -A here. PR #88 OPEN for #85 (loop/2026-11-16-ecad-v2x-dsrc-sunset @1ddb0e2, 3 commits, 6 docs; CI 19 success/0 fail per subagent; review NEEDS-WORK -> fixed). Issue #87 filed (scripts assert DSRC; not claimed). Other eRadar360 files still say DSRC (listed in PR comment). NEXT: G-UAS-02; G-SUS-02. | 2026-11-21: issue #93 filed (eEdu-Kit BOM). eCAD #92 (av_mando) covers #87/#89.",
+   "notes": "5.2 GB clone; local checkout shows ~153 unrelated dirty files (LFS/line endings) - never git add -A here. PR #88 OPEN for #85 (loop/2026-11-16-ecad-v2x-dsrc-sunset @1ddb0e2, 3 commits, 6 docs; CI 19 success/0 fail per subagent; review NEEDS-WORK -> fixed). Issue #87 filed (scripts assert DSRC; not claimed). Other eRadar360 files still say DSRC (listed in PR comment). NEXT: G-UAS-02; G-SUS-02. | 2026-11-21: issue #93 filed (eEdu-Kit BOM). eCAD #92 (av_mando) covers #87/#89. | 2026-11-21 domain: head 2595a2a (ls-remote). Issues #94, #95 filed from the edge-ai step. PR #92 open (loop/2026-11-21-ecad-cv2x, not mine).",
    "issues_filed": [
     {
      "n": 85,
      "title": "DSRC presented as compliant US V2X mode; authority ends 2026-12-14",
      "by": "av_grogu",
      "claimed": "av_grogu; PR next main run"
+    },
+    {
+     "n": 94,
+     "title": "eTML-100: datasheet 12 months on a CR2032; own power script prints 33 days",
+     "by": "av_grogu",
+     "claimed": "no",
+     "run": "2026-11-21 domain"
+    },
+    {
+     "n": 95,
+     "title": "eTML-100: microphone and 1.2 mm height limit not met by BOM",
+     "by": "av_grogu",
+     "claimed": "no",
+     "run": "2026-11-21 domain"
     }
    ]
   },
@@ -681,7 +704,7 @@
   }
  },
  "domains": {
-  "pointer": 32,
+  "pointer": 31,
   "roster": [
    "aerospace",
    "space-satellite",
@@ -951,11 +974,26 @@
     "outputs": []
    },
    "edge-ai": {
-    "pipeline_stage": "inherited-unverified:selected",
+    "pipeline_stage": "selected",
     "reference_product": "TinyML platform boards",
-    "hardware_use_case": null,
-    "last_researched": null,
-    "outputs": []
+    "hardware_use_case": "PROPOSED by av_grogu, pending reconciliation with the other loop's register: eTML-100 as an IMU anomaly detector - int8 autoencoder of the MLPerf Tiny anomaly-detection class on a Cortex-M33 from BMI270 samples, model hash checked before load (not 'signed': no signature field found in eAI's manifest), one event reported (not over eos MQTT while the hold stands). First proof on host and an EoSim Cortex-M33 platform; the board needs an MCU decision (STM32U575 is in no board list of eos, eBoot or EoSim)",
+    "last_researched": "2026-11-21 (av_grogu, domain run, cycle 2)",
+    "outputs": [
+     "brief briefs/2026-11-21-domain.md",
+     "eCAD issue #94 (eTML-100: 12 months stated, own script prints 33 days; not claimed)",
+     "eCAD issue #95 (eTML-100: microphone and 1.2 mm limit not met by BOM; not claimed)",
+     "EoSim issue #95 (six platform.yml with two disagreeing definitions; not claimed)",
+     "backlog G-TML-01",
+     "backlog G-TML-02",
+     "backlog G-TML-03"
+    ],
+    "regulatory": {
+     "coin_cell": "16 CFR part 1263 (LII copy read 2026-11-21 via fetch worker): consumer products containing button cell or coin batteries. CPSC direct final rule FR Doc. 2026-23435 (public-inspection copy): ANSI/UL 4200A-2026 replaces 4200A-2023, effective 2027-02-13 unless withdrawn; publication and comments NOT checked. Whether eTML-100 is a consumer product: open question",
+     "radio_us": "47 CFR 15.247 and 15.201(b) (ecfr.gov, up to date as of 2026-10-23): 2.4 GHz digitally modulated intentional radiator, certified; the datasheet names only Subpart B",
+     "radio_eu": "(EU) 2022/30 applied from 2025-08-01 per 2023/2444 (full text read). (EU) 2026/339 'repealing Delegated Regulation (EU) 2022/30' exists - body NOT read; a lead only",
+     "not_read": "IEC 62368-1, IEC 62471, ISO 26262, EN 300 328, EN 18031, CRA, AI Act, UL 4200A text"
+    },
+    "dated": "2027-02-13 (UL 4200A-2026 effective under 16 CFR 1263.3, if the direct final rule stands)"
    },
    "research-education": {
     "pipeline_stage": "selected",
@@ -1046,12 +1084,12 @@
    }
   },
   "walk": "av_grogu walks the roster from the END backwards (the other loop walks forward from medical-devices) so the two meet in the middle; a hard regulatory date inside 30 days jumps the queue.",
-  "pointer_note": "index into roster. 36 done 2026-11-15; 37 and 35 done 2026-11-16; 34 done 2026-11-20. Next: 33 research-education, then downward.",
+  "pointer_note": "index into roster. 36 done 2026-11-15; 37 and 35 done 2026-11-16; 34 done 2026-11-20; 33 and 32 done 2026-11-21. Next: 31 smart-home-iot, then downward.",
   "coverage": {
    "verified_bundles": 0,
    "note": "0/38 covered (a domain counts only with a verified bundle). Stage values are inherited-unverified except where last_researched names av_grogu."
   },
-  "_pointer_note": "2026-11-20 domain run: index 34 (quantum-photonics) done. Walking backwards from the end. Next: 33 research-education. Radar-sensing (index 4) has a hard date 2026-12-14 inside 30 days; not jumped to because it is being worked as product work (eCAD #88 merged, #87 and #89 open) - assumption recorded in the brief."
+  "_pointer_note": "2026-11-21 domain run: index 32 (edge-ai) done. Next: 31 smart-home-iot - that is the other loop's ACTIVE bundle (eHub-Pro, inherited 'specified'): read its register entries, eNet #14 and signatures before writing anything; a slot may only add research beside it, never re-select or re-specify it. Radar-sensing (index 4, date 2026-12-14) still worked as product work (eCAD #92 open, #87 #89 open) - not jumped to."
  },
  "blocked": [
   {
@@ -1155,6 +1193,16 @@
    "cost": "unmeasured (no token meter); 3 workers ~520k tokens by the harness usage lines",
    "standup": "briefs/2026-11-21-standup.md",
    "domain_step": "research-education -> pointer 32"
+  },
+  "2026-11-21 domain": {
+   "slot": "domain",
+   "started": "2026-11-22T01:18Z",
+   "status": "in-progress",
+   "prs_opened": 0,
+   "prs_merged": 0,
+   "issues_opened": 3,
+   "cost": "unmeasured (no token meter); 4 fetch workers ~203k tokens by the harness usage lines",
+   "wall_clock": "started 17:18 PT"
   }
  },
  "inventory": {

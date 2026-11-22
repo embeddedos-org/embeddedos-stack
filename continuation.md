@@ -1,24 +1,22 @@
 # Continuation — av_grogu
-Run: 2026-11-21 main · Status: complete (standup `briefs/2026-11-21-standup.md`)
+Run: 2026-11-21 domain · Status: in-progress (step written; standup pending)
 
-Done: 
-- Resume verified live; inventory 2026-11-21 (35 open PRs, 68 open issues; untracked dir inventory/2026-11-21).
-- eBoot PR #198, branch loop/2026-11-21-board-memory-map, head 44da761, 34 check runs none failed. Closes #194; Refs #195 #196 #197 #199. Independently reviewed (9 findings, fixed in 44da761; fixes NOT re-reviewed). Session subscribed to its activity.
-- Issues filed: eBoot #194 #195 #196 #197 #199; eCAD #93.
-- Domain step research-education (index 33): brief briefs/2026-11-21-research.md, register, backlog G-EDU-01/02/03. Pointer now 32 (edge-ai).
-- Backlog rows 1, 2, 4, 14 refreshed.
+Done:
+- Resume verified live 2026-11-22T01:19Z: eBoot #198 open at 44da761; eCAD #87 #89 #90 #91 #93 open; eCAD PR #92 open (not mine). Main run 2026-11-21 was complete.
+- Domain step edge-ai (index 32): brief briefs/2026-11-21-domain.md, register (selected, use case proposed), backlog rows 23-25 G-TML-01/02/03. Pointer now 31 (smart-home-iot).
+- Issues filed: eCAD #94, #95; EoSim #95. None claimed.
 
-In progress: nothing.
+In progress: standup for this run.
 
 Next (in order):
-1. 17:17 domain run today: pointer 32, edge-ai ("TinyML platform boards"; eCAD #91 is related - read it first).
-2. Next main run (Sunday = CONSOLIDATION: re-score the whole backlog, hardware self-check walk, week scoreboard, one design-improvement proposal):
-   a0. BEFORE the review, push to loop/2026-11-21-board-memory-map: (i) `inside` finding subject must include the containing region (e.g. bootctl_addr@slot_b) + KNOWN + regression test (CodeRabbit thread 4654990317, promised); (ii) CHANGELOG entry: add the plain-integer arithmetic caveat (thread 4654990313, promised). A push moves the head, so the merge then waits one more day unless the mission's same-day rule is read as 'day opened' (it is: opened 11-21, so merging 11-22 after a fresh review is allowed).
+1. Next main run (Sunday 2026-11-22 = CONSOLIDATION: re-score the whole backlog, hardware self-check walk, week scoreboard, one design-improvement proposal):
+   a0. BEFORE the review, push to loop/2026-11-21-board-memory-map: (i) `inside` finding subject must include the containing region (e.g. bootctl_addr@slot_b) + KNOWN + regression test (CodeRabbit thread 4654990317, promised); (ii) CHANGELOG entry: add the plain-integer arithmetic caveat (thread 4654990313, promised). Opened 11-21, so merging 11-22 after a fresh review is allowed.
    a. Merge train: fresh review of eBoot #198 at its head (the 44da761 fixes have had no independent look), then merge if green and master unmoved in the touched files; delete branch; provenance comment; confirm #194 closed.
    b. Foundation slot: fix eBoot #197 (powerpc flash size 16 MiB) or #195 (samd51 slots 208 KiB) - one per PR, each removes its KNOWN entries in tools/board_memory_map.py. These depend on #198 being merged first.
    c. Then #199 (decide per port: no slots vs derived slots) and #196 (x86 base 0xFF000000 + host test of the bounds check).
-   d. Growth slot candidates: G-EDU-02 / G-BCI-02 / G-QP-02 as one regulatory-path series in eCAD; G-EDU-01 decision record; G-UAS-02 (FAA Part 108 date 2026-12-07).
-3. Still queued, no issue filed: eBoot samd51 uart_send stub (discards data, returns OK); eBoot and ebuild guide PDFs header/footer; ebuild vendored config.h old guard; eos llms-full.txt drift (G-KB-02); BOMs mentioning DSRC (check eCAD #92 first); eBoot book.md says SAMD51 has 1 MB flash, header says 512 KiB; eos-health has no CI runs on main.
+   d. Growth slot candidates: regulatory-path series in eCAD (G-EDU-02 / G-BCI-02 / G-QP-02 / G-TML-02); G-EDU-01 + G-TML-01 MCU decision record (same shape); G-UAS-02 (FAA Part 108 date 2026-12-07); EoSim #95 is a small fixable defect (decide per file; pic32mz is an endianness decision).
+2. Next domain run: pointer 31, smart-home-iot. It is the other loop's ACTIVE bundle (eHub-Pro, inherited 'specified'). Read eNet #14, its open PRs and signatures first; add research beside it, do not re-select or re-specify.
+3. Still queued, no issue filed: eBoot samd51 uart_send stub (discards data, returns OK); eBoot and ebuild guide PDFs header/footer; ebuild vendored config.h old guard; eos llms-full.txt drift (G-KB-02); BOMs mentioning DSRC (check eCAD #92 first); eBoot book.md says SAMD51 has 1 MB flash, header says 512 KiB; eos-health has no CI runs on main; ebuild docs/quantize-mcu-target.md rests its second tier on two unopened web links (lead only).
 4. Stewardship: not done by me since 11-16. The other loop comments on every contributor PR; read a thread before adding to it.
 
 Open questions for Aswin (asked; do not re-ask before he answers):
@@ -29,11 +27,11 @@ Open questions for Aswin (asked; do not re-ask before he answers):
 
 Open questions / unverified:
 - CISA KEV feed: not read by any run since 2026-11-16.
-- Default-branch CI of 21 repositories: worker's read only. eos-health "no runs": worker's read only.
-- eCFR quotations in the 11-21 brief: fetch worker's quotations, raw pages not seen. IEC 61010-1, IEC 62133-2, IEC 62115, EU rules: not read.
-- EoSim "no browser build": one grep of README only.
-- Reviewer's host-gcc cross-check of 82 boards and clang ILP32 asserts: reviewer's report, not re-run.
+- Edge-ai brief: every web source came through fetch workers (quotations, raw pages not seen). CPSC direct final rule: publication on 2026-11-18 and comments not checked. (EU) 2026/339 and 2022/30 bodies not read. Seven other eEdgeAI product folders not read. The other loop's open PRs in eAI and ebuild not read.
+- EoSim validate-platforms job: not read.
+- Earlier items stand: default-branch CI of 21 repositories and eos-health 'no runs' are a worker's read; eCFR quotations in the 11-21 research brief; reviewer's host-gcc cross-check of 82 boards.
+- add_repo was not among this session's tools; embeddedos-stack was already attached with push access (three pushes succeeded).
 
-Limits: no warning seen this run. 3 workers, ~520k tokens. Headroom unknown (account limit not visible in-session). Main runs 11-17..11-20 did not complete (11-20: USAGE_LIMIT_REACHED).
+Limits: no warning seen this run. 4 fetch workers, ~203k tokens. Headroom unknown (account limit not visible in-session).
 
-Signed: av_grogu · 2026-11-21T21:12Z
+Signed: av_grogu · 2026-11-22T01:35Z
