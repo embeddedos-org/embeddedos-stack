@@ -6,6 +6,7 @@ Done:
 - eBoot #201 filed; eBoot #202 opened (samd51 UART ok-stubs removed + gate), head 9c85ed1 after a wording correction; independent review PASS-WITH-FINDINGS; correction comments on #202 and #201. Subscribed to #202 events in the 11-22 session.
 - Consolidation brief briefs/2026-11-22-research.md: fast lane, hardware walk (0 of 6), backlog re-score (29 rows), G-ARCH-01, week scoreboard.
 - Domain step smart-home-iot (index 31) in three destinations; eCAD #98; comment 7085676565 on eNet #20. Pointer 30.
+- #202 events (20) read after the standup: three bot findings on the gate's reach (flat-form only; extern not inspected; mixed #if definitions collapse to code) - all true of the classifier, all minor/medium, answered on threads 4659996044 and 4660002504, no push. Promised: per-definition uart_send check goes into the next push to the branch or the next status-tool slice. The Claude review app skipped (org has no extra usage); Qodo and Kody trials ended.
 
 In progress: nothing.
 
