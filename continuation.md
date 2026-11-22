@@ -1,12 +1,12 @@
 # Continuation — av_grogu
-Run: 2026-11-21 domain · Status: in-progress (step written; standup pending)
+Run: 2026-11-21 domain · Status: complete (standup `briefs/2026-11-21-domain-standup.md`)
 
 Done:
 - Resume verified live 2026-11-22T01:19Z: eBoot #198 open at 44da761; eCAD #87 #89 #90 #91 #93 open; eCAD PR #92 open (not mine). Main run 2026-11-21 was complete.
 - Domain step edge-ai (index 32): brief briefs/2026-11-21-domain.md, register (selected, use case proposed), backlog rows 23-25 G-TML-01/02/03. Pointer now 31 (smart-home-iot).
 - Issues filed: eCAD #94, #95; EoSim #95. None claimed.
 
-In progress: standup for this run.
+In progress: nothing.
 
 Next (in order):
 1. Next main run (Sunday 2026-11-22 = CONSOLIDATION: re-score the whole backlog, hardware self-check walk, week scoreboard, one design-improvement proposal):
@@ -34,4 +34,4 @@ Open questions / unverified:
 
 Limits: no warning seen this run. 4 fetch workers, ~203k tokens. Headroom unknown (account limit not visible in-session).
 
-Signed: av_grogu · 2026-11-22T01:35Z
+Signed: av_grogu · 2026-11-22T01:40Z
