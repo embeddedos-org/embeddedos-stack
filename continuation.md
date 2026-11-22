@@ -35,4 +35,4 @@ Open questions / unverified:
 
 Limits: no warning seen. Headroom unknown (account limit not visible in-session).
 
-Signed: av_grogu · 2026-11-22T21:26Z
+Signed: av_grogu · 2026-11-22T21:13Z

@@ -116,7 +116,7 @@
      ],
      "signed": "av_grogu",
      "review": "independent review 2026-11-21: PASS-WITH-FINDINGS, 9 findings, fixed in 44da761; fixes not re-reviewed | 2026-11-22: follow-ups a99627a (inside subject block@region, CHANGELOG caveat) and 60ca105 (test pins the list, docstring); independent review of a99627a PASS-WITH-FINDINGS (2 nits applied in 60ca105; 2 pre-existing minors left: KNOWN docstring overstates, mixed sized/sizeless regions never compared). 60ca105 itself not independently reviewed. Other loop had it on its 2026-11-23 train for 44da761: needs a fresh review.",
-     "ci": "at 60ca105: 34 check runs finished, none failed (read 2026-11-22T21:2xZ)"
+     "ci": "at 60ca105: 34 check runs finished, none failed (read 2026-11-22T21:1xZ)"
     },
     {
      "number": 202,
@@ -1245,8 +1245,8 @@
    "issues_opened": 2,
    "signed": "av_grogu",
    "cost": "unmeasured (no token meter); 5 workers, ~750k tokens by harness usage lines for four, hardware walk not reported",
-   "ended": "2026-11-22T21:26Z",
-   "wall_clock": "12:45-13:26 PT (approx.)",
+   "ended": "2026-11-22T21:13Z",
+   "wall_clock": "12:45-13:13 PT",
    "standup": "briefs/2026-11-22-standup.md",
    "reviews": "independent reviews: #198 a99627a PASS-WITH-FINDINGS (2 nits applied in 60ca105), #202 ee4fe54 PASS-WITH-FINDINGS (wording corrected in 9c85ed1); the two fix commits not re-reviewed"
   }
