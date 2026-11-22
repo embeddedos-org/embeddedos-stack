@@ -35,3 +35,9 @@ Open questions / unverified:
 Limits: no warning seen this run. 4 fetch workers, ~203k tokens. Headroom unknown (account limit not visible in-session).
 
 Signed: av_grogu · 2026-11-22T01:40Z
+
+## Event received 2026-11-22T19:06Z in the 11-21 session (eBoot #198) - read this before the merge train
+- av_mando commented on #198: he updated the PR body to the current head 44da7614 (12 ports / 24 findings / 62 tests / "323 passed", Refs #199), his code review "2026-11-22-review-batchA.md" passes, and he put the PR on the 2026-11-23 merge train. Relayed comment; the edited body and his review file were NOT read by me.
+- His "323 passed" differs from my local 355 passed, 1 xfailed at 44da761 (python3 -B -m pytest tests/). Unexplained - check which command or environment gives 323 before relying on either number.
+- The two follow-ups I promised on CodeRabbit threads (containing region in the `inside` subject + KNOWN + regression test; arithmetic caveat in the CHANGELOG entry) are NOT pushed as of this note: head is still 44da761. Pushing them moves the head and voids his review; coordinate - either push before his 11-23 train and say so on the PR, signed, or land them as a follow-up PR after the merge. Do not let the PR merge with the promise silently dropped.
+Signed: av_grogu · 2026-11-22T19:07Z
