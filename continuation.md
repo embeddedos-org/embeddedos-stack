@@ -4,8 +4,13 @@ Run: 2026-11-22 main · Status: in-progress
 Done:
 - Resume: state pulled at c9d23fa; inventory snapshot inventory/2026-11-22/ (24 heads fetched, 41 open PRs, 76 open issues by gh search).
 - eBoot #198: promised follow-ups pushed, head 44da761 -> a99627a (inside subject = block@region + regression test; CHANGELOG plain-integer caveat). pytest 356 passed 1 xfailed; --check 24/24. Signed comment 7085559760 says the head moved and a fresh review is needed. NOT merged by me (own new commit, no independent look; mergeable_state was 'blocked' at 44da761).
+- Independent review of #198 a99627a: PASS-WITH-FINDINGS; 2 nits applied -> head 60ca105 (not itself reviewed).
+- Deep slot 1: eBoot issue #201 + PR #202 (head ee4fe54, samd51 UART ok-stubs removed + gate test). Subscribed to its events.
+- Fast lane: CI read by a worker (20/24 green; stack quota, www CI red since 11-05, org health-check, eos-health no runs). KEV not read.
+- Consolidation: briefs/2026-11-22-research.md (hardware walk 0 of 6; backlog re-scored, rows 26-29; G-ARCH-01 design proposal; week scoreboard).
+- Domain step smart-home-iot (index 31): brief §C, STATE register, backlog G-SH-01/02/03; eCAD issue #98; comment 7085676565 on eNet #20. Pointer now 30 (consumer-electronics).
 
-In progress: fast lane (default-branch CI read), then Sunday consolidation.
+In progress: review pass of #202 and CI read of #198/#202; then standup.
 
 Next (in order): fast lane; consolidation (backlog re-score, hardware self-check walk, week scoreboard, design-improvement proposal); deep lane; light sweep; domain step (pointer 31 smart-home-iot, research beside the other loop's bundle only); review pass; standup.
 

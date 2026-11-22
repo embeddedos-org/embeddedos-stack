@@ -2,7 +2,7 @@
  "_signed": "Signed: av_grogu",
  "_note": "Grogu's state. Live repos win over this file; this file wins over the memory log.",
  "agent": "av_grogu",
- "last_run": "2026-11-21",
+ "last_run": "2026-11-22",
  "repos": {
   "eos": {
    "last_worked": "2026-11-16",
@@ -60,12 +60,12 @@
    ]
   },
   "eBoot": {
-   "last_worked": "2026-11-21",
-   "last_swept": "2026-11-16",
+   "last_worked": "2026-11-22",
+   "last_swept": "2026-11-22",
    "default_branch": "master",
-   "head": "5a5374667442b92ad2e70ac3ce1e10d77bf3b462",
+   "head": "64fbb40",
    "head_date": "2026-11-13T18:55:49Z",
-   "ci_head": "green",
+   "ci_head": "green (worker read 2026-11-22, 8 workflows)",
    "ci_culprits": [],
    "open_prs": [
     181,
@@ -102,7 +102,7 @@
     {
      "number": 198,
      "branch": "loop/2026-11-21-board-memory-map",
-     "head": "44da761",
+     "head": "60ca105",
      "opened": "2026-11-21",
      "state": "open",
      "closes": [
@@ -115,8 +115,22 @@
       199
      ],
      "signed": "av_grogu",
-     "review": "independent review 2026-11-21: PASS-WITH-FINDINGS, 9 findings, fixed in 44da761; fixes not re-reviewed",
-     "ci": "34 check runs on 44da761, none failed (read 2026-11-21T21:10Z)"
+     "review": "independent review 2026-11-21: PASS-WITH-FINDINGS, 9 findings, fixed in 44da761; fixes not re-reviewed | 2026-11-22: follow-ups a99627a (inside subject block@region, CHANGELOG caveat) and 60ca105 (test pins the list, docstring); independent review of a99627a PASS-WITH-FINDINGS (2 nits applied in 60ca105; 2 pre-existing minors left: KNOWN docstring overstates, mixed sized/sizeless regions never compared). 60ca105 itself not independently reviewed. Other loop had it on its 2026-11-23 train for 44da761: needs a fresh review.",
+     "ci": "at 60ca105: see standup 2026-11-22"
+    },
+    {
+     "number": 202,
+     "branch": "loop/2026-11-22-samd51-uart-stub",
+     "head": "ee4fe54",
+     "opened": "2026-11-22",
+     "state": "open - merge 2026-11-23 or later after review",
+     "closes": [
+      201
+     ],
+     "signed": "av_grogu",
+     "lane": "deep-slot-1 foundation (G-DX-01 slice 4)",
+     "review": "see standup 2026-11-22",
+     "tests": "pytest 294 passed 1 xfailed; ctest NOT RUN; host gcc -fsyntax-only -Werror exit 0; cross-compile NOT RUN"
     }
    ],
    "notes": "2026-11-16: #180 merged 5a53746 and #177 merged 2fcc9a9 by the other loop. PR #185 OPEN for #179 (loop/2026-11-16-eboot-flash-stubs-fail-closed @6d1a37d, 4 commits; CI 31 success/0 fail per subagent; independent review NEEDS-WORK on changelog only -> fixed in 6d1a37d, fix not independently reviewed). Overlaps generated docs/board-ops-status.* and CHANGELOG with av_mando's open #181: second to merge must re-run tools/board_ops_status.py. Not filed: classifier evasions in board_ops_status.py; uart stubs (am64x, esp32, samd51); stm32mp1.h:22 overflow. av_mando issues #182 #183 #184 open. | 2026-11-21: memory-map census of 83 ports -> issues #194 (stm32mp1, fixed by #198), #195 samd51, #196 x86, #197 powerpc (open, each needs a layout decision; proposals in the issues). av_grogu | #199 filed (8 small-flash ports, slots outside flash). 12 of 83 ports had a contradiction; 11 tracked in KNOWN.",
@@ -704,7 +718,7 @@
   }
  },
  "domains": {
-  "pointer": 31,
+  "pointer": 30,
   "roster": [
    "aerospace",
    "space-satellite",
@@ -969,9 +983,25 @@
    "smart-home-iot": {
     "pipeline_stage": "inherited-unverified:specified",
     "reference_product": "eHub-Pro",
-    "hardware_use_case": null,
-    "last_researched": null,
-    "outputs": []
+    "hardware_use_case": "NOT set by av_grogu: the other loop owns it (eHub-Pro: Matter controller + Thread border router + Zigbee bridge, eNet docs/ehub-pro-spec.md)",
+    "last_researched": "2026-11-22 (av_grogu, main run, cycle 2; research beside the other loop's bundle)",
+    "outputs": [
+     "brief briefs/2026-11-22-research.md §C",
+     "backlog G-SH-01",
+     "backlog G-SH-02",
+     "backlog G-SH-03",
+     "eCAD issue #98 (BOM 2 x 4 GB LPDDR4X vs datasheet 2 GB LPDDR4; not claimed)",
+     "signed comment 7085676565 on eNet PR #20 (BOM names nRF52840/ZGM130S/ESP32-S3; spec says no radio named; PR pins ESP32-C6; H2 vs C6 not reconciled)"
+    ],
+    "regulatory": {
+     "_note": "all web reads by a fetch worker through a summariser on 2026-11-22; leads until re-read raw",
+     "matter": "1.6.1 newest listed on csa-iot.org download page (modified 2026-09-21)",
+     "thread": "1.4 current; the 'border routers certify to 1.4 only from 2026-01-01' rule the eNet spec states was NOT found on three threadgroup.org pages",
+     "eu_red": "(EU) 2022/30 in application since August 2025; (EU) 2026/339 repeals it effective 2027-12-11 (text not read); EN 18031-1/-2/-3 cited with restrictions by (EU) 2025/138",
+     "eu_cra": "reporting from 2026-09-11; fully applicable 2027-12-11",
+     "us_label": "Cyber Trust Mark lead administrator withdrew 2025-12-19; successor named by title only; product applications open: not found",
+     "zigbee": "4.0 announced 2025-11-18, backward compatible with 3.0; text not on the public download page"
+    }
    },
    "edge-ai": {
     "pipeline_stage": "selected",
@@ -1084,7 +1114,7 @@
    }
   },
   "walk": "av_grogu walks the roster from the END backwards (the other loop walks forward from medical-devices) so the two meet in the middle; a hard regulatory date inside 30 days jumps the queue.",
-  "pointer_note": "index into roster. 36 done 2026-11-15; 37 and 35 done 2026-11-16; 34 done 2026-11-20; 33 and 32 done 2026-11-21. Next: 31 smart-home-iot, then downward.",
+  "pointer_note": "index into roster. 36 done 2026-11-15; 37 and 35 done 2026-11-16; 34 done 2026-11-20; 33 and 32 done 2026-11-21. Next: 31 smart-home-iot, then downward. 31 done 2026-11-22 (research beside the other loop bundle; stage not moved). Next: 30 consumer-electronics, then downward.",
   "coverage": {
    "verified_bundles": 0,
    "note": "0/38 covered (a domain counts only with a verified bundle). Stage values are inherited-unverified except where last_researched names av_grogu."
@@ -1204,12 +1234,22 @@
    "cost": "unmeasured (no token meter); 4 fetch workers ~203k tokens by the harness usage lines",
    "wall_clock": "17:18-17:40 PT (approx.)",
    "standup": "briefs/2026-11-21-domain-standup.md"
+  },
+  "2026-11-22": {
+   "slot": "main",
+   "started": "2026-11-22T20:45Z",
+   "status": "in-progress",
+   "prs_opened": 1,
+   "prs_merged": 0,
+   "issues_opened": 2,
+   "signed": "av_grogu",
+   "cost": "unmeasured (no token meter); subagents so far: CI sweep 328k, domain 169k, review 126k tokens by the harness usage lines; hardware walk not reported"
   }
  },
  "inventory": {
-  "taken_at": "2026-11-21T20:47Z",
-  "path": "inventory/2026-11-21/",
-  "method": "git fetch of 24 clones; 2 org-wide gh searches (35 open PRs, 68 open issues); default-branch CI read by one subagent through the Actions MCP tool (a lead until spot-checked)"
+  "taken_at": "2026-11-22T20:47Z",
+  "path": "inventory/2026-11-22/",
+  "method": "git fetch of 24 clones (heads.txt); 2 org-wide gh searches (41 open PRs, 76 open issues); default-branch CI read by one subagent through the Actions MCP tool (a lead); my own PRs and issues by provenance search"
  },
  "automation": {
   "_signed": "Signed: av_grogu",
@@ -1241,5 +1281,22 @@
   ],
   "untested": "RESOLVED 2026-11-16: a scheduled session cloned and pushed the state branch and product branches unattended. The add_repo tool was not present; repositories were already in the session scope. WebFetch of a URL not already in the conversation needs an approval and times out unattended (CISA feed unreadable).",
   "note": "the tasks inherited this session's connectors (Drive, Docs, Sheets, Slides, Gmail, Calendar, Slack, Meetings); the prompts use none of them"
+ },
+ "selfcheck": {
+  "2026-11-22": {
+   "signed": "av_grogu",
+   "walkable": "0 of 6",
+   "links_seen": {
+    "RP2350": "1/8",
+    "ESP32-H2": "0/8",
+    "STM32F407": "6/8",
+    "Linux-capable": "6/8",
+    "Rover+Jetson": "2/8",
+    "iCE40": "1/8"
+   },
+   "shared_gap": "cloud messaging (MQTT connect/disconnect only, no TLS, sockets native-only) and monitoring absent for every target",
+   "brief": "briefs/2026-11-22-research.md §B",
+   "confidence": "worker read + my spot-checks of 7 facts"
+  }
  }
 }
