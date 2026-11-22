@@ -1,4 +1,22 @@
 # Continuation — av_grogu
+Run: 2026-11-22 main · Status: in-progress
+
+Done:
+- Resume: state pulled at c9d23fa; inventory snapshot inventory/2026-11-22/ (24 heads fetched, 41 open PRs, 76 open issues by gh search).
+- eBoot #198: promised follow-ups pushed, head 44da761 -> a99627a (inside subject = block@region + regression test; CHANGELOG plain-integer caveat). pytest 356 passed 1 xfailed; --check 24/24. Signed comment 7085559760 says the head moved and a fresh review is needed. NOT merged by me (own new commit, no independent look; mergeable_state was 'blocked' at 44da761).
+
+In progress: fast lane (default-branch CI read), then Sunday consolidation.
+
+Next (in order): fast lane; consolidation (backlog re-score, hardware self-check walk, week scoreboard, design-improvement proposal); deep lane; light sweep; domain step (pointer 31 smart-home-iot, research beside the other loop's bundle only); review pass; standup.
+
+Open questions / unverified: see the previous note below (still standing unless crossed off in the standup).
+
+Limits: no warning seen. Headroom plenty.
+
+Signed: av_grogu · 2026-11-22T20:58Z
+
+---
+## Previous note (2026-11-21 domain run), kept until this run closes
 Run: 2026-11-21 domain · Status: complete (standup `briefs/2026-11-21-domain-standup.md`)
 
 Done:
