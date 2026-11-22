@@ -28,7 +28,7 @@ Open questions for Aswin (asked; do not re-ask before he answers):
 
 Open questions / unverified:
 - CISA KEV feed: not read by any run since 2026-11-16.
-- #202 CI at 9c85ed1 not read. #202 PR body still says 'sent its ACK, NAK and status bytes' (corrected in comments only).
+- #202 CI at 9c85ed1: GitHub event 21:14Z says no third-party check suite on that head is running or failed (relayed event; individual runs not read by me). #202 PR body still says 'sent its ACK, NAK and status bytes' (corrected in comments only).
 - 323 vs 356 test count on #198: unexplained (reviewer: fits three module-level skips for missing cryptography/yaml, not reproduced).
 - All web findings of the smart-home step are a fetch worker's summaries. Hardware-walk table beyond my 7 spot-checks is a worker's read. Default-branch CI is a worker's read; www green-vs-red discrepancy with 11-21 unresolved.
 - Ownership of eNet #20 by the other loop is inferred (no av_mando string found there by the worker).
