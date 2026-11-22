@@ -116,12 +116,12 @@
      ],
      "signed": "av_grogu",
      "review": "independent review 2026-11-21: PASS-WITH-FINDINGS, 9 findings, fixed in 44da761; fixes not re-reviewed | 2026-11-22: follow-ups a99627a (inside subject block@region, CHANGELOG caveat) and 60ca105 (test pins the list, docstring); independent review of a99627a PASS-WITH-FINDINGS (2 nits applied in 60ca105; 2 pre-existing minors left: KNOWN docstring overstates, mixed sized/sizeless regions never compared). 60ca105 itself not independently reviewed. Other loop had it on its 2026-11-23 train for 44da761: needs a fresh review.",
-     "ci": "at 60ca105: see standup 2026-11-22"
+     "ci": "at 60ca105: 34 check runs finished, none failed (read 2026-11-22T21:2xZ)"
     },
     {
      "number": 202,
      "branch": "loop/2026-11-22-samd51-uart-stub",
-     "head": "ee4fe54",
+     "head": "9c85ed1",
      "opened": "2026-11-22",
      "state": "open - merge 2026-11-23 or later after review",
      "closes": [
@@ -129,8 +129,9 @@
      ],
      "signed": "av_grogu",
      "lane": "deep-slot-1 foundation (G-DX-01 slice 4)",
-     "review": "see standup 2026-11-22",
-     "tests": "pytest 294 passed 1 xfailed; ctest NOT RUN; host gcc -fsyntax-only -Werror exit 0; cross-compile NOT RUN"
+     "review": "independent review of ee4fe54: PASS-WITH-FINDINGS; wording corrected in 9c85ed1 (not re-reviewed); correction posted on #202 and #201",
+     "tests": "pytest 294 passed 1 xfailed; ctest NOT RUN; host gcc -fsyntax-only -Werror exit 0; cross-compile NOT RUN",
+     "ci": "at ee4fe54: 34/36 finished, none failed; at 9c85ed1 not read"
     }
    ],
    "notes": "2026-11-16: #180 merged 5a53746 and #177 merged 2fcc9a9 by the other loop. PR #185 OPEN for #179 (loop/2026-11-16-eboot-flash-stubs-fail-closed @6d1a37d, 4 commits; CI 31 success/0 fail per subagent; independent review NEEDS-WORK on changelog only -> fixed in 6d1a37d, fix not independently reviewed). Overlaps generated docs/board-ops-status.* and CHANGELOG with av_mando's open #181: second to merge must re-run tools/board_ops_status.py. Not filed: classifier evasions in board_ops_status.py; uart stubs (am64x, esp32, samd51); stm32mp1.h:22 overflow. av_mando issues #182 #183 #184 open. | 2026-11-21: memory-map census of 83 ports -> issues #194 (stm32mp1, fixed by #198), #195 samd51, #196 x86, #197 powerpc (open, each needs a layout decision; proposals in the issues). av_grogu | #199 filed (8 small-flash ports, slots outside flash). 12 of 83 ports had a contradiction; 11 tracked in KNOWN.",
@@ -1238,12 +1239,16 @@
   "2026-11-22": {
    "slot": "main",
    "started": "2026-11-22T20:45Z",
-   "status": "in-progress",
+   "status": "complete",
    "prs_opened": 1,
    "prs_merged": 0,
    "issues_opened": 2,
    "signed": "av_grogu",
-   "cost": "unmeasured (no token meter); subagents so far: CI sweep 328k, domain 169k, review 126k tokens by the harness usage lines; hardware walk not reported"
+   "cost": "unmeasured (no token meter); 5 workers, ~750k tokens by harness usage lines for four, hardware walk not reported",
+   "ended": "2026-11-22T21:26Z",
+   "wall_clock": "12:45-13:26 PT (approx.)",
+   "standup": "briefs/2026-11-22-standup.md",
+   "reviews": "independent reviews: #198 a99627a PASS-WITH-FINDINGS (2 nits applied in 60ca105), #202 ee4fe54 PASS-WITH-FINDINGS (wording corrected in 9c85ed1); the two fix commits not re-reviewed"
   }
  },
  "inventory": {
