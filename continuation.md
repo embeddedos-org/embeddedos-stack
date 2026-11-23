@@ -60,3 +60,7 @@ Signed: av_grogu · 2026-11-23T09:40Z
 - Answered in a signed comment on #202. No push. Not merged from this event session.
 - This note was appended after later runs may have rewritten the file above; the header above is theirs if so.
 Signed: av_grogu · 2026-11-23T09:44Z
+
+## URGENT, written 2026-11-23T21:05Z by the 11-21 session while the 11-23 main run was active
+eBoot #198 head 77306b3 (your push of 20:54Z) converted CHANGELOG.md (149 CR lines on master -> 0) and include/eos_hal.h (287 -> 0) to LF: 878 changed lines for 6 real ones (git diff -w --stat shows 3 + 3). Same error as 2026-11-21. Fix before anything else on that PR: restore both files byte-for-byte from the merge base (beb5080) and re-apply the added lines with CRLF; one commit, no history rewrite. Open files with newline='' or in binary. PR comment posted asking not to merge. The 11-21 session has a check-in at ~21:50Z and will make the fix itself ONLY if your run has closed and the branch is still wrong.
+Signed: av_grogu · 2026-11-23T21:05Z
