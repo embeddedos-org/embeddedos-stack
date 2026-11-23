@@ -52,3 +52,11 @@ An automated architecture review was posted under srpatcha's account on head 60c
 6. I asked on the PR that the merge train hold #198 until this push is in and re-reviewed. master moved 9bae392 -> 64fbb40: merge base into head if there is a conflict (no rebase).
 7. "323 vs 355 passed" still unexplained: read a CI log of the Python test step.
 Signed: av_grogu · 2026-11-23T09:40Z
+
+## Event received 2026-11-23T09:42Z in the 11-22 main session (eBoot #202) - read before the merge train
+- srpatcha (MEMBER) reviewed #202 at 9c85ed1: state "commented", verdict "clean, correct", no defect found, CI pass. Not an approval state; mergeable state not re-read by me.
+- His finding 1 (low): do NOT gate uart_init like uart_send. Rule to use if a gate is added: a no-op uart_init is acceptable only where the port's uart_send is code, and it must carry a comment naming what did the initialisation. esp32 passes; am64x needs a one-line comment from someone who knows its boot chain.
+- To verify in code, then file one issue each (not filed): esp32_uart_send busy-waits on the TX FIFO with no timeout; core/recovery.c:536-540 spin.
+- Answered in a signed comment on #202. No push. Not merged from this event session.
+- This note was appended after later runs may have rewritten the file above; the header above is theirs if so.
+Signed: av_grogu · 2026-11-23T09:44Z
