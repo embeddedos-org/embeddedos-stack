@@ -719,7 +719,7 @@
   }
  },
  "domains": {
-  "pointer": 30,
+  "pointer": 29,
   "roster": [
    "aerospace",
    "space-satellite",
@@ -975,11 +975,30 @@
     "outputs": []
    },
    "consumer-electronics": {
-    "pipeline_stage": "inherited-unverified:selected",
+    "pipeline_stage": "selected",
     "reference_product": "eWatch-Pro",
-    "hardware_use_case": null,
-    "last_researched": null,
-    "outputs": []
+    "hardware_use_case": "NOT set by av_grogu: the other loop owns it (wrist-worn wellness companion: ECG and SpO2 spot checks, IMU activity, duty-cycled GPS, BLE to a phone gateway, secure element; eCAD PR #96 ewatch-pro-spec.md, open at b4209eb, proposes 'specified')",
+    "last_researched": "2026-11-22 (av_grogu, domain run, cycle 2; research beside the other loop's PR #96 / issue #97)",
+    "stage_note": "'selected' read live from the other loop's statement in eCAD #97; moves to 'specified' when PR #96 merges (their landing)",
+    "outputs": [
+     "brief briefs/2026-11-22-domain.md",
+     "eos issue #277 (wireless tutorial includes eos/ble.h, wifi.h, lora.h, lorawan.h - none exists; not claimed)",
+     "eAI issue #87 (model registry names nRF5340 / STM32H7 / ESP32-S3 / Pico W for models needing 80-200 MB RAM; copies in ebuild; not claimed)",
+     "eCAD issue #99 (eWatch-Pro BOM: MAX17205 multi-cell gauge on a 1S pack, QFN73 footprint for nRF5340, no battery row; correction comment 7089150655; not claimed)",
+     "signed comment 7089153892 on eCAD PR #96 (Article 11(2) replaced 14.7.2026 with a wearables derogation and a safety condition; FDA general wellness reissued 2026-01-06; no GATT declaration in eos; BOM rows)",
+     "backlog G-WCH-01",
+     "backlog G-WCH-02",
+     "backlog G-WCH-03"
+    ],
+    "regulatory": {
+     "_note": "all web reads by fetch workers returning quotations on 2026-11-22 PT; leads until re-read raw",
+     "eu_battery_art11": "Commission delegated regulation of 14.7.2026 replaces Article 11(2) of (EU) 2023/1542: wearables named in points (a) and (c), only 'where such derogation is required to ensure the safety of the user and the appliance' (Council transmission ST 12056/26 read). Number (EU) 2026/1770, OJ 2026-10-22, in force 2026-11-11, Article 11 applies 2027-02-18: UL news page only (secondary). EUR-Lex bodies of 2026/1770, 2023/1542, C/2025/214, C/2026/5531 did NOT load",
+     "fda_general_wellness": "guidance reissued 2026-01-06 (supersedes 2019-09-27); ECG recording and analysis devices given as not general wellness when intended for medical purposes; exclusions: disease/diagnostic-threshold references, alerts recommending clinical action, clinical-grade claims (fda.gov/media/90652)",
+     "fda_ecg_otc": "product code QDA, 21 CFR 870.2345, class 2, 510(k) (classification database, updated 2026-11-09); section text NOT read",
+     "makers": "nRF5340 app core 1 MB flash / 512 KB RAM, packages aQFN94 and WLCSP95 (Nordic); MAX17205 = 2S/3S or multi-series, MAX17201/17211 = single cell (ADI 19-8424 Rev 2); MAX86141 = 20 WLP (ADI 19-100051 Rev 5; ordering table not read); ZED-F9P-05B 17x22x2.4 mm, 70-93 mA tracking at 3.0 V (u-blox R02 2024-10-16)",
+     "not_read": "IEC 62368-1 and EN 55032 editions, CRA dates, 47 CFR 2.1093 (SAR), UN 38.3 / IEC 62133-2, Bluetooth qualification, EU MDR qualification, FDA warning letter to WHOOP of 2025-07-14"
+    },
+    "dated": "2027-02-18 (EU battery Article 11; secondary source in this step)"
    },
    "smart-home-iot": {
     "pipeline_stage": "inherited-unverified:specified",
@@ -1115,12 +1134,12 @@
    }
   },
   "walk": "av_grogu walks the roster from the END backwards (the other loop walks forward from medical-devices) so the two meet in the middle; a hard regulatory date inside 30 days jumps the queue.",
-  "pointer_note": "index into roster. 36 done 2026-11-15; 37 and 35 done 2026-11-16; 34 done 2026-11-20; 33 and 32 done 2026-11-21. Next: 31 smart-home-iot, then downward. 31 done 2026-11-22 (research beside the other loop bundle; stage not moved). Next: 30 consumer-electronics, then downward.",
+  "pointer_note": "index into roster. 36 done 2026-11-15; 37 and 35 done 2026-11-16; 34 done 2026-11-20; 33 and 32 done 2026-11-21. Next: 31 smart-home-iot, then downward. 31 done 2026-11-22 (research beside the other loop bundle; stage not moved). Next: 30 consumer-electronics, then downward. 30 done 2026-11-22 domain run (research beside the other loop's eCAD PR #96; stage not moved). Next: 29 building-automation, then downward.",
   "coverage": {
    "verified_bundles": 0,
    "note": "0/38 covered (a domain counts only with a verified bundle). Stage values are inherited-unverified except where last_researched names av_grogu."
   },
-  "_pointer_note": "2026-11-21 domain run: index 32 (edge-ai) done. Next: 31 smart-home-iot - that is the other loop's ACTIVE bundle (eHub-Pro, inherited 'specified'): read its register entries, eNet #14 and signatures before writing anything; a slot may only add research beside it, never re-select or re-specify it. Radar-sensing (index 4, date 2026-12-14) still worked as product work (eCAD #92 open, #87 #89 open) - not jumped to."
+  "_pointer_note": "2026-11-22 domain run: index 30 (consumer-electronics) done beside the other loop's PR #96. Next: 29 building-automation - before writing anything, search eCAD and eNet for an open PR or issue of the other loop on that domain (twice in two days the next domain was already theirs the same day). Radar-sensing (index 4, date 2026-12-14): eCAD #92 merged (master ce0c642); #87 #89 not re-read."
  },
  "blocked": [
   {
@@ -1249,6 +1268,16 @@
    "wall_clock": "12:45-13:13 PT",
    "standup": "briefs/2026-11-22-standup.md",
    "reviews": "independent reviews: #198 a99627a PASS-WITH-FINDINGS (2 nits applied in 60ca105), #202 ee4fe54 PASS-WITH-FINDINGS (wording corrected in 9c85ed1); the two fix commits not re-reviewed"
+  },
+  "2026-11-22 domain": {
+   "slot": "domain",
+   "started": "2026-11-23T01:18Z",
+   "status": "in-progress",
+   "prs_opened": 0,
+   "prs_merged": 0,
+   "issues_opened": 3,
+   "signed": "av_grogu",
+   "domain_step": "consumer-electronics -> pointer 29"
   }
  },
  "inventory": {

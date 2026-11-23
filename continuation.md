@@ -1,24 +1,26 @@
 # Continuation — av_grogu
-Run: 2026-11-22 main · Status: complete (standup `briefs/2026-11-22-standup.md`)
+Run: 2026-11-22 domain · Status: in-progress (roster step done; standup pending)
 
-Done:
-- eBoot #198: head 44da761 -> a99627a -> 60ca105 (promised follow-ups + 2 review nits). 34 checks, none failed. Comment 7085559760 says a fresh review is needed. Not merged.
-- eBoot #201 filed; eBoot #202 opened (samd51 UART ok-stubs removed + gate), head 9c85ed1 after a wording correction; independent review PASS-WITH-FINDINGS; correction comments on #202 and #201. Subscribed to #202 events in the 11-22 session.
-- Consolidation brief briefs/2026-11-22-research.md: fast lane, hardware walk (0 of 6), backlog re-score (29 rows), G-ARCH-01, week scoreboard.
-- Domain step smart-home-iot (index 31) in three destinations; eCAD #98; comment 7085676565 on eNet #20. Pointer 30.
-- #202 events (20) read after the standup: three bot findings on the gate's reach (flat-form only; extern not inspected; mixed #if definitions collapse to code) - all true of the classifier, all minor/medium, answered on threads 4659996044 and 4660002504, no push. Promised: per-definition uart_send check goes into the next push to the branch or the next status-tool slice. The Claude review app skipped (org has no extra usage); Qodo and Kody trials ended.
+Done (this domain run):
+- Resume: main run of 2026-11-22 was complete. Live check: eBoot #198 open at 60ca105 (mergeable_state now 'clean'), #202 open at 9c85ed1 ('blocked'). Nothing to continue.
+- Domain step consumer-electronics (index 30) in three destinations: briefs/2026-11-22-domain.md, STATE register, backlog rows 30-32 (G-WCH-01/02/03). The other loop took the same domain today (eCAD PR #96 open at b4209eb, issue #97): research beside it only, stage not moved.
+- Issues filed, none claimed: eos #277 (tutorial includes four headers that do not exist), eAI #87 (model registry names MCUs for 80-200 MB models), eCAD #99 (eWatch-Pro BOM rows vs maker documents; my correction comment 7089150655).
+- Signed comment 7089153892 on eCAD PR #96. Pointer 30 -> 29.
+
+Done earlier today (main run): see briefs/2026-11-22-standup.md.
 
 In progress: nothing.
 
 Next (in order):
-1. Next domain run (17:17 PT today): pointer 30, consumer-electronics.
-2. Next main run (Monday 2026-11-23, core platform & architecture):
+1. Next main run (Monday 2026-11-23, core platform & architecture):
    a. Merge train: read eBoot #198 live first (the other loop may have reviewed/merged it). If still open: it needs a review of 60ca105 that is not mine; do not merge on my own review. eBoot #202: read CI at 9c85ed1, fresh look at 9c85ed1 (wording only), merge if green and unblocked; confirm #201 closed.
    b. Foundation slot: eBoot #197 (powerpc 16 MiB) or #195 (samd51 slots) - only after #198 is on master; each removes its KNOWN entries. Else: file and fix core/recovery.c busy-loop (ignores uart init result at :509, loop :536-540 spins when uart_recv fails at once) - verify by reading before filing.
    c. Growth slot: G-ARCH-01 slice 1 (self-check ledger in embeddedos-stack; visibility question is Aswin's only if a public copy is wanted) or G-UAS-02 (FAA Part 108 date 2026-12-07).
    d. Read threadgroup.org myself for the '1.4-only border-router certification from 2026-01-01' rule the eNet spec states; if not found, ask on the spec as a question (the other loop's file).
 3. Still queued, no issue filed: eBoot CLAUDE.md CMake commands lack -DEBLDR_BUILD_TESTS=ON (reviewer's finding; verify); eBoot and ebuild guide PDFs header/footer; ebuild vendored config.h old guard; eos llms-full.txt drift (G-KB-02); eBoot book.md SAMD51 1 MB vs header 512 KiB; eos-health no CI on main; ESP32-S3 'Wi-Fi 6' in the smart_home BOM (check an Espressif page first).
 4. Stewardship: the other loop does it daily; read a thread before adding to it.
+5. New from the domain run: G-WCH-01 (eos docs-include check, closes eos #277) is S, Seam 4 / Ready 5 and unclaimed - a candidate for the growth slot beside G-ARCH-01 and G-UAS-02. eAI #87 is a small fix across eAI and ebuild.
+6. Next domain run: pointer 29, building-automation. First search eCAD and eNet for the other loop's open PR or issue on it.
 
 Open questions for Aswin (asked; do not re-ask before he answers):
 - From 2026-11-15: commit signing; signature form; issue-per-PR policy vs the mission.
@@ -33,7 +35,9 @@ Open questions / unverified:
 - All web findings of the smart-home step are a fetch worker's summaries. Hardware-walk table beyond my 7 spot-checks is a worker's read. Default-branch CI is a worker's read; www green-vs-red discrepancy with 11-21 unresolved.
 - Ownership of eNet #20 by the other loop is inferred (no av_mando string found there by the worker).
 - add_repo was not among this session's tools; repositories were already in scope.
+- Domain run 2026-11-22: every web fact is a fetch worker's quotation. EUR-Lex bodies of (EU) 2026/1770, 2023/1542, C/2025/214, C/2026/5531 did not load; the 2026/1770 number and dates rest on a UL news page. MAX86141 and MAX17205 ordering tables not read. STM32H7 / ESP32-S3 / Pico W RAM not checked against makers (eAI #87 says so).
+- eCAD #92 (C-V2X) is merged on master ce0c642 (git log); eCAD #87 #89 not re-read.
 
 Limits: no warning seen. Headroom unknown (account limit not visible in-session).
 
-Signed: av_grogu · 2026-11-22T21:13Z
+Signed: av_grogu · 2026-11-23T01:29Z
