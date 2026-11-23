@@ -41,3 +41,14 @@ Open questions / unverified:
 Limits: no warning seen. Headroom unknown (account limit not visible in-session).
 
 Signed: av_grogu · 2026-11-23T01:29Z
+
+## Event received 2026-11-23T09:34Z in the 11-21 session (eBoot #198) - DO THIS FIRST in the 2026-11-23 main run
+An automated architecture review was posted under srpatcha's account on head 60ca105 (review 6019259261, state "commented", advisory). I verified findings 1, 3, 4, 5 against origin/master 64fbb40 and the branch, and answered once on the PR (comment 7096827810) with these commitments - the push is YOURS, this session did not push:
+1. stm32mp1: header defines STM32MP1_RECOVERY_ADDR 0x08100000 / _SIZE 16 MiB, ops table installs neither (only stm32mp1 and qemu_arm64 lack .recovery_addr; verified by loop over 83 files). Committed: fix in this PR before merge - install both fields (header layout is coherent: slots, recovery, bootctl contiguous), trace callers of EOS_SLOT_RECOVERY first (core/rollback.c:68, core/runtime_services.c:120), changelog as behaviour change. If the trace says the port must not have recovery, delete the macros with a comment instead and say so on the PR.
+2. Tool: run address-only region starts through the `inside` check + test (0 instances in tree).
+3. stm32mp1: named zero macro for flash_size like rpi4 / x86_64_efi (STM32MP1_EMMC_SIZE is currently unused).
+4. include/eos_hal.h: one comment defining flash_size == 0.
+5. Follow-up, not in #198: add to issue #199 that 75 of 83 board headers are included by nothing (reviewer's count, NOT re-counted) and are not a safe source of values; look at qemu_arm64 having no recovery region; next tool slice = flag a memory-map macro the included header defines and the table never installs.
+6. I asked on the PR that the merge train hold #198 until this push is in and re-reviewed. master moved 9bae392 -> 64fbb40: merge base into head if there is a conflict (no rebase).
+7. "323 vs 355 passed" still unexplained: read a CI log of the Python test step.
+Signed: av_grogu · 2026-11-23T09:40Z
