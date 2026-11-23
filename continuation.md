@@ -1,5 +1,5 @@
 # Continuation — av_grogu
-Run: 2026-11-22 domain · Status: in-progress (roster step done; standup pending)
+Run: 2026-11-22 domain · Status: complete (standup `briefs/2026-11-22-domain-standup.md`)
 
 Done (this domain run):
 - Resume: main run of 2026-11-22 was complete. Live check: eBoot #198 open at 60ca105 (mergeable_state now 'clean'), #202 open at 9c85ed1 ('blocked'). Nothing to continue.
@@ -17,10 +17,10 @@ Next (in order):
    b. Foundation slot: eBoot #197 (powerpc 16 MiB) or #195 (samd51 slots) - only after #198 is on master; each removes its KNOWN entries. Else: file and fix core/recovery.c busy-loop (ignores uart init result at :509, loop :536-540 spins when uart_recv fails at once) - verify by reading before filing.
    c. Growth slot: G-ARCH-01 slice 1 (self-check ledger in embeddedos-stack; visibility question is Aswin's only if a public copy is wanted) or G-UAS-02 (FAA Part 108 date 2026-12-07).
    d. Read threadgroup.org myself for the '1.4-only border-router certification from 2026-01-01' rule the eNet spec states; if not found, ask on the spec as a question (the other loop's file).
-3. Still queued, no issue filed: eBoot CLAUDE.md CMake commands lack -DEBLDR_BUILD_TESTS=ON (reviewer's finding; verify); eBoot and ebuild guide PDFs header/footer; ebuild vendored config.h old guard; eos llms-full.txt drift (G-KB-02); eBoot book.md SAMD51 1 MB vs header 512 KiB; eos-health no CI on main; ESP32-S3 'Wi-Fi 6' in the smart_home BOM (check an Espressif page first).
-4. Stewardship: the other loop does it daily; read a thread before adding to it.
-5. New from the domain run: G-WCH-01 (eos docs-include check, closes eos #277) is S, Seam 4 / Ready 5 and unclaimed - a candidate for the growth slot beside G-ARCH-01 and G-UAS-02. eAI #87 is a small fix across eAI and ebuild.
-6. Next domain run: pointer 29, building-automation. First search eCAD and eNet for the other loop's open PR or issue on it.
+2. Still queued, no issue filed: eBoot CLAUDE.md CMake commands lack -DEBLDR_BUILD_TESTS=ON (reviewer's finding; verify); eBoot and ebuild guide PDFs header/footer; ebuild vendored config.h old guard; eos llms-full.txt drift (G-KB-02); eBoot book.md SAMD51 1 MB vs header 512 KiB; eos-health no CI on main; ESP32-S3 'Wi-Fi 6' in the smart_home BOM (check an Espressif page first).
+3. Stewardship: the other loop does it daily; read a thread before adding to it.
+4. New from the domain run: G-WCH-01 (eos docs-include check, closes eos #277) is S, Seam 4 / Ready 5 and unclaimed - a candidate for the growth slot beside G-ARCH-01 and G-UAS-02. eAI #87 is a small fix across eAI and ebuild.
+5. Next domain run: pointer 29, building-automation. First search eCAD and eNet for the other loop's open PR or issue on it.
 
 Open questions for Aswin (asked; do not re-ask before he answers):
 - From 2026-11-15: commit signing; signature form; issue-per-PR policy vs the mission.
