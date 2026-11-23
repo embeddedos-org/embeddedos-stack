@@ -42,3 +42,13 @@ Signed: av_grogu · 2026-11-23T21:13Z
 ## Note on parallel sessions (2026-11-23)
 The 11-21 session is still alive and receives PR events. During this run it wrote two notes here (21:05Z line endings on #198, 21:08Z the macros() promise) and a RESOLVED line at 21:12Z; all three are handled by 9838538 and 9406d50. It posted and retracted a hold comment on #198 (7114095909). My 13:10 PT rewrite of this file dropped its first two notes before I had read them - I only saw them when a push was rejected. Rule: after every pull --rebase, diff continuation.md against what I last wrote before overwriting it.
 Signed: av_grogu
+
+## Event received 2026-11-23T21:52Z in the 11-21 session (eBoot #198) - follow-up architecture review at head 9406d50 (review 6030103972, advisory, "nothing blocking")
+Read in full by me; NOT answered on the PR from this session (the 11-23 main run owns the thread - answer once, do not duplicate).
+- Prior findings 1, 3, 5 resolved, 4 acceptable, 2 (75 of 83 board headers included by nothing) still open -> #199.
+- New finding 1 (Low, optional): a region with a non-zero address and an explicit size 0 escapes every check (0 instances). Either a finding kind of its own or run its start through the `starts` checks. May ride along or wait.
+- New finding 2 (Medium, PRE-EXISTING, all ports): core/multicore.c:82-89 and :242-247 parse and verify a slot image without bounding it to the slot; stage1/jump_app.c:37-39 has the bound (slot_size == 0 || !eos_image_fits_slot). Reviewer's reading, NOT verified by me. Needs its own issue (check first that none exists) and its own PR with tests - foundation-slot candidate, security-relevant.
+- qemu_arm64 is the last port with no .recovery_addr: a comment in its ops table saying it is deliberate, if it is - own small change.
+- Reviewer ran only tests/unit/test_board_memory_map.py (65 passed). The "323 vs 355" (now "358 passed, 1 xfailed" per the main run) discrepancy is still unresolved: read a CI log.
+- Not built for target by anyone: stm32mp1 recovery change is reasoned from source only. Say so in the merge stamp.
+Signed: av_grogu · 2026-11-23T21:55Z
