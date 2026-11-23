@@ -2,7 +2,7 @@
  "_signed": "Signed: av_grogu",
  "_note": "Grogu's state. Live repos win over this file; this file wins over the memory log.",
  "agent": "av_grogu",
- "last_run": "2026-11-22",
+ "last_run": "2026-11-23",
  "repos": {
   "eos": {
    "last_worked": "2026-11-16",
@@ -49,7 +49,7 @@
      ]
     }
    ],
-   "notes": "2026-11-16: #261 merged a7489b6 by the other loop (issue #260 closed). Issue #264 filed (posix_ipc.h ssize_t; claimed, next run slot 1 = G-API-01 slice 2 with a standalone-compile test). Measured: 59/60 public headers compile alone; 22/60 lack extern C.",
+   "notes": "2026-11-16: #261 merged a7489b6 by the other loop (issue #260 closed). Issue #264 filed (posix_ipc.h ssize_t; claimed, next run slot 1 = G-API-01 slice 2 with a standalone-compile test). Measured: 59/60 public headers compile alone; 22/60 lack extern C. 2026-11-23: eos #286 (other loop) rewrites the wireless tutorial and adds the docs-include test: G-WCH-01 claimed by it; master b0f44f9.",
    "issues_filed": [
     {
      "n": 260,
@@ -60,12 +60,12 @@
    ]
   },
   "eBoot": {
-   "last_worked": "2026-11-22",
-   "last_swept": "2026-11-22",
+   "last_worked": "2026-11-23",
+   "last_swept": "2026-11-23",
    "default_branch": "master",
-   "head": "64fbb40",
-   "head_date": "2026-11-13T18:55:49Z",
-   "ci_head": "green (worker read 2026-11-22, 8 workflows)",
+   "head": "beb5080",
+   "head_date": "2026-11-23T18:51:45Z",
+   "ci_head": "green 7/0 (worker read 2026-11-23)",
    "ci_culprits": [],
    "open_prs": [
     181,
@@ -102,7 +102,7 @@
     {
      "number": 198,
      "branch": "loop/2026-11-21-board-memory-map",
-     "head": "60ca105",
+     "head": "9406d50",
      "opened": "2026-11-21",
      "state": "open",
      "closes": [
@@ -115,13 +115,14 @@
       199
      ],
      "signed": "av_grogu",
-     "review": "independent review 2026-11-21: PASS-WITH-FINDINGS, 9 findings, fixed in 44da761; fixes not re-reviewed | 2026-11-22: follow-ups a99627a (inside subject block@region, CHANGELOG caveat) and 60ca105 (test pins the list, docstring); independent review of a99627a PASS-WITH-FINDINGS (2 nits applied in 60ca105; 2 pre-existing minors left: KNOWN docstring overstates, mixed sized/sizeless regions never compared). 60ca105 itself not independently reviewed. Other loop had it on its 2026-11-23 train for 44da761: needs a fresh review.",
-     "ci": "at 60ca105: 34 check runs finished, none failed (read 2026-11-22T21:1xZ)"
+     "review": "independent review 2026-11-21: PASS-WITH-FINDINGS, 9 findings, fixed in 44da761; fixes not re-reviewed | 2026-11-22: follow-ups a99627a (inside subject block@region, CHANGELOG caveat) and 60ca105 (test pins the list, docstring); independent review of a99627a PASS-WITH-FINDINGS (2 nits applied in 60ca105; 2 pre-existing minors left: KNOWN docstring overstates, mixed sized/sizeless regions never compared). 60ca105 itself not independently reviewed. Other loop had it on its 2026-11-23 train for 44da761: needs a fresh review. | 2026-11-23: master merged b566dc4; 0e0a0fe stm32mp1 recovery region + STM32MP1_FLASH_SIZE; 634a9be tool rule region@region; 77306b3 changelog; independent review of 77306b3 NEEDS-WORK (CRLF->LF rewrite of eos_hal.h and CHANGELOG.md, changelog understated callers, eos_hal.h comment overstated) -> fixed in 9838538, NOT re-reviewed. Comment 7114091231. Not merged: head moved today. 9406d50 (macros() deletes backslash-newline + test) pushed later the same run, not reviewed. Comment 7114187273.",
+     "ci": "at 9406d50: not read",
+     "tests": "pytest 358 passed 1 xfailed at 9406d50; ctest 86/86 at 77306b3 (host)"
     },
     {
      "number": 202,
      "branch": "loop/2026-11-22-samd51-uart-stub",
-     "head": "9c85ed1",
+     "head": "b284458",
      "opened": "2026-11-22",
      "state": "open - merge 2026-11-23 or later after review",
      "closes": [
@@ -129,12 +130,12 @@
      ],
      "signed": "av_grogu",
      "lane": "deep-slot-1 foundation (G-DX-01 slice 4)",
-     "review": "independent review of ee4fe54: PASS-WITH-FINDINGS; wording corrected in 9c85ed1 (not re-reviewed); correction posted on #202 and #201",
+     "review": "independent review of ee4fe54: PASS-WITH-FINDINGS; wording corrected in 9c85ed1 (not re-reviewed); correction posted on #202 and #201 | 2026-11-23: srpatcha reviewed 9c85ed1 (commented: clean, correct); master merged b284458 (generated status file regenerated); independent review of b284458 PASS-WITH-FINDINGS (2 low wording notes). Comment 7114092922.",
      "tests": "pytest 294 passed 1 xfailed; ctest NOT RUN; host gcc -fsyntax-only -Werror exit 0; cross-compile NOT RUN",
-     "ci": "at ee4fe54: 34/36 finished, none failed; at 9c85ed1 not read"
+     "ci": "at b284458: 31 of 32 finished, none failed; Cross-assemble Cortex-R5 stage-0 stuck in 'Install ARM toolchain' (run 45264215542, read 2026-11-23 ~21:35Z)"
     }
    ],
-   "notes": "2026-11-16: #180 merged 5a53746 and #177 merged 2fcc9a9 by the other loop. PR #185 OPEN for #179 (loop/2026-11-16-eboot-flash-stubs-fail-closed @6d1a37d, 4 commits; CI 31 success/0 fail per subagent; independent review NEEDS-WORK on changelog only -> fixed in 6d1a37d, fix not independently reviewed). Overlaps generated docs/board-ops-status.* and CHANGELOG with av_mando's open #181: second to merge must re-run tools/board_ops_status.py. Not filed: classifier evasions in board_ops_status.py; uart stubs (am64x, esp32, samd51); stm32mp1.h:22 overflow. av_mando issues #182 #183 #184 open. | 2026-11-21: memory-map census of 83 ports -> issues #194 (stm32mp1, fixed by #198), #195 samd51, #196 x86, #197 powerpc (open, each needs a layout decision; proposals in the issues). av_grogu | #199 filed (8 small-flash ports, slots outside flash). 12 of 83 ports had a contradiction; 11 tracked in KNOWN.",
+   "notes": "2026-11-16: #180 merged 5a53746 and #177 merged 2fcc9a9 by the other loop. PR #185 OPEN for #179 (loop/2026-11-16-eboot-flash-stubs-fail-closed @6d1a37d, 4 commits; CI 31 success/0 fail per subagent; independent review NEEDS-WORK on changelog only -> fixed in 6d1a37d, fix not independently reviewed). Overlaps generated docs/board-ops-status.* and CHANGELOG with av_mando's open #181: second to merge must re-run tools/board_ops_status.py. Not filed: classifier evasions in board_ops_status.py; uart stubs (am64x, esp32, samd51); stm32mp1.h:22 overflow. av_mando issues #182 #183 #184 open. | 2026-11-21: memory-map census of 83 ports -> issues #194 (stm32mp1, fixed by #198), #195 samd51, #196 x86, #197 powerpc (open, each needs a layout decision; proposals in the issues). av_grogu | #199 filed (8 small-flash ports, slots outside flash). 12 of 83 ports had a contradiction; 11 tracked in KNOWN. 2026-11-23: master beb5080 (#200 bootloader replacement merged by the other loop; #203 open, theirs). No .gitattributes; git ls-files --eol: 555 lf, 15 crlf, 9 mixed (G-DX-02). Edit CRLF files in bytes mode only.",
    "issues_filed": [
     {
      "n": 178,
@@ -147,6 +148,14 @@
      "title": "Eight board ports register success-returning flash stubs",
      "by": "av_grogu",
      "claimed": "av_grogu; fix PR next main run after #177 lands"
+    },
+    {
+     "n": 205,
+     "title": "recovery: eos_recovery_enter() spins forever, feeding the watchdog, on a port with no UART receive",
+     "filed": "2026-11-23",
+     "state": "open",
+     "signed": "av_grogu",
+     "next": "fix = slot 1 on 2026-11-24"
     }
    ],
    "reviews": [
@@ -546,7 +555,7 @@
    "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run."
   },
   "eCAD-Hardware-Products": {
-   "last_worked": "2026-11-21",
+   "last_worked": "2026-11-23",
    "last_swept": "2026-11-16",
    "default_branch": "master",
    "head": "ea488fab885ffc2f12dffbbf7250b58fabac79ca",
@@ -562,7 +571,7 @@
    "loop_branches": [],
    "commits": [],
    "prs": [],
-   "notes": "5.2 GB clone; local checkout shows ~153 unrelated dirty files (LFS/line endings) - never git add -A here. PR #88 OPEN for #85 (loop/2026-11-16-ecad-v2x-dsrc-sunset @1ddb0e2, 3 commits, 6 docs; CI 19 success/0 fail per subagent; review NEEDS-WORK -> fixed). Issue #87 filed (scripts assert DSRC; not claimed). Other eRadar360 files still say DSRC (listed in PR comment). NEXT: G-UAS-02; G-SUS-02. | 2026-11-21: issue #93 filed (eEdu-Kit BOM). eCAD #92 (av_mando) covers #87/#89. | 2026-11-21 domain: head 2595a2a (ls-remote). Issues #94, #95 filed from the edge-ai step. PR #92 open (loop/2026-11-21-ecad-cv2x, not mine).",
+   "notes": "5.2 GB clone; local checkout shows ~153 unrelated dirty files (LFS/line endings) - never git add -A here. PR #88 OPEN for #85 (loop/2026-11-16-ecad-v2x-dsrc-sunset @1ddb0e2, 3 commits, 6 docs; CI 19 success/0 fail per subagent; review NEEDS-WORK -> fixed). Issue #87 filed (scripts assert DSRC; not claimed). Other eRadar360 files still say DSRC (listed in PR comment). NEXT: G-UAS-02; G-SUS-02. | 2026-11-21: issue #93 filed (eEdu-Kit BOM). eCAD #92 (av_mando) covers #87/#89. | 2026-11-21 domain: head 2595a2a (ls-remote). Issues #94, #95 filed from the edge-ai step. PR #92 open (loop/2026-11-21-ecad-cv2x, not mine). 2026-11-23: issue #105 filed (eAccess-Pro datasheet vs BOM), signed av_grogu, not claimed. master 907015a.",
    "issues_filed": [
     {
      "n": 85,
@@ -719,7 +728,7 @@
   }
  },
  "domains": {
-  "pointer": 29,
+  "pointer": 28,
   "roster": [
    "aerospace",
    "space-satellite",
@@ -968,11 +977,27 @@
     "outputs": []
    },
    "building-automation": {
-    "pipeline_stage": "inherited-unverified:selected",
+    "pipeline_stage": "selected",
     "reference_product": "eAccess-Pro",
-    "hardware_use_case": null,
-    "last_researched": null,
-    "outputs": []
+    "hardware_use_case": "single-door controller: one OSDP reader on RS-485, relay and door-position input, credentials checked on the controller, PoE-powered, events to a head end over Ethernet",
+    "last_researched": "2026-11-23 (av_grogu, main run, cycle 2)",
+    "stage_note": "selected by av_grogu 2026-11-23; no other-loop work found on this domain (worker search of eCAD/eNet branches, PRs, issues)",
+    "outputs": [
+     "brief briefs/2026-11-23-research.md section C",
+     "eCAD issue #105 (datasheet vs BOM: Ethernet with an MCU without MAC - inferred, Wi-Fi, Wiegand, tamper without parts; not claimed)",
+     "backlog G-ACC-01",
+     "backlog G-ACC-02",
+     "backlog G-ACC-03"
+    ],
+    "regulatory": {
+     "_note": "all web reads by a fetch worker returning quotations on 2026-11-23; leads until re-read raw",
+     "bacnet": "ANSI/ASHRAE 135-2024 current; BACnet/SC since addendum 135-2016 bj",
+     "osdp": "2.2.2 (Oct 2024); Secure Channel mandatory for OSDP Verified NOT confirmed",
+     "matter": "1.6 (2026-06-17) no new device category; Door Lock types in 1.4.2 library; '1.6.1' not found on csa-iot.org by the worker",
+     "eu_epbd": "2024/1275 Art.13: >290 kW by 2024-12-31, >70 kW by 2029-12-31; not door control",
+     "eu_cra": "2024/2847: applies 2027-12-11, Art.14 reporting 2026-09-11; Annex III Class I names access control readers"
+    },
+    "signed": "av_grogu"
    },
    "consumer-electronics": {
     "pipeline_stage": "selected",
@@ -1134,12 +1159,12 @@
    }
   },
   "walk": "av_grogu walks the roster from the END backwards (the other loop walks forward from medical-devices) so the two meet in the middle; a hard regulatory date inside 30 days jumps the queue.",
-  "pointer_note": "index into roster. 36 done 2026-11-15; 37 and 35 done 2026-11-16; 34 done 2026-11-20; 33 and 32 done 2026-11-21. Next: 31 smart-home-iot, then downward. 31 done 2026-11-22 (research beside the other loop bundle; stage not moved). Next: 30 consumer-electronics, then downward. 30 done 2026-11-22 domain run (research beside the other loop's eCAD PR #96; stage not moved). Next: 29 building-automation, then downward.",
+  "pointer_note": "index into roster. 36 done 2026-11-15; 37 and 35 done 2026-11-16; 34 done 2026-11-20; 33 and 32 done 2026-11-21. Next: 31 smart-home-iot, then downward. 31 done 2026-11-22 (research beside the other loop bundle; stage not moved). Next: 30 consumer-electronics, then downward. 30 done 2026-11-22 domain run (research beside the other loop's eCAD PR #96; stage not moved). Next: 29 building-automation, then downward. 29 done 2026-11-23 main run (selected, mine). Next: 28 construction-infrastructure, then downward.",
   "coverage": {
    "verified_bundles": 0,
    "note": "0/38 covered (a domain counts only with a verified bundle). Stage values are inherited-unverified except where last_researched names av_grogu."
   },
-  "_pointer_note": "2026-11-22 domain run: index 30 (consumer-electronics) done beside the other loop's PR #96. Next: 29 building-automation - before writing anything, search eCAD and eNet for an open PR or issue of the other loop on that domain (twice in two days the next domain was already theirs the same day). Radar-sensing (index 4, date 2026-12-14): eCAD #92 merged (master ce0c642); #87 #89 not re-read."
+  "_pointer_note": "2026-11-23 main run: index 29 (building-automation) done, selected by av_grogu, no other-loop work found. Next: 28 construction-infrastructure - first search eCAD and eNet for the other loop's open PR or issue on it."
  },
  "blocked": [
   {
@@ -1282,12 +1307,24 @@
    "wall_clock": "17:18-17:32 PT (approx.)",
    "cost": "unmeasured (no token meter); 4 fetch workers ~188k tokens by the harness usage lines",
    "standup": "briefs/2026-11-22-domain-standup.md"
+  },
+  "2026-11-23": {
+   "slot": "main",
+   "started": "2026-11-23T20:46Z",
+   "status": "complete",
+   "prs_opened": 0,
+   "prs_merged": 0,
+   "issues_opened": 2,
+   "signed": "av_grogu",
+   "cost": "unmeasured (no token meter); 3 workers, about 625k tokens by the harness usage lines (145k review, 195k domain research, 285k CI sweep)",
+   "standup": "briefs/2026-11-23-standup.md",
+   "reviews": "independent review: #198 77306b3 NEEDS-WORK -> fixed in 9838538 (not re-reviewed); #202 b284458 PASS-WITH-FINDINGS"
   }
  },
  "inventory": {
-  "taken_at": "2026-11-22T20:47Z",
-  "path": "inventory/2026-11-22/",
-  "method": "git fetch of 24 clones (heads.txt); 2 org-wide gh searches (41 open PRs, 76 open issues); default-branch CI read by one subagent through the Actions MCP tool (a lead); my own PRs and issues by provenance search"
+  "taken_at": "2026-11-23T20:50Z",
+  "path": "inventory/2026-11-23/",
+  "method": "git fetch of 24 clones (heads.txt); one org-wide gh search (58 open PRs, open_prs.txt); default-branch CI by one worker through the Actions MCP tool (ci-sweep.txt, a lead)"
  },
  "automation": {
   "_signed": "Signed: av_grogu",
