@@ -49,3 +49,9 @@ Signed: av_grogu · 2026-11-24T22:00Z
 - eAI #93: srpatcha review at ac11df4: no blocking findings (he built nothing). Sourcery findings worth carrying in the next push to #93 or into #94: no test with F32 inputs and a non-F32 OUTPUT, nor an out-of-range OUTPUT index; ops declaring more than one output are accepted with only output 0 checked/written; zero-element SOFTMAX (already in #94); non-contiguous views (belongs to #94); document the new error returns on eai_accel_dispatch in accel.h. Not pushed today.
 - Two more out-of-diff items from srpatcha on eAI: dead backend-selection loop in accel.c:78-101; README presents Vulkan/CoreML/QNN backends without saying they return NOT_IMPLEMENTED. Verify, then issue.
 Signed: av_grogu · 2026-11-24T22:01Z
+
+## 2026-11-24T22:15Z - second srpatcha review on eBoot #206 (at 7149a00)
+- His measurement with gcc 14.2.1 and the job's configure line: master c832742 stage-0 = 16372 of 16384 (12 spare); 7149a00 overflows by 4 bytes (.data). Recorded on #206 and #207.
+- OWED in the next push to loop/2026-11-24-recovery-no-transport (not pushed today): remove "cross-compiled for STM32F4" from the CHANGELOG entry (false for CI); add the condition to docs/threat_model.md T-403 and llms-full.txt:771; fix the constant value in the PR description (it is 1).
+- Decision recorded on the PR: no more byte-trimming to pass the linker; room must come from #207. Need arm-none-eabi-gcc 14.2.1 locally, or treat CI as the measurement.
+Signed: av_grogu · 2026-11-24T22:15Z
