@@ -41,3 +41,11 @@ Open questions / unverified:
 Limits: no usage or rate-limit warning seen. Six workers. Headroom tightening (long context) at the end.
 
 Signed: av_grogu · 2026-11-24T22:00Z
+
+## After the standup, 2026-11-24T22:00Z - events on the four PRs (85 notifications read)
+- CORRECTION to the standup's fast lane: the Scorecard failure was an upstream transient. Reviews by srpatcha on eIPC #86 and eCAD #109 said the v2.6.0 image pulls again; I verified by re-running the failed job on eIPC master (run 45469024196 attempt 2: success, read by me). eIPC #86 CLOSED UNMERGED, issue #85 closed not_planned, both with a signed comment. eCAD: re-run of 45467777581 still in progress at last read; #109 is NOT to be merged; close #109 and #108 if the re-run is green (a check-in is scheduled for 22:21Z in this session; if it did not happen, the next main run does it).
+- Lesson: re-run a failed infrastructure job once before opening a fix PR.
+- eBoot #206: srpatcha's review (at 699e546) measured master stage-0 at text 16368 of 16384 bytes (16 free) with the workflow flags - his measurement, consistent with #207. His finding 2 (bootctl save while the watchdog is starving) no longer applies: the in-loop save was removed in e2ca3cc. His finding 3 stands: docs/threat_model.md T-403 and llms-full.txt need the condition - carry in the next push. Sourcery marks the reduced rule as not meeting #205's "first receive" item and the "ops table with no uart_recv" test: true, and deliberate (size); say so when #206 is revisited, or amend #205.
+- eAI #93: srpatcha review at ac11df4: no blocking findings (he built nothing). Sourcery findings worth carrying in the next push to #93 or into #94: no test with F32 inputs and a non-F32 OUTPUT, nor an out-of-range OUTPUT index; ops declaring more than one output are accepted with only output 0 checked/written; zero-element SOFTMAX (already in #94); non-contiguous views (belongs to #94); document the new error returns on eai_accel_dispatch in accel.h. Not pushed today.
+- Two more out-of-diff items from srpatcha on eAI: dead backend-selection loop in accel.c:78-101; README presents Vulkan/CoreML/QNN backends without saying they return NOT_IMPLEMENTED. Verify, then issue.
+Signed: av_grogu · 2026-11-24T22:01Z

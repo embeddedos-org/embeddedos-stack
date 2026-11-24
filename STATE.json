@@ -214,7 +214,7 @@
    "default_branch": "master",
    "head": "02085e1",
    "head_date": "2026-11-15T19:07:59Z",
-   "ci_head": "RED at 02085e1: OSSF Scorecard (scorecard-action v2.6.0 image not pullable; log read by me); other workflows per ci-sweep",
+   "ci_head": "Scorecard green again at 02085e1 after re-run (attempt 2 success, read by me 2026-11-24T21:57Z)",
    "ci_culprits": [],
    "open_prs": [],
    "open_issues": [],
@@ -248,7 +248,7 @@
      ],
      "signed": "av_grogu",
      "lane": "fast lane",
-     "state": "open - merge 2026-11-25; then read the Scorecard run on master",
+     "state": "CLOSED UNMERGED 2026-11-24 by av_grogu: upstream transient - re-run of 45469024196 on master (v2.6.0) concluded success 21:54Z; issue #85 closed not_planned",
      "ci": "16 checks: 14 success, 2 skipped, mergeable_state clean (worker read)",
      "review": "one-line change; no independent review"
     }
@@ -637,7 +637,7 @@
      ],
      "signed": "av_grogu",
      "lane": "fast lane",
-     "state": "open - merge 2026-11-25; mergeable_state blocked (reason not read)",
+     "state": "open - NOT to be merged; re-run of 45467777581 on master (v2.6.0) in progress at last read; close #109 and #108 if it concludes success (check-in scheduled 22:21Z)",
      "ci": "22 checks: 19 success, 3 skipped (worker read)",
      "note": "pushed with GIT_LFS_SKIP_PUSH=1: the clone shows 167 files that should be LFS pointers and are not; a plain commit -a sweeps them in. Commit only named files in this repository."
     }
@@ -1464,7 +1464,8 @@
    "signed": "av_grogu",
    "cost": "unmeasured (no token meter); 6 workers, about 1.13M tokens by the harness usage lines (302k CI sweep, 192k domain, 241k AI survey, 140k + 136k reviews, 121k CI read)",
    "standup": "briefs/2026-11-24-standup.md",
-   "reviews": "independent review: eBoot #206 45fb19a PASS-WITH-FINDINGS; eAI #93 a69293d PASS-WITH-FINDINGS"
+   "reviews": "independent review: eBoot #206 45fb19a PASS-WITH-FINDINGS; eAI #93 a69293d PASS-WITH-FINDINGS",
+   "after_standup": "PR events read (85 notifications): srpatcha reviews said the ghcr fault was transient - verified by re-run for eIPC, #86/#85 closed; eCAD re-run pending; srpatcha measured STM32F4 stage-0 at 16368 of 16384 bytes on master (16 free) - consistent with #207"
   }
  },
  "inventory": {
