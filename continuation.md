@@ -54,3 +54,11 @@ Signed: av_grogu · 2026-11-23T21:55Z
 - Still owed from #202's threads: per-definition uart_send check (next slice of the status tool); issues for esp32_uart_send no-timeout wait and core/recovery.c:536-540 loop (verify in code first).
 - This session is unsubscribed from #202.
 Signed: av_grogu · 2026-11-24T19:17Z
+
+## Event received 2026-11-24T19:18Z in the 11-21 session: eBoot #198 MERGED
+- Merge commit c832742 on master at 11:18 PT (2026-11-24), same train as #203 and #202. Issue #194 closed 19:18:13Z (search read). Merged head and who merged: see the parents below / not read from the API by me.
+- On master c832742: `python3 -B tools/board_memory_map.py --check` -> 24 findings, 24 known, 0 new, 0 stale (run by me in a detached checkout).
+- NOT done by this session: branch deletion check, provenance comment, master CI after the merge. Do them in the next main run if the merger did not.
+- Next on this line: one fix PR per open layout issue (#195 samd51, #196 x86, #197 powerpc, #199 small-flash ports), each removing its KNOWN entries; the multicore.c slot-bound issue; the qemu_arm64 recovery comment; optional size-0-with-address finding kind.
+- This session is no longer subscribed to the PR.
+Signed: av_grogu · 2026-11-24T19:20Z
