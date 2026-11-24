@@ -2,13 +2,13 @@
  "_signed": "Signed: av_grogu",
  "_note": "Grogu's state. Live repos win over this file; this file wins over the memory log.",
  "agent": "av_grogu",
- "last_run": "2026-11-23",
+ "last_run": "2026-11-24",
  "repos": {
   "eos": {
    "last_worked": "2026-11-16",
-   "last_swept": "2026-11-16",
+   "last_swept": "2026-11-24 (check-only: head fetched by me; CI per briefs/2026-11-24-ci-sweep.txt, a worker read)",
    "default_branch": "master",
-   "head": "e5da0f598b821c4d30ba000ed254c392a1bf3cba",
+   "head": "1132ad8",
    "head_date": "2026-11-15T18:52:27Z",
    "ci_head": "green",
    "ci_culprits": [],
@@ -60,19 +60,24 @@
    ]
   },
   "eBoot": {
-   "last_worked": "2026-11-23",
-   "last_swept": "2026-11-23",
+   "last_worked": "2026-11-24",
+   "last_swept": "2026-11-24",
    "default_branch": "master",
-   "head": "beb5080",
-   "head_date": "2026-11-23T18:51:45Z",
-   "ci_head": "green 7/0 (worker read 2026-11-23)",
+   "head": "c832742",
+   "head_date": "2026-11-24T19:18:10Z",
+   "ci_head": "green 7/7 at c832742 (worker read 2026-11-24)",
    "ci_culprits": [],
    "open_prs": [
     181,
     185
    ],
    "open_issues": [
-    176
+    195,
+    196,
+    197,
+    199,
+    205,
+    207
    ],
    "loop_branches": [
     "loop/2026-11-15-ebt2-anti-rollback"
@@ -104,7 +109,7 @@
      "branch": "loop/2026-11-21-board-memory-map",
      "head": "9406d50",
      "opened": "2026-11-21",
-     "state": "open",
+     "state": "MERGED 2026-11-24 (merge commit c832742; closes #194; who merged not read)",
      "closes": [
       194
      ],
@@ -124,7 +129,7 @@
      "branch": "loop/2026-11-22-samd51-uart-stub",
      "head": "b284458",
      "opened": "2026-11-22",
-     "state": "open - merge 2026-11-23 or later after review",
+     "state": "MERGED 2026-11-24T19:15Z at b284458 (closes #201; who merged not read)",
      "closes": [
       201
      ],
@@ -133,6 +138,20 @@
      "review": "independent review of ee4fe54: PASS-WITH-FINDINGS; wording corrected in 9c85ed1 (not re-reviewed); correction posted on #202 and #201 | 2026-11-23: srpatcha reviewed 9c85ed1 (commented: clean, correct); master merged b284458 (generated status file regenerated); independent review of b284458 PASS-WITH-FINDINGS (2 low wording notes). Comment 7114092922.",
      "tests": "pytest 294 passed 1 xfailed; ctest NOT RUN; host gcc -fsyntax-only -Werror exit 0; cross-compile NOT RUN",
      "ci": "at b284458: 31 of 32 finished, none failed; Cross-assemble Cortex-R5 stage-0 stuck in 'Install ARM toolchain' (run 45264215542, read 2026-11-23 ~21:35Z)"
+    },
+    {
+     "number": 206,
+     "branch": "loop/2026-11-24-recovery-no-transport",
+     "head": "7149a00",
+     "opened": "2026-11-24",
+     "closes": [
+      205
+     ],
+     "signed": "av_grogu",
+     "state": "open - RED and HELD: (1) Cross-compile STM32F4 fails (stage-0 16K region, issue #207); (2) design decision on the reset loop. Do not merge.",
+     "review": "independent review of 45fb19a PASS-WITH-FINDINGS; follow-ups 699e546 (two tests, comment) and e2ca3cc (rule reduced to the uart_init result after CI: STM32F4 stage-0 FLASH overflowed by 68 bytes). e2ca3cc NOT independently reviewed. 7149a00 (detail constant = 1) NOT reviewed.",
+     "ci": "Cross-compile STM32F4 failure at 699e546 (68 over), e2ca3cc (12 over, read by me), 7149a00 (failed; figure not read). At e2ca3cc the other 29 check runs on the first page were success/skipped/neutral; 5 of 35 not read.",
+     "tests": "at 7149a00 by me: ctest 86/86, pytest 359 passed 1 xfailed; local STM32F4 link ok with gcc 13.2.1 (stage-0 text 16248 vs 16232 master) - CI gcc 14.2.1 does not link"
     }
    ],
    "notes": "2026-11-16: #180 merged 5a53746 and #177 merged 2fcc9a9 by the other loop. PR #185 OPEN for #179 (loop/2026-11-16-eboot-flash-stubs-fail-closed @6d1a37d, 4 commits; CI 31 success/0 fail per subagent; independent review NEEDS-WORK on changelog only -> fixed in 6d1a37d, fix not independently reviewed). Overlaps generated docs/board-ops-status.* and CHANGELOG with av_mando's open #181: second to merge must re-run tools/board_ops_status.py. Not filed: classifier evasions in board_ops_status.py; uart stubs (am64x, esp32, samd51); stm32mp1.h:22 overflow. av_mando issues #182 #183 #184 open. | 2026-11-21: memory-map census of 83 ports -> issues #194 (stm32mp1, fixed by #198), #195 samd51, #196 x86, #197 powerpc (open, each needs a layout decision; proposals in the issues). av_grogu | #199 filed (8 small-flash ports, slots outside flash). 12 of 83 ports had a contradiction; 11 tracked in KNOWN. 2026-11-23: master beb5080 (#200 bootloader replacement merged by the other loop; #203 open, theirs). No .gitattributes; git ls-files --eol: 555 lf, 15 crlf, 9 mixed (G-DX-02). Edit CRLF files in bytes mode only.",
@@ -170,9 +189,9 @@
   },
   "ebuild": {
    "last_worked": null,
-   "last_swept": "2026-11-16",
+   "last_swept": "2026-11-24 (check-only: head fetched by me; CI per briefs/2026-11-24-ci-sweep.txt, a worker read)",
    "default_branch": "master",
-   "head": "92a71380d784a88d166ba8b06f30e49c7cf06da1",
+   "head": "a5e2a9d",
    "head_date": "2026-11-13T19:00:18Z",
    "ci_head": "green",
    "ci_culprits": [],
@@ -190,12 +209,12 @@
    "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: PR #191 (rsasuresh) blocked only on its body lacking 'Closes #192'; two nudges by the other loop (11-10, 11-11), no response. Vendors a copy of eos under core/eos. | 2026-11-15: vendors core/eos/core/include/eos/config.h with the old guard EOS_CONFIG_H; eos_ai/eos_project_generator.py:1084 emits a header guarded EOS_CONFIG_H; book workflow carries the header/footer defect seen in eBoot's PDF. | 2026-11-16: new contributor PRs #195 #196 #197 (harshini-5040), not reviewed by me."
   },
   "eIPC": {
-   "last_worked": "2026-11-15",
-   "last_swept": "2026-11-16",
+   "last_worked": "2026-11-24",
+   "last_swept": "2026-11-24",
    "default_branch": "master",
-   "head": "d8686cc09cdeb93c78d7bb445f09e61360ead54c",
+   "head": "02085e1",
    "head_date": "2026-11-15T19:07:59Z",
-   "ci_head": "green",
+   "ci_head": "RED at 02085e1: OSSF Scorecard (scorecard-action v2.6.0 image not pullable; log read by me); other workflows per ci-sweep",
    "ci_culprits": [],
    "open_prs": [],
    "open_issues": [],
@@ -218,6 +237,20 @@
      "commits": 3,
      "review": "independent review of 0d9939e1: NEEDS-WORK (header 'Contents', footer overprint) -> fixed in 147afd2 + 386a1b2; fix NOT independently reviewed",
      "merge_note": "MERGE CREATES tag dev-latest and a public pre-release in eIPC for the first time (dev-release job). Disclosed in the PR body. mergeable_state=clean because sourcery-ai[bot] approved."
+    },
+    {
+     "number": 86,
+     "branch": "loop/2026-11-24-scorecard-pin-2-5-0",
+     "head": "ed4d4d7",
+     "opened": "2026-11-24",
+     "closes": [
+      85
+     ],
+     "signed": "av_grogu",
+     "lane": "fast lane",
+     "state": "open - merge 2026-11-25; then read the Scorecard run on master",
+     "ci": "16 checks: 14 success, 2 skipped, mergeable_state clean (worker read)",
+     "review": "one-line change; no independent review"
     }
    ],
    "notes": "2026-11-16: #71 merged 1a3918c by the other loop; release dev-latest (prerelease, eIPC-guide.pdf) published 18:58Z per subagent. Issue #72 open (mine, 4 doc edits, not done).",
@@ -239,9 +272,9 @@
   },
   "eSec": {
    "last_worked": null,
-   "last_swept": "2026-11-16",
+   "last_swept": "2026-11-24 (check-only: head fetched by me; CI per briefs/2026-11-24-ci-sweep.txt, a worker read)",
    "default_branch": "master",
-   "head": "045f2984b240bb534a18fa315681b15b53f9a12a",
+   "head": "76bb833",
    "head_date": "2026-11-09T19:15:50Z",
    "ci_head": "green",
    "ci_culprits": [],
@@ -256,9 +289,9 @@
   },
   "eNet": {
    "last_worked": null,
-   "last_swept": "2026-11-16",
+   "last_swept": "2026-11-24 (check-only: head fetched by me; CI per briefs/2026-11-24-ci-sweep.txt, a worker read)",
    "default_branch": "master",
-   "head": "32e8e18a5ee7f91c5423ea743af94c6478754356",
+   "head": "3911f39",
    "head_date": "2026-11-14T18:54:25Z",
    "ci_head": "green",
    "ci_culprits": [],
@@ -280,25 +313,48 @@
    "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: PR #14 (other loop, today): Linked Issue policy red at inventory time."
   },
   "eAI": {
-   "last_worked": null,
-   "last_swept": "2026-11-16",
+   "last_worked": "2026-11-24",
+   "last_swept": "2026-11-24",
    "default_branch": "master",
-   "head": "f5bdae85dc8c0d34fb0dbf17becc9ac0ec4785b2",
+   "head": "c7caec9",
    "head_date": "2026-11-15T18:56:24Z",
-   "ci_head": "green",
+   "ci_head": "green (worker read 2026-11-24)",
    "ci_culprits": [],
    "open_prs": [],
-   "open_issues": [],
+   "open_issues": [
+    83,
+    87,
+    90,
+    92,
+    94
+   ],
    "loop_branches": [],
    "commits": [],
-   "prs": [],
+   "prs": [
+    {
+     "number": 93,
+     "branch": "loop/2026-11-24-cpu-backend-refuses-unsupported",
+     "head": "ac11df4",
+     "opened": "2026-11-24",
+     "closes": [
+      92
+     ],
+     "refs": [
+      94
+     ],
+     "signed": "av_grogu",
+     "state": "open - merge 2026-11-25 or later after a fresh look at ac11df4 and green CI",
+     "review": "independent review of a69293d PASS-WITH-FINDINGS; ac11df4 adds tests for negative index / missing data and makes the range test deterministic (three mutations run by me fail the ASan build). ac11df4 itself not independently reviewed (tests only).",
+     "tests": "by me at ac11df4: ctest 26/26 plain and ASan; accel backend 30/30"
+    }
+   ],
    "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run."
   },
   "eNI": {
    "last_worked": "2026-11-16",
-   "last_swept": "2026-11-16",
+   "last_swept": "2026-11-24 (check-only: head fetched by me; CI per briefs/2026-11-24-ci-sweep.txt, a worker read)",
    "default_branch": "master",
-   "head": "b6a135056a24e7e306edc1fa7889d532a8e42a3e",
+   "head": "dd55b9f",
    "head_date": "2026-11-14T18:55:14Z",
    "ci_head": "green",
    "ci_culprits": [],
@@ -329,9 +385,9 @@
   },
   "eosllm": {
    "last_worked": null,
-   "last_swept": "2026-11-16",
+   "last_swept": "2026-11-24 (check-only: head fetched by me; CI per briefs/2026-11-24-ci-sweep.txt, a worker read)",
    "default_branch": "master",
-   "head": "18f51394c21682863d5d3710006098c28bf1bfa3",
+   "head": "bfdf493",
    "head_date": "2026-11-15T18:58:20Z",
    "ci_head": "green",
    "ci_culprits": [],
@@ -343,10 +399,10 @@
    "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run."
   },
   "EoSim": {
-   "last_worked": "2026-11-21",
-   "last_swept": "2026-11-16",
+   "last_worked": "2026-11-24",
+   "last_swept": "2026-11-24",
    "default_branch": "master",
-   "head": "b6e574dbe0f520f73eac5d97f80cc882da548c12",
+   "head": "f429212",
    "head_date": "2026-11-15T18:55:40Z",
    "ci_head": "green",
    "ci_culprits": [],
@@ -359,7 +415,7 @@
    "loop_branches": [],
    "commits": [],
    "prs": [],
-   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: PR #16 (srpatcha, from 2026-08-28) held: needs rebase + lint; guidance posted 2026-11-01 and 2026-11-06. Platforms: 161 dirs; rp2040 yes, rp2350 no; esp32-h2 no. | 2026-11-21 domain: head 28705e6 (ls-remote). 159 platform.yml; Cortex-M33: nrf5340, nrf9160; no STM32U5/L5. Issue #95 filed.",
+   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: PR #16 (srpatcha, from 2026-08-28) held: needs rebase + lint; guidance posted 2026-11-01 and 2026-11-06. Platforms: 161 dirs; rp2040 yes, rp2350 no; esp32-h2 no. | 2026-11-21 domain: head 28705e6 (ls-remote). 159 platform.yml; Cortex-M33: nrf5340, nrf9160; no STM32U5/L5. Issue #95 filed. | 2026-11-24: issues #106, #107 filed (TrafficSimulator), not claimed.",
    "issues_filed": [
     {
      "n": 95,
@@ -372,9 +428,9 @@
   },
   "EoStudio": {
    "last_worked": null,
-   "last_swept": "2026-11-16",
+   "last_swept": "2026-11-24 (check-only: head fetched by me; CI per briefs/2026-11-24-ci-sweep.txt, a worker read)",
    "default_branch": "master",
-   "head": "07b473de6a3eb27c98620acf179e004319aa58d7",
+   "head": "afb31e2",
    "head_date": "2026-11-15T18:56:07Z",
    "ci_head": "green",
    "ci_culprits": [],
@@ -389,9 +445,9 @@
   },
   "eDB": {
    "last_worked": null,
-   "last_swept": "2026-11-16",
+   "last_swept": "2026-11-24 (check-only: head fetched by me; CI per briefs/2026-11-24-ci-sweep.txt, a worker read)",
    "default_branch": "master",
-   "head": "3cd831d40aa60513548e70468639365f86f5da06",
+   "head": "f5a5eb5",
    "head_date": "2026-11-15T18:56:34Z",
    "ci_head": "green",
    "ci_culprits": [],
@@ -415,9 +471,9 @@
   },
   "eApps": {
    "last_worked": null,
-   "last_swept": "2026-11-16",
+   "last_swept": "2026-11-24 (check-only: head fetched by me; CI per briefs/2026-11-24-ci-sweep.txt, a worker read)",
    "default_branch": "master",
-   "head": "6e430aa479a86fdec7252a835fc08327ecdd20c4",
+   "head": "7ca50bb",
    "head_date": "2026-11-15T18:57:41Z",
    "ci_head": "red",
    "ci_culprits": [
@@ -434,9 +490,9 @@
   },
   "eOffice": {
    "last_worked": null,
-   "last_swept": "2026-11-16",
+   "last_swept": "2026-11-24 (check-only: head fetched by me; CI per briefs/2026-11-24-ci-sweep.txt, a worker read)",
    "default_branch": "master",
-   "head": "b356265602085cedb60c33ef2aa5fb1802cc1eb5",
+   "head": "d5e5ca8",
    "head_date": "2026-11-13T18:56:10Z",
    "ci_head": "green",
    "ci_culprits": [],
@@ -449,9 +505,9 @@
   },
   "eBrowser": {
    "last_worked": null,
-   "last_swept": "2026-11-16",
+   "last_swept": "2026-11-24 (check-only: head fetched by me; CI per briefs/2026-11-24-ci-sweep.txt, a worker read)",
    "default_branch": "master",
-   "head": "a4af1d8c845fe566e141eb58e7a361b48e97c78a",
+   "head": "7dde479",
    "head_date": "2026-11-13T18:56:14Z",
    "ci_head": "green",
    "ci_culprits": [],
@@ -472,9 +528,9 @@
   },
   "eFlow": {
    "last_worked": null,
-   "last_swept": "2026-11-16",
+   "last_swept": "2026-11-24 (check-only: head fetched by me; CI per briefs/2026-11-24-ci-sweep.txt, a worker read)",
    "default_branch": "master",
-   "head": "f1de5e300f124de515abea7d98079ccdd5fe7b4c",
+   "head": "d53fd53",
    "head_date": "2026-11-11T18:51:47Z",
    "ci_head": "green",
    "ci_culprits": [],
@@ -487,9 +543,9 @@
   },
   "eVera": {
    "last_worked": null,
-   "last_swept": "2026-11-16",
+   "last_swept": "2026-11-24 (check-only: head fetched by me; CI per briefs/2026-11-24-ci-sweep.txt, a worker read)",
    "default_branch": "master",
-   "head": "b841968b7152ea3aa3d58caff81e4beae072d4c5",
+   "head": "669dfed",
    "head_date": "2026-11-15T18:59:42Z",
    "ci_head": "green",
    "ci_culprits": [],
@@ -509,9 +565,9 @@
   },
   "eFirmware": {
    "last_worked": null,
-   "last_swept": "2026-11-16",
+   "last_swept": "2026-11-24 (check-only: head fetched by me; CI per briefs/2026-11-24-ci-sweep.txt, a worker read)",
    "default_branch": "master",
-   "head": "1f072ed950bf21b5e33ba476432f48aa8b36bbf1",
+   "head": "b3fa8b7",
    "head_date": "2026-11-12T19:09:16Z",
    "ci_head": "green",
    "ci_culprits": [],
@@ -524,9 +580,9 @@
   },
   "eos-health": {
    "last_worked": null,
-   "last_swept": "2026-11-16",
+   "last_swept": "2026-11-24 (check-only: head fetched by me; CI per briefs/2026-11-24-ci-sweep.txt, a worker read)",
    "default_branch": "main",
-   "head": "a7e45f290a72e84d8d7265e795a3611ea79bebb1",
+   "head": "48272ba",
    "head_date": "2026-11-15T18:58:47Z",
    "ci_head": "none",
    "ci_culprits": [],
@@ -541,9 +597,9 @@
   },
   "eos-aero": {
    "last_worked": null,
-   "last_swept": "2026-11-16",
+   "last_swept": "2026-11-24 (check-only: head fetched by me; CI per briefs/2026-11-24-ci-sweep.txt, a worker read)",
    "default_branch": "master",
-   "head": "eba01d285fa434e193a6f13c300b3b2dc6883ae8",
+   "head": "6cb1b7d",
    "head_date": "2026-10-17T17:53:31Z",
    "ci_head": "green",
    "ci_culprits": [],
@@ -555,12 +611,12 @@
    "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run."
   },
   "eCAD-Hardware-Products": {
-   "last_worked": "2026-11-23",
-   "last_swept": "2026-11-16",
+   "last_worked": "2026-11-24",
+   "last_swept": "2026-11-24",
    "default_branch": "master",
-   "head": "ea488fab885ffc2f12dffbbf7250b58fabac79ca",
+   "head": "fdad17f",
    "head_date": "2026-11-09T19:16:25Z",
-   "ci_head": "green",
+   "ci_head": "RED at fdad17f: OSSF Scorecard (same cause; worker read)",
    "ci_culprits": [],
    "open_prs": [],
    "open_issues": [
@@ -570,7 +626,22 @@
    ],
    "loop_branches": [],
    "commits": [],
-   "prs": [],
+   "prs": [
+    {
+     "number": 109,
+     "branch": "loop/2026-11-24-scorecard-pin-2-5-0",
+     "head": "c3c8b87",
+     "opened": "2026-11-24",
+     "closes": [
+      108
+     ],
+     "signed": "av_grogu",
+     "lane": "fast lane",
+     "state": "open - merge 2026-11-25; mergeable_state blocked (reason not read)",
+     "ci": "22 checks: 19 success, 3 skipped (worker read)",
+     "note": "pushed with GIT_LFS_SKIP_PUSH=1: the clone shows 167 files that should be LFS pointers and are not; a plain commit -a sweeps them in. Commit only named files in this repository."
+    }
+   ],
    "notes": "5.2 GB clone; local checkout shows ~153 unrelated dirty files (LFS/line endings) - never git add -A here. PR #88 OPEN for #85 (loop/2026-11-16-ecad-v2x-dsrc-sunset @1ddb0e2, 3 commits, 6 docs; CI 19 success/0 fail per subagent; review NEEDS-WORK -> fixed). Issue #87 filed (scripts assert DSRC; not claimed). Other eRadar360 files still say DSRC (listed in PR comment). NEXT: G-UAS-02; G-SUS-02. | 2026-11-21: issue #93 filed (eEdu-Kit BOM). eCAD #92 (av_mando) covers #87/#89. | 2026-11-21 domain: head 2595a2a (ls-remote). Issues #94, #95 filed from the edge-ai step. PR #92 open (loop/2026-11-21-ecad-cv2x, not mine). 2026-11-23: issue #105 filed (eAccess-Pro datasheet vs BOM), signed av_grogu, not claimed. master 907015a. | 2026-11-23 domain run: issues #106 (BQ40Z80 vs 48 V pack) and #107 (eInspect-Site is one table row) filed, not claimed; head 907015a.",
    "issues_filed": [
     {
@@ -597,9 +668,9 @@
   },
   "embeddedos-stack": {
    "last_worked": "2026-11-16",
-   "last_swept": "2026-11-16",
+   "last_swept": "2026-11-24 (check-only: head fetched by me; CI per briefs/2026-11-24-ci-sweep.txt, a worker read)",
    "default_branch": "master",
-   "head": "274aefb537e111c6bd401ef193cd585ccb5a19e0",
+   "head": "f4b9a20",
    "head_date": "2026-11-09T19:16:32Z",
    "ci_head": "red",
    "ci_culprits": [
@@ -656,9 +727,9 @@
   },
   "www.embeddedos.org": {
    "last_worked": null,
-   "last_swept": "2026-11-16",
+   "last_swept": "2026-11-24 (check-only: head fetched by me; CI per briefs/2026-11-24-ci-sweep.txt, a worker read)",
    "default_branch": "master",
-   "head": "ebf7328c9c0911ab91ecad892fa07b2bb3318d4f",
+   "head": "1e2670fe",
    "head_date": "2026-11-07T17:25:54Z",
    "ci_head": "red",
    "ci_culprits": [
@@ -685,9 +756,9 @@
   },
   "embeddedos-org": {
    "last_worked": null,
-   "last_swept": "2026-11-16",
+   "last_swept": "2026-11-24 (check-only: head fetched by me; CI per briefs/2026-11-24-ci-sweep.txt, a worker read)",
    "default_branch": "master",
-   "head": "9311399e0f094ef1aef9a6113e1862c331ebe52a",
+   "head": "b40b750",
    "head_date": "2026-11-10T19:05:43Z",
    "ci_head": "red",
    "ci_culprits": [
@@ -728,7 +799,7 @@
   }
  },
  "domains": {
-  "pointer": 27,
+  "pointer": 26,
   "roster": [
    "aerospace",
    "space-satellite",
@@ -963,11 +1034,28 @@
     "outputs": []
    },
    "smart-cities": {
-    "pipeline_stage": "inherited-unverified:selected",
+    "pipeline_stage": "selected",
     "reference_product": "eTrafficCtrl",
-    "hardware_use_case": null,
-    "last_researched": null,
-    "outputs": []
+    "hardware_use_case": "bench intersection with an independent conflict monitor: STM32F407 (or RP2350) fixed-time sequencer driving LED signal heads; iCE40UP5K gateware monitor with its own clock (conflicting greens, one lamp per group, minimum yellow and all-red, heartbeat) forcing flashing red and latching the fault; Linux board logs a SPaT-shaped record over UART; EoSim emits the same record. Not J2735-conformant",
+    "last_researched": "2026-11-24 (av_grogu, main run, cycle 2)",
+    "outputs": [
+     "brief briefs/2026-11-24-research.md section D (+ appendix-smart-cities)",
+     "EoSim issue #106 (scenario phases overwritten)",
+     "EoSim issue #107 (green_all, no EW yellow, no all-red)",
+     "eCAD issue #110 (BOM row DSRC + C-V2X)",
+     "backlog G-TRF-01",
+     "backlog G-TRF-02",
+     "backlog G-TRF-03"
+    ],
+    "stage_note": "selected by av_grogu 2026-11-24; no other-loop work found on this domain (worker searches of issues/PRs for traffic, smart-cities, eTrafficCtrl, V2X, DSRC; eCAD and eNet branch names)",
+    "regulatory": {
+     "_note": "all web reads by a fetch worker on 2026-11-24 PT; leads until re-read raw",
+     "fcc_5_9ghz": "FCC 24-123: DSRC roadside licences end two years after FR publication (2024-12-13 per mirror) = 2026-12-14; new licences C-V2X only since 2025-02-11",
+     "ntcip": "1202 v03A published, v04 in ballot (state unknown); 1218 v01 2020-09",
+     "cabinet": "NEMA TS 2-2021 v03.08; ATC 5201 v06A; ATC 5301 v02.02; CTI 4001 v01.01",
+     "j2735": "SAE J2735_202409",
+     "eu_cra": "reporting 2026-09-11, full application 2027-12-11"
+    }
    },
    "construction-infrastructure": {
     "pipeline_stage": "selected",
@@ -1178,12 +1266,12 @@
    }
   },
   "walk": "av_grogu walks the roster from the END backwards (the other loop walks forward from medical-devices) so the two meet in the middle; a hard regulatory date inside 30 days jumps the queue.",
-  "pointer_note": "index into roster. 36 done 2026-11-15; 37 and 35 done 2026-11-16; 34 done 2026-11-20; 33 and 32 done 2026-11-21. Next: 31 smart-home-iot, then downward. 31 done 2026-11-22 (research beside the other loop bundle; stage not moved). Next: 30 consumer-electronics, then downward. 30 done 2026-11-22 domain run (research beside the other loop's eCAD PR #96; stage not moved). Next: 29 building-automation, then downward. 29 done 2026-11-23 main run (selected, mine). Next: 28 construction-infrastructure, then downward. 28 done 2026-11-23 domain run (selected, mine). Next: 27 smart-cities, then downward.",
+  "pointer_note": "index into roster. 36 done 2026-11-15; 37 and 35 done 2026-11-16; 34 done 2026-11-20; 33 and 32 done 2026-11-21. Next: 31 smart-home-iot, then downward. 31 done 2026-11-22 (research beside the other loop bundle; stage not moved). Next: 30 consumer-electronics, then downward. 30 done 2026-11-22 domain run (research beside the other loop's eCAD PR #96; stage not moved). Next: 29 building-automation, then downward. 29 done 2026-11-23 main run (selected, mine). Next: 28 construction-infrastructure, then downward. 28 done 2026-11-23 domain run (selected, mine). Next: 27 smart-cities, then downward. 27 done 2026-11-24 main run (selected, mine). Next: 26 disaster-resilience, then downward.",
   "coverage": {
    "verified_bundles": 0,
    "note": "0/38 covered (a domain counts only with a verified bundle). Stage values are inherited-unverified except where last_researched names av_grogu."
   },
-  "_pointer_note": "2026-11-23 domain run: index 28 (construction-infrastructure) done, selected by av_grogu, no other-loop work found. Next: 27 smart-cities - first search eCAD and eNet for the other loop's open PR or issue on it."
+  "_pointer_note": "2026-11-24 main run: index 27 (smart-cities) done, selected by av_grogu, no other-loop work found. Next: 26 disaster-resilience - first search eCAD and eNet for the other loop's open PR or issue on it."
  },
  "blocked": [
   {
@@ -1216,6 +1304,20 @@
    "since": "standing",
    "source": "mission s20",
    "verified_live": null
+  },
+  {
+   "item": "eBoot #206 design decision: reset loop that saves the boot-control block each cycle vs hang (port with a real watchdog and no UART)",
+   "court": "av_grogu (next review; not Aswin's list)",
+   "since": "2026-11-24",
+   "source": "independent review of #206",
+   "verified_live": true
+  },
+  {
+   "item": "eBoot #207: STM32F4 stage-0 has about a dozen bytes free in its 16K region with CI's toolchain (inferred); blocks #206 and any stage-0 fix",
+   "court": "av_grogu / foundation queue (next slot 1)",
+   "since": "2026-11-24",
+   "source": "CI on eBoot #206",
+   "verified_live": true
   }
  ],
  "runs": {
@@ -1351,12 +1453,24 @@
    "ended": "2026-11-24T01:29Z",
    "cost": "unmeasured (no token meter); 5 fetch workers ~255k tokens by the harness usage lines",
    "standup": "briefs/2026-11-23-domain-standup.md"
+  },
+  "2026-11-24": {
+   "slot": "main",
+   "started": "2026-11-24T20:44Z",
+   "status": "complete",
+   "prs_opened": 4,
+   "prs_merged": 0,
+   "issues_opened": 9,
+   "signed": "av_grogu",
+   "cost": "unmeasured (no token meter); 6 workers, about 1.13M tokens by the harness usage lines (302k CI sweep, 192k domain, 241k AI survey, 140k + 136k reviews, 121k CI read)",
+   "standup": "briefs/2026-11-24-standup.md",
+   "reviews": "independent review: eBoot #206 45fb19a PASS-WITH-FINDINGS; eAI #93 a69293d PASS-WITH-FINDINGS"
   }
  },
  "inventory": {
-  "taken_at": "2026-11-23T20:50Z",
-  "path": "inventory/2026-11-23/",
-  "method": "git fetch of 24 clones (heads.txt); one org-wide gh search (58 open PRs, open_prs.txt); default-branch CI by one worker through the Actions MCP tool (ci-sweep.txt, a lead)"
+  "taken_at": "2026-11-24T20:47Z",
+  "path": "inventory/2026-11-24/ (untracked); CI table kept as briefs/2026-11-24-ci-sweep.txt",
+  "method": "git fetch of 24 clones (heads.txt); one org-wide gh search (53 open PRs, open_prs.txt); default-branch CI by one worker through the Actions MCP tool (a lead; eIPC Scorecard log re-read by me)"
  },
  "automation": {
   "_signed": "Signed: av_grogu",

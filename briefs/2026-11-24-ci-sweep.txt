@@ -1,0 +1,305 @@
+Signed: av_grogu (worker read, a lead until spot-checked)
+
+CI SWEEP - embeddedos-org - default-branch heads - read 2026-11-24 (after ~19:25Z)
+Method: GitHub MCP actions_list list_workflow_runs (branch filter, page 1 only, 10-15 runs), get_job_logs for failures.
+Every conclusion below was read from the run's conclusion field. Read-only; nothing written to GitHub.
+Limits: page 1 only, so a workflow whose last run on the head is older than the page window is not listed.
+"dynamic" = GitHub-managed run (Code Quality / Dependabot), not a repo workflow file.
+
+COUNTS (24 repos, by state of the HEAD commit)
+  green (every run read on head = success) ........ 16
+  red (>=1 failed run on head) .................... 6   eApps, eCAD-Hardware-Products, eIPC, eos, embeddedos-stack, www.embeddedos.org
+  green on head but latest scheduled run red ...... 1   embeddedos-org (health-check, ran on previous sha)
+  in progress ..................................... 0
+  no CI on head ................................... 1   eos-health
+Failed runs read: 9. Infrastructure 7 (F1 Android SDK feed; F2, F3 missing ghcr image; F5, F6, F7 artifact
+storage quota; F8 GitHub GraphQL error). Code/tests 2 (F4 embeddedos-org link crawl; F9 www security audit test).
+
+==================================================================================================
+PER-REPO TABLE  (repo | branch | head | run id | workflow | event | conclusion)
+==================================================================================================
+
+eAI | master | c7caec9 | GREEN
+  45330616323  QEMU Simulation Test          schedule  success
+  45323453313  EoSim Sanity                  schedule  success
+  45317486854  Simulation Test               schedule  success
+  45259722241  CI - eAI                      push      success
+  45259721217  Code Quality: Push on master  dynamic   success
+
+eApps | master | 7ca50bb | RED (scheduled)
+  45324720294  EoSim Sanity                  schedule  success
+  45316551241  Simulation Test               schedule  success
+  45123045507  OSSF Scorecard                schedule  success
+  45118472672  CodeQL                        schedule  success
+  45116031136  Mobile Platform Tests         schedule  FAILURE   <-- see F1
+  45057711617  CI                            push      success
+  45057711540  CodeQL                        push      success
+  45057711586  Cross-Repo Dispatch           push      success
+  45057711616  OSSF Scorecard                push      success
+
+eBoot | master | c832742 | GREEN (all 7 runs completed)
+  45468775027  CI - eBoot                    push      completed/success
+  45468774675  CodeQL                        push      completed/success
+  45468774541  eBoot Build & Test            push      completed/success
+  45468774705  Cross-Repo Dispatch           push      completed/success
+  45468774863  Simulation Sanity Test        push      completed/success
+  45468774674  OSSF Scorecard                push      completed/success
+  45468771178  Code Quality: Push on master  dynamic   completed/success
+  Merge order seen in run list: #203 -> bc2fcb8 (19:09Z), #202 -> 175c925 (19:15Z), #198 -> c832742 (19:18Z).
+  175c925 (#202): 7 runs read, all success. bc2fcb8 (#203): only Cross-Repo Dispatch 45467235640 (success)
+  fell inside page 1; its other runs NOT READ.
+
+eBrowser | master | 7dde479 | GREEN
+  45317519579  Nightly                       schedule  success
+  45122837125  Weekly                        schedule  success
+  45122817270  OSSF Scorecard                schedule  success
+  45118355355  CodeQL                        schedule  success
+  45109483300  Fuzz Testing                  schedule  success
+  45057822942  CI - eBrowser                 push      success
+  45057822886  Performance Regression        push      success
+  45057822884  CodeQL                        push      success
+  45057822914  OSSF Scorecard                push      success
+  45057822505  Code Quality: Push on master  dynamic   success
+
+ebuild | master | a5e2a9d | GREEN
+  45324941255  EoSim Sanity                  schedule  success
+  45316463056  Simulation Test               schedule  success
+  45123654798  OSSF Scorecard                schedule  success
+  45118469232  CodeQL                        schedule  success
+  45116331074  Vendored core drift           schedule  success
+  45058557931  CI - ebuild                   push      success
+  45058557907  CodeQL                        push      success
+  45058557916  OSSF Scorecard                push      success
+  45058557908  Simulation Test               push      success
+  45058557901  Vendored core drift           push      success
+
+eCAD-Hardware-Products | master | fdad17f | RED
+  45467777581  OSSF Scorecard                push      FAILURE   <-- see F2
+  45467777689  CI - eCAD-Hardware-Products   push      success
+  45467777632  Code Quality: Push on master  dynamic   success
+  Note: Scorecard also failed on the two preceding shas (45467719478 on 33ecbe1, 45467674643 on 7d2860a),
+  i.e. every push since PR #100 "bump ossf/scorecard-action from 2.5.0 to 2.6.0". Those two logs NOT READ.
+
+eDB | master | f5a5eb5 | GREEN
+  45467550951  CI - eDB                      push      success
+  45467550605  CodeQL                        push      success
+  45467550833  OSSF Scorecard                push      success
+  45467550425  Code Quality: Push on master  dynamic   success
+
+eFirmware | master | b3fa8b7 | GREEN
+  44376503441  CI                            push      success   (2026-11-18; only workflow seen)
+
+eFlow | master | d53fd53 | GREEN
+  44939300107  CI                            push      success   (2026-11-21)
+
+eIPC | master | 02085e1 | RED
+  45469024196  OSSF Scorecard                push      FAILURE   <-- see F3
+  45469024142  CI - eIPC                     push      success
+  45469024168  CodeQL                        push      success
+  45469024111  Code Quality: Push on master  dynamic   success
+  Note: Scorecard also failed on previous sha 1bf3272 (45468593143), the merge of PR #80
+  "bump ossf/scorecard-action from 2.5.0 to 2.6.0". That log NOT READ.
+  Scheduled workflows (EoSim Platform CLI Validation 45330951649, EoSim Sanity 45323644221) last ran on
+  older sha ad0bb9b: both success. Not yet run on head.
+
+embeddedos-org | master | b40b750 | GREEN on head; latest scheduled health-check RED on previous sha
+  45467997211  CI - embeddedos-org           push      success
+  45467997076  CodeQL                        push      success
+  Older sha 9311399:
+  45123161806  health-check                  schedule  FAILURE (2026-11-23)   <-- see F4
+  43815957521  health-check                  schedule  FAILURE (2026-11-16)   log NOT READ
+  45118531579  CodeQL                        schedule  success
+
+embeddedos-stack | master | f4b9a20 | RED (3 workflows)
+  45316594262  EoS Stack -- Unified Build, Test & Release  schedule  FAILURE   <-- see F5
+  45309575901  EoS eBuild - CAD Product Simulation         schedule  FAILURE   <-- see F6
+  45260248645  CI - eFab                                   push      FAILURE   <-- see F7
+  45260245720  Code Quality: Push on master                dynamic   success
+
+eNet | master | 3911f39 | GREEN
+  45467595508  CI                            push      success
+
+eNI | master | dd55b9f | GREEN
+  45324620877  EoSim Sanity                  schedule  success
+  45318019164  Simulation Test (simulation-test.yml)  schedule  success
+  45317952418  Simulation Test (simulation.yml)       schedule  success
+  45259822250  CI - eNI                      push      success
+  45259822260  CodeQL                        push      success
+  45259821911  OSSF Scorecard                push      success
+  45259821411  Code Quality: Push on master  dynamic   success
+
+eOffice | master | d5e5ca8 | GREEN
+  45317252384  Nightly Build & Test          schedule  success
+  45057839032  CI/CD Pipeline                push      success
+  Weekly Comprehensive Tests last ran on older sha c8777fa (44992353812, success); not yet on head.
+
+eos-aero | master | 6cb1b7d | GREEN
+  45260538229  Build                         push      success
+
+eos-health | main | 48272ba | NO CI ON HEAD
+  No workflow run exists for 48272ba. Branch main has 3 runs total, all dynamic Dependabot "Graph Update",
+  newest 30145698128 on 3a14f73 (2026-07-25, success).
+
+eos | master | 1132ad8 | RED
+  45467465739  OSSF Scorecard                push      FAILURE   <-- see F8
+  45467465746  CI - eos                      push      success
+  45467465757  EoS Build & Test              push      success
+  45467465754  EoS Full-Stack Simulation     push      success
+  45467466234  CodeQL                        push      success
+  45467465830  Python Unit Tests             push      success
+  45467465829  Third-party policy            push      success
+  45467465755  Cross-Repo Dispatch           push      success
+  45467465542  Code Quality: Push on master  dynamic   success
+  Scheduled workflows last ran on older sha b0f44f9: Upstream drift 45341338804, EoSim Sanity 45323841894,
+  Simulation Test 45317710645 - all success. Not yet run on head.
+
+EoSim | master | f429212 | GREEN
+  45310335302  Nightly Regression            schedule  success
+  45249761720  CI                            push      success
+  45249760275  CodeQL                        push      success
+  45249759972  OSSF Scorecard                push      success
+  45249759232  Code Quality: Push on master  dynamic   success
+
+eosllm | master | bfdf493 | GREEN
+  45122254353  OSSF Scorecard                schedule  success
+  45118739682  CodeQL                        schedule  success
+  44989760041  Code Quality: Scheduled       dynamic   success
+  44939117279  CI - eosllm                   push      success
+  44939117276  CodeQL                        push      success
+  44939117304  OSSF Scorecard                push      success
+  44939117004  Code Quality: Push on master  dynamic   success
+
+EoStudio | master | afb31e2 | GREEN
+  45259887607  CI                            push      success
+  45259886795  Code Quality: Push on master  dynamic   success
+
+eSec | master | 76bb833 | GREEN
+  45468625186  CI                            push      success
+
+eVera | master | 669dfed | GREEN
+  45467945885  eVera CI/CD                   push      success
+  (scheduled run 45309670684 of the same workflow on older sha 92576a5: success)
+
+www.embeddedos.org | master | 1e2670fe | RED
+  45166828448  CI                            push      FAILURE   <-- see F9
+  Note: every non-cancelled CI run on page 1 is failure, back to 42008062930 (2026-11-05). Older logs NOT READ.
+
+==================================================================================================
+FAILURES - job, quoted error, classification
+==================================================================================================
+
+F1  eApps  run 45116031136  "Mobile Platform Tests"  event=schedule  sha 7ca50bb  (2026-11-23 05:09Z)
+    Failed job: "Android Emulator Test" (job 137499521037) - 1 failed of 10 jobs.
+    Step: the android-actions/setup-android@v3 step (stack trace is from that action's dist/index.js;
+          a comment in the workflow, per commit 84ae0fb's message, names it "Setup Android SDK").
+    Quoted:
+      Warning: Failed to find package 'tools'
+      Error: The process '/usr/local/lib/android/sdk/cmdline-tools/16.0/bin/sdkmanager' failed with exit code 1
+    Classification: INFRASTRUCTURE (upstream Android SDK package feed / setup action; no repo code ran).
+    Still red? YES. 45116031136 is itself the newest run of mobile-test.yml (weekly). Previous two runs of the
+    same workflow are also failure: 43808409774 (2026-11-16), 42565582310 (2026-11-09). Logs of those two NOT READ.
+    Repo already tracks this as eApps issue #53 per commit 84ae0fb's message (issue itself NOT READ).
+
+F2  eCAD-Hardware-Products  run 45467777581  "OSSF Scorecard"  event=push  sha fdad17f
+    Failed job: "Scorecard Analysis" (job 138707237893), at action image pull, before any step ran.
+    Quoted:
+      failed to copy: httpReadSeeker: failed open: content at https://ghcr.io/v2/ossf/scorecard-action/manifests/sha256:7a62770a1e88f3bcaed20cbf9a57206c6531eb77653e415ca3c3c6e8d140877b not found: not found
+      ##[error]Docker pull failed with exit code 1
+    Classification: INFRASTRUCTURE (registry: ghcr.io/ossf/scorecard-action:v2.6.0 image manifest not found).
+    Inferred: introduced by the Dependabot bump scorecard-action 2.5.0 -> 2.6.0 merged today; will stay red
+    until the image is published or the pin is reverted. Not confirmed against the registry.
+
+F3  eIPC  run 45469024196  "OSSF Scorecard"  event=push  sha 02085e1
+    Failed job: "Scorecard Analysis" (job 138711596501). Same failure as F2.
+    Quoted:
+      failed to copy: httpReadSeeker: failed open: content at https://ghcr.io/v2/ossf/scorecard-action/manifests/sha256:7a62770a1e88f3bcaed20cbf9a57206c6531eb77653e415ca3c3c6e8d140877b not found: not found
+      ##[error]Docker pull failed with exit code 1
+    Classification: INFRASTRUCTURE (same missing v2.6.0 image).
+
+F4  embeddedos-org  run 45123161806  "health-check"  event=schedule  sha 9311399 (previous sha, not head)
+    Failed job: "Crawl live sites for broken links" (job 137521371616).
+    Quoted:
+      ERROR: Detected 23 broken links. Scanned 102 links in 1.247 seconds.
+      [404] https://embeddedos-org.github.io/eVera/
+      [404] https://embeddedos-org.github.io/assets/eos-og.png
+    (also seen: [404] .../assets/eipc-og.png, [404] .../eStocks_Trading_Scripts/, [404] .../eHardware-Designs-Products/,
+     [403] https://www.raspberrypi.com/software/ ; the tail showed 6 of the 23, the rest NOT READ)
+    Classification: THE CODE/CONTENT (real 404s on the org's own Pages site). The one 403 from raspberrypi.com
+    is an external bot-block, i.e. noise, but it is 1 of 23.
+    Same workflow also failed the week before (43815957521).
+
+F5  embeddedos-stack  run 45316594262  "EoS Stack -- Unified Build, Test & Release"  event=schedule  sha f4b9a20
+    19 of 30 jobs failed. Quota line read directly in 10 jobs: Build Mobile HealthKey-Ulta, Build Go eIPC,
+    Build Firmware HEALTH-BAND-Neuro, Build Web eOffice, Build VS Code Extension eVera, Simulate eNI,
+    Build Electron Desktop eVera, Build Python eVera, Coverage Summary & Release Table, Build Firmware eBoot.
+    Quoted:
+      ##[error]Failed to CreateArtifact: Artifact storage quota has been hit. Unable to upload any new artifacts. Usage is recalculated every 6-12 hours.
+    In "Build Firmware -- eBoot" (job 138184892477, read 400 lines) the build itself completed
+    ("[47/47] Linking C static library libeboot_stage1.a") and the only ##[error] is the quota line.
+    Other 9 failed jobs (Build Mobile EoSim, Build Web eApps, Build Mobile eVera, Build Web www.embeddedos.org,
+    Build Firmware eos/ebuild/eNI/eAI, Build Hardware CAD eCAD): error line fell outside the 35-line tail -
+    NOT READ for this run; the same job names show the quota line in the two earlier nightlies (below).
+    Classification: INFRASTRUCTURE (GitHub Actions artifact storage quota / billing).
+
+F6  embeddedos-stack  run 45309575901  "EoS eBuild - CAD Product Simulation"  event=schedule  sha f4b9a20
+    2 of 3 jobs failed: "Inline CAD Simulation (39 products)" (138161644183),
+    "Real-file CAD Simulation (eCAD-Hardware-Products)" (138161644590).
+    Quoted (both jobs):
+      ##[error]Failed to CreateArtifact: Artifact storage quota has been hit. Unable to upload any new artifacts. Usage is recalculated every 6-12 hours.
+    Classification: INFRASTRUCTURE (artifact storage quota).
+    Previous runs of this workflow also failure: 45098047279 (11-23), 44974314282 (11-22). Logs NOT READ.
+
+F7  embeddedos-stack  run 45260248645  "CI - eFab"  event=push  sha f4b9a20
+    1 of 11 jobs failed: "Build Python Package" (job 137993405297).
+    Quoted:
+      ##[error]Failed to CreateArtifact: Artifact storage quota has been hit. Unable to upload any new artifacts. Usage is recalculated every 6-12 hours.
+    Classification: INFRASTRUCTURE (artifact storage quota).
+
+F8  eos  run 45467465739  "OSSF Scorecard"  event=push  sha 1132ad8
+    Failed job: "Scorecard Analysis" (job 138706100998).
+    Quoted:
+      scorecard had an error: internal error: ListCommits:error during graphqlHandler.setup: internal error: githubv4.Query: Something went wrong while executing your query on 2026-11-24T19:11:13Z. Please include `8080:179B1C:12166A:133DF0:6B05E14B` when reporting this issue.
+    Classification: INFRASTRUCTURE (GitHub GraphQL API server-side error; likely transient). Different cause
+    from F2/F3 - here the action image pulled and ran. Whether eos is on scorecard-action 2.5.0 or 2.6.0: NOT READ.
+
+F9  www.embeddedos.org  run 45166828448  "CI"  event=push  sha 1e2670fe  (2026-11-23 11:37Z)
+    1 of 3 jobs failed: "build-and-test" (job 137665812631).
+    Quoted:
+      AssertionError: critical or high advisories: expected [ 'high: 1' ] to deeply equal []
+       > tests/security/security.test.ts:327:55
+      Tests  1 failed | 20 passed (21)
+    Classification: THE CODE/TESTS (the repo's own dependency-audit test reports 1 high-severity advisory).
+    Which package/advisory: NOT READ (outside the log tail). Chronic: CI has been failure on every
+    non-cancelled master push on page 1 since at least 2026-11-05; whether those are the same cause: NOT READ.
+
+==================================================================================================
+SPECIAL ITEMS
+==================================================================================================
+
+1. eApps run 45116031136 - see F1. Job "Android Emulator Test", setup-android step, sdkmanager exit 1 after
+   "Warning: Failed to find package 'tools'". Newest run of that workflow IS this run (weekly schedule; no
+   newer run exists) -> still red. Three consecutive weekly failures (11-09, 11-16, 11-23).
+
+2. eBoot master at c832742 - all 7 runs status=completed, conclusion=success. Nothing in progress.
+   (run ids in the table above.)
+
+3. embeddedos-stack nightly "EoS Stack -- Unified Build, Test & Release" (03:01Z daily), last 3 scheduled runs:
+     45316594262  2026-11-24  sha f4b9a20  FAILURE  19/30 jobs failed
+     45103521694  2026-11-23  sha a09ddbf  FAILURE  19/30 jobs failed; quota line read in 18, 1 log HTTP 404 (Build Python -- eVera, NOT READ)
+     44978725173  2026-11-22  sha a09ddbf  FAILURE  19/30 jobs failed; quota line read in 18, 1 log HTTP 404 (Build Python -- eVera, NOT READ)
+   (a 4th, 44858972829 on 2026-11-21, is also failure; log NOT READ.)
+   Quoted error, identical across all three:
+     ##[error]Failed to CreateArtifact: Artifact storage quota has been hit. Unable to upload any new artifacts. Usage is recalculated every 6-12 hours.
+   Classification: INFRASTRUCTURE. The second nightly (CAD Product Simulation, 02:03Z) fails the same way (F6).
+
+==================================================================================================
+NOT READ / CAVEATS
+==================================================================================================
+- Page 1 only per repo; workflows that have not run recently on the head are not listed.
+- eBoot bc2fcb8 (#203) runs other than Cross-Repo Dispatch.
+- F5: exact error line for 9 of 19 failed jobs in run 45316594262.
+- F9: which advisory is "high: 1".
+- F4: 17 of the 23 broken links.
+- Older failing runs named above whose logs were not fetched.
+- Cancelled runs on superseded shas (eCAD, eDB, EoSim, eosllm, EoStudio, eVera, www) are concurrency
+  cancellations by appearance; not investigated.

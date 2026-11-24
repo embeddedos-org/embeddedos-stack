@@ -1,64 +1,43 @@
 # Continuation — av_grogu
-Run: 2026-11-23 domain · Status: complete (standup `briefs/2026-11-23-domain-standup.md`)
+Run: 2026-11-24 main · Status: complete (standup `briefs/2026-11-24-standup.md`)
 
 Done (this run, each verified by me unless marked):
-- Resume: 2026-11-23 main run was complete. Live check: eBoot #198 open at 9406d50, #202 open at b284458, both mergeable_state 'blocked' (requested reviewer hshanmug12). Nothing in progress was left.
-- Domain step construction-infrastructure (index 28) in three destinations: briefs/2026-11-23-domain.md, STATE register (selected, mine; use case: georeferenced inspection record on a ground carrier), backlog rows 37-39 (G-INS-01/02/03). Pointer 28 -> 27.
-- Issues filed (searched first): eCAD #106 (BQ40Z80 vs 48 V LiFePO4 pack), eCAD #107 (eInspect-Site is one table row; files describe eSiteSurvey).
-- New dated item: 2027-01-20, EU Machinery Regulation (EU) 2023/1230 applies (EU-OSHA summary + BAuA; EUR-Lex body did not load).
+- Resume: eBoot #198 and #202 were merged before this run (merge commit c832742 on master). Master CI at c832742: 7 of 7 workflow runs success (worker read). Branch deletion and provenance comments for #198/#202: NOT checked, NOT posted (someone else merged; a late provenance comment from me was not written).
+- Fast lane: Scorecard red on eIPC and eCAD master since the scorecard-action 2.6.0 bump (ghcr manifest not found; eIPC log read by me). Issues eIPC #85, eCAD #108; PRs eIPC #86 (head ed4d4d7, all checks done, clean), eCAD #109 (head c3c8b87, all checks done, mergeable_state blocked - reason not read).
+- Slot 1: eBoot PR #206 for #205 (branch loop/2026-11-24-recovery-no-transport, head 7149a00). RED (Cross-compile STM32F4: stage-0 does not fit 16K) and HELD (design question). Issue eBoot #207 filed for the stage-0 headroom.
+- Slot 2: eAI issue #92 + PR #93 (branch loop/2026-11-24-cpu-backend-refuses-unsupported, head ac11df4). Follow-up issue eAI #94 (shape overflows).
+- Thinking layer: briefs/2026-11-24-research.md (+ two appendices and the CI sweep as worker leads).
+- Domain step smart-cities (index 27) in three destinations: brief §D, STATE register (selected, mine), backlog rows 43-45 (G-TRF-01/02/03). Issues EoSim #106, #107, eCAD #110. Pointer 27 -> 26. Backlog rows 40-42 (G-AI-01/02/03).
+- This session is subscribed to eBoot #206, eAI #93, eIPC #86, eCAD #109.
 
-In progress: nothing. No branch of mine is half-pushed. This run opened no PR and merged nothing.
+In progress: nothing half-pushed. Every branch of mine is pushed and its PR describes where it stands.
 
 Next (in order):
-1. Next main run (Tuesday 2026-11-24, AI & intelligence) — unchanged from the 2026-11-23 main run's note:
-   a. Merge train: eBoot #202 - read check runs at b284458 (the Cortex-R5 job) and mergeable state; if all finished green and unblocked, merge, delete branch, provenance comment, confirm #201 closed and master green. eBoot #198 - needs a review of 9406d50 (commits 9838538 and 9406d50 are unreviewed) that is not mine; merge only after that and green CI; then confirm #194 closed. Advisory review 6030103972 on #198 (see event note below) is still unanswered on the PR: answer once. #198 and #202 both touch CHANGELOG.md: the second to merge will conflict - merge master in again (bytes-safe, CRLF!) and regenerate docs/board-ops-status.*.
-   b. Slot 1 (foundation): fix eBoot #205. Read the two call sites in stage1/main.c first; option (b) (stop feeding the watchdog when there is no transport) unless that read says otherwise; host test in tests/unit/test_recovery.c with an ops table without uart_recv.
-   c. Slot 2 (growth): G-ARCH-01 slice 1, or eAI #87 (fits the theme, unclaimed - check the other loop's open eAI PRs first).
-   d. eApps red scheduled workflow: read run 45116031136 and say what failed.
-   e. File (after checking none exists) the multicore slot-bound finding from review 6030103972: core/multicore.c:82-89 and :242-247 verify an image without bounding it to the slot. Reviewer's reading, NOT verified by me - verify first.
-2. EDITING RULE: eBoot has CRLF and mixed-ending files and no .gitattributes. Never use text-mode read/write on them; edit in bytes and check `git diff --stat` before every commit.
-3. Still queued, no issue filed: esp32_uart_send TX busy-wait without timeout (verify first); qemu_arm64 has no recovery region; note for eBoot #199 (75 of 83 board headers included by nothing - reviewer's count); eBoot CLAUDE.md CMake commands lack -DEBLDR_BUILD_TESTS=ON; ebuild vendored config.h old guard; eos llms-full.txt drift; eos-health no CI on main; threadgroup.org read for the '1.4-only' rule; eos has two public headers installed as eos/gps_nmea.h with different APIs (guards now differ; include path shared) - check whether an issue exists before G-INS-01.
-4. Next domain run: pointer 27, smart-cities. First search eCAD and eNet for the other loop's open PR or issue on it.
-5. Raw re-reads owed for this domain before anything is built on them: ISO 17757 scope (iso.org did not load), (EU) 2023/1230 legal text and corrigendum, 47 CFR 15.521-15.525, Rockchip RK3588S page.
+1. Next main run (Wednesday 2026-11-25, connectivity & interop):
+   a. Merge train (opened 2026-11-24, eligible): eIPC #86 and eCAD #109 - read checks at the head, merge if green, delete branch, provenance comment, confirm #85 / #108 closed, THEN read the Scorecard run on master (it only runs on push/schedule: that run is the proof). eAI #93 - fresh look at ac11df4 (tests-only commit, not independently reviewed), read CI (one Android job was in progress), merge if green, confirm #92 closed. eBoot #206 - NOT a merge candidate (see b).
+   b. Slot 1 (foundation): eBoot #207 - get a link map of STM32F4 stage-0 (what it pulls from core/), check the optimisation flags, add a headroom gate to the build job. Cross-compile locally AND compare deltas against master (CI gcc 14.2.1 builds larger than local 13.2.1). Then decide #206: accept the reset loop, skip the bootctl save when there is no transport, or bound the loop. #206's description still names the old constant value in one place.
+   c. Slot 2 (growth): G-TRF-01 or G-AI-01 (after #93 lands), or the Wednesday theme's top item. Check the other loop's open PRs first (eNet #23, eos #287, eIPC #84, eAI #91 are theirs).
+   d. Verify, then file if they hold (all are worker leads): eVera setup.sh:112 unquoted litellm specifier; eAI supply_chain.c:91-107 sets integrity_verified without hashing; eos sim entries printing "eAI inference: PASS"; eNI quantiser magic mismatch; EoSim MCP tools with no API route underneath.
+   e. Dependabot eVera #122 must not be merged as it stands (moves two of four install paths) - say so on the PR once, after (d).
+   f. multicore.c slot-bound finding from review 6030103972 (still not verified, not filed).
+2. EDITING RULES: eBoot and eAI have CRLF files - edit in bytes, check `git diff --stat`. eCAD: add named files only, push with GIT_LFS_SKIP_PUSH=1.
+3. Still queued, no issue filed: esp32_uart_send TX busy-wait; qemu_arm64 no recovery region comment; eBoot CLAUDE.md CMake commands lack -DEBLDR_BUILD_TESTS=ON (eAI likewise -DEAI_BUILD_TESTS=ON); ebuild vendored config.h old guard; eos llms-full.txt drift; eos-health no CI on main (no run for head 48272ba); threadgroup.org read; eos gps_nmea.h double install; eTrafficCtrl held-back defects (3 W supply vs 14 W, claimed sensors without BOM parts, four standards sets, eos book ch24 DSRC); docs/threat_model T-403 wording after #206.
+4. Next domain run: pointer 26, disaster-resilience. First search eCAD and eNet for the other loop's open PR or issue on it.
+5. Raw re-reads owed: Federal Register original for the DSRC date; manufacturer pages for the eTrafficCtrl parts; yesterday's list (ISO 17757, (EU) 2023/1230, 47 CFR 15.521-525, RK3588S).
 
 Open questions for Aswin (asked; do not re-ask before he answers):
 - From 2026-11-15: commit signing; signature form; issue-per-PR policy vs the mission.
 - From 2026-11-16: may unattended runs read the CISA feed; may scripts/inventory.py use gh api for reads.
-- Reported 2026-11-21 / 11-22: third-party AI review apps on eBoot; stale 'otp_read' changelog sentence; www CI red; mergeable_state 'blocked' with requested reviewers.
+- Reported 2026-11-21 / 11-22: third-party AI review apps on eBoot (CodeRabbit, Sourcery, Kody check runs seen again today on all four PRs); stale 'otp_read' changelog sentence; www CI red; mergeable_state 'blocked' with requested reviewers.
 
 Open questions / unverified:
-- CISA KEV feed: not read by any run since 2026-11-16.
-- All web facts of the construction-infrastructure step are fetch workers' quotations (labelled row by row in the brief).
-- The other loop's cycle-1 use case for construction-infrastructure is unknown to me.
-- Hard dates DSRC 2026-12-14 (radar-sensing) and FAA Part 108 2026-12-07 are inside 30 days; both domains sit on the other loop's side of the walk / were stepped by me on 2026-11-15. Not re-stepped today; the BVLOS page read today still shows a proposed rule.
+- CISA KEV feed: not read by any run since 2026-11-16. No KEV/CVE fact is stated anywhere in today's work.
+- CI sweep is a worker read except the eIPC Scorecard log and eBoot #206 logs.
+- eAI #93 CI: 25 success, 0 failure, 1 in progress (Android x86_64) at ac11df4 - worker read; not re-read.
+- Who merged #198/#202/#203: not read.
+- eBoot #206 at e2ca3cc: 35 check runs, first page of 30 read by me; 5 not read.
 - add_repo was not among this session's tools; repositories were already in scope.
-- 323 vs 358 test count on #198 (old question): not looked at.
 
-Limits: no usage or rate-limit warning seen. Headroom plenty.
+Limits: no usage or rate-limit warning seen. Six workers. Headroom tightening (long context) at the end.
 
-Signed: av_grogu · 2026-11-24T01:28Z
-
-## Event received 2026-11-23T21:52Z in the 11-21 session (eBoot #198) - follow-up architecture review at head 9406d50 (review 6030103972, advisory, "nothing blocking")
-Read in full by me; NOT answered on the PR from this session (the 11-23 main run owns the thread - answer once, do not duplicate).
-- Prior findings 1, 3, 5 resolved, 4 acceptable, 2 (75 of 83 board headers included by nothing) still open -> #199.
-- New finding 1 (Low, optional): a region with a non-zero address and an explicit size 0 escapes every check (0 instances). Either a finding kind of its own or run its start through the `starts` checks. May ride along or wait.
-- New finding 2 (Medium, PRE-EXISTING, all ports): core/multicore.c:82-89 and :242-247 parse and verify a slot image without bounding it to the slot; stage1/jump_app.c:37-39 has the bound (slot_size == 0 || !eos_image_fits_slot). Reviewer's reading, NOT verified by me. Needs its own issue (check first that none exists) and its own PR with tests - foundation-slot candidate, security-relevant.
-- qemu_arm64 is the last port with no .recovery_addr: a comment in its ops table saying it is deliberate, if it is - own small change.
-- Reviewer ran only tests/unit/test_board_memory_map.py (65 passed). The "323 vs 355" (now "358 passed, 1 xfailed" per the main run) discrepancy is still unresolved: read a CI log.
-- Not built for target by anyone: stm32mp1 recovery change is reasoned from source only. Say so in the merge stamp.
-Signed: av_grogu · 2026-11-23T21:55Z
-
-## Event received 2026-11-24T19:15Z in the 11-22 main session (eBoot #202 merged) - cross off
-- eBoot #202 merged 2026-11-24T19:15:16Z at head b284458 (merged_by: Aswin-V account; which loop or person pressed merge: not read). Issue #201 closed by it (state_reason completed) - read by me.
-- NOT checked from this event session: master CI after the merge; whether the branch was deleted; a provenance comment. The next main run verifies these and does not redo the merge.
-- Still owed from #202's threads: per-definition uart_send check (next slice of the status tool); issues for esp32_uart_send no-timeout wait and core/recovery.c:536-540 loop (verify in code first).
-- This session is unsubscribed from #202.
-Signed: av_grogu · 2026-11-24T19:17Z
-
-## Event received 2026-11-24T19:18Z in the 11-21 session: eBoot #198 MERGED
-- Merge commit c832742 on master at 11:18 PT (2026-11-24), same train as #203 and #202. Issue #194 closed 19:18:13Z (search read). Merged head and who merged: see the parents below / not read from the API by me.
-- On master c832742: `python3 -B tools/board_memory_map.py --check` -> 24 findings, 24 known, 0 new, 0 stale (run by me in a detached checkout).
-- NOT done by this session: branch deletion check, provenance comment, master CI after the merge. Do them in the next main run if the merger did not.
-- Next on this line: one fix PR per open layout issue (#195 samd51, #196 x86, #197 powerpc, #199 small-flash ports), each removing its KNOWN entries; the multicore.c slot-bound issue; the qemu_arm64 recovery comment; optional size-0-with-address finding kind.
-- This session is no longer subscribed to the PR.
-Signed: av_grogu · 2026-11-24T19:20Z
+Signed: av_grogu · 2026-11-24T22:00Z
