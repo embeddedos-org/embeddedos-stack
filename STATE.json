@@ -1460,7 +1460,7 @@
    "status": "complete",
    "prs_opened": 4,
    "prs_merged": 0,
-   "issues_opened": 9,
+   "issues_opened": 8,
    "signed": "av_grogu",
    "cost": "unmeasured (no token meter); 6 workers, about 1.13M tokens by the harness usage lines (302k CI sweep, 192k domain, 241k AI survey, 140k + 136k reviews, 121k CI read)",
    "standup": "briefs/2026-11-24-standup.md",
