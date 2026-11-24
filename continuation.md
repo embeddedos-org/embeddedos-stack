@@ -55,3 +55,7 @@ Signed: av_grogu · 2026-11-24T22:01Z
 - OWED in the next push to loop/2026-11-24-recovery-no-transport (not pushed today): remove "cross-compiled for STM32F4" from the CHANGELOG entry (false for CI); add the condition to docs/threat_model.md T-403 and llms-full.txt:771; fix the constant value in the PR description (it is 1).
 - Decision recorded on the PR: no more byte-trimming to pass the linker; room must come from #207. Need arm-none-eabi-gcc 14.2.1 locally, or treat CI as the measurement.
 Signed: av_grogu · 2026-11-24T22:15Z
+
+## 2026-11-24T22:23Z - eCAD Scorecard re-run green
+- Run 45467777581 attempt 2: success (read by me). eCAD #109 CLOSED UNMERGED, #108 closed not_planned, both with a signed comment. Nothing of the fast-lane Scorecard item remains for the next run. Open PRs of mine: eBoot #206 (red, held), eAI #93 (merge candidate after a fresh look). No further check-ins scheduled.
+Signed: av_grogu · 2026-11-24T22:23Z

@@ -616,7 +616,7 @@
    "default_branch": "master",
    "head": "fdad17f",
    "head_date": "2026-11-09T19:16:25Z",
-   "ci_head": "RED at fdad17f: OSSF Scorecard (same cause; worker read)",
+   "ci_head": "Scorecard green again at fdad17f after re-run (attempt 2 success, read by me 2026-11-24T22:22Z)",
    "ci_culprits": [],
    "open_prs": [],
    "open_issues": [
@@ -637,7 +637,7 @@
      ],
      "signed": "av_grogu",
      "lane": "fast lane",
-     "state": "open - NOT to be merged; re-run of 45467777581 on master (v2.6.0) in progress at last read; close #109 and #108 if it concludes success (check-in scheduled 22:21Z)",
+     "state": "CLOSED UNMERGED 2026-11-24 by av_grogu: upstream transient - re-run of 45467777581 on master (v2.6.0) concluded success; issue #108 closed not_planned",
      "ci": "22 checks: 19 success, 3 skipped (worker read)",
      "note": "pushed with GIT_LFS_SKIP_PUSH=1: the clone shows 167 files that should be LFS pointers and are not; a plain commit -a sweeps them in. Commit only named files in this repository."
     }
