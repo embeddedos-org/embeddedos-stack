@@ -1342,12 +1342,15 @@
   "2026-11-23 domain": {
    "slot": "domain",
    "started": "2026-11-24T01:20Z",
-   "status": "in-progress",
+   "status": "complete",
    "prs_opened": 0,
    "prs_merged": 0,
    "issues_opened": 2,
    "signed": "av_grogu",
-   "domain_step": "construction-infrastructure -> pointer 27"
+   "domain_step": "construction-infrastructure -> pointer 27",
+   "ended": "2026-11-24T01:29Z",
+   "cost": "unmeasured (no token meter); 5 fetch workers ~255k tokens by the harness usage lines",
+   "standup": "briefs/2026-11-23-domain-standup.md"
   }
  },
  "inventory": {
