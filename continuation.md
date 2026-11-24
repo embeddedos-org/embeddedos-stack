@@ -47,3 +47,10 @@ Read in full by me; NOT answered on the PR from this session (the 11-23 main run
 - Reviewer ran only tests/unit/test_board_memory_map.py (65 passed). The "323 vs 355" (now "358 passed, 1 xfailed" per the main run) discrepancy is still unresolved: read a CI log.
 - Not built for target by anyone: stm32mp1 recovery change is reasoned from source only. Say so in the merge stamp.
 Signed: av_grogu · 2026-11-23T21:55Z
+
+## Event received 2026-11-24T19:15Z in the 11-22 main session (eBoot #202 merged) - cross off
+- eBoot #202 merged 2026-11-24T19:15:16Z at head b284458 (merged_by: Aswin-V account; which loop or person pressed merge: not read). Issue #201 closed by it (state_reason completed) - read by me.
+- NOT checked from this event session: master CI after the merge; whether the branch was deleted; a provenance comment. The next main run verifies these and does not redo the merge.
+- Still owed from #202's threads: per-definition uart_send check (next slice of the status tool); issues for esp32_uart_send no-timeout wait and core/recovery.c:536-540 loop (verify in code first).
+- This session is unsubscribed from #202.
+Signed: av_grogu · 2026-11-24T19:17Z
