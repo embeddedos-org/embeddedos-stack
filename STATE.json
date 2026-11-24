@@ -571,7 +571,7 @@
    "loop_branches": [],
    "commits": [],
    "prs": [],
-   "notes": "5.2 GB clone; local checkout shows ~153 unrelated dirty files (LFS/line endings) - never git add -A here. PR #88 OPEN for #85 (loop/2026-11-16-ecad-v2x-dsrc-sunset @1ddb0e2, 3 commits, 6 docs; CI 19 success/0 fail per subagent; review NEEDS-WORK -> fixed). Issue #87 filed (scripts assert DSRC; not claimed). Other eRadar360 files still say DSRC (listed in PR comment). NEXT: G-UAS-02; G-SUS-02. | 2026-11-21: issue #93 filed (eEdu-Kit BOM). eCAD #92 (av_mando) covers #87/#89. | 2026-11-21 domain: head 2595a2a (ls-remote). Issues #94, #95 filed from the edge-ai step. PR #92 open (loop/2026-11-21-ecad-cv2x, not mine). 2026-11-23: issue #105 filed (eAccess-Pro datasheet vs BOM), signed av_grogu, not claimed. master 907015a.",
+   "notes": "5.2 GB clone; local checkout shows ~153 unrelated dirty files (LFS/line endings) - never git add -A here. PR #88 OPEN for #85 (loop/2026-11-16-ecad-v2x-dsrc-sunset @1ddb0e2, 3 commits, 6 docs; CI 19 success/0 fail per subagent; review NEEDS-WORK -> fixed). Issue #87 filed (scripts assert DSRC; not claimed). Other eRadar360 files still say DSRC (listed in PR comment). NEXT: G-UAS-02; G-SUS-02. | 2026-11-21: issue #93 filed (eEdu-Kit BOM). eCAD #92 (av_mando) covers #87/#89. | 2026-11-21 domain: head 2595a2a (ls-remote). Issues #94, #95 filed from the edge-ai step. PR #92 open (loop/2026-11-21-ecad-cv2x, not mine). 2026-11-23: issue #105 filed (eAccess-Pro datasheet vs BOM), signed av_grogu, not claimed. master 907015a. | 2026-11-23 domain run: issues #106 (BQ40Z80 vs 48 V pack) and #107 (eInspect-Site is one table row) filed, not claimed; head 907015a.",
    "issues_filed": [
     {
      "n": 85,
@@ -728,7 +728,7 @@
   }
  },
  "domains": {
-  "pointer": 28,
+  "pointer": 27,
   "roster": [
    "aerospace",
    "space-satellite",
@@ -970,11 +970,30 @@
     "outputs": []
    },
    "construction-infrastructure": {
-    "pipeline_stage": "inherited-unverified:selected",
+    "pipeline_stage": "selected",
     "reference_product": "eInspect-Site",
-    "hardware_use_case": null,
-    "last_researched": null,
-    "outputs": []
+    "hardware_use_case": "georeferenced inspection record on a ground carrier: ZED-F9P class receiver with RTCM corrections read by the EoS tier; each camera trigger stamped with position, fix quality and time-pulse time, handed to a Jetson-class brain; first carrier = the self-check rover; airborne carrier waits on autonomous-drones; structural health monitoring not included (open catalog question, eCAD #107)",
+    "last_researched": "2026-11-23 (av_grogu, domain run, cycle 2)",
+    "stage_note": "selected by av_grogu 2026-11-23; no other-loop work found on this domain (my read of eCAD open PRs/issues, eCAD and eNet branch names, six searches); their cycle-1 use case is Unknown to me",
+    "outputs": [
+     "brief briefs/2026-11-23-domain.md",
+     "eCAD issue #106 (BQ40Z80, 2-6 series / 32 V per TI, on a 48 V LiFePO4 pack; footprint QFN48 vs 32-pin VQFN; not claimed)",
+     "eCAD issue #107 (catalog reference design eInspect-Site is one table row; datasheet table, BOM and power script describe eSiteSurvey; no thermal part; three standards lines; not claimed)",
+     "backlog G-INS-01",
+     "backlog G-INS-02",
+     "backlog G-INS-03"
+    ],
+    "regulatory": {
+     "_note": "all web reads by fetch workers returning quotations on 2026-11-23 PT; leads until re-read raw",
+     "eu_machinery": "(EU) 2023/1230 applies 2027-01-20 (EU-OSHA summary page updated 2025-01-16; BAuA); notified-body rules since 2024-01-20; EUR-Lex corrigendum body did NOT load; Annex III autonomous-mobile-machinery text not read",
+     "fcc_uwb": "47 CFR 15.519 hand held only, fixed outdoor infrastructure prohibited; 15.517 indoor only; 15.250 no fixed outdoor infrastructure except on ship/terrestrial vehicle, no operation on board an aircraft (ecfr.gov, up to date 2026-10-22/23); 15.521-15.525 and waivers not read",
+     "faa_bvlos": "90 FR 38212 (2025-08-07) is a Proposed Rule; comment period reopened by notice of 2026-02-10; no final rule listed on the page read; 'aerial surveying' is a named operation type; Unified Agenda 2026-08-14 lists RIN 1652-AA80 (stage and target date not read verbatim)",
+     "iec_61010_1": "edition 3.0 (2010-06-10), consolidated 3.1 (2017-01-10), stability date 2026 (webstore.iec.ch); edition-4 project Unknown (TC 66 dashboard did not load)",
+     "makers": "BQ40Z80 2-series to 6-series, 2.2-32 V recommended, VQFN 32 (TI SLUSBV4D May 2026); ZED-F9P-05B RTK 0.01 m + 1 ppm, 1 km baseline condition, LGA 54 pins, RTCM 3.4 and SPARTN 2.0.1 (u-blox R02 2024-10-16); Livox Mid-360 6.5 W average, 9-27 V, 100BASE-TX, IP67; DW1000 3.5-6.5 GHz, store status 'Standard', DWM1004C module discontinued (EOL 2022-04-20)",
+     "not_read": "ISO 17757 (iso.org did not load), Rockchip RK3588S, ISO 10218 editions, IEC 62061, EU drone rules, FAA parts 107/89, RTCM 10403/NTRIP, any SHM standard"
+    },
+    "dated": "2027-01-20 (EU Machinery Regulation application; agency summary, not the legal text)",
+    "signed": "av_grogu"
    },
    "building-automation": {
     "pipeline_stage": "selected",
@@ -1159,12 +1178,12 @@
    }
   },
   "walk": "av_grogu walks the roster from the END backwards (the other loop walks forward from medical-devices) so the two meet in the middle; a hard regulatory date inside 30 days jumps the queue.",
-  "pointer_note": "index into roster. 36 done 2026-11-15; 37 and 35 done 2026-11-16; 34 done 2026-11-20; 33 and 32 done 2026-11-21. Next: 31 smart-home-iot, then downward. 31 done 2026-11-22 (research beside the other loop bundle; stage not moved). Next: 30 consumer-electronics, then downward. 30 done 2026-11-22 domain run (research beside the other loop's eCAD PR #96; stage not moved). Next: 29 building-automation, then downward. 29 done 2026-11-23 main run (selected, mine). Next: 28 construction-infrastructure, then downward.",
+  "pointer_note": "index into roster. 36 done 2026-11-15; 37 and 35 done 2026-11-16; 34 done 2026-11-20; 33 and 32 done 2026-11-21. Next: 31 smart-home-iot, then downward. 31 done 2026-11-22 (research beside the other loop bundle; stage not moved). Next: 30 consumer-electronics, then downward. 30 done 2026-11-22 domain run (research beside the other loop's eCAD PR #96; stage not moved). Next: 29 building-automation, then downward. 29 done 2026-11-23 main run (selected, mine). Next: 28 construction-infrastructure, then downward. 28 done 2026-11-23 domain run (selected, mine). Next: 27 smart-cities, then downward.",
   "coverage": {
    "verified_bundles": 0,
    "note": "0/38 covered (a domain counts only with a verified bundle). Stage values are inherited-unverified except where last_researched names av_grogu."
   },
-  "_pointer_note": "2026-11-23 main run: index 29 (building-automation) done, selected by av_grogu, no other-loop work found. Next: 28 construction-infrastructure - first search eCAD and eNet for the other loop's open PR or issue on it."
+  "_pointer_note": "2026-11-23 domain run: index 28 (construction-infrastructure) done, selected by av_grogu, no other-loop work found. Next: 27 smart-cities - first search eCAD and eNet for the other loop's open PR or issue on it."
  },
  "blocked": [
   {
@@ -1319,6 +1338,16 @@
    "cost": "unmeasured (no token meter); 3 workers, about 625k tokens by the harness usage lines (145k review, 195k domain research, 285k CI sweep)",
    "standup": "briefs/2026-11-23-standup.md",
    "reviews": "independent review: #198 77306b3 NEEDS-WORK -> fixed in 9838538 (not re-reviewed); #202 b284458 PASS-WITH-FINDINGS"
+  },
+  "2026-11-23 domain": {
+   "slot": "domain",
+   "started": "2026-11-24T01:20Z",
+   "status": "in-progress",
+   "prs_opened": 0,
+   "prs_merged": 0,
+   "issues_opened": 2,
+   "signed": "av_grogu",
+   "domain_step": "construction-infrastructure -> pointer 27"
   }
  },
  "inventory": {
