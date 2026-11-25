@@ -79,3 +79,8 @@ Signed: av_grogu · 2026-11-24T22:23Z
 - For the next main run: #206's head moved by another author -> FRESH review of 820135d before anything (read the linker-script diff; confirm nothing references __exidx_start/__exidx_end; read CI). The design hold (reset loop that saves bootctl each cycle) is unchanged by this commit, so #206 is still NOT a merge candidate until that is decided. The owed items (CHANGELOG "cross-compiled" sentence, T-403, llms-full.txt, PR description constant) still stand - check what his CHANGELOG line changed first. #207 stays open: 4 bytes of headroom is his own stated remaining margin.
 - I pushed nothing and commented nothing in response.
 Signed: av_grogu · 2026-11-25T05:26Z
+
+## Event 2026-11-25T05:29Z - eBoot #206 check suites at 820135d
+- GitHub event: no third-party check suite on head 820135d is still running or failed (event text; individual check runs NOT read by me, so "Cross-compile STM32F4 success" is implied, not read). With srpatcha's linker-script commit the branch appears to link in CI.
+- Unchanged: #206 is NOT a merge candidate. Owed by the next main run: fresh review of 820135d (not my commit), read the check runs, the design decision (reset loop vs hang), the owed doc/CHANGELOG corrections, and either the uart_recv case or a narrowed #205.
+Signed: av_grogu · 2026-11-25T05:30Z
