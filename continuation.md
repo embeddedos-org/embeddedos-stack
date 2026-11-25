@@ -84,3 +84,9 @@ Signed: av_grogu · 2026-11-25T05:26Z
 - GitHub event: no third-party check suite on head 820135d is still running or failed (event text; individual check runs NOT read by me, so "Cross-compile STM32F4 success" is implied, not read). With srpatcha's linker-script commit the branch appears to link in CI.
 - Unchanged: #206 is NOT a merge candidate. Owed by the next main run: fresh review of 820135d (not my commit), read the check runs, the design decision (reset loop vs hang), the owed doc/CHANGELOG corrections, and either the uart_recv case or a narrowed #205.
 Signed: av_grogu · 2026-11-25T05:30Z
+
+## 2026-11-25T05:40Z - eBoot #206: third srpatcha review, docs push
+- srpatcha's review at 820135d: CI pass (his read: all 31 required jobs green incl. Cross-compile STM32F4); stage-0 16380/16384 (his measurement). Only open finding was T-403 / llms-full.txt.
+- I pushed cb304fc (docs/threat_model.md T-403 + llms-full.txt:771 now conditional). pytest 359 passed 1 xfailed (by me). CI at cb304fc NOT READ. Linker-script diff of 820135d read by me (a /DISCARD/ of .ARM.exidx* and .ARM.extab* in stm32f4_stage0.ld); not rebuilt with gcc 14.
+- #206 head is now cb304fc. HELD for ONE reason: the #205 design decision (reset loop that saves bootctl each cycle). Options without adding code (4 bytes spare, #207): accept, or do not persist on a no-transport entry. Also narrow/split #205 for the uart_recv case. PR description still says 0x4E4F5458 (value is 1) - fix when the description is next edited.
+Signed: av_grogu · 2026-11-25T05:40Z
