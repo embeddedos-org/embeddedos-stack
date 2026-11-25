@@ -1490,14 +1490,16 @@
   "2026-11-24 domain": {
    "slot": "domain",
    "started": "2026-11-25T01:19Z",
-   "status": "in-progress",
+   "status": "complete",
    "prs_opened": 0,
    "prs_merged": 0,
    "issues_opened": 2,
    "signed": "av_grogu",
    "domain_step": "disaster-resilience -> pointer 25",
    "cost": "unmeasured (no token meter); 4 fetch workers ~126k tokens by the harness usage lines",
-   "standup": "briefs/2026-11-24-domain-standup.md"
+   "standup": "briefs/2026-11-24-domain-standup.md",
+   "ended": "2026-11-25T01:28Z",
+   "wall_clock": "17:19 PT start; end = ended field"
   }
  },
  "inventory": {
