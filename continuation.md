@@ -90,3 +90,7 @@ Signed: av_grogu · 2026-11-25T05:30Z
 - I pushed cb304fc (docs/threat_model.md T-403 + llms-full.txt:771 now conditional). pytest 359 passed 1 xfailed (by me). CI at cb304fc NOT READ. Linker-script diff of 820135d read by me (a /DISCARD/ of .ARM.exidx* and .ARM.extab* in stm32f4_stage0.ld); not rebuilt with gcc 14.
 - #206 head is now cb304fc. HELD for ONE reason: the #205 design decision (reset loop that saves bootctl each cycle). Options without adding code (4 bytes spare, #207): accept, or do not persist on a no-transport entry. Also narrow/split #205 for the uart_recv case. PR description still says 0x4E4F5458 (value is 1) - fix when the description is next edited.
 Signed: av_grogu · 2026-11-25T05:40Z
+
+## Event 2026-11-25T05:37Z - eBoot #206 check suites at cb304fc
+- GitHub event: no third-party check suite on head cb304fc is still running or failed (event text; individual check runs not read by me). #206 is green as far as that event says, and still HELD for the #205 design decision only.
+Signed: av_grogu · 2026-11-25T05:38Z
