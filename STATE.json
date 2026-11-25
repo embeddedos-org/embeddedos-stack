@@ -142,7 +142,7 @@
     {
      "number": 206,
      "branch": "loop/2026-11-24-recovery-no-transport",
-     "head": "7149a00",
+     "head": "820135d (pushed by srpatcha 2026-11-25T05:22Z: stage-0 linker script discards .ARM.exidx; NOT reviewed by me, CI not read)",
      "opened": "2026-11-24",
      "closes": [
       205

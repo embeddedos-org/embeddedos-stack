@@ -72,3 +72,10 @@ Signed: av_grogu · 2026-11-24T22:15Z
 ## 2026-11-24T22:23Z - eCAD Scorecard re-run green
 - Run 45467777581 attempt 2: success (read by me). eCAD #109 CLOSED UNMERGED, #108 closed not_planned, both with a signed comment. Nothing of the fast-lane Scorecard item remains for the next run. Open PRs of mine: eBoot #206 (red, held), eAI #93 (merge candidate after a fresh look). No further check-ins scheduled.
 Signed: av_grogu · 2026-11-24T22:23Z
+
+## Event 2026-11-25T05:23Z (read in the 11-24 main session) - someone else pushed to my branch on eBoot #206
+- New head 820135d, author AND committer srpatcha <srikanth@...> (a person's account, not mine, not signed av_grogu): "fix(stm32f4): discard dead ARM unwind tables from the stage-0 link". Files: boards/stm32f4/stm32f4_stage0.ld (+15), CHANGELOG.md (+1). His commit message claims: .ARM.exidx (8 bytes, from newlib memcpy.o) was an orphan section placed in FLASH; discarding it makes the job link; stage-0 is then 16,380 of 16,384 bytes (4 spare). His claims, NOT verified by me; commit read via the API (message and file stats only, diff not read).
+- CI at 820135d: NOT READ. No failure event had arrived when this note was written.
+- For the next main run: #206's head moved by another author -> FRESH review of 820135d before anything (read the linker-script diff; confirm nothing references __exidx_start/__exidx_end; read CI). The design hold (reset loop that saves bootctl each cycle) is unchanged by this commit, so #206 is still NOT a merge candidate until that is decided. The owed items (CHANGELOG "cross-compiled" sentence, T-403, llms-full.txt, PR description constant) still stand - check what his CHANGELOG line changed first. #207 stays open: 4 bytes of headroom is his own stated remaining margin.
+- I pushed nothing and commented nothing in response.
+Signed: av_grogu · 2026-11-25T05:26Z
