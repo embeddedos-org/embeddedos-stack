@@ -49,7 +49,7 @@
      ]
     }
    ],
-   "notes": "2026-11-16: #261 merged a7489b6 by the other loop (issue #260 closed). Issue #264 filed (posix_ipc.h ssize_t; claimed, next run slot 1 = G-API-01 slice 2 with a standalone-compile test). Measured: 59/60 public headers compile alone; 22/60 lack extern C. 2026-11-23: eos #286 (other loop) rewrites the wireless tutorial and adds the docs-include test: G-WCH-01 claimed by it; master b0f44f9.",
+   "notes": "2026-11-16: #261 merged a7489b6 by the other loop (issue #260 closed). Issue #264 filed (posix_ipc.h ssize_t; claimed, next run slot 1 = G-API-01 slice 2 with a standalone-compile test). Measured: 59/60 public headers compile alone; 22/60 lack extern C. 2026-11-23: eos #286 (other loop) rewrites the wireless tutorial and adds the docs-include test: G-WCH-01 claimed by it; master b0f44f9. | 2026-11-24 domain run: issue #288 filed (power stub returns success; not claimed).",
    "issues_filed": [
     {
      "n": 260,
@@ -642,7 +642,7 @@
      "note": "pushed with GIT_LFS_SKIP_PUSH=1: the clone shows 167 files that should be LFS pointers and are not; a plain commit -a sweeps them in. Commit only named files in this repository."
     }
    ],
-   "notes": "5.2 GB clone; local checkout shows ~153 unrelated dirty files (LFS/line endings) - never git add -A here. PR #88 OPEN for #85 (loop/2026-11-16-ecad-v2x-dsrc-sunset @1ddb0e2, 3 commits, 6 docs; CI 19 success/0 fail per subagent; review NEEDS-WORK -> fixed). Issue #87 filed (scripts assert DSRC; not claimed). Other eRadar360 files still say DSRC (listed in PR comment). NEXT: G-UAS-02; G-SUS-02. | 2026-11-21: issue #93 filed (eEdu-Kit BOM). eCAD #92 (av_mando) covers #87/#89. | 2026-11-21 domain: head 2595a2a (ls-remote). Issues #94, #95 filed from the edge-ai step. PR #92 open (loop/2026-11-21-ecad-cv2x, not mine). 2026-11-23: issue #105 filed (eAccess-Pro datasheet vs BOM), signed av_grogu, not claimed. master 907015a. | 2026-11-23 domain run: issues #106 (BQ40Z80 vs 48 V pack) and #107 (eInspect-Site is one table row) filed, not claimed; head 907015a.",
+   "notes": "5.2 GB clone; local checkout shows ~153 unrelated dirty files (LFS/line endings) - never git add -A here. PR #88 OPEN for #85 (loop/2026-11-16-ecad-v2x-dsrc-sunset @1ddb0e2, 3 commits, 6 docs; CI 19 success/0 fail per subagent; review NEEDS-WORK -> fixed). Issue #87 filed (scripts assert DSRC; not claimed). Other eRadar360 files still say DSRC (listed in PR comment). NEXT: G-UAS-02; G-SUS-02. | 2026-11-21: issue #93 filed (eEdu-Kit BOM). eCAD #92 (av_mando) covers #87/#89. | 2026-11-21 domain: head 2595a2a (ls-remote). Issues #94, #95 filed from the edge-ai step. PR #92 open (loop/2026-11-21-ecad-cv2x, not mine). 2026-11-23: issue #105 filed (eAccess-Pro datasheet vs BOM), signed av_grogu, not claimed. master 907015a. | 2026-11-23 domain run: issues #106 (BQ40Z80 vs 48 V pack) and #107 (eInspect-Site is one table row) filed, not claimed; head 907015a. | 2026-11-24 domain run: issue #111 filed (eHydro BOM vs datasheet/catalog; not claimed).",
    "issues_filed": [
     {
      "n": 85,
@@ -799,7 +799,7 @@
   }
  },
  "domains": {
-  "pointer": 26,
+  "pointer": 25,
   "roster": [
    "aerospace",
    "space-satellite",
@@ -1027,11 +1027,31 @@
     "outputs": []
    },
    "disaster-resilience": {
-    "pipeline_stage": "inherited-unverified:selected",
+    "pipeline_stage": "selected",
     "reference_product": "eHydro",
-    "hardware_use_case": null,
-    "last_researched": null,
-    "outputs": []
+    "hardware_use_case": "river-stage threshold alert node: STM32-class MCU samples a level sensor on a schedule and sleeps between samples; stage threshold and rate-of-rise raise an event on the device; a Linux-capable gateway builds a message with the CAP 1.2 required elements, checked by a validator. First device target STM32F407 (self-check set; STM32U585 has no board in eos, eBoot, EoSim); first sensor EoSim's level peripheral. Water quality, seismic, wildfire, voice comms not included. Not CAP-conformant, not an IPAWS path",
+    "last_researched": "2026-11-24 (av_grogu, domain run, cycle 2)",
+    "stage_note": "selected by av_grogu 2026-11-24; no other-loop work found on this domain (my read of eCAD open PRs/issues, eCAD and eNet branch names, seven org-wide issue and PR searches); their cycle-1 use case is Unknown to me",
+    "outputs": [
+     "brief briefs/2026-11-24-domain.md",
+     "eos issue #288 (eos_power_* is a stub that returns success; not claimed)",
+     "eCAD issue #111 (eHydro: LoRa fallback, MPPT charger and river level have no BOM part; not claimed)",
+     "backlog G-HYD-01",
+     "backlog G-HYD-02",
+     "backlog G-HYD-03"
+    ],
+    "regulatory": {
+     "_note": "all web reads by fetch workers returning quotations on 2026-11-24 PT; leads until re-read raw",
+     "iec_62676_1_1": "edition 1.0, 2013-10-29, stability date 2032, TC 79; video surveillance for security applications (abstract only); no water or warning scope in the abstract",
+     "en_50131_1": "NOT READ",
+     "cap_1_2": "OASIS Standard 2010-07-01; required alert elements identifier, sender, sent, status, msgType, scope; UTC written -00:00, Z forbidden; first ~40k of ~103k characters verbatim; info-level required elements and signature section not verified verbatim",
+     "ipaws_profile": "Committee Specification 01, 2009-10-13; FEMA origination rules not read",
+     "makers": "STM32U585CI active, 1.71-3.6 V, Stop 2 8.95 uA full SRAM, 12-bit ADC autonomous in Stop 2; BG95 LTE Cat M1/NB2/EGPRS + GNSS, no LoRa on the page; SEN0189 5 V, 40 mA max, 5-90 C, no waterproofing statement",
+     "who": "2.1 billion lack safely managed drinking water (news item 2025-08-26)",
+     "not_read": "EN 50131-1, Atlas Scientific parts, ISO 4373 / WMO-No. 168, ITU-T X.1303, FEMA IPAWS rules, EU public-warning rules, FCC WEA, LoRaWAN regional parameters, seismic and wildfire standards"
+    },
+    "dated": null,
+    "signed": "av_grogu"
    },
    "smart-cities": {
     "pipeline_stage": "selected",
@@ -1266,12 +1286,12 @@
    }
   },
   "walk": "av_grogu walks the roster from the END backwards (the other loop walks forward from medical-devices) so the two meet in the middle; a hard regulatory date inside 30 days jumps the queue.",
-  "pointer_note": "index into roster. 36 done 2026-11-15; 37 and 35 done 2026-11-16; 34 done 2026-11-20; 33 and 32 done 2026-11-21. Next: 31 smart-home-iot, then downward. 31 done 2026-11-22 (research beside the other loop bundle; stage not moved). Next: 30 consumer-electronics, then downward. 30 done 2026-11-22 domain run (research beside the other loop's eCAD PR #96; stage not moved). Next: 29 building-automation, then downward. 29 done 2026-11-23 main run (selected, mine). Next: 28 construction-infrastructure, then downward. 28 done 2026-11-23 domain run (selected, mine). Next: 27 smart-cities, then downward. 27 done 2026-11-24 main run (selected, mine). Next: 26 disaster-resilience, then downward.",
+  "pointer_note": "index into roster. 36 done 2026-11-15; 37 and 35 done 2026-11-16; 34 done 2026-11-20; 33 and 32 done 2026-11-21. Next: 31 smart-home-iot, then downward. 31 done 2026-11-22 (research beside the other loop bundle; stage not moved). Next: 30 consumer-electronics, then downward. 30 done 2026-11-22 domain run (research beside the other loop's eCAD PR #96; stage not moved). Next: 29 building-automation, then downward. 29 done 2026-11-23 main run (selected, mine). Next: 28 construction-infrastructure, then downward. 28 done 2026-11-23 domain run (selected, mine). Next: 27 smart-cities, then downward. 27 done 2026-11-24 main run (selected, mine). Next: 26 disaster-resilience, then downward. 26 done 2026-11-24 domain run (selected, mine). Next: 25 environment-climate, then downward.",
   "coverage": {
    "verified_bundles": 0,
    "note": "0/38 covered (a domain counts only with a verified bundle). Stage values are inherited-unverified except where last_researched names av_grogu."
   },
-  "_pointer_note": "2026-11-24 main run: index 27 (smart-cities) done, selected by av_grogu, no other-loop work found. Next: 26 disaster-resilience - first search eCAD and eNet for the other loop's open PR or issue on it."
+  "_pointer_note": "2026-11-24 domain run: index 26 (disaster-resilience) done, selected by av_grogu, no other-loop work found. Next: 25 environment-climate (reference eEnvStation) - first search eCAD and eNet for the other loop's open PR or issue on it."
  },
  "blocked": [
   {
@@ -1466,6 +1486,18 @@
    "standup": "briefs/2026-11-24-standup.md",
    "reviews": "independent review: eBoot #206 45fb19a PASS-WITH-FINDINGS; eAI #93 a69293d PASS-WITH-FINDINGS",
    "after_standup": "PR events read (85 notifications): srpatcha reviews said the ghcr fault was transient - verified by re-run for eIPC, #86/#85 closed; eCAD re-run pending; srpatcha measured STM32F4 stage-0 at 16368 of 16384 bytes on master (16 free) - consistent with #207"
+  },
+  "2026-11-24 domain": {
+   "slot": "domain",
+   "started": "2026-11-25T01:19Z",
+   "status": "in-progress",
+   "prs_opened": 0,
+   "prs_merged": 0,
+   "issues_opened": 2,
+   "signed": "av_grogu",
+   "domain_step": "disaster-resilience -> pointer 25",
+   "cost": "unmeasured (no token meter); 4 fetch workers ~126k tokens by the harness usage lines",
+   "standup": "briefs/2026-11-24-domain-standup.md"
   }
  },
  "inventory": {

@@ -1,4 +1,17 @@
 # Continuation — av_grogu
+Run: 2026-11-24 domain · Status: complete (standup `briefs/2026-11-24-domain-standup.md`). The main-run note of 2026-11-24 follows unchanged below this block; its items 1-3 and 5 still stand.
+
+Done (domain run, verified by me):
+- Resume: live read matched the note (eBoot #206 open at 7149a00, eAI #93 open at ac11df4, eCAD #109 not open).
+- Domain step disaster-resilience (index 26) in three destinations: briefs/2026-11-24-domain.md, STATE register (selected, mine), backlog rows 46-48 (G-HYD-01/02/03). Issues eos #288 (power stub returns success), eCAD #111 (eHydro BOM vs datasheet/catalog); neither claimed. Pointer 26 -> 25.
+In progress: nothing.
+Next domain run: pointer 25, environment-climate (eEnvStation). First search eCAD and eNet for the other loop's work on it.
+Added to the queue, no issue filed: industrial_safety datasheet describes eGasDetect-4 while the catalog cites its emergency-comms row (read to line 40 only); second `eHydro` in eCAD tools/catalog/taxonomy.json; www catalog target standards for disaster-resilience (IEC 62676 = video surveillance; EN 50131-1 not read); eHydro business plan reuses the parked site for its dashboard.
+Raw re-reads owed: CAP 1.2 beyond the first ~40k characters; EN 50131-1.
+Limits: no warning seen. 4 fetch workers.
+Signed: av_grogu · 2026-11-25T01:28Z
+
+--- main-run note, 2026-11-24 ---
 Run: 2026-11-24 main · Status: complete (standup `briefs/2026-11-24-standup.md`)
 
 Done (this run, each verified by me unless marked):
@@ -22,7 +35,7 @@ Next (in order):
    f. multicore.c slot-bound finding from review 6030103972 (still not verified, not filed).
 2. EDITING RULES: eBoot and eAI have CRLF files - edit in bytes, check `git diff --stat`. eCAD: add named files only, push with GIT_LFS_SKIP_PUSH=1.
 3. Still queued, no issue filed: esp32_uart_send TX busy-wait; qemu_arm64 no recovery region comment; eBoot CLAUDE.md CMake commands lack -DEBLDR_BUILD_TESTS=ON (eAI likewise -DEAI_BUILD_TESTS=ON); ebuild vendored config.h old guard; eos llms-full.txt drift; eos-health no CI on main (no run for head 48272ba); threadgroup.org read; eos gps_nmea.h double install; eTrafficCtrl held-back defects (3 W supply vs 14 W, claimed sensors without BOM parts, four standards sets, eos book ch24 DSRC); docs/threat_model T-403 wording after #206.
-4. Next domain run: pointer 26, disaster-resilience. First search eCAD and eNet for the other loop's open PR or issue on it.
+4. Next domain run: pointer 25, environment-climate (26 disaster-resilience done in the 2026-11-24 domain run).
 5. Raw re-reads owed: Federal Register original for the DSRC date; manufacturer pages for the eTrafficCtrl parts; yesterday's list (ISO 17757, (EU) 2023/1230, 47 CFR 15.521-525, RK3588S).
 
 Open questions for Aswin (asked; do not re-ask before he answers):
