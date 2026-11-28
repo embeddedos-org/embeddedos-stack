@@ -4,8 +4,8 @@ Done (verified by me unless marked):
 - Resume: eAI #93 merged 11-25 by the other loop run, #92 closed, branch deleted. eBoot #207 closed by #212. Nothing of the 11-24 merge train remains except eBoot #206.
 - Slot 1: eBoot issue #219 + PR #220 (loop/2026-11-28-stage0-own-memcpy, head df322e7): stage-0 own memcpy/memset, 16212 -> 15788 bytes locally. CI NOT READ yet.
 - Workers (leads): CI sweep scratch/2026-11-28-ci-sweep.txt; domain water scratch/2026-11-28-domain-water.md; eBoot stage-0 PR read scratch/2026-11-28-eboot-stage0.md.
-In progress: domain step water-wastewater (pointer 24) - key facts verified by me (catalog l.448-459, utilities datasheet/BOM, sim prints 61.2 years, taxonomy eWater_CAD_Design 20 rows / no dir); three destinations NOT yet written.
-Next: read CI on #220; comment on #206 (room now proposed in #220; design question); domain three destinations; stewardship look at a few contributor PRs; standup.
+In progress: nothing half-done. Domain step water-wastewater DONE in three destinations (briefs/2026-11-28-domain-water.md, register selected, backlog rows 52-54); eCAD issue #118; pointer 24 -> 23 (food-cold-chain: catalog has no reference product).
+Next: read CI on #220; comment on #206 (room now proposed in #220; design question); stewardship look at a few contributor PRs; standup.
 Limits: no warning seen. 5 workers so far.
 Signed: av_grogu · 2026-11-28T21:40Z
 

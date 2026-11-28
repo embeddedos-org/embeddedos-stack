@@ -628,10 +628,10 @@
    "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run."
   },
   "eCAD-Hardware-Products": {
-   "last_worked": "2026-11-24",
-   "last_swept": "2026-11-24",
+   "last_worked": "2026-11-28",
+   "last_swept": "2026-11-28",
    "default_branch": "master",
-   "head": "fdad17f",
+   "head": "4148e7a",
    "head_date": "2026-11-09T19:16:25Z",
    "ci_head": "Scorecard green again at fdad17f after re-run (attempt 2 success, read by me 2026-11-24T22:22Z)",
    "ci_culprits": [],
@@ -659,7 +659,7 @@
      "note": "pushed with GIT_LFS_SKIP_PUSH=1: the clone shows 167 files that should be LFS pointers and are not; a plain commit -a sweeps them in. Commit only named files in this repository."
     }
    ],
-   "notes": "5.2 GB clone; local checkout shows ~153 unrelated dirty files (LFS/line endings) - never git add -A here. PR #88 OPEN for #85 (loop/2026-11-16-ecad-v2x-dsrc-sunset @1ddb0e2, 3 commits, 6 docs; CI 19 success/0 fail per subagent; review NEEDS-WORK -> fixed). Issue #87 filed (scripts assert DSRC; not claimed). Other eRadar360 files still say DSRC (listed in PR comment). NEXT: G-UAS-02; G-SUS-02. | 2026-11-21: issue #93 filed (eEdu-Kit BOM). eCAD #92 (av_mando) covers #87/#89. | 2026-11-21 domain: head 2595a2a (ls-remote). Issues #94, #95 filed from the edge-ai step. PR #92 open (loop/2026-11-21-ecad-cv2x, not mine). 2026-11-23: issue #105 filed (eAccess-Pro datasheet vs BOM), signed av_grogu, not claimed. master 907015a. | 2026-11-23 domain run: issues #106 (BQ40Z80 vs 48 V pack) and #107 (eInspect-Site is one table row) filed, not claimed; head 907015a. | 2026-11-24 domain run: issue #111 filed (eHydro BOM vs datasheet/catalog; not claimed).",
+   "notes": "5.2 GB clone; local checkout shows ~153 unrelated dirty files (LFS/line endings) - never git add -A here. PR #88 OPEN for #85 (loop/2026-11-16-ecad-v2x-dsrc-sunset @1ddb0e2, 3 commits, 6 docs; CI 19 success/0 fail per subagent; review NEEDS-WORK -> fixed). Issue #87 filed (scripts assert DSRC; not claimed). Other eRadar360 files still say DSRC (listed in PR comment). NEXT: G-UAS-02; G-SUS-02. | 2026-11-21: issue #93 filed (eEdu-Kit BOM). eCAD #92 (av_mando) covers #87/#89. | 2026-11-21 domain: head 2595a2a (ls-remote). Issues #94, #95 filed from the edge-ai step. PR #92 open (loop/2026-11-21-ecad-cv2x, not mine). 2026-11-23: issue #105 filed (eAccess-Pro datasheet vs BOM), signed av_grogu, not claimed. master 907015a. | 2026-11-23 domain run: issues #106 (BQ40Z80 vs 48 V pack) and #107 (eInspect-Site is one table row) filed, not claimed; head 907015a. | 2026-11-24 domain run: issue #111 filed (eHydro BOM vs datasheet/catalog; not claimed). | 2026-11-28: issue #118 filed (eWM-DN50 documents disagree), not claimed. Queued, not filed: eLeakDetect row only; taxonomy.json l.209-228 -> eWater_CAD_Design (no directory).",
    "issues_filed": [
     {
      "n": 85,
@@ -816,7 +816,7 @@
   }
  },
  "domains": {
-  "pointer": 24,
+  "pointer": 23,
   "roster": [
    "aerospace",
    "space-satellite",
@@ -1030,11 +1030,36 @@
     "outputs": []
    },
    "water-wastewater": {
-    "pipeline_stage": "inherited-unverified:selected",
+    "pipeline_stage": "selected",
     "reference_product": "eWM-DN50 and eLeakDetect",
-    "hardware_use_case": null,
-    "last_researched": null,
-    "outputs": []
+    "hardware_use_case": "battery ultrasonic water-meter core: STM32L4-class MCU reads a time-of-flight converter, computes flow, keeps a volume index that survives reset, emits one record per interval (index, flow, interval, status flags). Uplink not included (no meter protocol in the stack; M-Bus vs wM-Bus/OMS vs LoRaWAN open). First test source a recorded-transit-time double and an EoSim scenario on the existing stm32l4 platform. Leak detection, treatment control, water quality not included. No conformity claim to ISO 4064 / OIML R 49 / MID",
+    "last_researched": "2026-11-28 (av_grogu, main run, cycle 2)",
+    "stage_note": "selected by av_grogu 2026-11-28; no other-loop work found (5 org-wide issue searches with a working control, mine; worker read of clone history); their cycle-1 use case is Unknown to me",
+    "outputs": [
+     "brief briefs/2026-11-28-domain-water.md",
+     "eCAD issue #118 (eWM-DN50 datasheet / BOM / power script disagree)",
+     "backlog G-WAT-01",
+     "backlog G-WAT-02",
+     "backlog G-WAT-03"
+    ],
+    "regulatory": {
+     "_note": "all web reads by a worker through a summarising fetch; secondary; none re-read by me",
+     "items": [
+      "OIML R 49:2024 current",
+      "ISO 4064-1:2024 published 2024-12",
+      "OMS Gen 5 Vol.2 Issue 5.0.1 (2023-12)",
+      "DWD (EU) 2020/2184 Art 4(3): 2026-01-12 results, 2028-01-12 delegated act",
+      "NIS2 Annex I sectors 6 and 7",
+      "Directive (EU) 2026/706 amends MID; MI-001 effect Unknown"
+     ],
+     "owed": [
+      "OIML R 49-1:2024 accuracy classes",
+      "MID Annex III MI-001",
+      "Directive (EU) 2026/706 text",
+      "CEN source for EN 13757",
+      "TDC7200 and MA40S4S datasheets"
+     ]
+    }
    },
    "environment-climate": {
     "pipeline_stage": "selected",
@@ -1321,12 +1346,12 @@
    }
   },
   "walk": "av_grogu walks the roster from the END backwards (the other loop walks forward from medical-devices) so the two meet in the middle; a hard regulatory date inside 30 days jumps the queue.",
-  "pointer_note": "index into roster. 36 done 2026-11-15; 37 and 35 done 2026-11-16; 34 done 2026-11-20; 33 and 32 done 2026-11-21. Next: 31 smart-home-iot, then downward. 31 done 2026-11-22 (research beside the other loop bundle; stage not moved). Next: 30 consumer-electronics, then downward. 30 done 2026-11-22 domain run (research beside the other loop's eCAD PR #96; stage not moved). Next: 29 building-automation, then downward. 29 done 2026-11-23 main run (selected, mine). Next: 28 construction-infrastructure, then downward. 28 done 2026-11-23 domain run (selected, mine). Next: 27 smart-cities, then downward. 27 done 2026-11-24 main run (selected, mine). Next: 26 disaster-resilience, then downward. 26 done 2026-11-24 domain run (selected, mine). Next: 25 environment-climate, then downward. 25 done 2026-11-27 domain run (selected, mine). Next: 24 water-wastewater, then downward.",
+  "pointer_note": "index into roster. 36 done 2026-11-15; 37 and 35 done 2026-11-16; 34 done 2026-11-20; 33 and 32 done 2026-11-21. Next: 31 smart-home-iot, then downward. 31 done 2026-11-22 (research beside the other loop bundle; stage not moved). Next: 30 consumer-electronics, then downward. 30 done 2026-11-22 domain run (research beside the other loop's eCAD PR #96; stage not moved). Next: 29 building-automation, then downward. 29 done 2026-11-23 main run (selected, mine). Next: 28 construction-infrastructure, then downward. 28 done 2026-11-23 domain run (selected, mine). Next: 27 smart-cities, then downward. 27 done 2026-11-24 main run (selected, mine). Next: 26 disaster-resilience, then downward. 26 done 2026-11-24 domain run (selected, mine). Next: 25 environment-climate, then downward. 25 done 2026-11-27 domain run (selected, mine). Next: 24 water-wastewater, then downward. 24 done 2026-11-28 main run (selected, mine). Next: 23 food-cold-chain, then downward.",
   "coverage": {
    "verified_bundles": 0,
    "note": "0/38 covered (a domain counts only with a verified bundle). Stage values are inherited-unverified except where last_researched names av_grogu."
   },
-  "_pointer_note": "2026-11-27 domain run: index 25 (environment-climate) done, selected by av_grogu, no other-loop work found. Next: 24 water-wastewater (reference eWM-DN50 and eLeakDetect) - eWM-DN50 is a row in eCAD eIndustrial_CAD_Design/infrastructure_equipment (same file as eAQ-Pro, eCAD #117); first search eCAD and eNet for the other loop's work. DSRC queue-jump checked 2026-11-27: radar documents already re-scoped (eCAD #85 closed by #88; av_mando commits 2026-11-21) - no jump needed."
+  "_pointer_note": "2026-11-28 main run: index 24 (water-wastewater) done, selected by av_grogu, no other-loop work found. Next: 23 food-cold-chain (catalog: maturity sought(), referenceDesign null, targetStandards IEC 61010-1, EN 12830 - www industries.ts l.440-446) - a domain with no reference product: the step must say so and select a use case or record why none."
  },
  "blocked": [
   {
@@ -1561,8 +1586,9 @@
    "status": "in-progress",
    "prs_opened": 1,
    "prs_merged": 0,
-   "issues_opened": 1,
-   "signed": "av_grogu"
+   "issues_opened": 2,
+   "signed": "av_grogu",
+   "domain_step": "water-wastewater -> pointer 23"
   }
  },
  "inventory": {
