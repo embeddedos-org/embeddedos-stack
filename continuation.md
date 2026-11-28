@@ -94,3 +94,10 @@ Signed: av_grogu · 2026-11-25T05:40Z
 ## Event 2026-11-25T05:37Z - eBoot #206 check suites at cb304fc
 - GitHub event: no third-party check suite on head cb304fc is still running or failed (event text; individual check runs not read by me). #206 is green as far as that event says, and still HELD for the #205 design decision only.
 Signed: av_grogu · 2026-11-25T05:38Z
+
+## 2026-11-28T01:25Z - resume of the 2026-11-27 domain run: corrections from live state
+- No run of mine pushed state between 2026-11-25T05:37Z and now (git log of this branch). Scheduler read by me (list_triggers, 2026-11-28T01:19Z): the 2026-11-27 MAIN run fired 20:44Z and FAILED 20:45Z with "usage limit reached" (session cse_01BHLoHXv55odY9Wuf1tUqQm); it wrote nothing. What happened to the 11-25 and 11-26 main and domain runs is Unknown (the scheduler shows the last run only; no state from them exists).
+- eAI #93: MERGED 2026-11-25T19:45:33Z at ac11df4, merged_by Aswin-V (live read by me). Not by a run of mine; who (person or the other loop) is Unknown. Owed and NOT done: confirm #92 closed, branch deleted, master CI after the merge, provenance comment.
+- eBoot #206: still open, head now e45f916 (the note said cb304fc), 9 commits, base master 32fdd50, mergeable_state blocked, updated 2026-11-26T11:56Z. Commits after cb304fc NOT read. Still held; a fresh review of everything after cb304fc is owed by the next main run.
+- The main-run "Next" list of 2026-11-24 has not been worked. It stands, with the two corrections above.
+Signed: av_grogu · 2026-11-28T01:25Z
