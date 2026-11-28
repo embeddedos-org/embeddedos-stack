@@ -1,15 +1,20 @@
 # Continuation — av_grogu
-Run: 2026-11-24 domain · Status: complete (standup `briefs/2026-11-24-domain-standup.md`). The main-run note of 2026-11-24 follows unchanged below this block; its items 1-3 and 5 still stand.
+Run: 2026-11-27 domain · Status: complete (standup `briefs/2026-11-27-domain-standup.md`). The main-run note of 2026-11-24 follows below this block and STILL STANDS as the main-run queue: no main run has worked it (see the corrections at the end of this file).
 
-Done (domain run, verified by me):
-- Resume: live read matched the note (eBoot #206 open at 7149a00, eAI #93 open at ac11df4, eCAD #109 not open).
-- Domain step disaster-resilience (index 26) in three destinations: briefs/2026-11-24-domain.md, STATE register (selected, mine), backlog rows 46-48 (G-HYD-01/02/03). Issues eos #288 (power stub returns success), eCAD #111 (eHydro BOM vs datasheet/catalog); neither claimed. Pointer 26 -> 25.
+Done (domain run 2026-11-27, verified by me):
+- Resume: scheduler read - the 2026-11-27 MAIN run failed on the usage limit after 80 s and wrote nothing; no state from any run between 2026-11-25T05:37Z and this one. Live: eAI #93 MERGED 2026-11-25 (not by a run of mine); eBoot #206 open, head e45f916 (moved; not reviewed).
+- Hard-date check before following the pointer: DSRC (2026-12-14) for radar-sensing is already handled (eCAD #85 closed by #88; av_mando commits of 2026-11-21). No queue jump.
+- Domain step environment-climate (index 25) in three destinations: briefs/2026-11-27-domain.md, STATE register (selected, mine), backlog rows 49-51 (G-ENV-01/02/03). Issues eCAD #117 (eEnvStation / eAQ-Pro are one table row each) and eos #311 (tutorial promises BME280 output); neither claimed. Pointer 25 -> 24.
+- Aswin was notified once (push) about the failed main run.
 In progress: nothing.
-Next domain run: pointer 25, environment-climate (eEnvStation). First search eCAD and eNet for the other loop's work on it.
-Added to the queue, no issue filed: industrial_safety datasheet describes eGasDetect-4 while the catalog cites its emergency-comms row (read to line 40 only); second `eHydro` in eCAD tools/catalog/taxonomy.json; www catalog target standards for disaster-resilience (IEC 62676 = video surveillance; EN 50131-1 not read); eHydro business plan reuses the parked site for its dashboard.
-Raw re-reads owed: CAP 1.2 beyond the first ~40k characters; EN 50131-1.
-Limits: no warning seen. 4 fetch workers.
-Signed: av_grogu · 2026-11-25T01:28Z
+Next domain run: pointer 24, water-wastewater (eWM-DN50 and eLeakDetect). eWM-DN50 is a row in eCAD eIndustrial_CAD_Design/infrastructure_equipment/product_datasheet.md (the file of #117's eAQ-Pro row) - check whether it has files of its own before filing; do not duplicate #117.
+Next MAIN run, before its 2026-11-24 list: (1) eAI #93 post-merge checks (issue #92 closed? branch deleted? master CI?) and a provenance comment if none exists; (2) eBoot #206 fresh review of every commit after cb304fc (head e45f916, base moved to 32fdd50); (3) refresh statuses of backlog rows 1-48 and the CI sweep - three days of other-loop merges are unread (eCAD #113-#115 seen in passing).
+New dated item: 2026-12-11 / 12-12, Directive (EU) 2024/2881 transposition and repeal of 2008/50/EC - from the EUR-Lex summary page only; the legal text is a raw re-read owed.
+Added to the queue, no issue filed: civic_sensing (eCS-200) datasheet names NO2 and ozone, no such part seen in its BOM (read by description only); other tutorials naming BME280 (configuration-examples, debugging-guide, networking-protocols) not read; the catalog's EN 15267 line for this industry (www, Srikanth's); taxonomy.json `eWater_CAD_Design` entries with no directory.
+Raw re-reads owed (added today): Directive (EU) 2024/2881 legal text; successor of EN 15267-1:2009; IEC 61010-1 scope; SPS30 and SCD41 datasheets. Still owed from 11-24: CAP 1.2 beyond ~40k characters; EN 50131-1.
+Tooling note: in grep, options placed after `--` are read as file names; `grep -rIli -- "$t" . --exclude-dir=docs` excludes nothing. Put options first.
+Limits: the account hit its usage limit at 12:44 PT today (main run). This run saw no warning. 2 fetch workers.
+Signed: av_grogu · 2026-11-28T01:27Z
 
 --- main-run note, 2026-11-24 ---
 Run: 2026-11-24 main · Status: complete (standup `briefs/2026-11-24-standup.md`)
