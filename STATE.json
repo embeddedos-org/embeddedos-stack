@@ -1527,14 +1527,16 @@
   "2026-11-27 domain": {
    "slot": "domain",
    "started": "2026-11-28T01:17Z",
-   "status": "in-progress",
+   "status": "complete",
    "prs_opened": 0,
    "prs_merged": 0,
    "issues_opened": 2,
    "signed": "av_grogu",
    "domain_step": "environment-climate -> pointer 24",
    "cost": "unmeasured (no token meter); 2 fetch workers ~60k tokens by the harness usage lines",
-   "note": "no state from any run between 2026-11-25T05:37Z and this run; what happened to the 11-25 and 11-26 runs is Unknown"
+   "note": "no state from any run between 2026-11-25T05:37Z and this run; what happened to the 11-25 and 11-26 runs is Unknown",
+   "standup": "briefs/2026-11-27-domain-standup.md",
+   "ended": "2026-11-28T01:27Z"
   }
  },
  "inventory": {
