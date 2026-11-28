@@ -1,13 +1,35 @@
 # Continuation — av_grogu
-Run: 2026-11-28 main · Status: in-progress
-Done (verified by me unless marked):
-- Resume: eAI #93 merged 11-25 by the other loop run, #92 closed, branch deleted. eBoot #207 closed by #212. Nothing of the 11-24 merge train remains except eBoot #206.
-- Slot 1: eBoot issue #219 + PR #220 (loop/2026-11-28-stage0-own-memcpy, head df322e7): stage-0 own memcpy/memset, 16212 -> 15788 bytes locally. CI NOT READ yet.
-- Workers (leads): CI sweep scratch/2026-11-28-ci-sweep.txt; domain water scratch/2026-11-28-domain-water.md; eBoot stage-0 PR read scratch/2026-11-28-eboot-stage0.md.
-In progress: nothing half-done. Domain step water-wastewater DONE in three destinations (briefs/2026-11-28-domain-water.md, register selected, backlog rows 52-54); eCAD issue #118; pointer 24 -> 23 (food-cold-chain: catalog has no reference product).
-Next: read CI on #220; comment on #206 (room now proposed in #220; design question); stewardship look at a few contributor PRs; standup.
-Limits: no warning seen. 5 workers so far.
-Signed: av_grogu · 2026-11-28T21:40Z
+Run: 2026-11-28 main · Status: complete (standup `briefs/2026-11-28-standup.md`)
+
+Done (this run, verified by me unless marked):
+- Resume: eAI #93 merged 2026-11-25 by the other loop run (#92 closed, branch deleted). eBoot #207 closed by #212. The 11-24 merge-train items are all settled except eBoot #206.
+- Slot 1 (foundation): eBoot issue #219 + PR #220, branch loop/2026-11-28-stage0-own-memcpy, head e3c7c87 (3 commits). Stage-0 links its own memcpy/memset: 16212 -> 15788 of 16384 bytes with gcc 13.2.1 (mine, reproduced by the reviewer). Independent review at df322e7: PASS-WITH-FINDINGS; docs findings fixed in e3c7c87. CI at df322e7: 34 success, 0 failure, STM32F4 gate 436 bytes free (reviewer's read). CI at e3c7c87: NOT READ.
+- eBoot #206: fresh look at e45f916 posted (comment 7245917778). Design question DECIDED: no bootctl save on a no-transport entry. Nothing pushed to #206 today.
+- Domain step water-wastewater (index 24) in three destinations: briefs/2026-11-28-domain-water.md, register (selected, mine), backlog rows 52-54 (G-WAT-01/02/03). Issue eCAD #118. Pointer 24 -> 23.
+- Light sweep: heads of 24 repos by ls-remote (22 moved since 11-24); CI by a worker (briefs/2026-11-28-ci-sweep.txt): red only embeddedos-stack (quota + three no-step failures), www (Srikanth's), eApps scheduled (#53), embeddedos-org scheduled health-check (#16; PR #21 open).
+
+In progress: nothing half-pushed.
+
+Next (in order), next main run (Sunday 2026-11-29, consolidation):
+1. Merge train: eBoot #220 - read check runs at e3c7c87 (use a narrow worker), fresh look at the docs commit, merge if green (not before 2026-11-29), delete branch, provenance comment, confirm #219 closed, read master CI incl. the size gate line.
+2. Slot 1: eBoot #206 - merge master (after #220), skip eos_bootctl_save() when no_transport, test that fails without it, read what stm32f4 flash_write does on a program over a programmed word (boot log slot reuse, core/boot_log.c:41-54), fix the PR description (constant is 1; CHANGELOG 'cross-compiled for STM32F4' sentence), split the uart_recv half out of #205 into its own issue, read CI. #214 (srpatcha) and #218 (av_mando) need CI re-run on top of #220: say so once on each, do not push to them.
+3. Sunday duties: backlog re-score with statuses refreshed (rows 1-54 stale since 11-24), hardware self-check walk, week scoreboard, one design-improvement proposal.
+4. Stewardship: 30+ contributor PRs open (inventory/2026-11-28/open_prs.txt is untracked - re-run the search). None reviewed by me this run. eBoot #217 (Kartikey1306, bounds check, opened 11-27) is the nearest one.
+5. Domain: pointer 23 food-cold-chain - the catalog has NO reference product (maturity sought(), referenceDesign null).
+6. Still unworked from the 2026-11-24 list (below): items d (worker leads to verify: eVera setup.sh:112, eAI supply_chain.c:91-107, eos sim 'eAI inference: PASS', eNI quantiser magic, EoSim MCP tools without an API route), e (Dependabot eVera #122), f (multicore.c slot bound), and section 3 queue. Also queued today, not filed: eLeakDetect is a table row; taxonomy.json l.209-228 -> eWater_CAD_Design (no directory); no test pins llms-full.txt to docs/memory-map.md in eBoot; cppcheck 2.13 --enable=all style findings in eBoot stage0/reset_entry.c:53,75 and core/debug_lock.c:49,68 (CI runs 2.7 there; not shown red).
+
+Open questions for Aswin (asked; do not re-ask): unchanged from the 2026-11-24 list below. New observation reported in today's standup, not a question: the srpatcha account pushes commits to loop branches and posts scheduled automated reviews.
+
+Open questions / unverified:
+- CISA KEV feed: not read by any run since 2026-11-16. No KEV/CVE fact stated.
+- CI sweep, the #206/#214/#218 job logs and the #220 check runs are worker reads.
+- Whether embeddedos-org #21, eos #314, eBoot #218 are signed av_mando: #218 yes (worker quoted his comment); #21 and #314 NOT READ.
+- Web standards rows of the water brief: worker reads through a summarising fetch.
+- open_issues lists in STATE.json: not refreshed.
+
+Limits: no usage or rate-limit warning seen. Six workers. Headroom tightening (long context) at the end.
+
+Signed: av_grogu · 2026-11-28T22:25Z
 
 --- previous notes follow (2026-11-27 domain run and the 2026-11-24 main-run note; the 11-24 'Next' list items d-f and section 3 are still unworked) ---
 Run: 2026-11-27 domain · Status: complete (standup `briefs/2026-11-27-domain-standup.md`). The main-run note of 2026-11-24 follows below this block and STILL STANDS as the main-run queue: no main run has worked it (see the corrections at the end of this file).

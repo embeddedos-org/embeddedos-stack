@@ -1,0 +1,152 @@
+Signed: av_grogu (worker read through the Actions API, 2026-11-28; a lead, not re-read by me)
+CI SWEEP - embeddedos-org - default-branch heads - read 2026-11-28 (UTC) via GitHub MCP (read-only)
+====================================================================================================
+
+METHOD
+- actions_list list_workflow_runs, branch = default branch, perPage 100, page 1 only, per repo.
+  For each distinct workflow_id in that page: most recent run with status=completed.
+- Failing runs: actions_list list_workflow_jobs, then get_job_logs (return_content, tail 40-62).
+- "exp" = head sha given in the task. "newest" = head_sha of the newest run returned.
+- s/f/o = workflows whose latest completed run is success / failure / other (skipped etc).
+
+LIMITS (read these before trusting a "green")
+- Only the newest 100 runs per repo were read. A workflow whose last run is older than the
+  window start ("since" column) is NOT READ, except the extra per-workflow reads listed under
+  eos / ebuild / eBoot / eDB. list_workflows was read only for those four repos.
+- PR-only / tag-only workflows (Release, Auto Assign, Linked issue policy, Copilot,
+  sync-release-branch) have no default-branch runs in the windows read: NOT READ.
+- Dependabot "dynamic" runs share one workflow_id; counted as one workflow.
+- "Latest completed run" is often NOT on the head sha (scheduled/weekly jobs); sha shown per row
+  where it differs from head.
+- No run with status other than "completed" appeared in any window read: 0 in-progress/queued
+  runs observed at read time.
+
+SUMMARY TABLE
+repo                     exp      newest   match  s/f/o    since       note
+eAI                      3617b26  3617b26  yes    5/0/0    2026-11-10  3 schedule workflows last ran on b791d75 (pre-head)
+eApps                    14162e6  14162e6  yes    7/1/0    2026-11-02  FAIL: Mobile Platform Tests
+eBoot                    32fdd50  32fdd50  yes    10/0/0   2026-11-18  incl. 2 extra reads (deploy-pages, book-build)
+eBrowser                 ceff6ee  ceff6ee  yes    8/0/0    2026-11-09  Weekly + Fuzz last ran on 7dde479
+ebuild                   194afdb  194afdb  yes    9/0/0    2026-11-25  incl. 2 extra reads (deploy-pages, book-build)
+eCAD-Hardware-Products   4148e7a  4148e7a  yes    5/0/0    2026-10-15
+eDB                      3b53b94  3b53b94  yes    9/0/0    2026-11-24  incl. 2 extra reads (weekly, deploy-pages)
+eFirmware                7f629cd  7f629cd  yes    1/0/0    all (21 runs)
+eFlow                    7dda40b  7dda40b  yes    2/0/0    all (18 runs)  server.json validation last ran 2026-10-14 on ecefffc
+eIPC                     212dee7  212dee7  yes    9/0/0    2026-11-15
+embeddedos-org           b40b750  b40b750  yes    5/1/0    2026-08-24  FAIL: health-check
+embeddedos-stack         f4b9a20  f4b9a20  yes    2/4/0    2026-10-28  FAIL x4, all four on head sha
+eNet                     a6d70c1  a6d70c1  yes    1/0/0    all (22 runs)
+eNI                      98295bc  98295bc  yes    8/0/0    2026-11-16
+eOffice                  921d6d8  921d6d8  yes    4/0/0    2026-10-05  Weekly last ran on c8777fa
+eos-aero                 2f9143a  2f9143a  yes    1/0/0    all (22 runs)
+eos-health (main)        e39610b  e39610b  yes    2/0/0    all (15 runs)  runs 46181280861/46181273115/46181261645/46181253954 cancelled (superseded pushes, 19:27Z); head run success
+eos                      76d98ea  76d98ea  yes    15/0/0   2026-11-25  incl. 3 extra reads; 3 schedule workflows last ran on 6385411
+EoSim                    e5bcefb  e5bcefb  yes    6/0/0    2026-11-12  Weekly last ran on ebbfa81
+eosllm                   bfdf493  bfdf493  yes    5/0/0    2026-10-04
+EoStudio                 8c9d4a5  8c9d4a5  yes    2/0/1    2026-09-12  other = Claude Code Review skipped
+eSec                     76bb833  76bb833  yes    1/0/0    all (11 runs)
+eVera                    298ffea  298ffea  yes    2/0/0    2026-10-25
+www.embeddedos.org       5eb7398  5eb7398  yes    0/1/1    2026-09-20  FAIL: CI on head; other = Claude Code Review skipped
+
+Totals: 24 repos. 20 with no failing workflow in what was read. 4 with failures (7 failing workflows).
+
+NON-SUCCESS DETAIL
+------------------
+
+[eApps] Mobile Platform Tests - run 45116031136 - schedule - 2026-11-23T05:09Z - sha 7ca50bb (NOT head)
+  job:  Android Emulator Test (job 137499521037)   [9 other jobs success, incl. "Mobile Test Gate"]
+  step: Setup Android SDK (android-actions/setup-android@v3)
+  log:  "Error: The process '/usr/local/lib/android/sdk/cmdline-tools/16.0/bin/sdkmanager' failed with exit code 1"
+        preceded by: "Warning: Failed to find package 'tools'"
+  No run of this workflow on head 14162e6 exists in the window.
+
+[embeddedos-org] health-check - run 45123161806 - schedule - 2026-11-23T06:17Z - sha 9311399 (NOT head)
+  job:  Crawl live sites for broken links (job 137521371616)
+  step: Crawl developer portal
+  log:  "ERROR: Detected 23 broken links. Scanned 102 links in 1.247 seconds."
+        examples in same log: "[404] https://embeddedos-org.github.io/eVera/",
+        "[404] https://embeddedos-org.github.io/assets/eos-og.png", "[403] https://www.raspberrypi.com/software/"
+
+[embeddedos-stack] CI - eFab (ci.yml) - run 45260248645 - push - 2026-11-23T20:31Z - sha f4b9a20 (head)
+  job:  Build Python Package (job 137993405297)   [9 Test (Python 3.x) jobs success]
+  step: Upload wheel (actions/upload-artifact@v4)
+  log:  "##[error]Failed to CreateArtifact: Artifact storage quota has been hit. Unable to upload any new artifacts. Usage is recalculated every 6-12 hours."
+
+[embeddedos-stack] EoS Stack -- Unified Build, Test & Release (unified-build.yml) - run 46100862978 - schedule - 2026-11-28T03:01Z - sha f4b9a20 (head)
+  failed jobs: CISA KEV gate (140842742336), Discover & Validate Manifest (140842742564),
+               Coverage Summary & Release Table (140842753067); 14 other jobs skipped
+  step: NOT READ - the API returned no steps array and no runner for these jobs; each ended 2-3 s after start
+  log:  NOT READ - get_job_logs HTTP 404 for 140842742336 and 140842742564; 140842753067 not attempted.
+        get_check_run 140842742336: output title/summary/text all empty.
+
+[embeddedos-stack] EoS eBuild - CAD Product Simulation (ecad-simulation.yml) - run 46096162171 - schedule - 2026-11-28T02:03Z - sha f4b9a20 (head)
+  failed jobs: Real-file CAD Simulation (eCAD-Hardware-Products) (140827859200),
+               Inline CAD Simulation (39 products) (140827859305), Build-time Summary (140827871419)
+  step: NOT READ - no steps, no runner, each ended in 2-3 s
+  log:  NOT READ - HTTP 404 for 140827859200; other two not attempted
+
+[embeddedos-stack] Code Quality: Scheduled (dynamic github-code-quality/codeql) - run 46050132732 - dynamic - 2026-11-27T18:31Z - sha f4b9a20 (head)
+  failed jobs: Analyze (python) (140679104201), Analyze (javascript-typescript) (140679104743)
+  step: NOT READ - no steps, no runner, each ended in 2-3 s
+  log:  NOT READ - HTTP 404 for 140679104201; other not attempted
+
+[www.embeddedos.org] CI (ci.yml) - run 45764290072 - push - 2026-11-26T05:51Z - sha 5eb7398 (head)
+  failed jobs: php-tests (139721352038), build-and-test (139721352405); deploy-drift skipped
+  step: NOT READ - no steps, no runner, each ended in 2 s
+  log:  NOT READ - HTTP 404 for both. get_check_run 139721352405: output empty.
+
+[EoStudio] Claude Code Review - run 36950218022 - issue_comment - 2026-10-02 - conclusion skipped (not a failure)
+[www.embeddedos.org] Claude Code Review - run 36936180493 - issues - 2026-10-01 - conclusion skipped (not a failure)
+
+OBSERVATION (Inferred, not read from any API field)
+- Five failing runs (3 in embeddedos-stack on 11-27/11-28, 1 in www on 11-26) share one shape:
+  jobs with no runner assigned, no steps, 2-3 s duration, no retrievable log. That is the shape of a
+  job that never started. The one stack failure that does have a log (11-23) says
+  "Artifact storage quota has been hit". Whether the no-start failures are a billing / spending-limit /
+  quota block is UNKNOWN: the run annotations that would say so were not readable with these tools.
+- Every other repo ran hosted jobs successfully on 2026-11-27/28, so it is not org-wide.
+
+NOT READ
+- Error text + failing step for: embeddedos-stack runs 46100862978, 46096162171, 46050132732; www.embeddedos.org run 45764290072.
+- Run-level annotations for any run.
+- Workflows with no run in the newest-100 window, for all repos except the extra reads below.
+- list_workflows for 20 of 24 repos (read only: eos, ebuild, eDB, eBoot).
+- Workflow file contents (not requested).
+
+EXTRA PER-WORKFLOW READS (latest completed run on master, perPage 1) - all success
+  eDB    weekly.yml        44992754905  2026-11-22  schedule  sha 5676dba
+  eDB    deploy-pages.yml  24928524895  2026-04-25  push
+  eos    deploy-pages.yml  24928519148  2026-04-25  push
+  eos    book-build.yml    36950496216  2026-10-02  push
+  eos    video-build.yml   25143526977  2026-04-30  push
+  ebuild deploy-pages.yml  24928520289  2026-04-25  push
+  ebuild book-build.yml    36690935954  2026-09-30  push
+  eBoot  deploy-pages.yml  26497219594  2026-05-27  push
+  eBoot  book-build.yml    36950356756  2026-10-02  push
+  Not read: video-build.yml for ebuild/eBoot; Nightly/Weekly in eos, ebuild, eBoot are state=disabled_manually.
+
+PER-REPO LATEST COMPLETED RUN PER WORKFLOW (all success unless marked)
+eAI:      CI-eAI 46180333795 push 11-28 | Code Quality 46180333599 | QEMU Simulation Test 46110330724 sched (b791d75) | EoSim Sanity 46105565074 sched (b791d75) | Simulation Test 46101419149 sched (b791d75)
+eApps:    EoSim Sanity 46106366579 | Simulation Test 46100832164 | Cross-Repo Dispatch 45763748766 | OSSF Scorecard 45763748805 | Build & Deploy Web Apps 45763748871 | CodeQL 45763748801 | CI 45763748788 | FAILURE Mobile Platform Tests 45116031136
+eBoot:    EoSim Sanity 46106192289 | Simulation Sanity Test 46101589578 | CI-eBoot 45768402920 | Code Quality 45768402858 | OSSF Scorecard 45768402910 | eBoot Build & Test 45768402906 | CodeQL 45768402898 | Cross-Repo Dispatch 45768402980
+eBrowser: Code Quality 46127511153 | Nightly 46101456507 | OSSF Scorecard 46052627715 | Performance Regression 46052627646 | CI-eBrowser 46052627669 | CodeQL 46052627673 | Weekly 45122837125 (7dde479) | Fuzz Testing 45109483300 (7dde479)
+ebuild:   EoSim Sanity 46106482534 | Simulation Test 46100785505 | Code Quality 46014370714 | CI-ebuild 45768321559 | Vendored core drift 45768321580 | CodeQL 45768321585 | OSSF Scorecard 45768321605
+eCAD:     CI 45882093798 | Dev-board CAD database 45882093554 | Code Quality 45882093854 | OSSF Scorecard 45882093807 | dependabot 45145649824 (ce0c642)
+eDB:      Nightly Build & Test 46100815371 | CI-eDB 46053152457 | OSSF Scorecard 46053152439 | CodeQL 46053152423 | Code Quality 46053151848 | Book PDF 45857254347 (acb38e1) | Promo Video 45837833332 (b474eab)
+eFirmware: CI 45854252288 push 11-26
+eFlow:    CI 46052596978 push 11-27 | server.json validation 38616238128 push 10-14 (ecefffc)
+eIPC:     EoSim Platform CLI Validation 46110530007 | EoSim Sanity 46105675554 | EoSim CLI Validation 46101254592 | CodeQL 46052248406 | OSSF Scorecard 46052248317 | Code Quality 46052248155 | CI-eIPC 46052248427 | Book PDF 45678988797 (41a1af2) | dependabot 45127184855 (ad0bb9b)
+embeddedos-org: CI 45467997211 | CodeQL 45467997076 | dependabot 45250349658 (9311399) | FAILURE health-check 45123161806 (9311399) | lint-readme 40373229812 (ee8cb15) | check-canon 40373229721 (ee8cb15)
+embeddedos-stack: FAILURE unified-build 46100862978 | FAILURE ecad-simulation 46096162171 | FAILURE Code Quality 46050132732 | FAILURE CI-eFab 45260248645 | dependabot 45141044249 (a09ddbf) | check-canon 44152681481 (a09ddbf)
+eNet:     CI 45679184616 push 11-25
+eNI:      EoSim Sanity 46106300096 | Simulation Test (simulation-test.yml) 46101752919 | Simulation Test (simulation.yml) 46101716878 | Code Quality 46052888307 | OSSF Scorecard 46052888759 | CodeQL 46052888947 | CI-eNI 46052888828 | Book PDF 44593446107 (7841320)
+eOffice:  Nightly Build & Test 46101294593 | CI/CD Pipeline 45819105482 | Book PDF 45819105361 | Weekly Comprehensive Tests 44992353812 (c8777fa)
+eos-aero: Build 45831990995 push 11-26
+eos-health: CI-eos-health 46181289402 push 11-28T19:27Z | dependabot graph update 30145698128 (07-25)
+eos:      Cross-Repo Dispatch 46181866449 | Third-party policy 46181866466 | OSSF Scorecard 46181866589 | CI-eos 46181866434 | EoS Build & Test 46181866436 | Python Unit Tests 46181866433 | EoS Full-Stack Simulation 46181866471 | CodeQL 46181866554 | Code Quality 46181865659 | Upstream drift 46116982548 (6385411) | EoSim Sanity 46105805273 (6385411) | Simulation Test 46101567392 (6385411)
+EoSim:    Nightly Regression 46096629056 | CI 46052692554 | OSSF Scorecard 46052692551 | CodeQL 46052692510 | Code Quality 46052692168 | Weekly 45121415152 (ebbfa81)
+eosllm:   OSSF Scorecard 45122254353 | CodeQL 45118739682 | Code Quality 44989760041 | CI-eosllm 44939117279 | server.json validation 38614958575 (eca2c67)
+EoStudio: Code Quality 45879892936 | CI 45879893494 | SKIPPED Claude Code Review 36950218022
+eSec:     CI 45468625186 push 11-24
+eVera:    eVera CI/CD 46096201205 sched 11-28 | dependabot 45260252912 (92576a5)
+www:      FAILURE CI 45764290072 | SKIPPED Claude Code Review 36936180493

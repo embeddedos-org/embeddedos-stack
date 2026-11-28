@@ -6,16 +6,20 @@
  "repos": {
   "eos": {
    "last_worked": "2026-11-16",
-   "last_swept": "2026-11-24 (check-only: head fetched by me; CI per briefs/2026-11-24-ci-sweep.txt, a worker read)",
+   "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
    "default_branch": "master",
-   "head": "1132ad8",
+   "head": "76d98ea",
    "head_date": "2026-11-15T18:52:27Z",
-   "ci_head": "green",
+   "ci_head": "no failing workflow in the newest 100 runs (worker read 2026-11-28)",
    "ci_culprits": [],
    "open_prs": [
-    240,
     237,
-    202
+    268,
+    276,
+    283,
+    290,
+    313,
+    314
    ],
    "open_issues": [
     259,
@@ -206,14 +210,16 @@
   },
   "ebuild": {
    "last_worked": null,
-   "last_swept": "2026-11-24 (check-only: head fetched by me; CI per briefs/2026-11-24-ci-sweep.txt, a worker read)",
+   "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
    "default_branch": "master",
-   "head": "a5e2a9d",
+   "head": "194afdb",
    "head_date": "2026-11-13T19:00:18Z",
-   "ci_head": "green",
+   "ci_head": "no failing workflow in the newest 100 runs (worker read 2026-11-28)",
    "ci_culprits": [],
    "open_prs": [
-    191
+    257,
+    260,
+    274
    ],
    "open_issues": [
     192,
@@ -227,13 +233,15 @@
   },
   "eIPC": {
    "last_worked": "2026-11-24",
-   "last_swept": "2026-11-24",
+   "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
    "default_branch": "master",
-   "head": "02085e1",
+   "head": "212dee7",
    "head_date": "2026-11-15T19:07:59Z",
-   "ci_head": "Scorecard green again at 02085e1 after re-run (attempt 2 success, read by me 2026-11-24T21:57Z)",
+   "ci_head": "no failing workflow in the newest 100 runs (worker read 2026-11-28)",
    "ci_culprits": [],
-   "open_prs": [],
+   "open_prs": [
+    90
+   ],
    "open_issues": [],
    "loop_branches": [],
    "commits": [
@@ -289,11 +297,11 @@
   },
   "eSec": {
    "last_worked": null,
-   "last_swept": "2026-11-24 (check-only: head fetched by me; CI per briefs/2026-11-24-ci-sweep.txt, a worker read)",
+   "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
    "default_branch": "master",
    "head": "76bb833",
    "head_date": "2026-11-09T19:15:50Z",
-   "ci_head": "green",
+   "ci_head": "no failing workflow in the newest 100 runs (worker read 2026-11-28)",
    "ci_culprits": [],
    "open_prs": [],
    "open_issues": [
@@ -306,15 +314,13 @@
   },
   "eNet": {
    "last_worked": null,
-   "last_swept": "2026-11-24 (check-only: head fetched by me; CI per briefs/2026-11-24-ci-sweep.txt, a worker read)",
+   "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
    "default_branch": "master",
-   "head": "3911f39",
+   "head": "a6d70c1",
    "head_date": "2026-11-14T18:54:25Z",
-   "ci_head": "green",
+   "ci_head": "no failing workflow in the newest 100 runs (worker read 2026-11-28)",
    "ci_culprits": [],
-   "open_prs": [
-    14
-   ],
+   "open_prs": [],
    "open_issues": [
     15,
     7
@@ -331,13 +337,19 @@
   },
   "eAI": {
    "last_worked": "2026-11-24",
-   "last_swept": "2026-11-28",
+   "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
    "default_branch": "master",
    "head": "3617b26",
    "head_date": "2026-11-15T18:56:24Z",
-   "ci_head": "green (worker read 2026-11-24)",
+   "ci_head": "no failing workflow in the newest 100 runs (worker read 2026-11-28)",
    "ci_culprits": [],
-   "open_prs": [],
+   "open_prs": [
+    96,
+    107,
+    110,
+    112,
+    114
+   ],
    "open_issues": [
     83,
     87,
@@ -369,13 +381,18 @@
   },
   "eNI": {
    "last_worked": "2026-11-16",
-   "last_swept": "2026-11-24 (check-only: head fetched by me; CI per briefs/2026-11-24-ci-sweep.txt, a worker read)",
+   "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
    "default_branch": "master",
-   "head": "dd55b9f",
+   "head": "98295bc",
    "head_date": "2026-11-14T18:55:14Z",
-   "ci_head": "green",
+   "ci_head": "no failing workflow in the newest 100 runs (worker read 2026-11-28)",
    "ci_culprits": [],
-   "open_prs": [],
+   "open_prs": [
+    80,
+    81,
+    82,
+    92
+   ],
    "open_issues": [
     59,
     58,
@@ -402,11 +419,11 @@
   },
   "eosllm": {
    "last_worked": null,
-   "last_swept": "2026-11-24 (check-only: head fetched by me; CI per briefs/2026-11-24-ci-sweep.txt, a worker read)",
+   "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
    "default_branch": "master",
    "head": "bfdf493",
    "head_date": "2026-11-15T18:58:20Z",
-   "ci_head": "green",
+   "ci_head": "no failing workflow in the newest 100 runs (worker read 2026-11-28)",
    "ci_culprits": [],
    "open_prs": [],
    "open_issues": [],
@@ -417,14 +434,16 @@
   },
   "EoSim": {
    "last_worked": "2026-11-24",
-   "last_swept": "2026-11-24",
+   "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
    "default_branch": "master",
-   "head": "f429212",
+   "head": "e5bcefb",
    "head_date": "2026-11-15T18:55:40Z",
-   "ci_head": "green",
+   "ci_head": "no failing workflow in the newest 100 runs (worker read 2026-11-28)",
    "ci_culprits": [],
    "open_prs": [
-    16
+    116,
+    118,
+    122
    ],
    "open_issues": [
     37
@@ -445,13 +464,17 @@
   },
   "EoStudio": {
    "last_worked": null,
-   "last_swept": "2026-11-24 (check-only: head fetched by me; CI per briefs/2026-11-24-ci-sweep.txt, a worker read)",
+   "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
    "default_branch": "master",
-   "head": "afb31e2",
+   "head": "8c9d4a5",
    "head_date": "2026-11-15T18:56:07Z",
-   "ci_head": "green",
+   "ci_head": "no failing workflow in the newest 100 runs (worker read 2026-11-28)",
    "ci_culprits": [],
-   "open_prs": [],
+   "open_prs": [
+    80,
+    82,
+    84
+   ],
    "open_issues": [
     44
    ],
@@ -462,17 +485,15 @@
   },
   "eDB": {
    "last_worked": null,
-   "last_swept": "2026-11-24 (check-only: head fetched by me; CI per briefs/2026-11-24-ci-sweep.txt, a worker read)",
+   "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
    "default_branch": "master",
-   "head": "f5a5eb5",
+   "head": "3b53b94",
    "head_date": "2026-11-15T18:56:34Z",
-   "ci_head": "green",
+   "ci_head": "no failing workflow in the newest 100 runs (worker read 2026-11-28)",
    "ci_culprits": [],
    "open_prs": [
-    130,
-    119,
-    117,
-    107
+    142,
+    251
    ],
    "open_issues": [
     129,
@@ -488,11 +509,11 @@
   },
   "eApps": {
    "last_worked": null,
-   "last_swept": "2026-11-24 (check-only: head fetched by me; CI per briefs/2026-11-24-ci-sweep.txt, a worker read)",
+   "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
    "default_branch": "master",
-   "head": "7ca50bb",
+   "head": "14162e6",
    "head_date": "2026-11-15T18:57:41Z",
-   "ci_head": "red",
+   "ci_head": "red scheduled only (worker 2026-11-28): Mobile Platform Tests / Setup Android SDK - issue #53",
    "ci_culprits": [
     "Mobile Platform Tests (scheduled): Android Emulator Test / Setup Android SDK - issue #53"
    ],
@@ -507,13 +528,16 @@
   },
   "eOffice": {
    "last_worked": null,
-   "last_swept": "2026-11-24 (check-only: head fetched by me; CI per briefs/2026-11-24-ci-sweep.txt, a worker read)",
+   "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
    "default_branch": "master",
-   "head": "d5e5ca8",
+   "head": "921d6d8",
    "head_date": "2026-11-13T18:56:10Z",
-   "ci_head": "green",
+   "ci_head": "no failing workflow in the newest 100 runs (worker read 2026-11-28)",
    "ci_culprits": [],
-   "open_prs": [],
+   "open_prs": [
+    95,
+    107
+   ],
    "open_issues": [],
    "loop_branches": [],
    "commits": [],
@@ -522,16 +546,13 @@
   },
   "eBrowser": {
    "last_worked": null,
-   "last_swept": "2026-11-24 (check-only: head fetched by me; CI per briefs/2026-11-24-ci-sweep.txt, a worker read)",
+   "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
    "default_branch": "master",
-   "head": "7dde479",
+   "head": "ceff6ee",
    "head_date": "2026-11-13T18:56:14Z",
-   "ci_head": "green",
+   "ci_head": "no failing workflow in the newest 100 runs (worker read 2026-11-28)",
    "ci_culprits": [],
-   "open_prs": [
-    59,
-    58
-   ],
+   "open_prs": [],
    "open_issues": [
     60,
     57
@@ -545,11 +566,11 @@
   },
   "eFlow": {
    "last_worked": null,
-   "last_swept": "2026-11-24 (check-only: head fetched by me; CI per briefs/2026-11-24-ci-sweep.txt, a worker read)",
+   "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
    "default_branch": "master",
-   "head": "d53fd53",
+   "head": "7dda40b",
    "head_date": "2026-11-11T18:51:47Z",
-   "ci_head": "green",
+   "ci_head": "no failing workflow in the newest 100 runs (worker read 2026-11-28)",
    "ci_culprits": [],
    "open_prs": [],
    "open_issues": [],
@@ -560,14 +581,17 @@
   },
   "eVera": {
    "last_worked": null,
-   "last_swept": "2026-11-24 (check-only: head fetched by me; CI per briefs/2026-11-24-ci-sweep.txt, a worker read)",
+   "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
    "default_branch": "master",
-   "head": "669dfed",
+   "head": "298ffea",
    "head_date": "2026-11-15T18:59:42Z",
-   "ci_head": "green",
+   "ci_head": "no failing workflow in the newest 100 runs (worker read 2026-11-28)",
    "ci_culprits": [],
    "open_prs": [
-    65
+    65,
+    100,
+    122,
+    131
    ],
    "open_issues": [
     60,
@@ -582,11 +606,11 @@
   },
   "eFirmware": {
    "last_worked": null,
-   "last_swept": "2026-11-24 (check-only: head fetched by me; CI per briefs/2026-11-24-ci-sweep.txt, a worker read)",
+   "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
    "default_branch": "master",
-   "head": "b3fa8b7",
+   "head": "7f629cd",
    "head_date": "2026-11-12T19:09:16Z",
-   "ci_head": "green",
+   "ci_head": "no failing workflow in the newest 100 runs (worker read 2026-11-28)",
    "ci_culprits": [],
    "open_prs": [],
    "open_issues": [],
@@ -597,13 +621,16 @@
   },
   "eos-health": {
    "last_worked": null,
-   "last_swept": "2026-11-24 (check-only: head fetched by me; CI per briefs/2026-11-24-ci-sweep.txt, a worker read)",
+   "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
    "default_branch": "main",
-   "head": "48272ba",
+   "head": "e39610b",
    "head_date": "2026-11-15T18:58:47Z",
-   "ci_head": "none",
+   "ci_head": "no failing workflow in the newest 100 runs (worker read 2026-11-28)",
    "ci_culprits": [],
-   "open_prs": [],
+   "open_prs": [
+    45,
+    47
+   ],
    "open_issues": [
     2
    ],
@@ -614,11 +641,11 @@
   },
   "eos-aero": {
    "last_worked": null,
-   "last_swept": "2026-11-24 (check-only: head fetched by me; CI per briefs/2026-11-24-ci-sweep.txt, a worker read)",
+   "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
    "default_branch": "master",
-   "head": "6cb1b7d",
+   "head": "2f9143a",
    "head_date": "2026-10-17T17:53:31Z",
-   "ci_head": "green",
+   "ci_head": "no failing workflow in the newest 100 runs (worker read 2026-11-28)",
    "ci_culprits": [],
    "open_prs": [],
    "open_issues": [],
@@ -633,7 +660,7 @@
    "default_branch": "master",
    "head": "4148e7a",
    "head_date": "2026-11-09T19:16:25Z",
-   "ci_head": "Scorecard green again at fdad17f after re-run (attempt 2 success, read by me 2026-11-24T22:22Z)",
+   "ci_head": "no failing workflow in the newest 100 runs (worker read 2026-11-28)",
    "ci_culprits": [],
    "open_prs": [],
    "open_issues": [
@@ -685,11 +712,11 @@
   },
   "embeddedos-stack": {
    "last_worked": "2026-11-16",
-   "last_swept": "2026-11-24 (check-only: head fetched by me; CI per briefs/2026-11-24-ci-sweep.txt, a worker read)",
+   "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
    "default_branch": "master",
    "head": "f4b9a20",
    "head_date": "2026-11-09T19:16:32Z",
-   "ci_head": "red",
+   "ci_head": "red (worker 2026-11-28): CI eFab upload = artifact storage quota (quoted); 3 scheduled workflows fail in 2-3 s with no steps/logs (cause NOT READ)",
    "ci_culprits": [
     "Coverage Summary & Release Table",
     "Build Firmware -- ebuild",
@@ -744,17 +771,16 @@
   },
   "www.embeddedos.org": {
    "last_worked": null,
-   "last_swept": "2026-11-24 (check-only: head fetched by me; CI per briefs/2026-11-24-ci-sweep.txt, a worker read)",
+   "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
    "default_branch": "master",
-   "head": "1e2670fe",
+   "head": "5eb7398",
    "head_date": "2026-11-07T17:25:54Z",
-   "ci_head": "red",
+   "ci_head": "red (worker 2026-11-28): CI run 45764290072 jobs php-tests, build-and-test; error NOT READ",
    "ci_culprits": [
     "build-and-test"
    ],
    "open_prs": [
-    144,
-    127
+    150
    ],
    "open_issues": [
     131,
@@ -773,15 +799,17 @@
   },
   "embeddedos-org": {
    "last_worked": null,
-   "last_swept": "2026-11-24 (check-only: head fetched by me; CI per briefs/2026-11-24-ci-sweep.txt, a worker read)",
+   "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
    "default_branch": "master",
    "head": "b40b750",
    "head_date": "2026-11-10T19:05:43Z",
-   "ci_head": "red",
+   "ci_head": "red scheduled only (worker 2026-11-28): health-check 23 broken links - issue #16; PR #21 open 2026-11-28 retargets the crawl (author account Aswin-V; signature not read)",
    "ci_culprits": [
     "health-check (scheduled): Crawl developer portal - issue #16"
    ],
-   "open_prs": [],
+   "open_prs": [
+    21
+   ],
    "open_issues": [
     16
    ],
@@ -1583,18 +1611,23 @@
   "2026-11-28": {
    "slot": "main",
    "started": "2026-11-28T20:44Z",
-   "status": "in-progress",
+   "status": "complete",
    "prs_opened": 1,
    "prs_merged": 0,
    "issues_opened": 2,
    "signed": "av_grogu",
-   "domain_step": "water-wastewater -> pointer 23"
+   "domain_step": "water-wastewater -> pointer 23",
+   "ended": "2026-11-28T22:25Z",
+   "cost": "unmeasured (no token meter); 6 workers, about 1.14M tokens by the harness usage lines (284k CI sweep, 148k PR triage - stopped at 3 of 41, 177k domain, 186k eBoot PR read, 162k review of #220)",
+   "standup": "briefs/2026-11-28-standup.md",
+   "reviews": "independent review: eBoot #220 df322e7 PASS-WITH-FINDINGS; e3c7c87 (docs) not independently reviewed",
+   "not_done": "merge train for contributor PRs (triage worker read 3 of 41); slot 2; KEV feed; backlog status refresh; 11-24 list items d-f"
   }
  },
  "inventory": {
-  "taken_at": "2026-11-24T20:47Z",
-  "path": "inventory/2026-11-24/ (untracked); CI table kept as briefs/2026-11-24-ci-sweep.txt",
-  "method": "git fetch of 24 clones (heads.txt); one org-wide gh search (53 open PRs, open_prs.txt); default-branch CI by one worker through the Actions MCP tool (a lead; eIPC Scorecard log re-read by me)"
+  "taken_at": "2026-11-28T20:50Z",
+  "path": "inventory/2026-11-28/ (untracked); CI table kept as briefs/2026-11-28-ci-sweep.txt",
+  "method": "git ls-remote of 24 clones (heads.txt, mine); one org-wide gh search for open PRs (44, open_prs.txt, mine); default-branch CI by one worker through the Actions MCP tool (a lead). open_issues lists NOT refreshed."
  },
  "automation": {
   "_signed": "Signed: av_grogu",
