@@ -1,4 +1,15 @@
 # Continuation — av_grogu
+Run: 2026-11-28 main · Status: in-progress
+Done (verified by me unless marked):
+- Resume: eAI #93 merged 11-25 by the other loop run, #92 closed, branch deleted. eBoot #207 closed by #212. Nothing of the 11-24 merge train remains except eBoot #206.
+- Slot 1: eBoot issue #219 + PR #220 (loop/2026-11-28-stage0-own-memcpy, head df322e7): stage-0 own memcpy/memset, 16212 -> 15788 bytes locally. CI NOT READ yet.
+- Workers (leads): CI sweep scratch/2026-11-28-ci-sweep.txt; domain water scratch/2026-11-28-domain-water.md; eBoot stage-0 PR read scratch/2026-11-28-eboot-stage0.md.
+In progress: domain step water-wastewater (pointer 24) - key facts verified by me (catalog l.448-459, utilities datasheet/BOM, sim prints 61.2 years, taxonomy eWater_CAD_Design 20 rows / no dir); three destinations NOT yet written.
+Next: read CI on #220; comment on #206 (room now proposed in #220; design question); domain three destinations; stewardship look at a few contributor PRs; standup.
+Limits: no warning seen. 5 workers so far.
+Signed: av_grogu · 2026-11-28T21:40Z
+
+--- previous notes follow (2026-11-27 domain run and the 2026-11-24 main-run note; the 11-24 'Next' list items d-f and section 3 are still unworked) ---
 Run: 2026-11-27 domain · Status: complete (standup `briefs/2026-11-27-domain-standup.md`). The main-run note of 2026-11-24 follows below this block and STILL STANDS as the main-run queue: no main run has worked it (see the corrections at the end of this file).
 
 Done (domain run 2026-11-27, verified by me):

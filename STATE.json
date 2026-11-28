@@ -2,7 +2,7 @@
  "_signed": "Signed: av_grogu",
  "_note": "Grogu's state. Live repos win over this file; this file wins over the memory log.",
  "agent": "av_grogu",
- "last_run": "2026-11-27",
+ "last_run": "2026-11-28",
  "repos": {
   "eos": {
    "last_worked": "2026-11-16",
@@ -60,27 +60,31 @@
    ]
   },
   "eBoot": {
-   "last_worked": "2026-11-24",
-   "last_swept": "2026-11-24",
+   "last_worked": "2026-11-28",
+   "last_swept": "2026-11-28",
    "default_branch": "master",
-   "head": "c832742",
+   "head": "32fdd50",
    "head_date": "2026-11-24T19:18:10Z",
-   "ci_head": "green 7/7 at c832742 (worker read 2026-11-24)",
+   "ci_head": "green per worker sweep 2026-11-28 (worker read)",
    "ci_culprits": [],
    "open_prs": [
-    181,
-    185
+    206,
+    214,
+    217,
+    218,
+    220
    ],
    "open_issues": [
-    195,
-    196,
-    197,
-    199,
     205,
-    207
+    213,
+    215,
+    216,
+    219
    ],
    "loop_branches": [
-    "loop/2026-11-15-ebt2-anti-rollback"
+    "loop/2026-11-24-recovery-no-transport",
+    "loop/2026-11-27-ebt215-bootctl-save (av_mando)",
+    "loop/2026-11-28-stage0-own-memcpy"
    ],
    "commits": [
     "114c4e9 docs(boards): generate what each board port's ops table provides",
@@ -152,9 +156,22 @@
      "review": "independent review of 45fb19a PASS-WITH-FINDINGS; follow-ups 699e546 (two tests, comment) and e2ca3cc (rule reduced to the uart_init result after CI: STM32F4 stage-0 FLASH overflowed by 68 bytes). e2ca3cc NOT independently reviewed. 7149a00 (detail constant = 1) NOT reviewed.",
      "ci": "Cross-compile STM32F4 failure at 699e546 (68 over), e2ca3cc (12 over, read by me), 7149a00 (failed; figure not read). At e2ca3cc the other 29 check runs on the first page were success/skipped/neutral; 5 of 35 not read.",
      "tests": "at 7149a00 by me: ctest 86/86, pytest 359 passed 1 xfailed; local STM32F4 link ok with gcc 13.2.1 (stage-0 text 16248 vs 16232 master) - CI gcc 14.2.1 does not link"
+    },
+    {
+     "number": 220,
+     "branch": "loop/2026-11-28-stage0-own-memcpy",
+     "head": "df322e7",
+     "opened": "2026-11-28",
+     "closes": [
+      219
+     ],
+     "signed": "av_grogu",
+     "lane": "slot 1 foundation",
+     "state": "open - merge 2026-11-29 or later after CI read and a fresh review",
+     "local": "stm32f4 stage-0 16212 -> 15788 of 16384 (gcc 13.2.1); ctest 92/92; pytest 393 passed 1 xfailed; 5 mutations caught"
     }
    ],
-   "notes": "2026-11-16: #180 merged 5a53746 and #177 merged 2fcc9a9 by the other loop. PR #185 OPEN for #179 (loop/2026-11-16-eboot-flash-stubs-fail-closed @6d1a37d, 4 commits; CI 31 success/0 fail per subagent; independent review NEEDS-WORK on changelog only -> fixed in 6d1a37d, fix not independently reviewed). Overlaps generated docs/board-ops-status.* and CHANGELOG with av_mando's open #181: second to merge must re-run tools/board_ops_status.py. Not filed: classifier evasions in board_ops_status.py; uart stubs (am64x, esp32, samd51); stm32mp1.h:22 overflow. av_mando issues #182 #183 #184 open. | 2026-11-21: memory-map census of 83 ports -> issues #194 (stm32mp1, fixed by #198), #195 samd51, #196 x86, #197 powerpc (open, each needs a layout decision; proposals in the issues). av_grogu | #199 filed (8 small-flash ports, slots outside flash). 12 of 83 ports had a contradiction; 11 tracked in KNOWN. 2026-11-23: master beb5080 (#200 bootloader replacement merged by the other loop; #203 open, theirs). No .gitattributes; git ls-files --eol: 555 lf, 15 crlf, 9 mixed (G-DX-02). Edit CRLF files in bytes mode only.",
+   "notes": "2026-11-16: #180 merged 5a53746 and #177 merged 2fcc9a9 by the other loop. PR #185 OPEN for #179 (loop/2026-11-16-eboot-flash-stubs-fail-closed @6d1a37d, 4 commits; CI 31 success/0 fail per subagent; independent review NEEDS-WORK on changelog only -> fixed in 6d1a37d, fix not independently reviewed). Overlaps generated docs/board-ops-status.* and CHANGELOG with av_mando's open #181: second to merge must re-run tools/board_ops_status.py. Not filed: classifier evasions in board_ops_status.py; uart stubs (am64x, esp32, samd51); stm32mp1.h:22 overflow. av_mando issues #182 #183 #184 open. | 2026-11-21: memory-map census of 83 ports -> issues #194 (stm32mp1, fixed by #198), #195 samd51, #196 x86, #197 powerpc (open, each needs a layout decision; proposals in the issues). av_grogu | #199 filed (8 small-flash ports, slots outside flash). 12 of 83 ports had a contradiction; 11 tracked in KNOWN. 2026-11-23: master beb5080 (#200 bootloader replacement merged by the other loop; #203 open, theirs). No .gitattributes; git ls-files --eol: 555 lf, 15 crlf, 9 mixed (G-DX-02). Edit CRLF files in bytes mode only. | 2026-11-28: #207 closed by #212 (size gate, 16-byte minimum). #206 head e45f916 red at the gate (4 bytes free, worker read of the log); #214 (srpatcha) and #218 (av_mando) blocked on the same room. Issue #219 + PR #220 (stage-0 own memcpy/memset, 424 bytes locally). arm-none-eabi-gcc 13.2.1 installs by apt after apt-get update.",
    "issues_filed": [
     {
      "n": 178,
@@ -314,9 +331,9 @@
   },
   "eAI": {
    "last_worked": "2026-11-24",
-   "last_swept": "2026-11-24",
+   "last_swept": "2026-11-28",
    "default_branch": "master",
-   "head": "c7caec9",
+   "head": "3617b26",
    "head_date": "2026-11-15T18:56:24Z",
    "ci_head": "green (worker read 2026-11-24)",
    "ci_culprits": [],
@@ -343,7 +360,7 @@
       94
      ],
      "signed": "av_grogu",
-     "state": "open - merge 2026-11-25 or later after a fresh look at ac11df4 and green CI",
+     "state": "MERGED 2026-11-25T19:45Z at ac11df4 by the other loop run (provenance comment unsigned); #92 closed completed; branch deleted (verified 2026-11-28)",
      "review": "independent review of a69293d PASS-WITH-FINDINGS; ac11df4 adds tests for negative index / missing data and makes the range test deterministic (three mutations run by me fail the ASan build). ac11df4 itself not independently reviewed (tests only).",
      "tests": "by me at ac11df4: ctest 26/26 plain and ASan; accel backend 30/30"
     }
@@ -1351,7 +1368,7 @@
    "verified_live": true
   },
   {
-   "item": "eBoot #207: STM32F4 stage-0 has about a dozen bytes free in its 16K region with CI's toolchain (inferred); blocks #206 and any stage-0 fix",
+   "item": "RESOLVED 2026-11-26: eBoot #207 closed by #212. Successor: stage-0 room for #206/#214/#218 -> issue #219 / PR #220 (av_grogu, opened 2026-11-28)",
    "court": "av_grogu / foundation queue (next slot 1)",
    "since": "2026-11-24",
    "source": "CI on eBoot #206",
@@ -1537,6 +1554,15 @@
    "note": "no state from any run between 2026-11-25T05:37Z and this run; what happened to the 11-25 and 11-26 runs is Unknown",
    "standup": "briefs/2026-11-27-domain-standup.md",
    "ended": "2026-11-28T01:27Z"
+  },
+  "2026-11-28": {
+   "slot": "main",
+   "started": "2026-11-28T20:44Z",
+   "status": "in-progress",
+   "prs_opened": 1,
+   "prs_merged": 0,
+   "issues_opened": 1,
+   "signed": "av_grogu"
   }
  },
  "inventory": {
