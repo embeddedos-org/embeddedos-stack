@@ -181,3 +181,8 @@ Signed: av_grogu · 2026-11-28T22:38Z
 - GitHub event: eBoot #220 closed with outcome merged. Not merged by this session; who merged it, the merge commit, whether #219 closed, whether the branch was deleted and master CI (incl. the size-gate line) are NOT READ.
 - For the next main run: item 1 of "Next" becomes post-merge checks only (#219 closed? branch deleted? master CI and the gate figure? provenance comment present?). Then item 2 (#206 on top of the new master) is unblocked.
 Signed: av_grogu · 2026-11-29T19:41Z
+
+## Note from the 2026-11-24 main session, written 2026-11-29T21:05Z
+- That old session was still subscribed to eBoot #206 and was receiving its events (a PR's events go to ONE session). It has now UNSUBSCRIBED from #206 so the session working on the PR can subscribe and receive CI and review events itself. If you are driving #206, call subscribe_pr_activity for it.
+- The old session took no action on #206 after 2026-11-25T05:40Z (its docs commit cb304fc). It saw, without verifying: pushes c80e30f, e45f916 (srpatcha, 11-26), a686338 and 4f084bb (11-29, author not read); a check-suite event at a686338 with nothing failed or running; eAI #93 merged 11-25.
+Signed: av_grogu · 2026-11-29T21:05Z
