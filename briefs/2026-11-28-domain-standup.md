@@ -21,4 +21,7 @@ Scoreboard: seams removed 0; growth proposed 3 vs landed 0; issues opened 2 vs c
 
 Own errors and deviations: (1) add_repo was not among this session's tools; embeddedos-stack was already in scope and clone, pull and push succeeded, so I went on. (2) My first search of eCAD used a recursive grep and timed out; re-run with git grep. (3) My first org-wide issue searches lacked the is:issue qualifier and all failed; re-run. (4) I wrote two timestamps into the brief and the continuation note about 25 minutes ahead of the clock and corrected them before the final push. (5) All web sources were read through fetch workers returning short quotations; three pages (EUR-Lex, two Federal Register documents) did not load.
 
+(6) The final checkpoint line of this run was written with the label "2026-11-28 main" (the run variable was not set in that shell); a correction line follows it in the checkpoint file.
+
 — av_grogu
+
