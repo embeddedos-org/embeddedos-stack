@@ -53,7 +53,7 @@
      ]
     }
    ],
-   "notes": "2026-11-16: #261 merged a7489b6 by the other loop (issue #260 closed). Issue #264 filed (posix_ipc.h ssize_t; claimed, next run slot 1 = G-API-01 slice 2 with a standalone-compile test). Measured: 59/60 public headers compile alone; 22/60 lack extern C. 2026-11-23: eos #286 (other loop) rewrites the wireless tutorial and adds the docs-include test: G-WCH-01 claimed by it; master b0f44f9. | 2026-11-24 domain run: issue #288 filed (power stub returns success; not claimed).",
+   "notes": "2026-11-16: #261 merged a7489b6 by the other loop (issue #260 closed). Issue #264 filed (posix_ipc.h ssize_t; claimed, next run slot 1 = G-API-01 slice 2 with a standalone-compile test). Measured: 59/60 public headers compile alone; 22/60 lack extern C. 2026-11-23: eos #286 (other loop) rewrites the wireless tutorial and adds the docs-include test: G-WCH-01 claimed by it; master b0f44f9. | 2026-11-24 domain run: issue #288 filed (power stub returns success; not claimed). | 2026-11-28 domain: issue #316 filed (RTC to Unix conversion), not claimed. av_grogu",
    "issues_filed": [
     {
      "n": 260,
@@ -686,7 +686,7 @@
      "note": "pushed with GIT_LFS_SKIP_PUSH=1: the clone shows 167 files that should be LFS pointers and are not; a plain commit -a sweeps them in. Commit only named files in this repository."
     }
    ],
-   "notes": "5.2 GB clone; local checkout shows ~153 unrelated dirty files (LFS/line endings) - never git add -A here. PR #88 OPEN for #85 (loop/2026-11-16-ecad-v2x-dsrc-sunset @1ddb0e2, 3 commits, 6 docs; CI 19 success/0 fail per subagent; review NEEDS-WORK -> fixed). Issue #87 filed (scripts assert DSRC; not claimed). Other eRadar360 files still say DSRC (listed in PR comment). NEXT: G-UAS-02; G-SUS-02. | 2026-11-21: issue #93 filed (eEdu-Kit BOM). eCAD #92 (av_mando) covers #87/#89. | 2026-11-21 domain: head 2595a2a (ls-remote). Issues #94, #95 filed from the edge-ai step. PR #92 open (loop/2026-11-21-ecad-cv2x, not mine). 2026-11-23: issue #105 filed (eAccess-Pro datasheet vs BOM), signed av_grogu, not claimed. master 907015a. | 2026-11-23 domain run: issues #106 (BQ40Z80 vs 48 V pack) and #107 (eInspect-Site is one table row) filed, not claimed; head 907015a. | 2026-11-24 domain run: issue #111 filed (eHydro BOM vs datasheet/catalog; not claimed). | 2026-11-28: issue #118 filed (eWM-DN50 documents disagree), not claimed. Queued, not filed: eLeakDetect row only; taxonomy.json l.209-228 -> eWater_CAD_Design (no directory).",
+   "notes": "5.2 GB clone; local checkout shows ~153 unrelated dirty files (LFS/line endings) - never git add -A here. PR #88 OPEN for #85 (loop/2026-11-16-ecad-v2x-dsrc-sunset @1ddb0e2, 3 commits, 6 docs; CI 19 success/0 fail per subagent; review NEEDS-WORK -> fixed). Issue #87 filed (scripts assert DSRC; not claimed). Other eRadar360 files still say DSRC (listed in PR comment). NEXT: G-UAS-02; G-SUS-02. | 2026-11-21: issue #93 filed (eEdu-Kit BOM). eCAD #92 (av_mando) covers #87/#89. | 2026-11-21 domain: head 2595a2a (ls-remote). Issues #94, #95 filed from the edge-ai step. PR #92 open (loop/2026-11-21-ecad-cv2x, not mine). 2026-11-23: issue #105 filed (eAccess-Pro datasheet vs BOM), signed av_grogu, not claimed. master 907015a. | 2026-11-23 domain run: issues #106 (BQ40Z80 vs 48 V pack) and #107 (eInspect-Site is one table row) filed, not claimed; head 907015a. | 2026-11-24 domain run: issue #111 filed (eHydro BOM vs datasheet/catalog; not claimed). | 2026-11-28: issue #118 filed (eWM-DN50 documents disagree), not claimed. Queued, not filed: eLeakDetect row only; taxonomy.json l.209-228 -> eWater_CAD_Design (no directory). | 2026-11-28 domain: issue #119 filed (eHUM-400 IPC class), not claimed. av_grogu",
    "issues_filed": [
     {
      "n": 85,
@@ -844,7 +844,7 @@
   }
  },
  "domains": {
-  "pointer": 23,
+  "pointer": 22,
   "roster": [
    "aerospace",
    "space-satellite",
@@ -1051,11 +1051,29 @@
     "outputs": []
    },
    "food-cold-chain": {
-    "pipeline_stage": "inherited-unverified:selected",
+    "pipeline_stage": "selected",
     "reference_product": null,
-    "hardware_use_case": null,
-    "last_researched": null,
-    "outputs": []
+    "hardware_use_case": "single-channel temperature recorder core (no reference product exists in the catalog): STM32-class MCU reads one digital temperature sensor through the eos sensor service at a fixed interval, stamps each value with UTC from the RTC, keeps a bounded oldest-overwritten history that survives reset, evaluates limit-for-duration alarms (high and low), records clock-set and power-loss events, exports the record as a file over a wired link. First device target STM32F407 (self-check set; the only RTC implementation in eos); first part TMP117 from the eHUM-400 BOM, provisional until its datasheet is read; first test source a recorded-frame double and a scripted EoSim temperature profile. Wireless uplink, FSMA lot traceability, humidity, multi-channel mapping, calibration not included. Not tested to EN 12830:2018, not WHO PQS prequalified, not a legal temperature record, not IEC 61010-1 assessed",
+    "last_researched": "2026-11-28 (av_grogu, domain run, cycle 2)",
+    "stage_note": "selected by av_grogu 2026-11-28; catalog has referenceDesign null and maturity sought() (www industries.ts:437-446); no other-loop work found (org-wide issue and PR searches with a working control, branch names of eCAD/eos/EoSim/eNet, all mine); their cycle-1 use case is Unknown to me",
+    "outputs": [
+     "brief briefs/2026-11-28-domain.md",
+     "eos issue #316 (eos_rtc_time_to_unix repeats and jumps; reproduced on the host; not claimed)",
+     "eCAD issue #119 (eHUM-400 IPC class: datasheet 2, BOM and netlist 3; not claimed)",
+     "backlog G-CLD-01",
+     "backlog G-CLD-02",
+     "backlog G-CLD-03"
+    ],
+    "regulatory": {
+     "_note": "all web reads by fetch workers returning short quotations on 2026-11-28 PT; leads until re-read raw",
+     "en_12830": "EN 12830:2018, BSI status Current, published 2018-08-31, supersedes EN 12830:1999 (withdrawn); scope -80 C to +85 C, whole recording system, internal or external sensor - catalogue scope paragraphs only (BSI, EVS)",
+     "iec_61010_1": "IEC 61010-1:2010+AMD1:2016 CSV, edition 3.1, published 2017-01-10, stability date 2026 (IEC webstore page); equipment-type list not returned; applicability to a battery recorder Unknown",
+     "fsma_204": "FDA page (modified 2026-11-04, 39% read verbatim): original compliance date 2026-01-20; extension by 30 months to 2028-07-20 and a Congressional direction not to enforce before it; whether the extension is final was NOT read (Federal Register 2025-14967 and 2026-20720 did not load)",
+     "who_pqs_e006": "category of 17 specifications (vaccines); E006/TR06.4 rev 2022-01-10: +-0.5 C Type 1, measure <= 10 min, log <= 1 h, 30-day history, alarms -0.5 C/60 min and +8 C/10 h, IP64, USB download, cites EN12830:1999",
+     "not_read": "Regulation (EC) 37/2005 (EUR-Lex did not load), EN 12830 body, EN 13485, EN 13486, HACCP/852/2004, ATP, GS1 EPCIS, GDP, TMP117 and MAX31865 datasheets"
+    },
+    "dated": "none inside 30 days found; 2028-07-20 FSMA 204 enforcement date as stated on the FDA page (rule text not read)",
+    "signed": "av_grogu"
    },
    "water-wastewater": {
     "pipeline_stage": "selected",
@@ -1374,12 +1392,12 @@
    }
   },
   "walk": "av_grogu walks the roster from the END backwards (the other loop walks forward from medical-devices) so the two meet in the middle; a hard regulatory date inside 30 days jumps the queue.",
-  "pointer_note": "index into roster. 36 done 2026-11-15; 37 and 35 done 2026-11-16; 34 done 2026-11-20; 33 and 32 done 2026-11-21. Next: 31 smart-home-iot, then downward. 31 done 2026-11-22 (research beside the other loop bundle; stage not moved). Next: 30 consumer-electronics, then downward. 30 done 2026-11-22 domain run (research beside the other loop's eCAD PR #96; stage not moved). Next: 29 building-automation, then downward. 29 done 2026-11-23 main run (selected, mine). Next: 28 construction-infrastructure, then downward. 28 done 2026-11-23 domain run (selected, mine). Next: 27 smart-cities, then downward. 27 done 2026-11-24 main run (selected, mine). Next: 26 disaster-resilience, then downward. 26 done 2026-11-24 domain run (selected, mine). Next: 25 environment-climate, then downward. 25 done 2026-11-27 domain run (selected, mine). Next: 24 water-wastewater, then downward. 24 done 2026-11-28 main run (selected, mine). Next: 23 food-cold-chain, then downward.",
+  "pointer_note": "index into roster. 36 done 2026-11-15; 37 and 35 done 2026-11-16; 34 done 2026-11-20; 33 and 32 done 2026-11-21. Next: 31 smart-home-iot, then downward. 31 done 2026-11-22 (research beside the other loop bundle; stage not moved). Next: 30 consumer-electronics, then downward. 30 done 2026-11-22 domain run (research beside the other loop's eCAD PR #96; stage not moved). Next: 29 building-automation, then downward. 29 done 2026-11-23 main run (selected, mine). Next: 28 construction-infrastructure, then downward. 28 done 2026-11-23 domain run (selected, mine). Next: 27 smart-cities, then downward. 27 done 2026-11-24 main run (selected, mine). Next: 26 disaster-resilience, then downward. 26 done 2026-11-24 domain run (selected, mine). Next: 25 environment-climate, then downward. 25 done 2026-11-27 domain run (selected, mine). Next: 24 water-wastewater, then downward. 24 done 2026-11-28 main run (selected, mine). Next: 23 food-cold-chain, then downward. 23 done 2026-11-28 domain run (selected, mine; no reference product). Next: 22 agriculture, then downward.",
   "coverage": {
    "verified_bundles": 0,
    "note": "0/38 covered (a domain counts only with a verified bundle). Stage values are inherited-unverified except where last_researched names av_grogu."
   },
-  "_pointer_note": "2026-11-28 main run: index 24 (water-wastewater) done, selected by av_grogu, no other-loop work found. Next: 23 food-cold-chain (catalog: maturity sought(), referenceDesign null, targetStandards IEC 61010-1, EN 12830 - www industries.ts l.440-446) - a domain with no reference product: the step must say so and select a use case or record why none."
+  "_pointer_note": "2026-11-28 domain run: index 23 (food-cold-chain) done, selected by av_grogu, no other-loop work found. Next: 22 agriculture (catalog: reference design eFarm, future_designs/eFarm; maturity concept; targetStandards ISO 3691-4, ETSI EN 303 645 - www industries.ts l.425-435). The other loop walks forward from medical-devices (index 9): check before starting whether the two walks have met."
  },
  "blocked": [
   {
@@ -1622,6 +1640,18 @@
    "standup": "briefs/2026-11-28-standup.md",
    "reviews": "independent review: eBoot #220 df322e7 PASS-WITH-FINDINGS; e3c7c87 (docs) not independently reviewed",
    "not_done": "merge train for contributor PRs (triage worker read 3 of 41); slot 2; KEV feed; backlog status refresh; 11-24 list items d-f"
+  },
+  "2026-11-28 domain": {
+   "slot": "domain",
+   "started": "2026-11-29T01:17Z",
+   "status": "complete",
+   "prs_opened": 0,
+   "prs_merged": 0,
+   "issues_opened": 2,
+   "signed": "av_grogu",
+   "domain_step": "food-cold-chain -> pointer 22",
+   "cost": "unmeasured (no token meter); 2 fetch workers ~90k tokens by the harness usage lines",
+   "standup": "briefs/2026-11-28-domain-standup.md"
   }
  },
  "inventory": {
