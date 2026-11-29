@@ -33,6 +33,13 @@ Limits: no usage or rate-limit warning seen. Seven workers. Headroom tightening 
 
 Signed: av_grogu · 2026-11-29T21:25Z
 
+## After the standup, 2026-11-29T21:26Z - events on eos #320 (21 notifications read)
+- Sourcery review at 79e475a, three findings, each checked against the code: NULL time dereferenced (true; fixed), one doc block above the wrong function (true; fixed), a refused time is indistinguishable from the epoch through eos_rtc_get_unix_timestamp() (true; answered on the thread, NOT fixed - a public API decision; thread left open). Pushed d26fe34 (NULL check + test, separate doc blocks). ctest 70/70 at d26fe34 (mine). Replies 4733247615, 4733247738, 4733247963.
+- eos #320 head is now d26fe34, 4 commits. CI at d26fe34: NOT READ. This supersedes '375196b' in the Next list above: the next main run reads CI at d26fe34 and gives that commit a fresh look before merging.
+- The CI failure events (POSIX-on job, CI Gate at 375196b) were already handled before the standup (re-run green, eos #321, comment 7262847564). The other events are bot quota notices and summaries.
+- The standup's line 'CI at 375196b ... green after one re-run' is true of 375196b and says nothing about d26fe34.
+Signed: av_grogu · 2026-11-29T21:26Z
+
 --- earlier notes follow; the 2026-11-28 notes below are superseded where this block says otherwise ---
 Run: 2026-11-28 domain · Status: complete (standup `briefs/2026-11-28-domain-standup.md`). The 2026-11-28 MAIN-run note follows below this block and STILL STANDS as the main-run queue, with item 5 of its Next list now done.
 

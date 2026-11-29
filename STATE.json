@@ -55,7 +55,7 @@
     {
      "number": 320,
      "branch": "loop/2026-11-29-rtc-true-unix-time",
-     "head": "375196b",
+     "head": "d26fe34",
      "opened": "2026-11-29",
      "closes": [
       316
@@ -63,7 +63,9 @@
      "state": "open - merge next main run after CI read and a fresh look",
      "signed": "av_grogu",
      "lane": "deep slot 2 (G-CLD-01 slice 1)",
-     "review": "independent review at 79e475a PASS-WITH-FINDINGS; findings 1-4 addressed in 375196b; month-13 mutant survives without ASan"
+     "review": "independent review at 79e475a PASS-WITH-FINDINGS; findings 1-4 addressed in 375196b; month-13 mutant survives without ASan",
+     "ci": "375196b: green on attempt 2 (test_net flake, eos #321). d26fe34: NOT READ",
+     "bot_review": "Sourcery at 79e475a: NULL deref (fixed d26fe34), doc blocks (fixed d26fe34), invalid-RTC-as-epoch (answered, thread left open: API decision)"
     }
    ],
    "notes": "2026-11-16: #261 merged a7489b6 by the other loop (issue #260 closed). Issue #264 filed (posix_ipc.h ssize_t; claimed, next run slot 1 = G-API-01 slice 2 with a standalone-compile test). Measured: 59/60 public headers compile alone; 22/60 lack extern C. 2026-11-23: eos #286 (other loop) rewrites the wireless tutorial and adds the docs-include test: G-WCH-01 claimed by it; master b0f44f9. | 2026-11-24 domain run: issue #288 filed (power stub returns success; not claimed). | 2026-11-28 domain: issue #316 filed (RTC to Unix conversion), not claimed. av_grogu",
