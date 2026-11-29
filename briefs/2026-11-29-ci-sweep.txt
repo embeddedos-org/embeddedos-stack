@@ -1,0 +1,50 @@
+Signed: av_grogu — worker read 2026-11-29, a lead until re-read
+
+CI sweep, embeddedos-org, default branches. Read-only (GitHub MCP actions_list list_workflow_runs,
+perPage 15, filtered to the default branch; git remote show / ls-remote for branch and live head).
+Nothing written, commented, re-run or triggered on GitHub. No job log was read: every cause is "cause not read".
+
+repo | default | head | newest run per workflow on default branch
+eos | master | 76d98ea | all green (8 push-event runs at head + 3 scheduled, all success)
+eboot | master | 4cb2f4b | all green (6 push at head; 1 scheduled workflow, EoSim Sanity, newest run on previous sha 32fdd50, success)
+ebuild | master | 194afdb | all green (push at head + scheduled)
+eipc | master | 212dee7 | all green (push at head + 3 scheduled)
+esec | master | 76bb833 | all green (CI push at head, 2026-11-24)
+enet | master | a6d70c1 | all green (CI push at head, 2026-11-25)
+eai | master | 3617b26 | all green (push at head + 3 scheduled)
+eni | master | 98295bc | all green (push at head + scheduled)
+eosllm | master | bfdf493 | all green (push at head + scheduled)
+eosim | master | e5bcefb | all green (push at head + Nightly scheduled)
+eostudio | master | 8c9d4a5 | all green (CI push at head)
+edb | master | 3b53b94 | all green (push at head + Nightly/Weekly scheduled)
+eapps | master | 14162e6 | all green (push at head + scheduled)
+eoffice | master | 921d6d8 | all green (push at head + Nightly/Weekly scheduled)
+ebrowser | master | ceff6ee | all green (push at head + Nightly scheduled)
+eflow | master | 7dda40b | all green (CI push at head; "server.json validation" newest run is 2026-10-14 on old sha ecefffc, success)
+evera | master | 298ffea | all green (push at head 46052576945 + scheduled 46214082140)
+efirmware | master | 7f629cd | all green (CI push at head)
+eos-health | main | e39610b | all green (CI push at head 46181289402)
+eos-aero | master | 2f9143a | all green (Build push at head)
+ecad-hardware-products | master | 4148e7a | all green (4 push-event runs at head)
+embeddedos-stack | master | f4b9a20 | RED, all at head:
+    PUSH: "CI — eFab" failure, run 45260248645, push, 2026-11-23 — cause not read
+    SCHEDULED: "EoS Stack -- Unified Build, Test & Release" failure, run 46218457979, schedule, 2026-11-29 — cause not read
+    SCHEDULED: "EoS eBuild — CAD Product Simulation" failure, run 46214006470, schedule, 2026-11-29 — cause not read
+    SCHEDULED: "Code Quality: Scheduled" failure, run 46050132732, event "dynamic", 2026-11-27 — cause not read
+    (same Code Quality workflow's push run at head, 45260245720, 2026-11-23, was success)
+    Both scheduled workflows failed on every daily run in the window, 2026-11-24 through 2026-11-29.
+www.embeddedos.org | master | 5eb7398 | RED at head:
+    PUSH: "CI" failure, run 45764290072, push, 2026-11-26 — cause not read
+    Only workflow seen in the window. 11 of the 15 newest master CI runs are failure, 3 cancelled, 1 success (41056482227, 2026-10-30).
+embeddedos-org | master | b86cef6 | push at head green (CI 46298201062, CodeQL 46298201136, 2026-11-29);
+    SCHEDULED: "health-check" failure, run 45123161806, schedule, 2026-11-23, on old sha 9311399 — cause not read.
+    That is the newest health-check run and it pre-dates the head commit; no health-check run exists at head.
+
+Repos not read: none. All 24 returned runs.
+
+Limits of this read:
+- Window is the 15 newest default-branch runs per repo. A workflow whose newest run is older than that window is not in the table.
+- "Newest run" superseded failures are not listed. Cancelled push runs on older shas exist in eosllm, eostudio, evera,
+  eos-health, ecad-hardware-products and www.embeddedos.org; each has a later run of the same workflow.
+- Runs with event "dynamic" (Code Quality, Dependabot) are GitHub-managed, neither push nor schedule.
+- Head shas are from ls-remote at sweep time; eboot and embeddedos-org heads were pushed on 2026-11-29.
