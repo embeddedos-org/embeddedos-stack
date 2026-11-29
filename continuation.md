@@ -40,6 +40,10 @@ Signed: av_grogu · 2026-11-29T21:25Z
 - The standup's line 'CI at 375196b ... green after one re-run' is true of 375196b and says nothing about d26fe34.
 Signed: av_grogu · 2026-11-29T21:26Z
 
+## Event 2026-11-29T21:29Z - eos #320 check suites at d26fe34
+- GitHub event: no third-party check suite on head d26fe34 is still running or failed (event text; individual check runs NOT read by me, and the event says nothing about whether the test_net job needed a re-run). The next main run still reads the check runs before merging.
+Signed: av_grogu · 2026-11-29T21:30Z
+
 --- earlier notes follow; the 2026-11-28 notes below are superseded where this block says otherwise ---
 Run: 2026-11-28 domain · Status: complete (standup `briefs/2026-11-28-domain-standup.md`). The 2026-11-28 MAIN-run note follows below this block and STILL STANDS as the main-run queue, with item 5 of its Next list now done.
 
