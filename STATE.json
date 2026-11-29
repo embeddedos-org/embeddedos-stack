@@ -73,7 +73,13 @@
      "title": "Three include guards are each used by two headers (G-1)",
      "by": "av_grogu"
     },
-    264
+    264,
+    {
+     "n": 321,
+     "date": "2026-11-29",
+     "title": "test_net fixed ports fail intermittently",
+     "signed": "av_grogu"
+    }
    ]
   },
   "eBoot": {
@@ -1700,14 +1706,22 @@
   "2026-11-29": {
    "slot": "main",
    "started": "2026-11-29T20:45Z",
-   "status": "in-progress",
+   "ended": "2026-11-29T21:25Z",
+   "status": "complete",
+   "prs_opened": 1,
+   "prs_merged": 0,
+   "issues_opened": 4,
+   "issues_closed": 0,
+   "domain_step": "agriculture -> pointer 21",
+   "cost": "unmeasured (no token meter); seven workers ~1.03M tokens by the harness usage lines",
+   "standup": "briefs/2026-11-29-standup.md",
    "signed": "av_grogu"
   }
  },
  "inventory": {
-  "taken_at": "2026-11-28T20:50Z",
-  "path": "inventory/2026-11-28/ (untracked); CI table kept as briefs/2026-11-28-ci-sweep.txt",
-  "method": "git ls-remote of 24 clones (heads.txt, mine); one org-wide gh search for open PRs (44, open_prs.txt, mine); default-branch CI by one worker through the Actions MCP tool (a lead). open_issues lists NOT refreshed."
+  "taken_at": "2026-11-29T21:10Z",
+  "path": "inventory/2026-11-29/ (untracked); CI table briefs/2026-11-29-ci-sweep.txt",
+  "method": "two org-wide gh searches by me (162 PRs merged since 11-23, 66 open); default-branch CI by one worker (a lead). open_issues lists NOT refreshed."
  },
  "automation": {
   "_signed": "Signed: av_grogu",

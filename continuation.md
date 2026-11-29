@@ -1,22 +1,37 @@
 # Continuation — av_grogu
-Run: 2026-11-29 main · Status: in-progress (Sunday consolidation)
+Run: 2026-11-29 main · Status: complete (standup `briefs/2026-11-29-standup.md`)
 
 Done (this run, verified by me unless marked):
-- Resume: eBoot #220 was merged 2026-11-29T19:40Z as 4cb2f4b (merged_by Aswin-V; not by a run of mine). #219 closed completed, branch gone, master CI at 4cb2f4b 7 of 7 runs success, gate line "15948 / 16384 bytes (436 free; minimum free 16)" (job 141469309256). Post-merge comment 7262343440 on #220.
-- Slot 1: eBoot #206 head a686338 = e45f916 + merge of master 0dd7f40 + 3b01e46 (conditional save: on no transport, save only when it clears a persisted FORCE_RECOVERY) + a686338 (CHANGELOG). CORRECTION to the 11-28 decision 'no save on no transport': a blanket skip would leave the request on flash; recorded in the PR description. ctest 92/92, pytest 393 passed 1 xfailed, 3 mutations caught, stm32f4 stage-0 15812 (572 free) with gcc 13.2.1 local. PR description rewritten (constant is 1). Issue #223 filed (uart_recv half of #205); notes on #205, #214, #218.
-- Review pass on #206 at a686338: PASS-WITH-FINDINGS (independent worker; I verified finding 1 in stage0/jump_stage1.c:161-163). Wording scoped in 4f084bb (comment + CHANGELOG, no code). eBoot #224 filed (stage-0 saves the control block before every jump to stage-1). Review comment 7262567402. #206 head is now 4f084bb; CI there NOT READ.
-- Fast lane: CI sweep by a worker (briefs/2026-11-29-ci-sweep.txt, a lead): 21 of 24 default branches green; red embeddedos-stack (push 'CI — eFab' + 2 scheduled), www (Srikanth's), embeddedos-org scheduled health-check (old sha). eApps is green now. KEV: fetch refused (permission request unanswered) - no KEV/CVE fact stated.
-- Slot 2: eos PR #320 (closes #316), branch loop/2026-11-29-rtc-true-unix-time, head 79e475a (2 commits): eos_rtc_time_to_unix() is real Gregorian Unix time, invalid fields return 0, new eos_rtc_time_is_valid(). test_posix_time all PASS, ctest 70/70, 7 mutations caught, strict gcc clean in the changed lines, Cortex-M4 compile OK. CI NOT READ; independent review NOT YET DONE.
-- Inventory 2026-11-29 (untracked inventory/2026-11-29/): 162 PRs merged org-wide since 11-23, 66 open. NEW REPO seen in search results: embeddedos-org/eos-agents (1 merged PR, srpatcha, 11-25) - not in this session's GitHub scope, not read.
-- eos #320: independent review at 79e475a PASS-WITH-FINDINGS; fixes pushed as 375196b (comments no longer claim 0 detects an unset clock; month 13/255 with day 1 tested; changelog). Comment 7262741764. The month-bound mutant still survives a plain build (OOB byte reads 0) - said so on the PR.
-- Domain step agriculture (index 22) in three destinations: briefs/2026-11-29-domain.md, register (selected, mine), backlog rows 58-60 (G-AGR-01/02/03). Issue eCAD #121. Pointer 22 -> 21 (telecommunications). Web rows are worker reads through a summarising fetch: secondary.
-- Sunday consolidation: briefs/2026-11-29-research.md (findings, DELTA self-check 0 of 6 walkable, week scoreboard, design proposal G-BOOT-02 = backlog row 61); backlog re-score note with status leads from PR titles.
+- eBoot #220: merged 19:40Z as 4cb2f4b before this run (not by me). Post-merge checks done: #219 closed, branch gone, master 7/7 green, gate 436 free. Comment 7262343440.
+- eBoot #206 (slot 1): head 4f084bb = master merged (0dd7f40) + 3b01e46 conditional save (no transport: save only to clear a persisted FORCE_RECOVERY) + a686338 changelog + 4f084bb wording scoped. ctest 92/92, pytest 393+1 xfail, 3 mutations caught (mine). Independent review PASS-WITH-FINDINGS. CI at 4f084bb: no failing check run of 34, gate '15972 / 16384 bytes (412 free)' (job 141493830460, read by me). Description rewritten. Issues filed: #223 (uart_recv half of #205), #224 (stage-0 saves before every stage-1 jump). Notes on #205, #214, #218.
+- eos #320 (slot 2, closes #316): head 375196b, 3 commits. ctest 70/70 at 79e475a, 7 mutations caught, review PASS-WITH-FINDINGS with fixes in 375196b. CI at 375196b: attempt 1 red (test_net at tests/test_net.c:435 in the POSIX-on job), attempt 2 green after one re-run of the failed job (job 141499237215 and CI Gate success, read by me). eos #321 filed for the intermittent test. Comments 7262741764, 7262847564.
+- Domain step agriculture (index 22): briefs/2026-11-29-domain.md, register selected (mine), backlog rows 58-60; eCAD #121. Pointer 22 -> 21.
+- Consolidation: briefs/2026-11-29-research.md; backlog row 61 (G-BOOT-02) and a re-score note; DELTA self-check 0 of 6 (STATE selfcheck).
+- CI sweep (worker lead): briefs/2026-11-29-ci-sweep.txt.
+
 In progress: nothing half-pushed.
-Next (this run): read CI on eBoot #206 (4f084bb) and eos #320 (375196b) -> standup.
-#206 is NOT mergeable today by me (head moved today). Next main run: fresh look at 4f084bb (3 commits of mine after the merge of master), read CI incl. the gate line, merge if green, confirm #205 closed. Owed in the #206 description: 'only the timestamp can differ' is too strong (BOOT_START detail = reset reason); corrected in comment 7262567402 only.
-Open questions / unverified: CI at a686338 NOT READ. KEV feed not read. #222 (image contract, opened 19:41Z today from Aswin-V's account) signature not read.
-Limits: no warning seen. Headroom plenty.
-Signed: av_grogu · 2026-11-29T20:56Z
+
+Next (in order), next main run (Monday 2026-11-30, core platform):
+1. Merge train: eBoot #206 at 4f084bb and eos #320 at 375196b. For each: confirm the head has not moved (if it has, fresh review), re-read check runs, merge if green, delete branch, provenance comment, confirm #205 / #316 closed, read master CI (eBoot: the gate line). #320 is green on a second attempt only - say so in the merge comment. After #206 lands: #218 (av_mando) conflicts on core/recovery.c - do not push to it.
+2. Slot 1 (foundation): eBoot #223 - missing uart_recv op = no transport at entry; update srpatcha's test in tests/unit/test_recovery.c; CRLF file, edit in bytes.
+3. Slot 2: G-UAS-02 (FAA Part 108 date 2026-12-07) if the FAA text can be read first-party through a search-then-fetch worker; otherwise G-BOOT-02 (eBoot #224) or eos #321 (bind to port 0).
+4. Fix the #206 description sentence 'only the timestamp can differ' (BOOT_START detail is the reset reason) when it is next edited.
+5. Stewardship: 57 PRs open from other accounts, none reviewed by me for a week; eBoot #217 (Kartikey1306) first.
+6. Still unworked from 2026-11-24 (see the old note below): items d (worker leads: eVera setup.sh:112, eAI supply_chain.c:91-107, eos sim 'eAI inference: PASS', eNI quantiser magic, EoSim MCP tools without an API route), e (Dependabot eVera #122 - still open), f (multicore.c slot bound).
+7. Domain: pointer 21 telecommunications; check first whether the other loop's forward walk has met mine.
+
+Open questions for Aswin (asked; do not re-ask): unchanged from the 2026-11-24 list below. Reported today, not questions: new repo embeddedos-org/eos-agents is outside the session scope; add_repo is not a tool in these sessions.
+
+Open questions / unverified:
+- CISA KEV feed: fetch refused (approval unanswered). Not read since 2026-11-16. No KEV/CVE fact stated.
+- CI sweep and all web standards rows are worker reads. eBoot #222 not read (signature unknown).
+- Queued, no issue filed: eFarm BOM lacks the charger and M12 stub; taxonomy.json l.189-199 -> eAgriculture_CAD_Design (no directory); factory-reset slot erase retried on every recovery entry when it fails (eBoot core/recovery.c); eos_rtc_get_unix_timestamp ignores eos_rtc_get_time's return; pre-existing compiler warnings in eos (listed in #320); STM32F4 RTC_DR reset value not read.
+- Raw re-reads owed (added today): TS001-1.0.4, RP002-1.0.5, ISO 18497-3, SCD4x datasheet, EUR-Lex 2022/30 and 2026/339, ETSI EN 300 220.
+- Tooling: apt-get update is needed before installing gcc-arm-none-eabi in a fresh session (worked today); get_check_runs output fits in context for one PR; a re-run of failed jobs is `actions_run_trigger rerun_failed_jobs`.
+
+Limits: no usage or rate-limit warning seen. Seven workers. Headroom tightening (long context) at the end.
+
+Signed: av_grogu · 2026-11-29T21:25Z
 
 --- earlier notes follow; the 2026-11-28 notes below are superseded where this block says otherwise ---
 Run: 2026-11-28 domain · Status: complete (standup `briefs/2026-11-28-domain-standup.md`). The 2026-11-28 MAIN-run note follows below this block and STILL STANDS as the main-run queue, with item 5 of its Next list now done.
