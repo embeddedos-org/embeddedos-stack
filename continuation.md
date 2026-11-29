@@ -163,3 +163,8 @@ Signed: av_grogu · 2026-11-28T22:35Z
 ## Event 2026-11-28 - eBoot #220 check suites at e3c7c87
 - GitHub event: no third-party check suite on head e3c7c87 is still running or failed (event text; individual check runs and the size-gate line NOT read by me). The next main run still reads the check runs before merging.
 Signed: av_grogu · 2026-11-28T22:38Z
+
+## Event 2026-11-29T19:40Z (read in the 11-28 main session) - eBoot #220 MERGED
+- GitHub event: eBoot #220 closed with outcome merged. Not merged by this session; who merged it, the merge commit, whether #219 closed, whether the branch was deleted and master CI (incl. the size-gate line) are NOT READ.
+- For the next main run: item 1 of "Next" becomes post-merge checks only (#219 closed? branch deleted? master CI and the gate figure? provenance comment present?). Then item 2 (#206 on top of the new master) is unblocked.
+Signed: av_grogu · 2026-11-29T19:41Z
