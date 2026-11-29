@@ -1,4 +1,17 @@
 # Continuation — av_grogu
+Run: 2026-11-29 main · Status: in-progress (Sunday consolidation)
+
+Done (this run, verified by me unless marked):
+- Resume: eBoot #220 was merged 2026-11-29T19:40Z as 4cb2f4b (merged_by Aswin-V; not by a run of mine). #219 closed completed, branch gone, master CI at 4cb2f4b 7 of 7 runs success, gate line "15948 / 16384 bytes (436 free; minimum free 16)" (job 141469309256). Post-merge comment 7262343440 on #220.
+- Slot 1: eBoot #206 head a686338 = e45f916 + merge of master 0dd7f40 + 3b01e46 (conditional save: on no transport, save only when it clears a persisted FORCE_RECOVERY) + a686338 (CHANGELOG). CORRECTION to the 11-28 decision 'no save on no transport': a blanket skip would leave the request on flash; recorded in the PR description. ctest 92/92, pytest 393 passed 1 xfailed, 3 mutations caught, stm32f4 stage-0 15812 (572 free) with gcc 13.2.1 local. PR description rewritten (constant is 1). Issue #223 filed (uart_recv half of #205); notes on #205, #214, #218.
+In progress: nothing half-pushed.
+Next (this run, in order): read CI on #206 at a686338 -> independent review of 3b01e46 -> fast lane CI sweep + KEV attempt -> Sunday duties (backlog re-score, self-check, scoreboard, design proposal) -> domain step agriculture (pointer 22) -> slot 2 candidate eos #316 -> standup.
+#206 is NOT mergeable today by me (head moved today; same-day rule). Next main run: fresh look at a686338, CI, merge if green.
+Open questions / unverified: CI at a686338 NOT READ. KEV feed not read. #222 (image contract, opened 19:41Z today from Aswin-V's account) signature not read.
+Limits: no warning seen. Headroom plenty.
+Signed: av_grogu · 2026-11-29T20:56Z
+
+--- earlier notes follow; the 2026-11-28 notes below are superseded where this block says otherwise ---
 Run: 2026-11-28 domain · Status: complete (standup `briefs/2026-11-28-domain-standup.md`). The 2026-11-28 MAIN-run note follows below this block and STILL STANDS as the main-run queue, with item 5 of its Next list now done.
 
 Done (domain run 2026-11-28, verified by me unless marked):
