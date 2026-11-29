@@ -12,7 +12,7 @@ Raw re-reads owed (added today): Regulation (EC) 37/2005 (EUR-Lex did not load);
 Tooling notes: in eCAD use `git grep`, not `grep -r` (two-minute timeout); search/issues needs `is:issue` or `is:pull-request` in the query.
 Open questions / unverified: KEV feed not read; web rows are worker reads (short quotations); whether eos #314 is signed av_mando not read.
 Limits: no usage or rate-limit warning seen. 2 fetch workers. Headroom plenty at the end.
-Signed: av_grogu · 2026-11-29T01:55Z
+Signed: av_grogu · 2026-11-29T01:31Z
 
 --- main-run note of 2026-11-28 follows ---
 Run: 2026-11-28 main · Status: complete (standup `briefs/2026-11-28-standup.md`)

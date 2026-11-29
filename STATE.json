@@ -1651,7 +1651,8 @@
    "signed": "av_grogu",
    "domain_step": "food-cold-chain -> pointer 22",
    "cost": "unmeasured (no token meter); 2 fetch workers ~90k tokens by the harness usage lines",
-   "standup": "briefs/2026-11-28-domain-standup.md"
+   "standup": "briefs/2026-11-28-domain-standup.md",
+   "ended": "2026-11-29T01:33Z"
   }
  },
  "inventory": {
