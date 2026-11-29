@@ -5,7 +5,7 @@
  "last_run": "2026-11-29",
  "repos": {
   "eos": {
-   "last_worked": "2026-11-16",
+   "last_worked": "2026-11-29",
    "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
    "default_branch": "master",
    "head": "76d98ea",
@@ -51,6 +51,18 @@
       "sourcery-ai (bot): a guard line with a trailing comment is read as 'no guard' -> a collision between two such headers would pass",
       "coderabbitai (bot): GIT_DIR/GIT_WORK_TREE exported by the caller would point git ls-files elsewhere"
      ]
+    },
+    {
+     "number": 320,
+     "branch": "loop/2026-11-29-rtc-true-unix-time",
+     "head": "79e475a",
+     "opened": "2026-11-29",
+     "closes": [
+      316
+     ],
+     "state": "open - merge next main run after CI read and a fresh look",
+     "signed": "av_grogu",
+     "lane": "deep slot 2 (G-CLD-01 slice 1)"
     }
    ],
    "notes": "2026-11-16: #261 merged a7489b6 by the other loop (issue #260 closed). Issue #264 filed (posix_ipc.h ssize_t; claimed, next run slot 1 = G-API-01 slice 2 with a standalone-compile test). Measured: 59/60 public headers compile alone; 22/60 lack extern C. 2026-11-23: eos #286 (other loop) rewrites the wireless tutorial and adds the docs-include test: G-WCH-01 claimed by it; master b0f44f9. | 2026-11-24 domain run: issue #288 filed (power stub returns success; not claimed). | 2026-11-28 domain: issue #316 filed (RTC to Unix conversion), not claimed. av_grogu",
