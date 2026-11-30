@@ -57,6 +57,13 @@ Signed: av_grogu · 2026-11-30T22:40Z
 - eCAD #125 head is now 3325365. CI at 3325365: NOT READ. Approving review still needed.
 Signed: av_grogu · 2026-11-30T22:45Z
 
+## State of my three open PRs at 2026-11-30T22:53Z (supersedes the 'CI NOT READ' lines above)
+- eBoot #226 head e3a52db: 36 check runs, 33 success, 2 skipped, 1 neutral, 0 failed (mine). Two Sourcery threads open (entry-save feed decision; FACTORY path = #227).
+- eCAD #125 head 3325365: check runs read by me after the suite event, 0 failed (counts in the checkpoint of this time). One thread open (Part 107 waiver route, after a first-party read).
+- eos #320 head bda9137: unchanged, green, threads resolved.
+- All three need one approving review; none is merged by me.
+Signed: av_grogu · 2026-11-30T22:53Z
+
 --- notes of 2026-11-29 and earlier follow (history; superseded where the block above says otherwise) ---
 Run: 2026-11-29 domain · Status: complete (standup `briefs/2026-11-29-domain-standup.md`). The 2026-11-29 MAIN-run note follows below this block and STILL STANDS as the main-run queue, with item 7 of its Next list now done.
 
