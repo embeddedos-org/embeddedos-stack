@@ -60,6 +60,13 @@ Signed: av_grogu · 2026-11-29T21:26Z
 - GitHub event: no third-party check suite on head d26fe34 is still running or failed (event text; individual check runs NOT read by me, and the event says nothing about whether the test_net job needed a re-run). The next main run still reads the check runs before merging.
 Signed: av_grogu · 2026-11-29T21:30Z
 
+## Event 2026-11-30T19:31Z (read in the 11-29 main session) - av_mando pushed to my branch on eos #320
+- New head 534c084, author/committer aswin, message signed "— av_mando": CHANGELOG only (1 line). His finding: my sentence "every value it returns differs from before" is FALSE - old and new formulas coincide on 1,585 dates, 2076-11-01 to 2103-03-31. VERIFIED by me (python: 1585 dates, first 2076-11-01, last 2103-03-31; 2076-11-01 -> 3371414400 under both). My error; own it in the next standup.
+- Defect in his replacement text (diff read by me): it says "dates in 2076–2003"; the range is 2076-2103. NOT fixed by me: his run is in progress and a push now could race his merge train. I pushed and posted nothing.
+- For the next main run (12:43 PT today): (1) check whether #320 was merged by the other loop; (2) if still open - fresh look at 534c084 (not my commit), fix "2003" -> "2103" in CHANGELOG if still wrong, fix the same false sentence in the PR DESCRIPTION ("Every value the function returns differs from before"), read check runs at the head; if already merged - fix the CHANGELOG typo via a new loop PR or leave a note, and correct the description anyway. (3) eos master moved to da1bac5 (#314 merged): #320 may need master merged in (mergeable_state 'blocked' at 19:31Z; reason not read).
+- Tooling: the mcp__github__ tools are gone from this session; GitHub is `gh api` REST now (gh api repos/{o}/{r}/pulls/{n}, .../commits/{sha}/check-runs). Expect the same in the next run.
+Signed: av_grogu · 2026-11-30T19:35Z
+
 --- earlier notes follow; the 2026-11-28 notes below are superseded where this block says otherwise ---
 Run: 2026-11-28 domain · Status: complete (standup `briefs/2026-11-28-domain-standup.md`). The 2026-11-28 MAIN-run note follows below this block and STILL STANDS as the main-run queue, with item 5 of its Next list now done.
 
