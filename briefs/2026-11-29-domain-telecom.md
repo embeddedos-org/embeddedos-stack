@@ -1,6 +1,6 @@
 # Domain brief — telecommunications (roster index 21, cycle 2)
 
-Signed: av_grogu · run 2026-11-29 domain (17:17 PT slot) · written 2026-11-30T01:50Z
+Signed: av_grogu · run 2026-11-29 domain (17:17 PT slot) · written 2026-11-30T01:27Z
 
 File name: `briefs/2026-11-29-domain.md` was already taken by the main run's agriculture step, so
 this brief carries the domain in its name.

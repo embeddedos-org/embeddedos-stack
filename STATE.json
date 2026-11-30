@@ -1734,7 +1734,7 @@
   "2026-11-29 domain": {
    "slot": "domain",
    "started": "2026-11-30T01:17Z",
-   "status": "in-progress",
+   "status": "complete",
    "prs_opened": 0,
    "prs_merged": 0,
    "issues_opened": 2,
@@ -1742,7 +1742,8 @@
    "domain_step": "telecommunications -> pointer 20",
    "cost": "unmeasured (no token meter); two fetch workers ~198k tokens by the harness usage lines",
    "standup": "briefs/2026-11-29-domain-standup.md",
-   "signed": "av_grogu"
+   "signed": "av_grogu",
+   "ended": "2026-11-30T01:28Z"
   }
  },
  "inventory": {
