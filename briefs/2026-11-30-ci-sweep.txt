@@ -1,0 +1,254 @@
+Signed: av_grogu · worker read (a lead, not verified by av_grogu) · 2026-11-30
+CI sweep of embeddedos-org, 24 repos. All values read from GitHub REST API (gh api) at ~20:55Z 2026-11-30. Read-only.
+
+repo                     branch  head     head date              ok bad run oth  PRs  iss sched-fail(3d)
+eos                      master  8e80ccb  2026-11-30T19:33:00Z    9   0   0   0   10   18 0 of 11
+eBoot                    master  bfb9c62  2026-11-30T20:50:07Z    7   0   0   0    4    7 0 of 8
+ebuild                   master  194afdb  2026-11-26T06:27:25Z   18   0   0   0    5   11 0 of 9
+eIPC                     master  69d4318  2026-11-30T19:16:38Z    4   0   0   0    1    1 0 of 11
+eSec                     master  86ee700  2026-11-30T19:15:42Z    1   0   0   0    0    1 0 of 0
+eNet                     master  a6d70c1  2026-11-25T18:50:15Z    1   0   0   0    0    1 0 of 0
+eAI                      master  3617b26  2026-11-28T19:16:47Z    9   0   0   0   11   14 0 of 9
+eNI                      master  98295bc  2026-11-27T18:54:31Z   16   0   0   0    5   10 0 of 11
+eosllm                   master  bfdf493  2026-11-21T19:06:12Z   10   0   0   0    1    1 0 of 2
+EoSim                    master  e5bcefb  2026-11-27T18:52:51Z   11   0   0   0    4    7 0 of 6
+EoStudio                 master  8c9d4a5  2026-11-26T18:56:52Z    2   0   0   0    6    9 0 of 0
+eDB                      master  583c4b5  2026-11-30T19:15:49Z    4   0   0   0    5   14 0 of 6
+eApps                    master  14162e6  2026-11-26T05:46:12Z   15   1   0   0    1    2 1 of 9
+eOffice                  master  921d6d8  2026-11-26T12:22:48Z    7   0   0   0    3    7 0 of 4
+eBrowser                 master  ceff6ee  2026-11-27T18:52:16Z   13   0   0   0    2    2 0 of 7
+eFlow                    master  7dda40b  2026-11-27T18:52:01Z    1   0   0   0    1    1 0 of 0
+eVera                    master  017e306  2026-11-30T19:22:19Z    1   0   0   0    4    4 0 of 3
+eFirmware                master  7f629cd  2026-11-26T15:58:02Z    1   0   0   0    0    0 0 of 0
+eos-health               main    e39610b  2026-11-28T19:27:41Z    1   0   0   0    3    3 0 of 0
+eos-aero                 master  2f9143a  2026-11-26T13:43:50Z    1   0   0   0    1    4 0 of 0
+eCAD-Hardware-Products   master  8ecfad8  2026-11-30T19:17:17Z    3   0   0   0    0   18 0 of 2
+embeddedos-stack         master  f4b9a20  2026-11-23T20:31:23Z    2  16   0   0    2    3 6 of 6
+www.embeddedos.org       master  5eb7398  2026-11-26T05:51:20Z    0   1   0   0    1    7 0 of 0
+embeddedos-org           master  b86cef6  2026-11-29T18:58:17Z    4   1   0   0    1    0 1 of 2
+TOTAL open PRs 71, open issues 145 (PRs excluded from issue count)
+columns: ok/bad/run/oth = runs on default-branch HEAD with conclusion success / failure / status in_progress|queued / anything else. sched-fail = failed schedule-event runs out of schedule-event runs created since 2026-11-27T20:50Z on default branch.
+
+== eos (master @ 8e80ccb, 2026-11-30T19:33:00Z) Fix traceability matrix parser dropping rows with empty columns (#313)
+  PR #325 srpatcha [draft] | fix: ci: add --no-tests=error to the release, sanitizer and  | autofix/ctest-no-tests-error | created 2026-11-30T20:05:53Z updated 2026-11-30T20:06:05Z
+  PR #324 Aswin-V | fix(fs): enforce EOS_O_READ/EOS_O_WRITE access flags (founda | loop/2026-11-30-eos-fs-enforce | created 2026-11-30T19:15:16Z updated 2026-11-30T19:54:15Z
+  PR #322 rsasuresh | fix: POSIX, ESP32 deep-sleep and GDB stub bugs in recently m | fix/recent-merge-bugs | created 2026-11-30T06:23:31Z updated 2026-11-30T19:57:45Z
+  PR #320 Aswin-V | fix(hal/rtc): eos_rtc_time_to_unix() returns Unix time (#316 | loop/2026-11-29-rtc-true-unix-time | created 2026-11-29T21:06:38Z updated 2026-11-30T20:52:14Z
+  PR #318 Greeva48 | fix(traceability): print the explicit --matrix path when the | fix/traceability-matrix-not-found-nameerror | created 2026-11-29T18:52:22Z updated 2026-11-30T19:23:46Z
+  PR #268 Muxtadir | Implement MQTT publish, subscribe, and event loop | issue-259-mqtt-pubsub | created 2026-11-19T00:17:09Z updated 2026-11-30T19:29:05Z
+  ISSUE #328 Aswin-V | hal/rtc: eos_rtc_get_unix_timestamp() cannot report an inval | 2026-11-30T20:47:56Z
+  ISSUE #327 Aswin-V | hal/rtc: eos_rtc_set_time() (STM32F4) writes out-of-range fi | 2026-11-30T20:47:55Z
+  ISSUE #326 Aswin-V | ci: four ctest runs (sanitizer, release, weekly, Valgrind) p | 2026-11-30T20:47:54Z
+  ISSUE #323 Aswin-V | fix(fs): EOS_O_READ/EOS_O_WRITE are defined but never enforc | 2026-11-30T19:11:02Z
+  ISSUE #321 Aswin-V | tests/test_net.c: fake brokers listen on fixed ports 45780+  | 2026-11-29T21:24:07Z
+  ISSUE #317 Greeva48 | check_traceability.py raises NameError when --matrix path do | 2026-11-29T18:52:20Z
+  ISSUE #316 Aswin-V | hal/rtc: eos_rtc_time_to_unix() is not Unix time — two diffe | 2026-11-29T01:27:30Z
+== eBoot (master @ bfb9c62, 2026-11-30T20:50:07Z) fix(recovery): do not feed the watchdog on a port whose UART does not 
+  (CI — eBoot 46510317012 was in_progress at 20:53Z; re-read 20:55Z: completed/success. All 7 HEAD runs success.)
+  PR #222 Aswin-V | feat(eboot): one image contract — schema generated from the  | loop/2026-11-29-eboot-image-contract | created 2026-11-29T19:41:23Z updated 2026-11-30T20:02:55Z
+  PR #218 Aswin-V | fix(recovery): return the bootctl save error instead of ente | loop/2026-11-27-ebt215-bootctl-save | created 2026-11-27T19:42:16Z updated 2026-11-30T16:19:11Z
+  PR #217 Kartikey1306 | fix(storage): bounds-check dev->type before indexing the nam | fix/storage-dump-bounds | created 2026-11-27T10:04:10Z updated 2026-11-30T16:14:31Z
+  PR #214 srpatcha | fix(recovery): do not report a challenge that failed to send | fix/recovery-challenge-send-unchecked | created 2026-11-26T06:18:30Z updated 2026-11-29T20:56:26Z
+  ISSUE #225 Aswin-V | recovery: a factory reset erases both slots with the watchdo | 2026-11-30T20:49:42Z
+  ISSUE #224 Aswin-V | stage-0 saves the boot control block before every jump to st | 2026-11-29T21:03:01Z
+  ISSUE #223 Aswin-V | recovery: a port whose UART initialises but has no receive p | 2026-11-29T20:55:53Z
+  ISSUE #221 Aswin-V | image contract: configs/image.schema.yaml contradicts includ | 2026-11-29T19:29:42Z
+== ebuild (master @ 194afdb, 2026-11-26T06:27:25Z) fix: report -j1 package failures and keep POSIX modes in tar images (#
+  PR #278 rsasuresh | fix: security and bug fixes from code audit (tar fallback es | fix/security-audit-2026-11 | created 2026-11-30T06:29:18Z updated 2026-11-30T18:49:47Z
+  PR #277 Greeva48 | fix(component_db): search misses parts with dot/slash separa | fix/search-dot-separator | created 2026-11-29T19:02:09Z updated 2026-11-30T19:21:32Z
+  PR #274 Kartikey1306 | fix(sdk): map rp2040 to cortex_m0plus, not samd51 | fix/rp2040-eboot-board | created 2026-11-28T11:01:57Z updated 2026-11-30T18:44:07Z
+  ISSUE #276 Greeva48 | ComponentDB.search misses parts with dot/slash separators | 2026-11-29T19:01:54Z
+== eIPC (master @ 69d4318, 2026-11-30T19:16:38Z) Merge pull request #91 from embeddedos-org/dependabot/github_actions/e
+  PR #90 Kartikey1306 | fix(cli): correct the doc comment to list ping, not inspect | fix/cli-doc | created 2026-11-27T10:02:32Z updated 2026-11-30T19:13:05Z
+== eSec (master @ 86ee700, 2026-11-30T19:15:42Z) Merge pull request #13 from embeddedos-org/fix/h1-indent-detection
+== eNet (master @ a6d70c1, 2026-11-25T18:50:15Z) Merge pull request #23 from embeddedos-org/loop/2026-11-24-sh-voice-sp
+== eAI (master @ 3617b26, 2026-11-28T19:16:47Z) fix(min): feed a failed tool call back to the model (#101) (#108)
+  PR #127 saivarshinipalle | fix(common): guard NULL pointers and drop duplicate check in | fix/log-null-and-dup-check | created 2026-11-30T19:21:46Z updated 2026-11-30T19:42:09Z
+  PR #125 saivarshinipalle | fix(common): refuse preference keys longer than 63 stored ch | fix/adaptive-pref-long-key | created 2026-11-30T16:00:15Z updated 2026-11-30T19:11:49Z
+  PR #122 saivarshinipalle | fix(tests): include direct.h for _rmdir on Windows in test_h | fix/win-hal-subsystems-test | created 2026-11-29T17:29:44Z updated 2026-11-30T15:48:18Z
+  PR #120 saivarshinipalle | fix(tests): exercise compiled config module instead of inlin | fix/test-config-real-lib | created 2026-11-29T17:02:21Z updated 2026-11-30T09:49:15Z
+  PR #118 saivarshinipalle | fix(tests): exercise compiled tool_registry instead of inlin | fix/test-tool-real-lib | created 2026-11-29T16:35:32Z updated 2026-11-30T09:47:35Z
+  PR #116 saivarshinipalle | fix(tests): link eai_test_models against eai_models instead  | fix/test-models-real-lib | created 2026-11-29T16:09:00Z updated 2026-11-30T09:45:57Z
+  PR #114 saivarshinipalle | fix(min): include windows.h in security_lite.c and link ws2_ | fix/win-min-security-header | created 2026-11-27T23:00:52Z updated 2026-11-30T16:02:29Z
+  PR #112 saivarshinipalle | fix(framework): refuse oversized memory namespaces/keys and  | fix/fw-mem-long-names | created 2026-11-27T21:47:35Z updated 2026-11-30T20:04:32Z
+  PR #110 saivarshinipalle | fix(common): map EAI_ERR_SIGNATURE in eai_status_str() | fix/status-err-signature | created 2026-11-27T21:30:23Z updated 2026-11-30T09:36:02Z
+  PR #107 Kartikey1306 | fix(test): use the correct layer-norm formula in test_layer_ | fix/layernorm-test | created 2026-11-27T10:01:39Z updated 2026-11-30T09:32:32Z
+  ISSUE #126 saivarshinipalle | common: eai_log_write() lacks NULL guards for fmt/module and | 2026-11-30T19:21:10Z
+  ISSUE #124 saivarshinipalle | common: eai_pref_set() silently truncates oversized keys int | 2026-11-30T15:59:42Z
+  ISSUE #123 saivarshinipalle | min: security_lite.c verify_boot and verify_model fail open | 2026-11-30T15:49:11Z
+  ISSUE #121 saivarshinipalle | tests: test_hal_subsystems.c fails on Windows GCC due to mis | 2026-11-29T17:28:52Z
+  ISSUE #119 saivarshinipalle | tests: test_config.c defines inline stubs shadowing eai_comm | 2026-11-29T17:01:50Z
+  ISSUE #117 saivarshinipalle | tests: test_tool.c defines inline stubs shadowing eai_common | 2026-11-29T16:35:08Z
+  ISSUE #115 saivarshinipalle | tests: eai_test_models stubs models catalog instead of linki | 2026-11-29T16:08:28Z
+== eNI (master @ 98295bc, 2026-11-27T18:54:31Z) Merge pull request #99 from Greeva48/fix/quantize-zero-layer
+  PR #101 Greeva48 | fix(visualize): align PSD plot frequencies with FFT bin cent | fix/visualize-psd-frequency-axis | created 2026-11-29T18:49:51Z updated 2026-11-30T19:15:45Z
+  ISSUE #100 Greeva48 | plot_psd frequency axis is shifted — uses np.linspace instea | 2026-11-29T18:49:49Z
+== eosllm (master @ bfdf493, 2026-11-21T19:06:12Z) Merge pull request #34 from embeddedos-org/fix/cli-jsonl-error-termina
+  PR #36 Kartikey1306 | fix(bench): report zero-baseline records as changed in bench | fix/bench-diff-zero-baseline | created 2026-11-29T18:47:04Z updated 2026-11-29T18:50:50Z
+  ISSUE #35 Kartikey1306 | bench_diff reports zero-baseline records as ok with 0% delta | 2026-11-29T18:47:02Z
+== EoSim (master @ e5bcefb, 2026-11-27T18:52:51Z) Merge pull request #120 from embeddedos-org/fix/elevator-estop
+  PR #124 Kartikey1306 | fix(thermal): start time_to_limit from current temperature,  | fix/thermal-time-to-limit | created 2026-11-29T18:45:48Z updated 2026-11-29T19:34:57Z
+  ISSUE #126 Aswin-V | simulator run: an unknown --scenario is accepted and silentl | 2026-11-30T01:25:53Z
+  ISSUE #123 Kartikey1306 | time_to_limit ignores the model's current temperature | 2026-11-29T18:45:39Z
+== EoStudio (master @ 8c9d4a5, 2026-11-26T18:56:52Z) Merge pull request #75 from embeddedos-org/fix/collab-double-transform
+  PR #92 Kartikey1306 | fix(state-machine): fail-close guards on unknown operators a | fix/state-machine-guard-failopen | created 2026-11-29T19:19:29Z updated 2026-11-30T19:21:18Z
+  PR #90 Kartikey1306 | fix(formats): populate default settings in EoStudioProject.f | fix/project-settings-default | created 2026-11-29T19:02:41Z updated 2026-11-30T19:21:21Z
+  PR #87 Greeva48 | fix(variants): map FOCUS to :focus, not :focus-visible | fix/variants-focus-pseudo-class | created 2026-11-29T18:48:47Z updated 2026-11-29T18:49:43Z
+  ISSUE #91 Kartikey1306 | State machine guards fail open on unknown operators and malf | 2026-11-29T19:19:15Z
+  ISSUE #89 Kartikey1306 | `EoStudioProject.from_dict()` loses default settings when sa | 2026-11-29T19:02:28Z
+  ISSUE #86 Greeva48 | StateOverride.to_css_selector maps FOCUS to :focus-visible i | 2026-11-29T18:48:39Z
+== eDB (master @ 583c4b5, 2026-11-30T19:15:49Z) Merge pull request #256 from kalyank232/fix/kv-log-failed-cleanup
+  PR #259 kalyank232 | fix(kv): log a failed get_many() cleanup before ROLLBACK and | fix/kv-log-before-rollback | created 2026-11-30T20:16:35Z updated 2026-11-30T20:21:03Z
+  PR #257 kalyank232 | refactor(api): define the paging range once and apply it to  | refactor/shared-page-limits | created 2026-11-30T19:19:58Z updated 2026-11-30T20:38:48Z
+  PR #254 Greeva48 | fix(relational): guard update/delete against empty where dic | greeva48/fix-empty-where-guard | created 2026-11-29T18:52:55Z updated 2026-11-30T19:21:34Z
+  PR #251 Greeva48 | fix(graph): filter by empty label in find_nodes | fix/graph-find-empty-label | created 2026-11-28T12:41:12Z updated 2026-11-30T18:54:17Z
+  ISSUE #260 kalyank232 | GET /kv/keys returns every key in one response: no limit, of | 2026-11-30T20:38:47Z
+  ISSUE #258 kalyank232 | KeyValueStore.get_many(): log a failed cleanup before ROLLBA | 2026-11-30T19:26:23Z
+  ISSUE #253 Greeva48 | update/delete with empty where dict produces invalid SQL | 2026-11-29T18:52:52Z
+== eApps (master @ 14162e6, 2026-11-26T05:46:12Z) fix(econverter): keep integer zeros in web app conversion results (#71
+  HEAD run not success: Mobile Platform Tests | 46357743719 | schedule | completed/failure | 2026-11-30T05:09:53Z
+      failed job: Android Emulator Test (job id 141646214346) failed steps: Setup Android SDK
+  SCHEDULED FAIL: Mobile Platform Tests | 46357743719 | 2026-11-30T05:09:53Z | sha 14162e6 | jobs: Android Emulator Test (141646214346)
+  PR #73 Greeva48 | fix(generate): set meta.total_apps in generated apps.json | greeva48/fix-generate-total-apps | created 2026-11-29T18:51:11Z updated 2026-11-30T16:06:17Z
+  ISSUE #72 Greeva48 | generate_apps_json.py omits meta.total_apps, breaking valida | 2026-11-29T18:51:08Z
+== eOffice (master @ 921d6d8, 2026-11-26T12:22:48Z) fix(esheets): evaluate function calls combined with arithmetic (#81)
+  PR #109 Kartikey1306 | fix(esheets): capitalise after every non-letter character in | fix/proper-hyphen | created 2026-11-29T18:46:17Z updated 2026-11-30T19:19:51Z
+  PR #107 Kartikey1306 | fix(esheets): escape regex metacharacters in COUNTIF/SUMIF w | fix/wildcard-escape | created 2026-11-27T10:07:46Z updated 2026-11-30T19:18:00Z
+  ISSUE #108 Kartikey1306 | PROPER function does not capitalise after non-letter charact | 2026-11-29T18:46:15Z
+== eBrowser (master @ ceff6ee, 2026-11-27T18:52:16Z) Merge pull request #80 from embeddedos-org/fix/cookie-domain
+  PR #85 Kartikey1306 | fix(url): return the top-level domain in parseURL().tld, not | fix/parseurl-tld | created 2026-11-29T19:05:26Z updated 2026-11-30T19:21:24Z
+  PR #82 Greeva48 | fix(url): preserve path case in URLValidator.normalize() | greeva48/fix-url-normalize-path-case | created 2026-11-29T18:52:27Z updated 2026-11-30T16:27:54Z
+  ISSUE #84 Kartikey1306 | parseURL().tld returns the registrable domain instead of the | 2026-11-29T19:05:17Z
+  ISSUE #81 Greeva48 | URLValidator.normalize() lowercases the URL path (RFC 3986 v | 2026-11-29T18:52:25Z
+== eFlow (master @ 7dda40b, 2026-11-27T18:52:01Z) Merge pull request #18 from Greeva48/fix/missing-type-error
+  PR #20 Kartikey1306 | fix(interpreter): reject zero and negative tick counts in ru | fix/run-negative-ticks | created 2026-11-29T19:02:39Z updated 2026-11-30T19:21:29Z
+  ISSUE #19 Kartikey1306 | `run_flow` silently accepts zero and negative tick counts | 2026-11-29T19:02:26Z
+== eVera (master @ 017e306, 2026-11-30T19:22:19Z) Merge pull request #134 from embeddedos-org/dependabot/pip/openpyxl-gt
+  PR #137 dependabot[bot] | chore(deps): update litellm requirement from <1.107.0,>=1.10 | dependabot/pip/litellm-gte-1.111.0-and-lt-1.112.0 | created 2026-11-30T12:24:26Z updated 2026-11-30T12:24:34Z
+== eFirmware (master @ 7f629cd, 2026-11-26T15:58:02Z) Merge pull request #18 from embeddedos-org/autofix/ctest-no-tests-erro
+== eos-health (main @ e39610b, 2026-11-28T19:27:41Z) fix(verification): count each decoupling capacitor once (#43)
+  PR #56 Kartikey1306 | fix(static-analysis): analyse pointer-dereference lines inst | fix/static-analysis-star-skip | created 2026-11-29T19:03:17Z updated 2026-11-30T19:21:26Z
+  PR #47 Greeva48 | fix(healthkey): allow negative ambient correction in core te | fix/temp-ambient-correction | created 2026-11-28T18:52:21Z updated 2026-11-29T19:35:04Z
+  PR #45 Kartikey1306 | fix(glucose): increment uptime by 300 s per 5-minute call, n | fix/glucose-warmup | created 2026-11-27T10:08:31Z updated 2026-11-30T19:45:34Z
+  ISSUE #55 Kartikey1306 | static_analysis.py skips pointer-dereference lines | 2026-11-29T19:03:05Z
+== eos-aero (master @ 2f9143a, 2026-11-26T13:43:50Z) Merge pull request #23 from embeddedos-org/fix/refuse-disarm-in-flight
+  PR #25 Kartikey1306 | fix(personal): correct aspect ratio to match wing area spec | fix/personal-aspect-ratio | created 2026-11-29T18:46:40Z updated 2026-11-30T19:43:36Z
+  ISSUE #24 Kartikey1306 | AeroSwift-Personal energy optimizer uses wrong aspect ratio  | 2026-11-29T18:46:38Z
+== eCAD-Hardware-Products (master @ 8ecfad8, 2026-11-30T19:17:17Z) Merge pull request #123 from embeddedos-org/dependabot/github_actions/
+  ISSUE #122 Aswin-V | eIoT-GW (telecom): the datasheet lists Z-Wave and Wi-Fi 6, t | 2026-11-30T01:26:02Z
+  ISSUE #121 Aswin-V | eFarm concept: the datasheet describes a "LoRaWAN mesh" carr | 2026-11-29T21:17:20Z
+  ISSUE #119 Aswin-V | humanitarian_systems (eHUM-400): datasheet says IPC Class 2, | 2026-11-29T01:27:46Z
+== embeddedos-stack (master @ f4b9a20, 2026-11-23T20:31:23Z) Merge pull request #52 from embeddedos-org/dependabot/github_actions/e
+  HEAD run not success: EoS Stack -- Unified Build, Test & Release | 46344514222 | schedule | completed/failure | 2026-11-30T03:02:17Z
+      failed job: Discover & Validate Manifest (job id 141603583468) failed steps: 
+      failed job: CISA KEV gate (job id 141603583764) failed steps: 
+      failed job: Coverage Summary & Release Table (job id 141603597771) failed steps: 
+  HEAD run not success: EoS eBuild — CAD Product Simulation | 46338532354 | schedule | completed/failure | 2026-11-30T02:03:46Z
+      failed job: Real-file CAD Simulation (eCAD-Hardware-Products) (job id 141584423372) failed steps: 
+      failed job: Inline CAD Simulation (39 products) (job id 141584423625) failed steps: 
+      failed job: Build-time Summary (job id 141584436885) failed steps: 
+  HEAD run not success: EoS Stack -- Unified Build, Test & Release | 46218457979 | schedule | completed/failure | 2026-11-29T03:01:35Z
+      failed job: CISA KEV gate (job id 141207734123) failed steps: 
+      failed job: Discover & Validate Manifest (job id 141207734292) failed steps: 
+      failed job: Coverage Summary & Release Table (job id 141207746398) failed steps: 
+  HEAD run not success: EoS eBuild — CAD Product Simulation | 46214006470 | schedule | completed/failure | 2026-11-29T02:03:38Z
+      failed job: Real-file CAD Simulation (eCAD-Hardware-Products) (job id 141193811583) failed steps: 
+      failed job: Inline CAD Simulation (39 products) (job id 141193811790) failed steps: 
+      failed job: Build-time Summary (job id 141193822198) failed steps: 
+  HEAD run not success: EoS Stack -- Unified Build, Test & Release | 46100862978 | schedule | completed/failure | 2026-11-28T03:01:39Z
+      failed job: CISA KEV gate (job id 140842742336) failed steps: 
+      failed job: Discover & Validate Manifest (job id 140842742564) failed steps: 
+      failed job: Coverage Summary & Release Table (job id 140842753067) failed steps: 
+  HEAD run not success: EoS eBuild — CAD Product Simulation | 46096162171 | schedule | completed/failure | 2026-11-28T02:03:26Z
+      failed job: Real-file CAD Simulation (eCAD-Hardware-Products) (job id 140827859200) failed steps: 
+      failed job: Inline CAD Simulation (39 products) (job id 140827859305) failed steps: 
+      failed job: Build-time Summary (job id 140827871419) failed steps: 
+  HEAD run not success: Code Quality: Scheduled | 46050132732 | dynamic | completed/failure | 2026-11-27T18:31:38Z
+      failed job: Analyze (python) (job id 140679104201) failed steps: 
+      failed job: Analyze (javascript-typescript) (job id 140679104743) failed steps: 
+  HEAD run not success: EoS Stack -- Unified Build, Test & Release | 45931749039 | schedule | completed/failure | 2026-11-27T03:01:43Z
+      failed job: CISA KEV gate (job id 140285712835) failed steps: 
+      failed job: Discover & Validate Manifest (job id 140285713024) failed steps: 
+      failed job: Coverage Summary & Release Table (job id 140285727428) failed steps: 
+  HEAD run not success: EoS eBuild — CAD Product Simulation | 45926110427 | schedule | completed/failure | 2026-11-27T02:03:49Z
+      failed job: Real-file CAD Simulation (eCAD-Hardware-Products) (job id 140267674155) failed steps: 
+      failed job: Inline CAD Simulation (39 products) (job id 140267674414) failed steps: 
+      failed job: Build-time Summary (job id 140267688227) failed steps: 
+  HEAD run not success: EoS Stack -- Unified Build, Test & Release | 45746238336 | schedule | completed/failure | 2026-11-26T03:01:36Z
+      failed job: Discover & Validate Manifest (job id 139662872040) failed steps: 
+      failed job: CISA KEV gate (job id 139662872361) failed steps: 
+      failed job: Coverage Summary & Release Table (job id 139662888030) failed steps: 
+  HEAD run not success: EoS eBuild — CAD Product Simulation | 45739893127 | schedule | completed/failure | 2026-11-26T02:03:50Z
+      failed job: Real-file CAD Simulation (eCAD-Hardware-Products) (job id 139642019193) failed steps: 
+      failed job: Inline CAD Simulation (39 products) (job id 139642019676) failed steps: 
+      failed job: Build-time Summary (job id 139642036534) failed steps: 
+  HEAD run not success: EoS Stack -- Unified Build, Test & Release | 45537057116 | schedule | completed/failure | 2026-11-25T03:01:37Z
+      failed job: Discover & Validate Manifest (job id 138946115453) failed steps: 
+      failed job: CISA KEV gate (job id 138946115727) failed steps: 
+      failed job: Coverage Summary & Release Table (job id 138946132797) failed steps: 
+  HEAD run not success: EoS eBuild — CAD Product Simulation | 45530245252 | schedule | completed/failure | 2026-11-25T02:03:51Z
+      failed job: Real-file CAD Simulation (eCAD-Hardware-Products) (job id 138923461355) failed steps: 
+      failed job: Inline CAD Simulation (39 products) (job id 138923461851) failed steps: 
+      failed job: Build-time Summary (job id 138923478748) failed steps: 
+  HEAD run not success: EoS Stack -- Unified Build, Test & Release | 45316594262 | schedule | completed/failure | 2026-11-24T03:01:48Z
+      failed job: Build Mobile -- HealthKey-Ulta (eos-health) (job id 138184892132) failed steps: Upload HealthKey-Ulta artifacts
+      failed job: Build Mobile -- EoSim (job id 138184892136) failed steps: Upload mobile artifacts
+      failed job: Build Web -- eApps (job id 138184892155) failed steps: Upload build artifacts
+      failed job: Build Go -- eIPC (job id 138184892164) failed steps: Upload coverage
+      failed job: Build Mobile -- eVera (job id 138184892169) failed steps: Upload mobile artifacts
+      failed job: Build Firmware -- HEALTH-BAND-Neuro (eos-health) (job id 138184892178) failed steps: Upload HEALTH-BAND-Neuro artifacts
+      failed job: Build Web -- eOffice (job id 138184892207) failed steps: Upload build artifacts; Upload coverage
+      failed job: Build VS Code Extension -- eVera (job id 138184892212) failed steps: Upload VSIX artifact
+      failed job: Simulate -- eNI (job id 138184892219) failed steps: Upload simulation results
+      failed job: Build Web -- www.embeddedos.org (job id 138184892243) failed steps: Upload build artifacts
+      failed job: Build Electron Desktop -- eVera (job id 138184892249) failed steps: Upload Electron artifacts
+      failed job: Build Firmware -- eos (job id 138184892261) failed steps: Upload build artifacts
+      failed job: Build Hardware CAD -- eCAD-Hardware-Products (job id 138184892285) failed steps: Upload Hardware CAD Artifacts
+      failed job: Build Python -- eVera (job id 138184892289) failed steps: Upload build artifacts; Upload coverage
+      failed job: Build Firmware -- ebuild (job id 138184892335) failed steps: Upload build artifacts
+      failed job: Build Firmware -- eNI (job id 138184892363) failed steps: Upload build artifacts
+      failed job: Build Firmware -- eAI (job id 138184892374) failed steps: Upload build artifacts
+      failed job: Build Firmware -- eBoot (job id 138184892477) failed steps: Upload build artifacts
+      failed job: Coverage Summary & Release Table (job id 138188547860) failed steps: Upload coverage report
+  HEAD run not success: EoS eBuild — CAD Product Simulation | 45309575901 | schedule | completed/failure | 2026-11-24T02:03:39Z
+      failed job: Inline CAD Simulation (39 products) (job id 138161644183) failed steps: Upload simulation results
+      failed job: Real-file CAD Simulation (eCAD-Hardware-Products) (job id 138161644590) failed steps: Upload simulation results
+  HEAD run not success: CI — eFab | 45260248645 | push | completed/failure | 2026-11-23T20:31:28Z
+      failed job: Build Python Package (job id 137993405297) failed steps: Upload wheel
+  SCHEDULED FAIL: EoS Stack -- Unified Build, Test & Release | 46344514222 | 2026-11-30T03:02:17Z | sha f4b9a20 | jobs: Discover & Validate Manifest (141603583468); CISA KEV gate (141603583764); Coverage Summary & Release Table (141603597771)
+  SCHEDULED FAIL: EoS eBuild — CAD Product Simulation | 46338532354 | 2026-11-30T02:03:46Z | sha f4b9a20 | jobs: Real-file CAD Simulation (eCAD-Hardware-Products) (141584423372); Inline CAD Simulation (39 products) (141584423625); Build-time Summary (141584436885)
+  SCHEDULED FAIL: EoS Stack -- Unified Build, Test & Release | 46218457979 | 2026-11-29T03:01:35Z | sha f4b9a20 | jobs: CISA KEV gate (141207734123); Discover & Validate Manifest (141207734292); Coverage Summary & Release Table (141207746398)
+  SCHEDULED FAIL: EoS eBuild — CAD Product Simulation | 46214006470 | 2026-11-29T02:03:38Z | sha f4b9a20 | jobs: Real-file CAD Simulation (eCAD-Hardware-Products) (141193811583); Inline CAD Simulation (39 products) (141193811790); Build-time Summary (141193822198)
+  SCHEDULED FAIL: EoS Stack -- Unified Build, Test & Release | 46100862978 | 2026-11-28T03:01:39Z | sha f4b9a20 | jobs: CISA KEV gate (140842742336); Discover & Validate Manifest (140842742564); Coverage Summary & Release Table (140842753067)
+  SCHEDULED FAIL: EoS eBuild — CAD Product Simulation | 46096162171 | 2026-11-28T02:03:26Z | sha f4b9a20 | jobs: Real-file CAD Simulation (eCAD-Hardware-Products) (140827859200); Inline CAD Simulation (39 products) (140827859305); Build-time Summary (140827871419)
+  PR #53 dependabot[bot] | chore(deps): bump embeddedos-org/.github/.github/workflows/l | dependabot/github_actions/embeddedos-org/dot-github/dot-github/workflows/linked-issue-policy.yml-e6661a85511cb8194cdb6ab29ec5ea0f6278354d | created 2026-11-30T08:44:59Z updated 2026-11-30T08:45:11Z
+== www.embeddedos.org (master @ 5eb7398, 2026-11-26T05:51:20Z) fix(ci): make build-and-test green on master — two 404 repositories an
+  HEAD run not success: CI | 45764290072 | push | completed/failure | 2026-11-26T05:51:24Z
+      failed job: php-tests (job id 139721352038) failed steps: 
+      failed job: build-and-test (job id 139721352405) failed steps: 
+  PR #150 srpatcha | feat(contribute): /contribute page — restores #144, which Gi | feat/contribute-page-restored | created 2026-11-26T06:33:05Z updated 2026-11-29T19:12:26Z
+== embeddedos-org (master @ b86cef6, 2026-11-29T18:58:17Z) Retarget health-check crawl from parked site to live site (#21)
+  HEAD run not success: health-check | 46365377275 | schedule | completed/failure | 2026-11-30T06:18:20Z
+      failed job: Crawl live sites for broken links (job id 141669752306) failed steps: Crawl org profile
+  SCHEDULED FAIL: health-check | 46365377275 | 2026-11-30T06:18:20Z | sha b86cef6 | jobs: Crawl live sites for broken links (141669752306)
+  PR #22 dependabot[bot] | chore(deps): bump embeddedos-org/.github/.github/workflows/l | dependabot/github_actions/embeddedos-org/dot-github/dot-github/workflows/linked-issue-policy.yml-e6661a85511cb8194cdb6ab29ec5ea0f6278354d | created 2026-11-30T19:34:55Z updated 2026-11-30T19:35:09Z
+
+== ADDENDA (read 20:55-20:58Z)
+eos / eBoot / eIPC / ebuild: 0 failed runs on HEAD; `actions/runs?branch=master&status=failure&created>2026-11-27` returned total_count 0 for each. No failed-job logs to quote.
+
+eBoot commit bfb9c6262a5ea75b792afa11b9b7b6654de5ccfb (committer date 20:50:07Z; runs created 20:50:11-12Z) - 7 runs, all completed/success:
+  46510316774 Cross-Repo Dispatch (push) | 46510317039 OSSF Scorecard (push) | 46510316886 Simulation Sanity Test (push) | 46510316875 eBoot Build & Test (push) | 46510316764 CodeQL (push) | 46510317012 CI — eBoot (push) | 46510314568 Code Quality: Push on master (dynamic)
+  Job "Cross-compile STM32F4" = job 142171559361 in run 46510316875 (eBoot Build & Test), completed/success. Log line 480:
+    stage-0 flash: 15972 / 16384 bytes (412 free; minimum free 16)
+  Preceding `size` output line 474:   15968  4  388  16360  3fe8  build-arm/ebldr_stage0.elf   (text data bss dec hex)
+
+eos PR 320, commit bda91370d23fb7c5e4f63f5accd3c8a750c03ab4 (PR head == this sha; PR state open, mergeable_state "blocked"): check-runs total_count 39, all status completed.
+  success 36 | skipped 2 (Create GitHub Release; Kody Code Review) | neutral 1 (Greptile Security) | failure 0 | in_progress 0. No polling needed.
+
+Error quotes for other red runs:
+  eApps 46357743719 job 141646214346 step "Setup Android SDK": "Error: The process '/usr/local/lib/android/sdk/cmdline-tools/16.0/bin/sdkmanager' failed with exit code 1" (preceded by "Warning: Failed to find package 'tools'")
+  embeddedos-org 46365377275 job 141669752306 step "Crawl org profile": "ERROR: Detected 1 broken links. Scanned 151 links in 2.56 seconds."
+  embeddedos-stack (runs from 2026-11-25 onward, sampled jobs 141603583468, 141584423372, 140679104201) and www.embeddedos.org 45764290072 (jobs 139721352038, 139721352405): job logs return HTTP 404, 0 steps, no runner; check-run annotation reads "The job was not started because an Actions budget is preventing further use."
+  embeddedos-stack runs of 2026-11-24 and 11-23 (45316594262, 45309575901, 45260248645): failed steps are all artifact/coverage "Upload ..." steps; logs not read.
+
+NOT READ: logs of the embeddedos-stack / www.embeddedos.org jobs above (HTTP 404 - jobs never started); annotations were read for 5 sampled jobs only, the remaining budget-style failures are inferred from the identical 0-failed-step pattern. Which link was broken in the embeddedos-org crawl was not isolated.
