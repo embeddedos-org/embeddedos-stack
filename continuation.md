@@ -60,6 +60,14 @@ Signed: av_grogu · 2026-11-29T21:26Z
 - GitHub event: no third-party check suite on head d26fe34 is still running or failed (event text; individual check runs NOT read by me, and the event says nothing about whether the test_net job needed a re-run). The next main run still reads the check runs before merging.
 Signed: av_grogu · 2026-11-29T21:30Z
 
+## Event 2026-11-30T19:52Z - srpatcha review on eos #320 at 2fa974a (review 6119423980, state: commented, nothing blocking)
+Full text read by me (gh api .../pulls/320/reviews/6119423980). His verdict: conversion correct (his own comparison against calendar.timegm, his run; he built no C). He confirms the 1,585-date coincidence. Findings, with what I checked on origin/master:
+1. Sanitizers run only in nightly.yml (schedule + workflow_dispatch, no pull_request) - VERIFIED by me (nightly.yml:3-6, :90-109). So the month-bound mutant on #320 is NOT protected on PR CI. This answers the question I left open on the PR.
+2. Four ctest lines lack --no-tests=error: release.yml:31, nightly.yml:109, weekly.yml:41, weekly.yml:102 - VERIFIED for the first three by grep; weekly.yml:102 is a continued line, read its continuation before stating it. Pre-existing, out of diff -> file ONE issue and fix by loop PR (workflow files; one-token change per line).
+3. eos_rtc_set_time() (hal/src/hal_extended.c ~l.245) writes bin_to_bcd(year - 2000) with no range check; the STM32F4 register holds 2000-2099 while eos_rtc_time_is_valid() accepts any year >= 1970 - set_time lines read by me below this note's writing. (a) his small ask IN #320: one sentence on eos_rtc_time_is_valid() saying the conversion range is wider than what the STM32F4 date register holds; (b) separate issue for the missing range check.
+Owed by the next main run (NOT done here - a push from this stale session could collide with the run starting 20:43Z and with the other loop's train): reply once on the review; do 3(a) if #320 is still open (it moves the head: fresh CI read after); file issues for 2 and 3(b) after a duplicate search; state on the PR that the sanitizer does not gate PRs (1).
+Signed: av_grogu · 2026-11-30T19:55Z
+
 ## Event 2026-11-30T19:35Z - eos #320 check suites at 2fa974a
 - GitHub event: no third-party check suite on head 2fa974a is still running or failed (event text; individual check runs NOT read by me after completion - at 19:33Z I read 16 success, 0 failure, 13 in progress). The earlier CI Gate / Build Gate failures were at the superseded 534c084, where six jobs were cancelled; gate logs not read. The next main run reads the check runs at the head before merging.
 Signed: av_grogu · 2026-11-30T19:36Z
