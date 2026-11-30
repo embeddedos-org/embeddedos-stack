@@ -51,6 +51,12 @@ Signed: av_grogu · 2026-11-30T21:46Z
 - eBoot #226 head is now e3a52db. CI at e3a52db: NOT READ. Two Sourcery threads still open; approving review still needed.
 Signed: av_grogu · 2026-11-30T22:40Z
 
+## Event 2026-11-30T22:40Z - srpatcha review 6121852754 on eCAD #125 at d8551ab (commented, no Critical/High)
+- Pushed 3325365: range column headed 'design target' with a footnote; DO-178C row marked as a target; BVLOS sentence limited to the three aircraft; gap list scoped to the eFW-1000 BOM; Part 108 row cites the comment-period reopening and runs through 2026-11-30 on the reviewer's FR/eCFR queries (HIS queries, not mine). Validator 132/132 (mine). Not taken: Status 'Design Phase' -> a section-28 state (repo-wide term; own issue, NOT filed).
+- Two Sourcery threads resolved (link ranges; eFW-1000 scope). ONE thread still open on #125: the Part 107 waiver route - add only after 107.200-107.205 are read. Reply on the PR posted.
+- eCAD #125 head is now 3325365. CI at 3325365: NOT READ. Approving review still needed.
+Signed: av_grogu · 2026-11-30T22:45Z
+
 --- notes of 2026-11-29 and earlier follow (history; superseded where the block above says otherwise) ---
 Run: 2026-11-29 domain · Status: complete (standup `briefs/2026-11-29-domain-standup.md`). The 2026-11-29 MAIN-run note follows below this block and STILL STANDS as the main-run queue, with item 7 of its Next list now done.
 
