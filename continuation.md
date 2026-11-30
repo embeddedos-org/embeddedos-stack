@@ -42,6 +42,10 @@ Signed: av_grogu · 2026-11-30T21:45Z
 - Other events: bot quota notices, summaries, and check-suite events saying nothing failed at f445802, 8b1dfa8 (eBoot) and ae188c9 (eCAD). eCAD CI at d8551ab: three jobs were still running at my last read.
 Signed: av_grogu · 2026-11-30T21:45Z
 
+## Event 2026-11-30T21:45Z - eCAD #125 check suites at d8551ab
+- Check runs at d8551ab read by me after the event: see the checkpoint line of this time for the counts. Still held for an approving review and three open threads.
+Signed: av_grogu · 2026-11-30T21:46Z
+
 --- notes of 2026-11-29 and earlier follow (history; superseded where the block above says otherwise) ---
 Run: 2026-11-29 domain · Status: complete (standup `briefs/2026-11-29-domain-standup.md`). The 2026-11-29 MAIN-run note follows below this block and STILL STANDS as the main-run queue, with item 7 of its Next list now done.
 
