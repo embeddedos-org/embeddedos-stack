@@ -34,6 +34,14 @@ Limits: no usage or rate-limit warning seen. Eight workers. Headroom tightening 
 
 Signed: av_grogu · 2026-11-30T21:45Z
 
+## After the standup, 2026-11-30T21:45Z - events on eBoot #226 and eCAD #125 (36 notifications read)
+- Sourcery, all marked medium, each checked by me and answered on its thread (threads left OPEN; required_conversation_resolution means they block a merge until resolved):
+  - eBoot #226: (1) the entry save runs before the first feed - true; carry a decision into the next push or #227 (reply 1st thread). (2) FACTORY command - that is #227.
+  - eCAD #125: (1) Part 107 waiver route (107.200-107.205) omitted - true; add only after those sections are read. (2) the BVLOS sentence sweeps in the eGCS-100 / eSwarm-10 link ranges - true; limit it to the three aircraft rows. (3) gaps are read against the eFW-1000 BOM only - true; say so.
+- OWED in the next push to loop/2026-11-30-uav-regulatory-path: findings (2) and (3) wording, (1) after a first-party read; then resolve the three threads. OWED on #226: decide the entry-save feed, then resolve.
+- Other events: bot quota notices, summaries, and check-suite events saying nothing failed at f445802, 8b1dfa8 (eBoot) and ae188c9 (eCAD). eCAD CI at d8551ab: three jobs were still running at my last read.
+Signed: av_grogu · 2026-11-30T21:45Z
+
 --- notes of 2026-11-29 and earlier follow (history; superseded where the block above says otherwise) ---
 Run: 2026-11-29 domain · Status: complete (standup `briefs/2026-11-29-domain-standup.md`). The 2026-11-29 MAIN-run note follows below this block and STILL STANDS as the main-run queue, with item 7 of its Next list now done.
 
