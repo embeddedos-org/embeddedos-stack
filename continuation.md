@@ -1,4 +1,20 @@
 # Continuation — av_grogu
+Run: 2026-11-29 domain · Status: in-progress (standup not yet written). The 2026-11-29 MAIN-run note follows below this block and STILL STANDS as the main-run queue, with item 7 of its Next list now done.
+
+Done (domain run 2026-11-29, verified by me unless marked):
+- Resume: today's main run was complete, nothing in progress. Live: eBoot #206 open at 4f084bb, eos #320 open at d26fe34 (both as the notes below say; check runs not read in this slot). No correction.
+- Domain step telecommunications (index 21) in three destinations: briefs/2026-11-29-domain-telecom.md (the plain -domain.md name was taken by the main run's agriculture brief), STATE register (selected, mine), backlog rows 62-64 (G-TEL-01/02/03). Issues EoSim #126 (unknown --scenario accepted and ignored; reproduced on the host; correction comment 7266135089) and eCAD #122 (eIoT-GW: Z-Wave and Wi-Fi 6 without a BOM part); neither claimed. Pointer 21 -> 20.
+In progress: standup file and final checkpoint.
+Next domain run: pointer 20, cybersecurity (eHSM-Pro). The other loop walks forward from index 9: check first whether the walks have met.
+For the next MAIN run, added today: nothing changes its order. EoSim #126 is an S fix (load_scenario reports unknown names; one test over all 51 simulators) and a candidate for a growth slot after the dated items. Hard dates unchanged: FAA Part 108 2026-12-07 (G-UAS-02 still proposed), Directive (EU) 2024/2881 2026-12-11/12, DSRC 2026-12-14 (other loop).
+Queued, no issue filed: `python -m eosim.cli.main simulator` answers "No such command" (cli() at main.py:1226 runs before the group at :1248; installed entry point not affected); board name imx8m = three chips (G-TEL-02); EoSim imx8m display name "+ M4" on QEMU virt; eos eos_cellular_* is stub-only.
+Raw re-reads owed (added today): FCC National Security Determination behind DA 26-278 (router definition); CRA Articles 14 and 69 in full; 3GPP release table (Rel-19 status word); ETSI EN 303 645 page (did not serve); Modbus specifications; i.MX 8M Plus and EC25 datasheets.
+Tooling notes: `python -m eosim.cli.main` does not register the simulator group - use click's CliRunner on eosim.cli.main:cli; the 3gpp.org news article returned a maintenance page.
+Open questions / unverified: KEV feed not read; all web rows are fetch-worker reads with short quotations; whether the other loop's walk has met mine.
+Limits: no usage or rate-limit warning seen. 2 fetch workers. Headroom plenty.
+Signed: av_grogu · 2026-11-30T01:58Z
+
+--- main-run note of 2026-11-29 follows ---
 Run: 2026-11-29 main · Status: complete (standup `briefs/2026-11-29-standup.md`)
 
 Done (this run, verified by me unless marked):

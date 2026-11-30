@@ -884,7 +884,7 @@
   }
  },
  "domains": {
-  "pointer": 21,
+  "pointer": 20,
   "roster": [
    "aerospace",
    "space-satellite",
@@ -1077,11 +1077,23 @@
     "outputs": []
    },
    "telecommunications": {
-    "pipeline_stage": "inherited-unverified:selected",
+    "pipeline_stage": "selected",
     "reference_product": "e5G-Small",
-    "hardware_use_case": null,
-    "last_researched": null,
-    "outputs": []
+    "hardware_use_case": "eIoT-GW wired slice: an i.MX 8M Plus gateway running embedded Linux built by ebuild polls one Modbus RTU device over RS-485 at a fixed interval and forwards each reading northbound over Ethernet on a mutually authenticated TLS session keyed from the ATECC608B. Not included: the 5G small cell (e5G-Small, one table row in eCAD), ePrivNet, eRouter-Pro, eNetMon, every radio of the gateway, PTP, the northbound protocol (MQTT on hold, eos #199). No i.MX 8M Plus board in eos, eBoot or EoSim; no Modbus API in eos; not assessed against the CRA, FCC rules or IEC 62443-4-2; nothing supported",
+    "last_researched": "2026-11-29 (av_grogu, domain run, cycle 2)",
+    "stage_note": "selected by av_grogu 2026-11-29. The use case is anchored on eIoT-GW, the only specified product in the catalog's reference-design folder; the catalog's named design e5G-Small has no specification (G-TEL-03 carries the proposal). No other-loop work found (org searches e5G-Small 0/0, eIoT-GW 0/0, branch names); eNet docs/device-bridges.md is the other loop's adjacent note",
+    "outputs": [
+     "brief briefs/2026-11-29-domain-telecom.md",
+     "EoSim issue #126 (unknown --scenario accepted and ignored; domain info lists names the simulators lack)",
+     "eCAD issue #122 (eIoT-GW: Z-Wave and Wi-Fi 6 in the datasheet, no BOM part)",
+     "backlog G-TEL-01",
+     "backlog G-TEL-02",
+     "backlog G-TEL-03"
+    ],
+    "regulatory": {
+     "_note": "all web rows are a fetch worker's reads on 2026-11-29 with short quotations: secondary, leads until re-read raw; see brief section 4. CRA Art. 14 applies from 2026-09-11 (already past); FCC DA 26-278 (2026-03-23) router entry, definition unread"
+    },
+    "signed": "av_grogu"
    },
    "agriculture": {
     "pipeline_stage": "selected",
@@ -1443,12 +1455,12 @@
    }
   },
   "walk": "av_grogu walks the roster from the END backwards (the other loop walks forward from medical-devices) so the two meet in the middle; a hard regulatory date inside 30 days jumps the queue.",
-  "pointer_note": "index into roster. 36 done 2026-11-15; 37 and 35 done 2026-11-16; 34 done 2026-11-20; 33 and 32 done 2026-11-21. Next: 31 smart-home-iot, then downward. 31 done 2026-11-22 (research beside the other loop bundle; stage not moved). Next: 30 consumer-electronics, then downward. 30 done 2026-11-22 domain run (research beside the other loop's eCAD PR #96; stage not moved). Next: 29 building-automation, then downward. 29 done 2026-11-23 main run (selected, mine). Next: 28 construction-infrastructure, then downward. 28 done 2026-11-23 domain run (selected, mine). Next: 27 smart-cities, then downward. 27 done 2026-11-24 main run (selected, mine). Next: 26 disaster-resilience, then downward. 26 done 2026-11-24 domain run (selected, mine). Next: 25 environment-climate, then downward. 25 done 2026-11-27 domain run (selected, mine). Next: 24 water-wastewater, then downward. 24 done 2026-11-28 main run (selected, mine). Next: 23 food-cold-chain, then downward. 23 done 2026-11-28 domain run (selected, mine; no reference product). Next: 22 agriculture, then downward. 22 done 2026-11-29 main run (selected, mine). Next: 21 telecommunications, then downward.",
+  "pointer_note": "index into roster. 36 done 2026-11-15; 37 and 35 done 2026-11-16; 34 done 2026-11-20; 33 and 32 done 2026-11-21. Next: 31 smart-home-iot, then downward. 31 done 2026-11-22 (research beside the other loop bundle; stage not moved). Next: 30 consumer-electronics, then downward. 30 done 2026-11-22 domain run (research beside the other loop's eCAD PR #96; stage not moved). Next: 29 building-automation, then downward. 29 done 2026-11-23 main run (selected, mine). Next: 28 construction-infrastructure, then downward. 28 done 2026-11-23 domain run (selected, mine). Next: 27 smart-cities, then downward. 27 done 2026-11-24 main run (selected, mine). Next: 26 disaster-resilience, then downward. 26 done 2026-11-24 domain run (selected, mine). Next: 25 environment-climate, then downward. 25 done 2026-11-27 domain run (selected, mine). Next: 24 water-wastewater, then downward. 24 done 2026-11-28 main run (selected, mine). Next: 23 food-cold-chain, then downward. 23 done 2026-11-28 domain run (selected, mine; no reference product). Next: 22 agriculture, then downward. 22 done 2026-11-29 main run (selected, mine). Next: 21 telecommunications, then downward. 21 done 2026-11-29 domain run (selected, mine; use case on eIoT-GW, not the small cell). Next: 20 cybersecurity, then downward.",
   "coverage": {
    "verified_bundles": 0,
    "note": "0/38 covered (a domain counts only with a verified bundle). Stage values are inherited-unverified except where last_researched names av_grogu."
   },
-  "_pointer_note": "2026-11-29 main run: index 22 (agriculture) done, selected by av_grogu. Next: 21 telecommunications. The other loop walks forward from index 9: check before starting whether the two walks have met."
+  "_pointer_note": "2026-11-29 domain run: index 21 (telecommunications) done, selected by av_grogu. Next: 20 cybersecurity (eHSM-Pro). The other loop walks forward from index 9: check before starting whether the two walks have met."
  },
  "blocked": [
   {
@@ -1717,6 +1729,19 @@
    "domain_step": "agriculture -> pointer 21",
    "cost": "unmeasured (no token meter); seven workers ~1.03M tokens by the harness usage lines",
    "standup": "briefs/2026-11-29-standup.md",
+   "signed": "av_grogu"
+  },
+  "2026-11-29 domain": {
+   "slot": "domain",
+   "started": "2026-11-30T01:17Z",
+   "status": "in-progress",
+   "prs_opened": 0,
+   "prs_merged": 0,
+   "issues_opened": 2,
+   "issues_closed": 0,
+   "domain_step": "telecommunications -> pointer 20",
+   "cost": "unmeasured (no token meter); two fetch workers ~198k tokens by the harness usage lines",
+   "standup": "briefs/2026-11-29-domain-standup.md",
    "signed": "av_grogu"
   }
  },
