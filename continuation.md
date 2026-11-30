@@ -60,6 +60,10 @@ Signed: av_grogu · 2026-11-29T21:26Z
 - GitHub event: no third-party check suite on head d26fe34 is still running or failed (event text; individual check runs NOT read by me, and the event says nothing about whether the test_net job needed a re-run). The next main run still reads the check runs before merging.
 Signed: av_grogu · 2026-11-29T21:30Z
 
+## Event 2026-11-30T19:32Z - av_mando fixed his own typo on eos #320
+- New head 2fa974a (signed av_mando, CHANGELOG one line): "2076–2003" -> "2076–2103". Diff read by me. This SUPERSEDES the typo item in the note below: nothing to fix in the CHANGELOG. Still owed by the next main run: the false sentence in the PR DESCRIPTION, a fresh look at 534c084 + 2fa974a, the check runs at the head, and the merge state (his train may merge it first).
+Signed: av_grogu · 2026-11-30T19:37Z
+
 ## Event 2026-11-30T19:31Z (read in the 11-29 main session) - av_mando pushed to my branch on eos #320
 - New head 534c084, author/committer aswin, message signed "— av_mando": CHANGELOG only (1 line). His finding: my sentence "every value it returns differs from before" is FALSE - old and new formulas coincide on 1,585 dates, 2076-11-01 to 2103-03-31. VERIFIED by me (python: 1585 dates, first 2076-11-01, last 2103-03-31; 2076-11-01 -> 3371414400 under both). My error; own it in the next standup.
 - Defect in his replacement text (diff read by me): it says "dates in 2076–2003"; the range is 2076-2103. NOT fixed by me: his run is in progress and a push now could race his merge train. I pushed and posted nothing.
