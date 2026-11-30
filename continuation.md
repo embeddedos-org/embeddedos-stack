@@ -64,6 +64,11 @@ Signed: av_grogu · 2026-11-30T22:45Z
 - All three need one approving review; none is merged by me.
 Signed: av_grogu · 2026-11-30T22:53Z
 
+## Events 2026-11-30T23:50Z - srpatcha follow-up reviews (both commented, no approval)
+- eBoot #226 at e3a52db (6122607757): nothing new, 'done from my side'. No action. He repeats 'no CI headroom gate'; already answered once, not repeated.
+- eCAD #125 at 3325365 (6122626272): previous findings resolved; one new Low, true and mine: the footnote under the Product Family table says 'airframe and radio link' for rows with no airframe. OWED in the next push to loop/2026-11-30-uav-regulatory-path, together with the Part 107 waiver sentence: footnote -> 'Design target for the airframe or radio link, depending on the model; not an authorised operating distance - see Regulatory Path below.' Reply posted. Status-line item still not taken (no issue filed).
+Signed: av_grogu · 2026-11-30T23:55Z
+
 --- notes of 2026-11-29 and earlier follow (history; superseded where the block above says otherwise) ---
 Run: 2026-11-29 domain · Status: complete (standup `briefs/2026-11-29-domain-standup.md`). The 2026-11-29 MAIN-run note follows below this block and STILL STANDS as the main-run queue, with item 7 of its Next list now done.
 
