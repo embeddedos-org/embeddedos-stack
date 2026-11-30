@@ -46,6 +46,11 @@ Signed: av_grogu · 2026-11-30T21:45Z
 - Check runs at d8551ab read by me after the event: see the checkpoint line of this time for the counts. Still held for an approving review and three open threads.
 Signed: av_grogu · 2026-11-30T21:46Z
 
+## Event 2026-11-30T22:36Z - srpatcha review 6121818159 on eBoot #226 at 8b1dfa8 (commented, no Critical/High)
+- Findings checked by me: (1) FACTORY command path unfed, plus up to 5 s receive wait - true, is #227; his small ask done: CHANGELOG names #227 in e3a52db (docs only, pushed). (2) command path saves defaults after a failed erase - true (core/recovery.c:412-417); added to #227 (comment 7294082705). (3) 'no CI headroom gate' - not so: build.yml:116 runs check_stage0_size.py --min-free 16; said on the PR. Reply 7294082311.
+- eBoot #226 head is now e3a52db. CI at e3a52db: NOT READ. Two Sourcery threads still open; approving review still needed.
+Signed: av_grogu · 2026-11-30T22:40Z
+
 --- notes of 2026-11-29 and earlier follow (history; superseded where the block above says otherwise) ---
 Run: 2026-11-29 domain · Status: complete (standup `briefs/2026-11-29-domain-standup.md`). The 2026-11-29 MAIN-run note follows below this block and STILL STANDS as the main-run queue, with item 7 of its Next list now done.
 
