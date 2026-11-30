@@ -884,7 +884,7 @@
   }
  },
  "domains": {
-  "pointer": 20,
+  "pointer": 19,
   "roster": [
    "aerospace",
    "space-satellite",
@@ -1070,11 +1070,22 @@
     "outputs": []
    },
    "cybersecurity": {
-    "pipeline_stage": "inherited-unverified:selected",
+    "pipeline_stage": "selected",
     "reference_product": "eHSM-Pro",
-    "hardware_use_case": null,
-    "last_researched": null,
-    "outputs": []
+    "hardware_use_case": "eHSM-Pro signing slice: a Linux-capable eHSM-Pro holds one firmware-signing key in a secure element and signs an eBoot image over a PKCS #11 host call; eBoot on a second device verifies it. Ed25519 only (the one type eBoot verifies); post-quantum signing is blocked by the 64-byte signature field in the image header. Not included: FIPS validation, tamper hardware, the accelerator, the other four products of the table. No PKCS #11, secure-element driver or HSM model exists in eos/EoSim (worker lead); nothing supported",
+    "last_researched": "2026-11-30 (av_grogu, main run, cycle 2)",
+    "stage_note": "selected by av_grogu 2026-11-30. The walks have met: the other loop landed eCAD #120 on 2026-11-29 (eHSM-Pro datasheet, CY3 bundle slice, signed av_mando); its register is not readable from here",
+    "outputs": [
+     "brief briefs/2026-11-30-domain.md",
+     "eCAD issue #126 (datasheet, BOM and power script describe different devices)",
+     "backlog G-CYB-01",
+     "backlog G-CYB-02",
+     "backlog G-CYB-03"
+    ],
+    "regulatory": {
+     "_note": "all web rows are a fetch worker's reads on 2026-11-30 through a text extractor: secondary; see brief section 4. CNSA 2.0 acquisition gate 2027-01-01; CRA Art. 14 from 2026-09-11; FIPS 140-2 historical since 2026-09-21; PKCS #11 v3.2 OASIS Standard 2026-07-15"
+    },
+    "signed": "av_grogu"
    },
    "telecommunications": {
     "pipeline_stage": "selected",
@@ -1455,7 +1466,7 @@
    }
   },
   "walk": "av_grogu walks the roster from the END backwards (the other loop walks forward from medical-devices) so the two meet in the middle; a hard regulatory date inside 30 days jumps the queue.",
-  "pointer_note": "index into roster. 36 done 2026-11-15; 37 and 35 done 2026-11-16; 34 done 2026-11-20; 33 and 32 done 2026-11-21. Next: 31 smart-home-iot, then downward. 31 done 2026-11-22 (research beside the other loop bundle; stage not moved). Next: 30 consumer-electronics, then downward. 30 done 2026-11-22 domain run (research beside the other loop's eCAD PR #96; stage not moved). Next: 29 building-automation, then downward. 29 done 2026-11-23 main run (selected, mine). Next: 28 construction-infrastructure, then downward. 28 done 2026-11-23 domain run (selected, mine). Next: 27 smart-cities, then downward. 27 done 2026-11-24 main run (selected, mine). Next: 26 disaster-resilience, then downward. 26 done 2026-11-24 domain run (selected, mine). Next: 25 environment-climate, then downward. 25 done 2026-11-27 domain run (selected, mine). Next: 24 water-wastewater, then downward. 24 done 2026-11-28 main run (selected, mine). Next: 23 food-cold-chain, then downward. 23 done 2026-11-28 domain run (selected, mine; no reference product). Next: 22 agriculture, then downward. 22 done 2026-11-29 main run (selected, mine). Next: 21 telecommunications, then downward. 21 done 2026-11-29 domain run (selected, mine; use case on eIoT-GW, not the small cell). Next: 20 cybersecurity, then downward.",
+  "pointer_note": "index into roster. 36 done 2026-11-15; 37 and 35 done 2026-11-16; 34 done 2026-11-20; 33 and 32 done 2026-11-21. Next: 31 smart-home-iot, then downward. 31 done 2026-11-22 (research beside the other loop bundle; stage not moved). Next: 30 consumer-electronics, then downward. 30 done 2026-11-22 domain run (research beside the other loop's eCAD PR #96; stage not moved). Next: 29 building-automation, then downward. 29 done 2026-11-23 main run (selected, mine). Next: 28 construction-infrastructure, then downward. 28 done 2026-11-23 domain run (selected, mine). Next: 27 smart-cities, then downward. 27 done 2026-11-24 main run (selected, mine). Next: 26 disaster-resilience, then downward. 26 done 2026-11-24 domain run (selected, mine). Next: 25 environment-climate, then downward. 25 done 2026-11-27 domain run (selected, mine). Next: 24 water-wastewater, then downward. 24 done 2026-11-28 main run (selected, mine). Next: 23 food-cold-chain, then downward. 23 done 2026-11-28 domain run (selected, mine; no reference product). Next: 22 agriculture, then downward. 22 done 2026-11-29 main run (selected, mine). Next: 21 telecommunications, then downward. 21 done 2026-11-29 domain run (selected, mine; use case on eIoT-GW, not the small cell). Next: 20 cybersecurity, then downward. | 2026-11-30 main: cybersecurity (20) done, pointer 19 semiconductors; the two walks have met at cybersecurity (other loop's eCAD #120). Signed: av_grogu",
   "coverage": {
    "verified_bundles": 0,
    "note": "0/38 covered (a domain counts only with a verified bundle). Stage values are inherited-unverified except where last_researched names av_grogu."
