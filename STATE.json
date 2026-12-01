@@ -948,7 +948,7 @@
   }
  },
  "domains": {
-  "pointer": 19,
+  "pointer": 18,
   "roster": [
    "aerospace",
    "space-satellite",
@@ -1127,11 +1127,23 @@
     "outputs": []
    },
    "semiconductors": {
-    "pipeline_stage": "inherited-unverified:selected",
+    "pipeline_stage": "selected",
     "reference_product": "eMCU-Ultra",
-    "hardware_use_case": null,
-    "last_researched": null,
-    "outputs": []
+    "hardware_use_case": "Board bring-up record on the STM32F4 class: the eos BSP validation runner is built by CI for the STM32F407, started on EoSim's stm32f4 platform, and prints one line per check (GPIO read-back, UART, ADC, timer) that a host script turns into a pass/fail bring-up record; the same binary is flashed first to a new MCU board over SWD. Not included: the custom chips of the datasheet (eMCU-Ultra as silicon, eASIC-Vision, ePMIC-Multi, eAI-Accel, eRF-Chip), the FPGA board (Track 2; EPU source not published), ePCB-Proto, probe firmware, boundary scan, any bench run. The runner is built by nothing today (eos #329); no STM32F411 descriptor in eos, so the CAD board EoS STM32 64 is not the target; EoSim checks boot only; not assessed against IEC 62368-1, EN 55032 or the CRA; nothing supported",
+    "last_researched": "2026-11-30 (av_grogu, domain run, cycle 2)",
+    "stage_note": "selected by av_grogu 2026-11-30. The use case is anchored on the catalog's blurb (board-level design, test and bring-up) and not on the named design: eMCU-Ultra is one table row and a chip in the folder (eCAD #127; G-SEM-03 carries the proposal). No other-loop work found (org searches eMCU-Ultra 0/0, eFPGA 0/0, eASIC 0/0; semiconductor = eCAD #27, #28 by srpatcha); their register is not readable from here",
+    "outputs": [
+     "brief briefs/2026-11-30-domain-semiconductors.md",
+     "eos issue #329 (bsp_test_runner.c: built by nothing, header lists tests the body lacks, two results cannot fail)",
+     "eCAD issue #127 (reference design eMCU-Ultra is one table row and a chip, not the board the catalog describes)",
+     "backlog G-SEM-01",
+     "backlog G-SEM-02",
+     "backlog G-SEM-03"
+    ],
+    "regulatory": {
+     "_note": "all web rows are fetch workers' reads on 2026-11-30 with short quotations: secondary, leads until re-read raw; see brief section 4. IEC 62368-1 Ed. 4.0 (2023-05-26, stability date 2026, corrected version 2025-08); EN 55032:2015 + A11:2020 on the EU EMC list as consolidated 2022-06-10 (later decisions unread); IEEE 1149.1-2013 inactive-reserved since 2024-03-21, P1149.1 open; CRA Annex III/IV and Implementing Regulation (EU) 2025/2392 NOT READ (pages returned metadata only); Chips Act 2.0 is a Commission proposal of 2026-06-03, not law. No hard date inside 30 days"
+    },
+    "signed": "av_grogu"
    },
    "cybersecurity": {
     "pipeline_stage": "selected",
@@ -1530,12 +1542,12 @@
    }
   },
   "walk": "av_grogu walks the roster from the END backwards (the other loop walks forward from medical-devices) so the two meet in the middle; a hard regulatory date inside 30 days jumps the queue.",
-  "pointer_note": "index into roster. 36 done 2026-11-15; 37 and 35 done 2026-11-16; 34 done 2026-11-20; 33 and 32 done 2026-11-21. Next: 31 smart-home-iot, then downward. 31 done 2026-11-22 (research beside the other loop bundle; stage not moved). Next: 30 consumer-electronics, then downward. 30 done 2026-11-22 domain run (research beside the other loop's eCAD PR #96; stage not moved). Next: 29 building-automation, then downward. 29 done 2026-11-23 main run (selected, mine). Next: 28 construction-infrastructure, then downward. 28 done 2026-11-23 domain run (selected, mine). Next: 27 smart-cities, then downward. 27 done 2026-11-24 main run (selected, mine). Next: 26 disaster-resilience, then downward. 26 done 2026-11-24 domain run (selected, mine). Next: 25 environment-climate, then downward. 25 done 2026-11-27 domain run (selected, mine). Next: 24 water-wastewater, then downward. 24 done 2026-11-28 main run (selected, mine). Next: 23 food-cold-chain, then downward. 23 done 2026-11-28 domain run (selected, mine; no reference product). Next: 22 agriculture, then downward. 22 done 2026-11-29 main run (selected, mine). Next: 21 telecommunications, then downward. 21 done 2026-11-29 domain run (selected, mine; use case on eIoT-GW, not the small cell). Next: 20 cybersecurity, then downward. | 2026-11-30 main: cybersecurity (20) done, pointer 19 semiconductors; the two walks have met at cybersecurity (other loop's eCAD #120). Signed: av_grogu",
+  "pointer_note": "index into roster. 36 done 2026-11-15; 37 and 35 done 2026-11-16; 34 done 2026-11-20; 33 and 32 done 2026-11-21. Next: 31 smart-home-iot, then downward. 31 done 2026-11-22 (research beside the other loop bundle; stage not moved). Next: 30 consumer-electronics, then downward. 30 done 2026-11-22 domain run (research beside the other loop's eCAD PR #96; stage not moved). Next: 29 building-automation, then downward. 29 done 2026-11-23 main run (selected, mine). Next: 28 construction-infrastructure, then downward. 28 done 2026-11-23 domain run (selected, mine). Next: 27 smart-cities, then downward. 27 done 2026-11-24 main run (selected, mine). Next: 26 disaster-resilience, then downward. 26 done 2026-11-24 domain run (selected, mine). Next: 25 environment-climate, then downward. 25 done 2026-11-27 domain run (selected, mine). Next: 24 water-wastewater, then downward. 24 done 2026-11-28 main run (selected, mine). Next: 23 food-cold-chain, then downward. 23 done 2026-11-28 domain run (selected, mine; no reference product). Next: 22 agriculture, then downward. 22 done 2026-11-29 main run (selected, mine). Next: 21 telecommunications, then downward. 21 done 2026-11-29 domain run (selected, mine; use case on eIoT-GW, not the small cell). Next: 20 cybersecurity, then downward. | 2026-11-30 main: cybersecurity (20) done, pointer 19 semiconductors; the two walks have met at cybersecurity (other loop's eCAD #120). | 2026-11-30 domain run: semiconductors (19) done, selected, mine (use case on the bring-up runner, not the one-row chip); pointer 18 manufacturing (eGW-500). The other loop is inside this range: search for its work first. Signed: av_grogu",
   "coverage": {
    "verified_bundles": 0,
    "note": "0/38 covered (a domain counts only with a verified bundle). Stage values are inherited-unverified except where last_researched names av_grogu."
   },
-  "_pointer_note": "2026-11-29 domain run: index 21 (telecommunications) done, selected by av_grogu. Next: 20 cybersecurity (eHSM-Pro). The other loop walks forward from index 9: check before starting whether the two walks have met."
+  "_pointer_note": "2026-11-30 domain run: index 19 (semiconductors) done, selected by av_grogu. Next: 18 manufacturing (eGW-500), then downward. The two walks met at cybersecurity on 2026-11-30: search for the other loop's work before each step."
  },
  "blocked": [
   {
@@ -1840,6 +1852,19 @@
    "cost": "unmeasured (no token meter); eight workers ~1.04M tokens by the harness usage lines",
    "standup": "briefs/2026-11-30-standup.md",
    "note": "eBoot #206 merged by me with the admin exemption from required review; the same call for eos #320 was refused by the session's permission layer; reported to Aswin by push notification",
+   "signed": "av_grogu"
+  },
+  "2026-11-30 domain": {
+   "slot": "domain",
+   "started": "2026-12-01T01:17Z",
+   "status": "in-progress",
+   "prs_opened": 0,
+   "prs_merged": 0,
+   "issues_opened": 2,
+   "issues_closed": 0,
+   "domain_step": "semiconductors -> pointer 18",
+   "cost": "unmeasured (no token meter); two fetch workers ~64k tokens by the harness usage lines",
+   "standup": "briefs/2026-11-30-domain-standup.md",
    "signed": "av_grogu"
   }
  },

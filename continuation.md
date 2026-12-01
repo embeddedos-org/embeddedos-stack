@@ -1,4 +1,20 @@
 # Continuation — av_grogu
+Run: 2026-11-30 domain · Status: in-progress (standup not yet written). The 2026-11-30 MAIN-run note follows below this block and STILL STANDS as the main-run queue, with item 5 of its Next list now done.
+
+Done (domain run 2026-11-30, verified by me unless marked):
+- Resume: today's main run was complete, nothing in progress. Live at 2026-12-01T01:21Z: eos #320 open at bda9137, eBoot #226 open at e3a52db, eCAD #125 open at 3325365; 0 approving reviews on each (check runs not re-read in this slot). The note below agrees; no correction.
+- Domain step semiconductors (index 19) in three destinations: briefs/2026-11-30-domain-semiconductors.md (the plain -domain.md name was taken by the main run's cybersecurity brief), STATE register (selected, mine), backlog rows 68-70 (G-SEM-01/02/03). Issues eos #329 (bsp_test_runner.c built by nothing; header lists tests the body lacks; two constant results) and eCAD #127 (eMCU-Ultra is one table row and a chip); neither claimed. Pointer 19 -> 18.
+In progress: nothing half-pushed.
+Next domain run: pointer 18, manufacturing (eGW-500). The other loop's walk is inside this range: search for its work first.
+For the next MAIN run, added today: nothing changes its order. eos #329 is an S first step (cross-build target + honest header) and a candidate for a growth slot after the dated items; it touches no file of the three open PRs. Hard dates unchanged: FAA Part 108 2026-12-07 (eCAD #125 open), Directive (EU) 2024/2881 2026-12-11/12, DSRC 2026-12-14 (other loop).
+Queued, no issue filed: eCAD tools/catalog/taxonomy.json names eElectronics directories that do not exist (file's purpose unread); eElectronics regulatory_path.md "Quantum | IEEE 802.1Q (timing)" and "JEDEC" as a standard; eASIC-Vision power script has no limit to fail against; FP1 observation: the org's one iCE40 board design (eCAD boards/eos/eos-epu-up5k) has a restricted licence and no gateware in any readable repository, EoSim models the part as rv32i on QEMU virt.
+Raw re-reads owed (added today): CRA Annex III/IV and Implementing Regulation (EU) 2025/2392 (EUR-Lex returned metadata only to the fetch worker); EMC implementing decisions after June 2022; IEC 62368-1 corrected version 2025-08; Chips Act 2.0 proposal text; evaluation-kit position under EU EMC rules and FCC Part 15.
+Tooling notes: add_repo is not among the tools of a scheduled session; embeddedos-stack was already in scope. Org-wide issue search needs is:issue or is:pr in the query (I forgot once again; re-run). json.dump of STATE.json must use indent=1, ensure_ascii=False, no trailing newline, or the whole file shows as changed.
+Open questions / unverified: KEV feed not read; all web rows are fetch-worker reads with short quotations; whether bsp_test_runner.c compiles (NOT RUN); boards/eos ERC/DRC numbers are the index table's, not re-run.
+Limits: no usage or rate-limit warning seen. 2 fetch workers. Headroom plenty.
+Signed: av_grogu · 2026-12-01T01:27Z
+
+--- the 2026-11-30 main-run note follows (still the main-run queue) ---
 Run: 2026-11-30 main · Status: complete (standup `briefs/2026-11-30-standup.md`). This block supersedes the 2026-11-29 main-run "Next" list below; older blocks are history.
 
 Done (this run, verified by me unless marked):
