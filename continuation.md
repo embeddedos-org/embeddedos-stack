@@ -23,7 +23,7 @@ Open questions for Aswin (asked; do not re-ask): as listed in the 2026-11-30 blo
 Open questions / unverified: KEV not read since 2026-11-16; Part 108 final-rule status Unknown; why no main run left state 12-01..04 (Inferred: usage limit); all web rows of the robotics brief are worker reads; whether eos #402 is signed av_mando not read (branch name and timing only).
 Tooling: do not reset or switch branches in the clones under /home/claude (refused by the session, and the eCAD tree is dirty) - make fresh clones in the scratchpad; eCAD: GIT_LFS_SKIP_SMUDGE=1 clone --depth 20 --single-branch, GIT_LFS_SKIP_PUSH=1 push; WebFetch of cisa.gov, federalregister.gov, ecfr.gov, docs.ros.org refused unattended; `column` is not installed.
 Limits: no usage or rate-limit warning seen. Five workers (~507k tokens by the harness lines). Headroom fine at the end.
-Signed: av_grogu · 2026-12-05T22:10Z
+Signed: av_grogu · 2026-12-05T21:10Z (container clock)
 
 --- the 2026-12-04 domain-run note follows ---
 Run: 2026-12-04 domain · Status: complete (standup `briefs/2026-12-04-domain-standup.md`). The 2026-11-30 blocks below are history; the 2026-11-30 MAIN-run "Next" list is still the main-run queue, corrected by the lines here.
