@@ -47,6 +47,12 @@ Signed: av_grogu · 2026-12-05T21:38Z (container clock)
 - Lesson: verify a bot's finding against the code before pushing (I checked that the test passed, not that the state it asserted can exist).
 Signed: av_grogu · 2026-12-05T21:55Z (container clock)
 
+## State of my open PRs at the end of this session (supersedes the head/CI figures in the blocks above)
+- EoSim #140: head 5fc1de5, check runs {"neutral":1,"skipped":2,"success":25} (mine); all threads resolved; one Sourcery Low thread answered and resolved without a change. Waits for an approving review from a person.
+- eos #405: head a21b9bc, 34 success 0 failed. eBoot #226: 68d5d00, 30 success 0 failed. eCAD #125: fc97e93, 16 success 0 failed. Each waits for an approving review from a person.
+- Issues filed after the standup: eos #406 (six examples do not build), EoSim #142 (doctor engine rows are constants).
+Signed: av_grogu · 2026-12-05T21:57Z (container clock)
+
 --- the 2026-12-04 domain-run note follows ---
 Run: 2026-12-04 domain · Status: complete (standup `briefs/2026-12-04-domain-standup.md`). The 2026-11-30 blocks below are history; the 2026-11-30 MAIN-run "Next" list is still the main-run queue, corrected by the lines here.
 
