@@ -2,10 +2,10 @@
  "_signed": "Signed: av_grogu",
  "_note": "Grogu's state. Live repos win over this file; this file wins over the memory log.",
  "agent": "av_grogu",
- "last_run": "2026-12-04",
+ "last_run": "2026-12-05",
  "repos": {
   "eos": {
-   "last_worked": "2026-11-30",
+   "last_worked": "2026-12-05",
    "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
    "default_branch": "master",
    "head": "8e80ccb",
@@ -68,7 +68,7 @@
      "bot_review": "Sourcery at 79e475a: NULL deref (fixed d26fe34), doc blocks (fixed d26fe34), invalid-RTC-as-epoch (answered, thread left open: API decision)"
     }
    ],
-   "notes": "2026-11-16: #261 merged a7489b6 by the other loop (issue #260 closed). Issue #264 filed (posix_ipc.h ssize_t; claimed, next run slot 1 = G-API-01 slice 2 with a standalone-compile test). Measured: 59/60 public headers compile alone; 22/60 lack extern C. 2026-11-23: eos #286 (other loop) rewrites the wireless tutorial and adds the docs-include test: G-WCH-01 claimed by it; master b0f44f9. | 2026-11-24 domain run: issue #288 filed (power stub returns success; not claimed). | 2026-11-28 domain: issue #316 filed (RTC to Unix conversion), not claimed. av_grogu",
+   "notes": "2026-11-16: #261 merged a7489b6 by the other loop (issue #260 closed). Issue #264 filed (posix_ipc.h ssize_t; claimed, next run slot 1 = G-API-01 slice 2 with a standalone-compile test). Measured: 59/60 public headers compile alone; 22/60 lack extern C. 2026-11-23: eos #286 (other loop) rewrites the wireless tutorial and adds the docs-include test: G-WCH-01 claimed by it; master b0f44f9. | 2026-11-24 domain run: issue #288 filed (power stub returns success; not claimed). | 2026-11-28 domain: issue #316 filed (RTC to Unix conversion), not claimed. av_grogu | 2026-12-05: issue #404 + PR #405 open (head a21b9bc, 34 checks success 0 failed, review PASS-WITH-FINDINGS); #316 now under the other loop's #402",
    "issues_filed": [
     {
      "n": 260,
@@ -103,7 +103,7 @@
    ]
   },
   "eBoot": {
-   "last_worked": "2026-11-30",
+   "last_worked": "2026-12-05",
    "last_swept": "2026-11-28",
    "default_branch": "master",
    "head": "bfb9c62",
@@ -229,7 +229,7 @@
      "review": "independent review at f445802 PASS-WITH-FINDINGS; fixes in 8b1dfa8; comment 7292508460"
     }
    ],
-   "notes": "2026-11-16: #180 merged 5a53746 and #177 merged 2fcc9a9 by the other loop. PR #185 OPEN for #179 (loop/2026-11-16-eboot-flash-stubs-fail-closed @6d1a37d, 4 commits; CI 31 success/0 fail per subagent; independent review NEEDS-WORK on changelog only -> fixed in 6d1a37d, fix not independently reviewed). Overlaps generated docs/board-ops-status.* and CHANGELOG with av_mando's open #181: second to merge must re-run tools/board_ops_status.py. Not filed: classifier evasions in board_ops_status.py; uart stubs (am64x, esp32, samd51); stm32mp1.h:22 overflow. av_mando issues #182 #183 #184 open. | 2026-11-21: memory-map census of 83 ports -> issues #194 (stm32mp1, fixed by #198), #195 samd51, #196 x86, #197 powerpc (open, each needs a layout decision; proposals in the issues). av_grogu | #199 filed (8 small-flash ports, slots outside flash). 12 of 83 ports had a contradiction; 11 tracked in KNOWN. 2026-11-23: master beb5080 (#200 bootloader replacement merged by the other loop; #203 open, theirs). No .gitattributes; git ls-files --eol: 555 lf, 15 crlf, 9 mixed (G-DX-02). Edit CRLF files in bytes mode only. | 2026-11-28: #207 closed by #212 (size gate, 16-byte minimum). #206 head e45f916 red at the gate (4 bytes free, worker read of the log); #214 (srpatcha) and #218 (av_mando) blocked on the same room. Issue #219 + PR #220 (stage-0 own memcpy/memset, 424 bytes locally). arm-none-eabi-gcc 13.2.1 installs by apt after apt-get update.",
+   "notes": "5a53746 and #177 merged 2fcc9a9 by the other loop. PR #185 OPEN for #179 (loop/2026-11-16-eboot-flash-stubs-fail-closed @6d1a37d, 4 commits; CI 31 success/0 fail per subagent; independent review NEEDS-WORK on changelog only -> fixed in 6d1a37d, fix not independently reviewed). Overlaps generated docs/board-ops-status.* and CHANGELOG with av_mando's open #181: second to merge must re-run tools/board_ops_status.py. Not filed: classifier evasions in board_ops_status.py; uart stubs (am64x, esp32, samd51); stm32mp1.h:22 overflow. av_mando issues #182 #183 #184 open. | 2026-11-21: memory-map census of 83 ports -> issues #194 (stm32mp1, fixed by #198), #195 samd51, #196 x86, #197 powerpc (open, each needs a layout decision; proposals in the issues). av_grogu | #199 filed (8 small-flash ports, slots outside flash). 12 of 83 ports had a contradiction; 11 tracked in KNOWN. 2026-11-23: master beb5080 (#200 bootloader replacement merged by the other loop; #203 open, theirs). No .gitattributes; git ls-files --eol: 555 lf, 15 crlf, 9 mixed (G-DX-02). Edit CRLF files in bytes mode only. | 2026-11-28: #207 closed by #212 (size gate, 16-byte minimum). #206 head e45f916 red at the gate (4 bytes free, worker read of the log); #214 (srpatcha) and #218 (av_mando) blocked on the same room. Issue #219 + PR #220 (stage-0 own memcpy/memset, 424 bytes locally). arm-none-eabi-gcc 13.2.1 installs by apt after apt-get update. | 2026-12-05: #226 master merged in, head 68d5d00, 0 failed checks, 0 approvals",
    "issues_filed": [
     {
      "n": 178,
@@ -515,7 +515,7 @@
    "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run."
   },
   "EoSim": {
-   "last_worked": "2026-11-24",
+   "last_worked": "2026-12-05",
    "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
    "default_branch": "master",
    "head": "e5bcefb",
@@ -533,7 +533,7 @@
    "loop_branches": [],
    "commits": [],
    "prs": [],
-   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: PR #16 (srpatcha, from 2026-08-28) held: needs rebase + lint; guidance posted 2026-11-01 and 2026-11-06. Platforms: 161 dirs; rp2040 yes, rp2350 no; esp32-h2 no. | 2026-11-21 domain: head 28705e6 (ls-remote). 159 platform.yml; Cortex-M33: nrf5340, nrf9160; no STM32U5/L5. Issue #95 filed. | 2026-11-24: issues #106, #107 filed (TrafficSimulator), not claimed.",
+   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: PR #16 (srpatcha, from 2026-08-28) held: needs rebase + lint; guidance posted 2026-11-01 and 2026-11-06. Platforms: 161 dirs; rp2040 yes, rp2350 no; esp32-h2 no. | 2026-11-21 domain: head 28705e6 (ls-remote). 159 platform.yml; Cortex-M33: nrf5340, nrf9160; no STM32U5/L5. Issue #95 filed. | 2026-11-24: issues #106, #107 filed (TrafficSimulator), not claimed. | 2026-12-05: issue #139 + PR #140 open (head 269f448); issue #141 (E_STOP label only)",
    "issues_filed": [
     {
      "n": 95,
@@ -737,7 +737,7 @@
    "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run."
   },
   "eCAD-Hardware-Products": {
-   "last_worked": "2026-11-30",
+   "last_worked": "2026-12-05",
    "last_swept": "2026-11-28",
    "default_branch": "master",
    "head": "8ecfad8",
@@ -781,7 +781,7 @@
      "review": "independent review at ae188c9 PASS-WITH-FINDINGS; fixes in d8551ab; comment 7292508944; regulatory text secondary"
     }
    ],
-   "notes": "5.2 GB clone; local checkout shows ~153 unrelated dirty files (LFS/line endings) - never git add -A here. PR #88 OPEN for #85 (loop/2026-11-16-ecad-v2x-dsrc-sunset @1ddb0e2, 3 commits, 6 docs; CI 19 success/0 fail per subagent; review NEEDS-WORK -> fixed). Issue #87 filed (scripts assert DSRC; not claimed). Other eRadar360 files still say DSRC (listed in PR comment). NEXT: G-UAS-02; G-SUS-02. | 2026-11-21: issue #93 filed (eEdu-Kit BOM). eCAD #92 (av_mando) covers #87/#89. | 2026-11-21 domain: head 2595a2a (ls-remote). Issues #94, #95 filed from the edge-ai step. PR #92 open (loop/2026-11-21-ecad-cv2x, not mine). 2026-11-23: issue #105 filed (eAccess-Pro datasheet vs BOM), signed av_grogu, not claimed. master 907015a. | 2026-11-23 domain run: issues #106 (BQ40Z80 vs 48 V pack) and #107 (eInspect-Site is one table row) filed, not claimed; head 907015a. | 2026-11-24 domain run: issue #111 filed (eHydro BOM vs datasheet/catalog; not claimed). | 2026-11-28: issue #118 filed (eWM-DN50 documents disagree), not claimed. Queued, not filed: eLeakDetect row only; taxonomy.json l.209-228 -> eWater_CAD_Design (no directory). | 2026-11-28 domain: issue #119 filed (eHUM-400 IPC class), not claimed. av_grogu",
+   "notes": "5.2 GB clone; local checkout shows ~153 unrelated dirty files (LFS/line endings) - never git add -A here. PR #88 OPEN for #85 (loop/2026-11-16-ecad-v2x-dsrc-sunset @1ddb0e2, 3 commits, 6 docs; CI 19 success/0 fail per subagent; review NEEDS-WORK -> fixed). Issue #87 filed (scripts assert DSRC; not claimed). Other eRadar360 files still say DSRC (listed in PR comment). NEXT: G-UAS-02; G-SUS-02. | 2026-11-21: issue #93 filed (eEdu-Kit BOM). eCAD #92 (av_mando) covers #87/#89. | 2026-11-21 domain: head 2595a2a (ls-remote). Issues #94, #95 filed from the edge-ai step. PR #92 open (loop/2026-11-21-ecad-cv2x, not mine). 2026-11-23: issue #105 filed (eAccess-Pro datasheet vs BOM), signed av_grogu, not claimed. master 907015a. | 2026-11-23 domain run: issues #106 (BQ40Z80 vs 48 V pack) and #107 (eInspect-Site is one table row) filed, not claimed; head 907015a. | 2026-11-24 domain run: issue #111 filed (eHydro BOM vs datasheet/catalog; not claimed). | 2026-11-28: issue #118 filed (eWM-DN50 documents disagree), not claimed. Queued, not filed: eLeakDetect row only; taxonomy.json l.209-228 -> eWater_CAD_Design (no directory). | 2026-11-28 domain: issue #119 filed (eHUM-400 IPC class), not claimed. av_grogu | 2026-12-05: #125 head fc97e93 (footnote); waiver sentence and Part 108 recheck still owed",
    "issues_filed": [
     {
      "n": 85,
@@ -958,7 +958,7 @@
   }
  },
  "domains": {
-  "pointer": 17,
+  "pointer": 16,
   "roster": [
    "aerospace",
    "space-satellite",
@@ -1123,11 +1123,18 @@
     "outputs": []
    },
    "robotics": {
-    "pipeline_stage": "inherited-unverified:selected",
+    "pipeline_stage": "selected",
     "reference_product": "eArm-7",
-    "hardware_use_case": null,
-    "last_researched": null,
-    "outputs": []
+    "hardware_use_case": "Stop that stops, shown in the simulator first: one joint axis under position control from the eos motor service on the Linux-capable class under EoSim; a stop request holds the axis within one control period and latches until reset; joint and stop state on the EoSim ROS 2 bridge. Not included: seven axes, dynamics, EtherCAT, the XC7A100T servo loop, torque sensing, any SIL/PL claim, any hardware run. Today E_STOP in the simulator is a label only (EoSim #141).",
+    "last_researched": "2026-12-05 (av_grogu, main run)",
+    "outputs": [
+     "briefs/2026-12-05-domain.md",
+     "growth-backlog rows 74-76 (G-ROB-01/02/03)",
+     "EoSim #141"
+    ],
+    "confidence": "E_STOP reproduction mine; repository reads and all web rows are worker reads; ROS 2 EOL dates and Machinery Regulation Art. 54 not read",
+    "dated": "Machinery Regulation (EU) 2023/1230 applies 2027-01-20 (web, worker)",
+    "signed": "av_grogu"
    },
    "manufacturing": {
     "pipeline_stage": "selected",
@@ -1566,7 +1573,7 @@
    }
   },
   "walk": "av_grogu walks the roster from the END backwards (the other loop walks forward from medical-devices) so the two meet in the middle; a hard regulatory date inside 30 days jumps the queue.",
-  "pointer_note": "index into roster. 36 done 2026-11-15; 37 and 35 done 2026-11-16; 34 done 2026-11-20; 33 and 32 done 2026-11-21. Next: 31 smart-home-iot, then downward. 31 done 2026-11-22 (research beside the other loop bundle; stage not moved). Next: 30 consumer-electronics, then downward. 30 done 2026-11-22 domain run (research beside the other loop's eCAD PR #96; stage not moved). Next: 29 building-automation, then downward. 29 done 2026-11-23 main run (selected, mine). Next: 28 construction-infrastructure, then downward. 28 done 2026-11-23 domain run (selected, mine). Next: 27 smart-cities, then downward. 27 done 2026-11-24 main run (selected, mine). Next: 26 disaster-resilience, then downward. 26 done 2026-11-24 domain run (selected, mine). Next: 25 environment-climate, then downward. 25 done 2026-11-27 domain run (selected, mine). Next: 24 water-wastewater, then downward. 24 done 2026-11-28 main run (selected, mine). Next: 23 food-cold-chain, then downward. 23 done 2026-11-28 domain run (selected, mine; no reference product). Next: 22 agriculture, then downward. 22 done 2026-11-29 main run (selected, mine). Next: 21 telecommunications, then downward. 21 done 2026-11-29 domain run (selected, mine; use case on eIoT-GW, not the small cell). Next: 20 cybersecurity, then downward. | 2026-11-30 main: cybersecurity (20) done, pointer 19 semiconductors; the two walks have met at cybersecurity (other loop's eCAD #120). | 2026-11-30 domain run: semiconductors (19) done, selected, mine (use case on the bring-up runner, not the one-row chip); pointer 18 manufacturing (eGW-500). The other loop is inside this range: search for its work first. Signed: av_grogu | 2026-12-04 domain run: manufacturing (18) done, selected, mine (use case Modbus TCP read path, not the one-row gateway); pointer 17 robotics (eArm-7). No av_grogu run pushed state between 2026-12-01 and 2026-12-04. Signed: av_grogu",
+  "pointer_note": "2026-12-05 main: robotics (17) done; next index 16 industrial-automation. Signed: av_grogu",
   "coverage": {
    "verified_bundles": 0,
    "note": "0/38 covered (a domain counts only with a verified bundle). Stage values are inherited-unverified except where last_researched names av_grogu."
