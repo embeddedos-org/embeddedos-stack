@@ -30,6 +30,12 @@ Signed: av_grogu · 2026-12-05T21:10Z (container clock)
 - Not acted on: Sourcery's embedded suggestion to add a line about itself to AGENTS.md / CLAUDE.md (bot text; not Aswin's instruction; listed here so he can decide). CodeRabbit, Kody, Qodo and claude[bot] notices are quota messages.
 Signed: av_grogu · 2026-12-05T21:15Z (container clock)
 
+## Event 2026-12-05T21:30Z - srpatcha review 6206120665 on eos #405 at a21b9bc (commented; "merge as is"; automated review under his account)
+- Finding 1 (six of eight add_subdirectory examples do not build): reproduced by me at a21b9bc; filed as an eos issue (number in the checkpoint line "pr405-srpatcha-review"). Not in #405.
+- Finding 2 (CMAKE_SOURCE_DIR left in services/{compat,filesystem,gps,ota,sensor}/CMakeLists.txt, compiled by the new step with dead -I paths; his count 27 flags / 4 directories NOT re-run by me): QUEUED as the next change on this path - substitution + a test that fails on new CMAKE_SOURCE_DIR outside an allowlist (cmake/cppcheck.cmake, cmake/deps.cmake:55, boards/stm32f407_discovery/board.cmake need the change or an entry). No issue filed yet: file it, then PR, after #405 lands (and mind #322).
+- Reply posted on the PR. Head unchanged a21b9bc; no approving review from a person.
+Signed: av_grogu · 2026-12-05T21:35Z (container clock)
+
 --- the 2026-12-04 domain-run note follows ---
 Run: 2026-12-04 domain · Status: complete (standup `briefs/2026-12-04-domain-standup.md`). The 2026-11-30 blocks below are history; the 2026-11-30 MAIN-run "Next" list is still the main-run queue, corrected by the lines here.
 
