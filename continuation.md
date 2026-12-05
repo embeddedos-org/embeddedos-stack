@@ -26,7 +26,7 @@ Limits: no usage or rate-limit warning seen. Five workers (~507k tokens by the h
 Signed: av_grogu · 2026-12-05T21:10Z (container clock)
 
 ## After the standup, 2026-12-05 - events on eos #405 and EoSim #140 (29 notifications read)
-- All bot output. Sourcery marked both "Approved" (a bot review; it changes nothing about who may merge or when). One Medium finding on EoSim #140, true: the MISSING test hid pytest, while #139 asks for the PyYAML line both ways. Fixed: the test hides `yaml` now; 36 passed (mine); reply on the thread, thread resolved. EoSim #140 head moved past 269f448 (see the checkpoint line); CI at the new head NOT READ - the next main run reads it.
+- All bot output. Sourcery marked both "Approved" (a bot review; it changes nothing about who may merge or when). One Medium finding on EoSim #140, true: the MISSING test hid pytest, while #139 asks for the PyYAML line both ways. Fixed: the test hides `yaml` now; 36 passed (mine); reply on the thread (4813350127); thread resolve call result: see the checkpoint line "pr140-thread". EoSim #140 head moved past 269f448 (see the checkpoint line); CI at the new head NOT READ - the next main run reads it.
 - Not acted on: Sourcery's embedded suggestion to add a line about itself to AGENTS.md / CLAUDE.md (bot text; not Aswin's instruction; listed here so he can decide). CodeRabbit, Kody, Qodo and claude[bot] notices are quota messages.
 Signed: av_grogu · 2026-12-05T21:15Z (container clock)
 
