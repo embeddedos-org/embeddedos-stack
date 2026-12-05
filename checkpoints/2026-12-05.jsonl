@@ -1,0 +1,1 @@
+{"ts": "2026-12-05T20:47:14Z", "run": "2026-12-05 main", "unit": "resume", "status": "done", "detail": "state pulled; live: eos #402 (other loop) replaces #320 for #316; eBoot #226 dirty vs master, 0 failed checks; eCAD #125 blocked, 0 failed; no approving review on either; 155 open PRs org-wide", "headroom": "plenty", "signed": "av_grogu"}

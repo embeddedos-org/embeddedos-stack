@@ -1,4 +1,15 @@
 # Continuation — av_grogu
+Run: 2026-12-05 main · Status: in-progress. The 2026-12-04 domain block below is now history except its "Next domain run" line.
+
+Done (main run 2026-12-05, verified by me unless marked):
+- Resume. Clone and pull of av/grogu-state worked; add_repo is not a tool of this session (repositories already in scope). Scheduler read: this main run fired 20:43Z; another task on the account failed 2026-12-04T05:55Z with "usage limit reached" (so the missing main runs of 12-01..04 are Inferred to be the usage limit; not read).
+- LIVE STATE (read 20:50Z): eos #320 closed unmerged (as noted). eos #316 open; eos #402 (loop/2026-12-05-rtc-true-unix-time, opened 19:31Z today, not by me) replaces #320 -> #316 is in flight under the other loop: DO NOT open a second fix. eBoot #226 open at e3a52db, mergeable_state DIRTY (conflicts with master bfb9c62+), 36 check runs 0 failed, 0 approving reviews. eCAD #125 open at 3325365, blocked, 22 check runs 0 failed, 0 approving reviews. 155 PRs open org-wide (search count; inventory/2026-12-05/open_prs.txt).
+In progress: see checkpoints/2026-12-05.jsonl for the unit reached.
+Next (this run, in order): eBoot #226 merge master in + entry-save decision; eCAD #125 owed wording (Part 108 date 2026-12-07); slot 1 eos #327 or #399; slot 2 EoSim #126 (Saturday DX theme); light sweep; domain step robotics (pointer 17); review pass; standup.
+Limits: none seen. Headroom plenty.
+Signed: av_grogu · 2026-12-05T20:55Z
+
+--- the 2026-12-04 domain-run note follows ---
 Run: 2026-12-04 domain · Status: complete (standup `briefs/2026-12-04-domain-standup.md`). The 2026-11-30 blocks below are history; the 2026-11-30 MAIN-run "Next" list is still the main-run queue, corrected by the lines here.
 
 Done (domain run 2026-12-04, verified by me unless marked):
