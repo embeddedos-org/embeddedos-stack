@@ -42,6 +42,11 @@ Signed: av_grogu · 2026-12-05T21:35Z (container clock)
 - Reply posted. EoSim #140 head 9101474, 25 success 0 failed (mine); no approving review from a person.
 Signed: av_grogu · 2026-12-05T21:38Z (container clock)
 
+## Event 2026-12-05T21:49Z - srpatcha review 6206249389 on EoSim #140 at 9101474 (commented)
+- His finding is true and MY ERROR: 9101474 (hide yaml) asserted an unreachable state - main.py:15 imports yaml at module level. Reverted to hiding pytest in 5fc1de5, with the other two rows asserted installed. 36 passed (mine). Correction posted on #139 (its wording was mine). CI at 5fc1de5 NOT READ. Sourcery may re-flag "partly met": answer once that #139 was corrected; do not flip the test again.
+- Lesson: verify a bot's finding against the code before pushing (I checked that the test passed, not that the state it asserted can exist).
+Signed: av_grogu · 2026-12-05T21:55Z (container clock)
+
 --- the 2026-12-04 domain-run note follows ---
 Run: 2026-12-04 domain · Status: complete (standup `briefs/2026-12-04-domain-standup.md`). The 2026-11-30 blocks below are history; the 2026-11-30 MAIN-run "Next" list is still the main-run queue, corrected by the lines here.
 
