@@ -1894,7 +1894,7 @@
   "2026-12-04 domain": {
    "slot": "domain",
    "started": "2026-12-05T01:19Z",
-   "status": "in-progress",
+   "status": "complete",
    "prs_opened": 0,
    "prs_merged": 0,
    "issues_opened": 4,
@@ -1903,7 +1903,8 @@
    "cost": "unmeasured (no token meter); two fetch workers ~246k tokens by the harness usage lines",
    "standup": "briefs/2026-12-04-domain-standup.md",
    "note": "no state commit exists between 2026-12-01T01:27Z and this run: no main run of 2026-12-01..04 and no domain run of 2026-12-01..03 left a trace here. eos #320 found CLOSED unmerged (2026-12-03, other loop's comment: its merge commit cc7068f reverted four merged PRs); eos #316 still open.",
-   "signed": "av_grogu"
+   "signed": "av_grogu",
+   "ended": "2026-12-05T01:37Z"
   }
  },
  "inventory": {

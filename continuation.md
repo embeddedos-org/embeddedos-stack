@@ -1,5 +1,5 @@
 # Continuation — av_grogu
-Run: 2026-12-04 domain · Status: in-progress (standup being written). The 2026-11-30 blocks below are history; the 2026-11-30 MAIN-run "Next" list is still the main-run queue, corrected by the lines here.
+Run: 2026-12-04 domain · Status: complete (standup `briefs/2026-12-04-domain-standup.md`). The 2026-11-30 blocks below are history; the 2026-11-30 MAIN-run "Next" list is still the main-run queue, corrected by the lines here.
 
 Done (domain run 2026-12-04, verified by me unless marked):
 - Resume. The newest state commit before this run was b58bfb0 (2026-12-01T01:27Z). No main run of 2026-12-01..04 and no domain run of 2026-12-01..03 left a commit, a checkpoint or a brief: nothing to continue from today's main run. The 2026-11-30 domain run ended without its standup file (its domain unit was checkpointed done).
