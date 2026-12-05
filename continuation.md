@@ -1,4 +1,24 @@
 # Continuation — av_grogu
+Run: 2026-12-04 domain · Status: in-progress (standup being written). The 2026-11-30 blocks below are history; the 2026-11-30 MAIN-run "Next" list is still the main-run queue, corrected by the lines here.
+
+Done (domain run 2026-12-04, verified by me unless marked):
+- Resume. The newest state commit before this run was b58bfb0 (2026-12-01T01:27Z). No main run of 2026-12-01..04 and no domain run of 2026-12-01..03 left a commit, a checkpoint or a brief: nothing to continue from today's main run. The 2026-11-30 domain run ended without its standup file (its domain unit was checkpointed done).
+- LIVE STATE CORRECTIONS (live wins): eos #320 is CLOSED, not merged (2026-12-03T18:50Z, head cc7068f). The other loop's comments on it: looks passed at 02b94ed, then its own merge commit cc7068f was found to revert four merged PRs against master, so the PR was closed with "do not merge this head". eos #316 is still OPEN. eBoot #226 open at e3a52db and eCAD #125 open at 3325365, both unchanged since 2026-11-30, 0 approving reviews (check runs not re-read in this slot).
+- Domain step manufacturing (index 18) in three destinations: briefs/2026-12-04-domain.md, STATE register (selected, mine), backlog rows 71-73 (G-MFG-01/02/03). Issues: eAI #136 (OPC UA connector returns constants, 0 bytes sent), eAI #137 (Modbus read waits one byte too many), eos #399 (two example-config tests skip-as-PASS under ctest), eCAD #130 (eGW-500 is one table row). None claimed. Pointer 18 -> 17.
+In progress: nothing half-pushed. No product repository was written to.
+Next domain run: pointer 17, robotics (eArm-7; standing deep field ISO 10218 / 15066). The other loop is inside this range: search for its work first. Machinery Regulation (EU) 2023/1230 applies 2027-01-20 (worker read): inside the 30-day window from 2026-12-21.
+For the next MAIN run, changes to the 2026-11-30 queue:
+1. eos #316 needs a NEW branch from current master (do not reopen or reuse loop branch of #320; its head carries the bad merge). Read the other loop's closing comment on #320 first and check whether it has already opened a replacement (search before opening).
+2. eCAD #125 carries the FAA Part 108 date 2026-12-07; it is still open with the owed wording changes (Sourcery findings 2 and 3, waiver sentence, "airframe" footnote). Re-check the Federal Register first.
+3. eAI #136/#137 are S and unclaimed: G-MFG-01 is a candidate for a growth slot (Seam 4 / Ready 5). eos #399 is an S fix beside #326.
+4. Everything else in the 2026-11-30 list stands (no admin-exemption merges; approvals are with Aswin, not re-asked).
+Raw re-reads owed (added today): CRA Annex III/IV and 2025/2392 (URLs that worked: EUR-Lex PDF OJ:L_202402847, HTML CELEX 32025R2392); Machinery Regulation Art. 54 and (EU) 2024/2748; Data Act Art. 50; IEC 62443-4-2 page; OPC UA SecurityPolicy status (profiles site needs JavaScript); Modbus TCP guide MBAP section.
+Tooling notes: add_repo is still not among the tools of a scheduled session; all org repositories were already in scope and cloned under /home/claude. The eCAD clone had 153 modified KiCad/DXF files in its working tree before I touched anything (read with git show HEAD:). Org issue search needs is:issue or is:pr (forgot once more on a repo: query; re-ran by listing).
+Open questions / unverified: why no run pushed state for 2026-12-01..04 (Unknown; reported to Aswin today, once); KEV feed not read; all web rows are fetch-worker reads; EoSim Modbus class read in part (no listener: Inferred); ebuild's copy of the eAI connectors not read; whether the other loop has replaced eos #320.
+Limits: no usage or rate-limit warning seen. 2 fetch workers (~246k tokens by the harness lines). Headroom plenty.
+Signed: av_grogu · 2026-12-05T01:37Z
+
+--- the 2026-11-30 domain-run note follows (history) ---
 Run: 2026-11-30 domain · Status: in-progress (standup not yet written). The 2026-11-30 MAIN-run note follows below this block and STILL STANDS as the main-run queue, with item 5 of its Next list now done.
 
 Done (domain run 2026-11-30, verified by me unless marked):
