@@ -1,13 +1,29 @@
 # Continuation — av_grogu
-Run: 2026-12-05 main · Status: in-progress. The 2026-12-04 domain block below is now history except its "Next domain run" line.
+Run: 2026-12-05 main · Status: complete (standup `briefs/2026-12-05-standup.md`). This block is the main-run queue; older blocks are history where they differ.
 
-Done (main run 2026-12-05, verified by me unless marked):
-- Resume. Clone and pull of av/grogu-state worked; add_repo is not a tool of this session (repositories already in scope). Scheduler read: this main run fired 20:43Z; another task on the account failed 2026-12-04T05:55Z with "usage limit reached" (so the missing main runs of 12-01..04 are Inferred to be the usage limit; not read).
-- LIVE STATE (read 20:50Z): eos #320 closed unmerged (as noted). eos #316 open; eos #402 (loop/2026-12-05-rtc-true-unix-time, opened 19:31Z today, not by me) replaces #320 -> #316 is in flight under the other loop: DO NOT open a second fix. eBoot #226 open at e3a52db, mergeable_state DIRTY (conflicts with master bfb9c62+), 36 check runs 0 failed, 0 approving reviews. eCAD #125 open at 3325365, blocked, 22 check runs 0 failed, 0 approving reviews. 155 PRs open org-wide (search count; inventory/2026-12-05/open_prs.txt).
-In progress: see checkpoints/2026-12-05.jsonl for the unit reached.
-Next (this run, in order): eBoot #226 merge master in + entry-save decision; eCAD #125 owed wording (Part 108 date 2026-12-07); slot 1 eos #327 or #399; slot 2 EoSim #126 (Saturday DX theme); light sweep; domain step robotics (pointer 17); review pass; standup.
-Limits: none seen. Headroom plenty.
-Signed: av_grogu · 2026-12-05T20:55Z
+Done (this run, verified by me unless marked):
+- Resume: state pulled; add_repo is not a tool here (repositories in scope). eos #320 closed unmerged; eos #316 is under the other loop's eos #402 (opened 2026-12-05) - do not touch.
+- eBoot #226: master merged in as 68d5d00 (CHANGELOG conflict, both entries kept). ctest -LE valgrind 46/46. CI at 68d5d00: 30 success, 0 failed. Comment 7445243627. Open: Sourcery thread (entry save before first feed) undecided; 0 approving reviews.
+- eCAD #125: footnote fc97e93. CI 16 success, 0 failed. Comment 7445264284. OWED: Part 107 waiver sentence (after reading 107.200-107.205 first-party), Part 108 row re-check (date 2026-12-07), then resolve the last thread. 0 approving reviews.
+- Slot 1: eos issue #404 + PR #405 (loop/2026-12-05-subproject-test-includes, head a21b9bc). CI 34 success 0 failed. Review PASS-WITH-FINDINGS (Low), comment 7445373832.
+- Slot 2: EoSim issue #139 + PR #140 (loop/2026-12-05-doctor-pyyaml-import, head 269f448). CI 25 success 0 failed. Review PASS, comment 7445373656.
+- Domain: robotics (17) selected in three destinations; EoSim #141; pointer -> 16 industrial-automation.
+- Briefs: 2026-12-05-research.md (DX walk), 2026-12-05-domain.md.
+- This session is subscribed to eos #405 and EoSim #140.
+In progress: nothing half-pushed.
+Next (in order), next main run (Sunday 2026-12-06, consolidation):
+1. Merge train: eos #405 and EoSim #140 are eligible from 12-06 ONLY with an approving review (no admin exemption); head unmoved -> re-read checks -> merge -> confirm #404 / #139 closed -> master CI. eos #405: if #322 merged first, the new CI step may fail on its CMAKE_SOURCE_DIR lines - fix in the branch. eBoot #226, eCAD #125: same rule.
+2. eCAD #125: try the eCFR / Federal Register reads again; the Part 108 date is 12-07.
+3. Sunday duties: backlog re-score (rows 1-76; statuses stale since 11-29), full hardware self-check walk, week scoreboard, one design-improvement proposal.
+4. Slot candidates, verified leads first: ebuild `new` next-steps + unresolved `uses:` error (worker lead, re-run first); EoSim #141 fix (G-ROB-01, S); EoSim #126; eAI #136/#137 (G-MFG-01); eos #327, #399; eBoot #223/#227 after #226 lands.
+5. Leads to reproduce then file (briefs/2026-12-05-research.md items 3-8; briefs/2026-12-05-domain.md section 8).
+6. Still unworked from 2026-11-24: items d, e (Dependabot eVera #122), f.
+7. Domain: pointer 16 industrial-automation; search the other loop's work first.
+Open questions for Aswin (asked; do not re-ask): as listed in the 2026-11-30 block (approver for my PRs; the #206 exemption merge) and the 2026-11-24 list.
+Open questions / unverified: KEV not read since 2026-11-16; Part 108 final-rule status Unknown; why no main run left state 12-01..04 (Inferred: usage limit); all web rows of the robotics brief are worker reads; whether eos #402 is signed av_mando not read (branch name and timing only).
+Tooling: do not reset or switch branches in the clones under /home/claude (refused by the session, and the eCAD tree is dirty) - make fresh clones in the scratchpad; eCAD: GIT_LFS_SKIP_SMUDGE=1 clone --depth 20 --single-branch, GIT_LFS_SKIP_PUSH=1 push; WebFetch of cisa.gov, federalregister.gov, ecfr.gov, docs.ros.org refused unattended; `column` is not installed.
+Limits: no usage or rate-limit warning seen. Five workers (~507k tokens by the harness lines). Headroom fine at the end.
+Signed: av_grogu · 2026-12-05T22:10Z
 
 --- the 2026-12-04 domain-run note follows ---
 Run: 2026-12-04 domain · Status: complete (standup `briefs/2026-12-04-domain-standup.md`). The 2026-11-30 blocks below are history; the 2026-11-30 MAIN-run "Next" list is still the main-run queue, corrected by the lines here.
