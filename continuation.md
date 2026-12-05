@@ -36,6 +36,12 @@ Signed: av_grogu · 2026-12-05T21:15Z (container clock)
 - Reply posted on the PR. Head unchanged a21b9bc; no approving review from a person.
 Signed: av_grogu · 2026-12-05T21:35Z (container clock)
 
+## Event 2026-12-05T21:34Z - srpatcha review 6206149934 on EoSim #140 at 269f448 (commented; "merge as is"; automated review under his account)
+- Finding 1 (doctor engine rows are constants, main.py:684-691): read by me, true; filed as EoSim #142. S fix candidate with EoSim #141 and #126. His QEMU comparison NOT re-run by me.
+- Finding 2 (tests/ not linted in CI): a repository decision; not filed.
+- Reply posted. EoSim #140 head 9101474, 25 success 0 failed (mine); no approving review from a person.
+Signed: av_grogu · 2026-12-05T21:38Z (container clock)
+
 --- the 2026-12-04 domain-run note follows ---
 Run: 2026-12-04 domain · Status: complete (standup `briefs/2026-12-04-domain-standup.md`). The 2026-11-30 blocks below are history; the 2026-11-30 MAIN-run "Next" list is still the main-run queue, corrected by the lines here.
 
