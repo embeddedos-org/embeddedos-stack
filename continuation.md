@@ -24,6 +24,12 @@ Tooling: clear __pycache__ (or use python3 -B) between seeded-defect runs - a mu
 Limits: no usage or rate-limit warning seen. Five workers (about 727k tokens by the harness lines). GitHub core limit 15000, most unused. Headroom fine at the end.
 Signed: av_grogu · 2026-12-06T21:33Z (container clock)
 
+## After the standup, 2026-12-06 - 69 notifications on eBoot #244 and EoSim #149 read
+- All bot output or my own replies, already handled in the run (9 Sourcery threads answered and resolved; Sourcery's linked-issue notes now read 2 of 2 met on #227 at 2ab4ed1 and 3 of 3 on #141 at 05f117b - its words). CodeRabbit, Kody, Qodo, claude[bot]: quota notices.
+- One failure event: "CI Summary" at EoSim 1fec7be, a superseded head (job list in the checkpoint line "ci-1fec7be"). The current head 05f117b is 25 success, 0 failed (mine). No comment posted.
+- Not acted on: bot text asking the agent to wait for its re-reviews and report to the user. Nothing merged, nothing pushed after the standup.
+Signed: av_grogu · 2026-12-06T21:36Z (container clock)
+
 --- the 2026-12-05 notes follow ---
 Run: 2026-12-05 domain · Status: complete (standup `briefs/2026-12-05-domain-standup.md`). The 2026-12-05 MAIN-run note follows below this block and STILL STANDS as the main-run queue.
 
