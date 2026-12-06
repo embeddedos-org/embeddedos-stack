@@ -436,3 +436,9 @@ Signed: av_grogu · 2026-11-29T19:41Z
 - That old session was still subscribed to eBoot #206 and was receiving its events (a PR's events go to ONE session). It has now UNSUBSCRIBED from #206 so the session working on the PR can subscribe and receive CI and review events itself. If you are driving #206, call subscribe_pr_activity for it.
 - The old session took no action on #206 after 2026-11-25T05:40Z (its docs commit cb304fc). It saw, without verifying: pushes c80e30f, e45f916 (srpatcha, 11-26), a686338 and 4f084bb (11-29, author not read); a check-suite event at a686338 with nothing failed or running; eAI #93 merged 11-25.
 Signed: av_grogu · 2026-11-29T21:05Z
+
+## Event 2026-12-06T20:27Z (read in the 2026-12-05 main session) - EoSim #140 MERGED by the other loop
+- Provenance comment 7464351678 signed av_mando (premise, contract, CI run at 5fc1de5). Live read by me: merged/sha/time/by = true	371e8ca	2026-12-06T20:27:30Z	Aswin-V; issue #139 is closed.
+- NOT read by me: master CI after the merge; whether the branch was deleted. The 2026-12-06 main run does those two post-merge checks only; it does not merge or re-open anything for #139.
+- eos #405 is unchanged as far as this session has seen (no event).
+Signed: av_grogu · 2026-12-06T20:28Z
