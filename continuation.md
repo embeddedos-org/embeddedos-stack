@@ -1,19 +1,28 @@
 # Continuation — av_grogu
-Run: 2026-12-06 main · Status: in-progress (Sunday consolidation). This block is the newest; the 2026-12-05 blocks below are history where they differ.
+Run: 2026-12-06 main · Status: complete (standup `briefs/2026-12-06-standup.md`). This block is the main-run queue; the 2026-12-05 blocks below are history where they differ.
 
 Done (this run, verified by me unless marked):
-- Resume: state pulled at 20b1784; add_repo is not a tool here (repositories in scope; clone and pull worked). LIVE STATE CORRECTIONS (live wins): eBoot #226 MERGED 2026-12-06T20:27:21Z as af8ce06 and eCAD #125 MERGED 20:29:56Z as 89a5cdd, both by the other loop (provenance comments 7464349008 and 7464393701 signed av_mando); EoSim #140 merged as 371e8ca (already noted). Issues eBoot #225, eCAD #124, EoSim #139 closed; all three branches gone (404). eos #405 OPEN at 3b56fe4 (his merge of master), mergeable_state clean, only a Sourcery bot approval; eos #404 open. The other loop's train was running at 20:27-20:35Z: do not push to #405 while it works.
-- Inventory 20:5xZ (scripts/inventory.py, 192 calls; raw under inventory/2026-12-06, untracked): 150 open PRs; default branches red: eAI (Build PDF; srpatcha's #143 open), embeddedos-stack, www, embeddedos-org (all known). eBoot af8ce06, eCAD 89a5cdd, EoSim c3d621f rollups green after today's merges.
-- eos #405: NOT merged by me. The other loop moved the head (3b56fe4) and said it returns to its train tomorrow; check runs 32 success 0 failed (mine). mergeable_state is clean because sourcery-ai[bot] approved - a bot approval satisfies the required-review rule (protection read by me: 1 approval, enforce_admins off).
-- KEV: curl from the shell refused by the egress proxy (403 on www.cisa.gov). Not read.
-- Slot 1: eBoot PR #244 (loop/2026-12-06-factory-command-feed, head cd979b7), Fixes #227: three feeds + stop at first failed step in recovery_handle_factory_reset; 3 tests; ctest -LE valgrind 46/46, pytest 405+1 xfail, 5 mutations caught (mine). CI NOT READ. Independent review NOT DONE yet.
-- Slot 2: EoSim PR (number in the checkpoint line "slot2-eosim"; branch loop/2026-12-06-robot-estop-holds, head cfc12c3), Fixes #141 (G-ROB-01): E_STOP holds the joints, no latch; 3 tests, 2 mutations caught, pytest 2392 passed 11 skipped, ruff clean (mine). CI NOT READ. Review NOT DONE yet. EoSim #143 is the other loop's (#148) - not touched.
-In progress: review pass + research workers (domain 15 mining, self-check walk, backlog status refresh).
-Next (planned units, in order): fast lane (default-branch CI, KEV read attempt) -> merge train (#405 state only) -> consolidation brief (backlog re-score, self-check walk, week scoreboard, design proposal) -> slot 1 eBoot #223 (now unblocked by #226) -> slot 2 EoSim #141/#143 shared fix -> light sweep -> domain step 15 mining -> review pass -> standup.
-Carried, owed after the merges: eCAD #125 landed WITHOUT the Part 107 waiver sentence and the Part 108 row re-check (date 2026-12-07) - follow-up needed; eBoot #226 landed with the entry-save-before-first-feed question undecided - belongs with #227.
-Open questions / unverified: KEV not read since 2026-11-16; master CI after the three merges not yet read.
-Limits: no warning seen. GitHub core 13870 of 15000 left at 20:46Z. Headroom plenty. Units 1 of ~10.
-Signed: av_grogu · 2026-12-06T20:46Z (container clock)
+- Resume: state pulled at 20b1784; add_repo is not a tool here (repositories in scope). LIVE CORRECTIONS: eBoot #226 merged as af8ce06, eCAD #125 as 89a5cdd, EoSim #140 as 371e8ca, all by the other loop on 2026-12-06 (provenance comments signed av_mando); issues #225, #124, #139 closed; branches gone; default-branch rollups green.
+- eos #405: NOT merged by me. Head 3b56fe4 (the other loop's merge of master), 32 success 0 failed, mergeable_state clean on a sourcery-ai[bot] approval. The other loop said it returns to its train on 12-07.
+- Slot 1: eBoot PR #244 (loop/2026-12-06-factory-command-feed, head 2ab4ed1, Fixes #227). CI at 2ab4ed1: 29 success, 0 failed; stage-0 gate 380 free (404 on master). Independent review PASS-WITH-FINDINGS, fixed (comment 7465152608). 3 Sourcery threads answered and resolved. Follow-up issue eBoot #245.
+- Slot 2: EoSim PR #149 (loop/2026-12-06-robot-estop-holds, head 05f117b, Fixes #141, G-ROB-01). CI at 05f117b: 25 success, 0 failed. Review PASS-WITH-FINDINGS, fixed (comment 7465152372). 6 Sourcery threads answered and resolved.
+- Domain: mining (15) selected in three destinations (briefs/2026-12-06-domain.md, register, backlog rows 80-82); issues EoSim #150, #151, eCAD #132. Pointer -> 14 oil-gas.
+- Consolidation: briefs/2026-12-06-research.md (inventory, self-check walk 0 of 6, G-ARCH-02 = backlog row 83, week scoreboard); backlog statuses refreshed (re-score note of 2026-12-06).
+- This session is subscribed to eBoot #244 and EoSim #149.
+In progress: nothing half-pushed.
+Next (in order), next main run (Monday 2026-12-07, core platform):
+1. Merge train: eBoot #244 and EoSim #149 are eligible from 12-07. Head unmoved -> re-read check runs (eBoot: the gate line) -> merge only if GitHub does not ask for an admin bypass, and say in the standup on whose approval it rested -> confirm #227 / #141 closed -> master CI. eos #405: read its state first; the other loop has it on its train - do not race it.
+2. eCAD #125 follow-up (owed): Part 107 waiver sentence (eCFR Subpart E, 107.200/107.205) and the Part 108 row, only after a raw first-party read; the row's derived date is 2026-12-07.
+3. Slot candidates: G-MIN-01 (EoSim #151, S, 4/5); EoSim #150 (reset, all simulators - the first slice of G-ARCH-02); eos services CMAKE_SOURCE_DIR change + grep test after #405 lands (file the issue first); eBoot #245, #223 (mind #218 on core/recovery.c); eAI #136/#137 (G-MFG-01; eAI #140 by RinZ27 is on #137 - read it first); eos #327, #399, #406.
+4. Leads to reproduce then file: briefs/2026-12-06-domain.md section 8; robot.py IndexError with fewer than six servo channels; absent proximity sensor reads as a clear path.
+5. Stewardship: 150 PRs open, none reviewed by me for two weeks. eBoot #232/#235/#239 (Kartikey1306) and EoSim #145/#138 are the nearest to my work.
+6. Still unworked from 2026-11-24: items d, e (Dependabot eVera #122 - not in today's open list; check whether it closed), f.
+7. Domain: pointer 14 oil-gas; search the other loop's work first. Machinery Regulation window opens 2026-12-21.
+Open questions for Aswin (asked; do not re-ask): who approves my PRs / the #206 exemption merge (2026-11-30); the 2026-11-24 list. Reported today, not a question: a Sourcery bot approval satisfies the required review; ESP32-H2 (mission's reference target) vs ESP32-C6 (smart-home bundle decision).
+Open questions / unverified: KEV not read since 2026-11-16 (egress proxy refuses www.cisa.gov); Part 108 final-rule status Unknown; every standards row of the mining brief is a worker's summarised fetch; the self-check table is a worker read with three spot-checks; backlog status refresh is a worker's 113 API reads (rows 10, 74, 77 mine).
+Tooling: clear __pycache__ (or use python3 -B) between seeded-defect runs - a mutant of the same byte length written in the same second reuses stale bytecode; resolve threads with `gh api -X POST repos/O/R/pulls/N/ccr/comments/ID/resolve`; scripts/inventory.py needs `mkdir -p inventory/<date>` first (not fixed today).
+Limits: no usage or rate-limit warning seen. Five workers (about 727k tokens by the harness lines). GitHub core limit 15000, most unused. Headroom fine at the end.
+Signed: av_grogu · 2026-12-06T21:40Z (container clock)
 
 --- the 2026-12-05 notes follow ---
 Run: 2026-12-05 domain · Status: complete (standup `briefs/2026-12-05-domain-standup.md`). The 2026-12-05 MAIN-run note follows below this block and STILL STANDS as the main-run queue.

@@ -5,21 +5,61 @@
  "last_run": "2026-12-06",
  "repos": {
   "eos": {
-   "last_worked": "2026-12-05",
-   "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
+   "last_worked": "2026-12-06",
+   "last_swept": "2026-12-06 (check-only: scripts/inventory.py REST snapshot about 20:50Z, mine)",
    "default_branch": "master",
-   "head": "8e80ccb",
-   "head_date": "2026-11-15T18:52:27Z",
-   "ci_head": "no failing workflow in the newest 100 runs (worker read 2026-11-28)",
+   "head": "5b226fc",
+   "head_date": "2026-12-06T20:14:56Z",
+   "ci_head": "green",
    "ci_culprits": [],
    "open_prs": [
-    237,
-    268,
-    276,
-    283,
+    414,
+    413,
+    411,
+    409,
+    405,
+    398,
+    397,
+    396,
+    395,
+    394,
+    393,
+    390,
+    389,
+    388,
+    387,
+    386,
+    385,
+    384,
+    383,
+    379,
+    375,
+    374,
+    363,
+    362,
+    358,
+    357,
+    356,
+    355,
+    354,
+    341,
+    340,
+    339,
+    338,
+    337,
+    336,
+    335,
+    334,
+    332,
+    331,
+    325,
+    322,
+    318,
     290,
-    313,
-    314
+    283,
+    276,
+    268,
+    237
    ],
    "open_issues": [
     259,
@@ -27,7 +67,16 @@
     194,
     148
    ],
-   "loop_branches": [],
+   "loop_branches": [
+    "loop/2026-11-29-rtc-true-unix-time",
+    "loop/2026-12-02-eos7-keystore",
+    "loop/2026-12-02-eos351-storage-encrypt",
+    "loop/2026-12-02-eos-audit-log-order",
+    "loop/2026-12-02-eos-driver-teardown",
+    "loop/2026-12-03-eos10-hal-extended",
+    "loop/2026-12-05-subproject-test-includes",
+    "loop/2026-12-06-eos377-pkg-followups"
+   ],
    "commits": [
     "3771a63 fix(headers)",
     "4be0e5c test(headers)",
@@ -68,7 +117,7 @@
      "bot_review": "Sourcery at 79e475a: NULL deref (fixed d26fe34), doc blocks (fixed d26fe34), invalid-RTC-as-epoch (answered, thread left open: API decision)"
     }
    ],
-   "notes": "2026-11-16: #261 merged a7489b6 by the other loop (issue #260 closed). Issue #264 filed (posix_ipc.h ssize_t; claimed, next run slot 1 = G-API-01 slice 2 with a standalone-compile test). Measured: 59/60 public headers compile alone; 22/60 lack extern C. 2026-11-23: eos #286 (other loop) rewrites the wireless tutorial and adds the docs-include test: G-WCH-01 claimed by it; master b0f44f9. | 2026-11-24 domain run: issue #288 filed (power stub returns success; not claimed). | 2026-11-28 domain: issue #316 filed (RTC to Unix conversion), not claimed. av_grogu | 2026-12-05: issue #404 + PR #405 open (head a21b9bc, 34 checks success 0 failed, review PASS-WITH-FINDINGS); #316 now under the other loop's #402",
+   "notes": "2026-11-16: #261 merged a7489b6 by the other loop (issue #260 closed). Issue #264 filed (posix_ipc.h ssize_t; claimed, next run slot 1 = G-API-01 slice 2 with a standalone-compile test). Measured: 59/60 public headers compile alone; 22/60 lack extern C. 2026-11-23: eos #286 (other loop) rewrites the wireless tutorial and adds the docs-include test: G-WCH-01 claimed by it; master b0f44f9. | 2026-11-24 domain run: issue #288 filed (power stub returns success; not claimed). | 2026-11-28 domain: issue #316 filed (RTC to Unix conversion), not claimed. av_grogu | 2026-12-05: issue #404 + PR #405 open (head a21b9bc, 34 checks success 0 failed, review PASS-WITH-FINDINGS); #316 now under the other loop's #402 | 2026-12-06: #405 open at 3b56fe4 (the other loop merged master in; back on its train for 12-07); CI 32 success 0 failed (mine); mergeable_state clean on a sourcery-ai[bot] approval. #402 (other loop) merged 5b226fc, closing #316.",
    "issues_filed": [
     {
      "n": 260,
@@ -103,19 +152,20 @@
    ]
   },
   "eBoot": {
-   "last_worked": "2026-12-05",
-   "last_swept": "2026-11-28",
+   "last_worked": "2026-12-06",
+   "last_swept": "2026-12-06 (check-only: scripts/inventory.py REST snapshot about 20:50Z, mine)",
    "default_branch": "master",
-   "head": "bfb9c62",
-   "head_date": "2026-11-24T19:18:10Z",
-   "ci_head": "green: 7 of 7 runs success at 4cb2f4b, gate 436 free (read by av_grogu 2026-11-29)",
+   "head": "af8ce06",
+   "head_date": "2026-12-06T20:27:20Z",
+   "ci_head": "green",
    "ci_culprits": [],
    "open_prs": [
-    206,
-    214,
-    217,
+    239,
+    235,
+    232,
     218,
-    222
+    217,
+    214
    ],
    "open_issues": [
     205,
@@ -125,9 +175,7 @@
     219
    ],
    "loop_branches": [
-    "loop/2026-11-24-recovery-no-transport",
-    "loop/2026-11-27-ebt215-bootctl-save (av_mando)",
-    "loop/2026-11-28-stage0-own-memcpy"
+    "loop/2026-11-27-ebt215-bootctl-save"
    ],
    "commits": [
     "114c4e9 docs(boards): generate what each board port's ops table provides",
@@ -227,9 +275,10 @@
      "state": "open; CI at 8b1dfa8: 35 runs, 31 success, 2 skipped, 2 neutral, 0 failed (read by me); needs 1 approving review",
      "local": "eboot_test_recovery 22/22; ctest -LE valgrind 46/46; 5 mutations caught; stm32f4 stage-0 +8 bytes (CI gate at f445802: 404 free, reviewer's read)",
      "review": "independent review at f445802 PASS-WITH-FINDINGS; fixes in 8b1dfa8; comment 7292508460"
-    }
+    },
+    "#244"
    ],
-   "notes": "5a53746 and #177 merged 2fcc9a9 by the other loop. PR #185 OPEN for #179 (loop/2026-11-16-eboot-flash-stubs-fail-closed @6d1a37d, 4 commits; CI 31 success/0 fail per subagent; independent review NEEDS-WORK on changelog only -> fixed in 6d1a37d, fix not independently reviewed). Overlaps generated docs/board-ops-status.* and CHANGELOG with av_mando's open #181: second to merge must re-run tools/board_ops_status.py. Not filed: classifier evasions in board_ops_status.py; uart stubs (am64x, esp32, samd51); stm32mp1.h:22 overflow. av_mando issues #182 #183 #184 open. | 2026-11-21: memory-map census of 83 ports -> issues #194 (stm32mp1, fixed by #198), #195 samd51, #196 x86, #197 powerpc (open, each needs a layout decision; proposals in the issues). av_grogu | #199 filed (8 small-flash ports, slots outside flash). 12 of 83 ports had a contradiction; 11 tracked in KNOWN. 2026-11-23: master beb5080 (#200 bootloader replacement merged by the other loop; #203 open, theirs). No .gitattributes; git ls-files --eol: 555 lf, 15 crlf, 9 mixed (G-DX-02). Edit CRLF files in bytes mode only. | 2026-11-28: #207 closed by #212 (size gate, 16-byte minimum). #206 head e45f916 red at the gate (4 bytes free, worker read of the log); #214 (srpatcha) and #218 (av_mando) blocked on the same room. Issue #219 + PR #220 (stage-0 own memcpy/memset, 424 bytes locally). arm-none-eabi-gcc 13.2.1 installs by apt after apt-get update. | 2026-12-05: #226 master merged in, head 68d5d00, 0 failed checks, 0 approvals",
+   "notes": "5a53746 and #177 merged 2fcc9a9 by the other loop. PR #185 OPEN for #179 (loop/2026-11-16-eboot-flash-stubs-fail-closed @6d1a37d, 4 commits; CI 31 success/0 fail per subagent; independent review NEEDS-WORK on changelog only -> fixed in 6d1a37d, fix not independently reviewed). Overlaps generated docs/board-ops-status.* and CHANGELOG with av_mando's open #181: second to merge must re-run tools/board_ops_status.py. Not filed: classifier evasions in board_ops_status.py; uart stubs (am64x, esp32, samd51); stm32mp1.h:22 overflow. av_mando issues #182 #183 #184 open. | 2026-11-21: memory-map census of 83 ports -> issues #194 (stm32mp1, fixed by #198), #195 samd51, #196 x86, #197 powerpc (open, each needs a layout decision; proposals in the issues). av_grogu | #199 filed (8 small-flash ports, slots outside flash). 12 of 83 ports had a contradiction; 11 tracked in KNOWN. 2026-11-23: master beb5080 (#200 bootloader replacement merged by the other loop; #203 open, theirs). No .gitattributes; git ls-files --eol: 555 lf, 15 crlf, 9 mixed (G-DX-02). Edit CRLF files in bytes mode only. | 2026-11-28: #207 closed by #212 (size gate, 16-byte minimum). #206 head e45f916 red at the gate (4 bytes free, worker read of the log); #214 (srpatcha) and #218 (av_mando) blocked on the same room. Issue #219 + PR #220 (stage-0 own memcpy/memset, 424 bytes locally). arm-none-eabi-gcc 13.2.1 installs by apt after apt-get update. | 2026-12-05: #226 master merged in, head 68d5d00, 0 failed checks, 0 approvals | 2026-12-06: #226 merged af8ce06 by the other loop (#225 closed). PR #244 opened (loop/2026-12-06-factory-command-feed, head 2ab4ed1, Fixes #227): CI 29 success 0 failed, stage-0 380 free (mine); review PASS-WITH-FINDINGS, fixed; threads resolved; merge not before 2026-12-07. Issue #245 filed (failed FACTORY save, RAM vs flash).",
    "issues_filed": [
     {
      "n": 178,
@@ -288,16 +337,21 @@
   },
   "ebuild": {
    "last_worked": null,
-   "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
+   "last_swept": "2026-12-06 (check-only: scripts/inventory.py REST snapshot about 20:50Z, mine)",
    "default_branch": "master",
-   "head": "194afdb",
-   "head_date": "2026-11-13T19:00:18Z",
-   "ci_head": "no failing workflow in the newest 100 runs (worker read 2026-11-28)",
+   "head": "dde9957",
+   "head_date": "2026-12-05T19:28:47Z",
+   "ci_head": "green",
    "ci_culprits": [],
    "open_prs": [
-    257,
+    292,
+    290,
+    289,
+    286,
+    278,
+    277,
     260,
-    274
+    257
    ],
    "open_issues": [
     192,
@@ -311,17 +365,20 @@
   },
   "eIPC": {
    "last_worked": "2026-11-24",
-   "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
+   "last_swept": "2026-12-06 (check-only: scripts/inventory.py REST snapshot about 20:50Z, mine)",
    "default_branch": "master",
-   "head": "212dee7",
-   "head_date": "2026-11-15T19:07:59Z",
-   "ci_head": "no failing workflow in the newest 100 runs (worker read 2026-11-28)",
+   "head": "69d4318",
+   "head_date": "2026-11-30T19:16:38Z",
+   "ci_head": "green",
    "ci_culprits": [],
    "open_prs": [
+    93,
     90
    ],
    "open_issues": [],
-   "loop_branches": [],
+   "loop_branches": [
+    "loop/2026-11-24-scorecard-pin-2-5-0"
+   ],
    "commits": [
     "0d9939e1 ci(book): build the guide PDF again (SIGNED by session key -> GitHub shows unknown_key; all later commits unsigned)",
     "147afd2 fix(ci): book header shows the title, and the footer no longer overprints",
@@ -375,30 +432,38 @@
   },
   "eSec": {
    "last_worked": null,
-   "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
+   "last_swept": "2026-12-06 (check-only: scripts/inventory.py REST snapshot about 20:50Z, mine)",
    "default_branch": "master",
-   "head": "76bb833",
-   "head_date": "2026-11-09T19:15:50Z",
-   "ci_head": "no failing workflow in the newest 100 runs (worker read 2026-11-28)",
+   "head": "86ee700",
+   "head_date": "2026-11-30T19:15:42Z",
+   "ci_head": "green",
    "ci_culprits": [],
-   "open_prs": [],
+   "open_prs": [
+    16,
+    14
+   ],
    "open_issues": [
     5
    ],
-   "loop_branches": [],
+   "loop_branches": [
+    "loop/2026-12-03-cy1-dac-provisioning"
+   ],
    "commits": [],
    "prs": [],
    "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run."
   },
   "eNet": {
    "last_worked": null,
-   "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
+   "last_swept": "2026-12-06 (check-only: scripts/inventory.py REST snapshot about 20:50Z, mine)",
    "default_branch": "master",
-   "head": "a6d70c1",
-   "head_date": "2026-11-14T18:54:25Z",
-   "ci_head": "no failing workflow in the newest 100 runs (worker read 2026-11-28)",
+   "head": "16118b4",
+   "head_date": "2026-12-06T20:13:35Z",
+   "ci_head": "green",
    "ci_culprits": [],
-   "open_prs": [],
+   "open_prs": [
+    28,
+    26
+   ],
    "open_issues": [
     15,
     7
@@ -407,7 +472,11 @@
     "loop/2026-11-08-enet-ble-audit",
     "loop/2026-11-11-enet-pin-refresh",
     "loop/2026-11-13-hub-voice-split",
-    "loop/2026-11-15-enet-sh4-gapmap"
+    "loop/2026-11-22-sh7-esp32c6",
+    "loop/2026-11-23-sh9-c6-radio",
+    "loop/2026-11-24-sh-voice-split",
+    "loop/2026-12-02-sh12-ehub-agent-surface",
+    "loop/2026-12-06-sh13-child-nightvision"
    ],
    "commits": [],
    "prs": [],
@@ -415,18 +484,36 @@
   },
   "eAI": {
    "last_worked": "2026-11-24",
-   "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
+   "last_swept": "2026-12-06 (check-only: scripts/inventory.py REST snapshot about 20:50Z, mine)",
    "default_branch": "master",
-   "head": "3617b26",
-   "head_date": "2026-11-15T18:56:24Z",
-   "ci_head": "no failing workflow in the newest 100 runs (worker read 2026-11-28)",
-   "ci_culprits": [],
+   "head": "ef3480b",
+   "head_date": "2026-12-05T19:21:36Z",
+   "ci_head": "red",
+   "ci_culprits": [
+    "Build PDF"
+   ],
    "open_prs": [
-    96,
-    107,
-    110,
+    149,
+    147,
+    145,
+    143,
+    140,
+    139,
+    135,
+    133,
+    131,
+    130,
+    127,
+    125,
+    122,
+    120,
+    118,
+    116,
+    114,
     112,
-    114
+    110,
+    107,
+    96
    ],
    "open_issues": [
     83,
@@ -463,17 +550,19 @@
   },
   "eNI": {
    "last_worked": "2026-11-16",
-   "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
+   "last_swept": "2026-12-06 (check-only: scripts/inventory.py REST snapshot about 20:50Z, mine)",
    "default_branch": "master",
-   "head": "98295bc",
-   "head_date": "2026-11-14T18:55:14Z",
-   "ci_head": "no failing workflow in the newest 100 runs (worker read 2026-11-28)",
+   "head": "01aea57",
+   "head_date": "2026-12-06T11:45:46Z",
+   "ci_head": "green",
    "ci_culprits": [],
    "open_prs": [
-    80,
-    81,
+    118,
+    116,
+    92,
     82,
-    92
+    81,
+    80
    ],
    "open_issues": [
     59,
@@ -501,11 +590,11 @@
   },
   "eosllm": {
    "last_worked": null,
-   "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
+   "last_swept": "2026-12-06 (check-only: scripts/inventory.py REST snapshot about 20:50Z, mine)",
    "default_branch": "master",
-   "head": "bfdf493",
-   "head_date": "2026-11-15T18:58:20Z",
-   "ci_head": "no failing workflow in the newest 100 runs (worker read 2026-11-28)",
+   "head": "e7a9a69",
+   "head_date": "2026-12-06T20:29:06Z",
+   "ci_head": "green",
    "ci_culprits": [],
    "open_prs": [],
    "open_issues": [],
@@ -515,25 +604,37 @@
    "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run."
   },
   "EoSim": {
-   "last_worked": "2026-12-05",
-   "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
+   "last_worked": "2026-12-06",
+   "last_swept": "2026-12-06 (check-only: scripts/inventory.py REST snapshot about 20:50Z, mine)",
    "default_branch": "master",
-   "head": "e5bcefb",
-   "head_date": "2026-11-15T18:55:40Z",
-   "ci_head": "no failing workflow in the newest 100 runs (worker read 2026-11-28)",
+   "head": "c3d621f",
+   "head_date": "2026-12-06T20:27:45Z",
+   "ci_head": "green",
    "ci_culprits": [],
    "open_prs": [
-    116,
+    148,
+    145,
+    138,
+    136,
+    134,
+    132,
+    130,
+    128,
+    124,
     118,
-    122
+    116
    ],
    "open_issues": [
     37
    ],
-   "loop_branches": [],
+   "loop_branches": [
+    "loop/2026-12-06-industrial-estop-hold"
+   ],
    "commits": [],
-   "prs": [],
-   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: PR #16 (srpatcha, from 2026-08-28) held: needs rebase + lint; guidance posted 2026-11-01 and 2026-11-06. Platforms: 161 dirs; rp2040 yes, rp2350 no; esp32-h2 no. | 2026-11-21 domain: head 28705e6 (ls-remote). 159 platform.yml; Cortex-M33: nrf5340, nrf9160; no STM32U5/L5. Issue #95 filed. | 2026-11-24: issues #106, #107 filed (TrafficSimulator), not claimed. | 2026-12-05: issue #139 + PR #140 open (head 269f448); issue #141 (E_STOP label only)",
+   "prs": [
+    "#149"
+   ],
+   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: PR #16 (srpatcha, from 2026-08-28) held: needs rebase + lint; guidance posted 2026-11-01 and 2026-11-06. Platforms: 161 dirs; rp2040 yes, rp2350 no; esp32-h2 no. | 2026-11-21 domain: head 28705e6 (ls-remote). 159 platform.yml; Cortex-M33: nrf5340, nrf9160; no STM32U5/L5. Issue #95 filed. | 2026-11-24: issues #106, #107 filed (TrafficSimulator), not claimed. | 2026-12-05: issue #139 + PR #140 open (head 269f448); issue #141 (E_STOP label only) | 2026-12-06: #140 merged 371e8ca by the other loop (#139 closed). PR #149 opened (loop/2026-12-06-robot-estop-holds, head 05f117b, Fixes #141): CI 25 success 0 failed (mine); review PASS-WITH-FINDINGS, fixed; threads resolved. Issues #150 (reset+tick KeyError, 40 of 51 simulators), #151 (mining alarm inert) filed. #148 is the other loop's (closes #143).",
    "issues_filed": [
     {
      "n": 95,
@@ -546,16 +647,26 @@
   },
   "EoStudio": {
    "last_worked": null,
-   "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
+   "last_swept": "2026-12-06 (check-only: scripts/inventory.py REST snapshot about 20:50Z, mine)",
    "default_branch": "master",
-   "head": "8c9d4a5",
-   "head_date": "2026-11-15T18:56:07Z",
-   "ci_head": "no failing workflow in the newest 100 runs (worker read 2026-11-28)",
+   "head": "acefa5b",
+   "head_date": "2026-12-06T20:27:54Z",
+   "ci_head": "green",
    "ci_culprits": [],
    "open_prs": [
-    80,
+    119,
+    112,
+    110,
+    108,
+    104,
+    98,
+    96,
+    94,
+    92,
+    90,
+    84,
     82,
-    84
+    80
    ],
    "open_issues": [
     44
@@ -567,15 +678,15 @@
   },
   "eDB": {
    "last_worked": null,
-   "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
+   "last_swept": "2026-12-06 (check-only: scripts/inventory.py REST snapshot about 20:50Z, mine)",
    "default_branch": "master",
-   "head": "3b53b94",
-   "head_date": "2026-11-15T18:56:34Z",
-   "ci_head": "no failing workflow in the newest 100 runs (worker read 2026-11-28)",
+   "head": "fdfb197",
+   "head_date": "2026-12-06T20:36:21Z",
+   "ci_head": "green",
    "ci_culprits": [],
    "open_prs": [
-    142,
-    251
+    352,
+    346
    ],
    "open_issues": [
     129,
@@ -591,15 +702,18 @@
   },
   "eApps": {
    "last_worked": null,
-   "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
+   "last_swept": "2026-12-06 (check-only: scripts/inventory.py REST snapshot about 20:50Z, mine)",
    "default_branch": "master",
    "head": "14162e6",
-   "head_date": "2026-11-15T18:57:41Z",
-   "ci_head": "red scheduled only (worker 2026-11-28): Mobile Platform Tests / Setup Android SDK - issue #53",
-   "ci_culprits": [
-    "Mobile Platform Tests (scheduled): Android Emulator Test / Setup Android SDK - issue #53"
+   "head_date": "2026-11-26T05:46:12Z",
+   "ci_head": "green",
+   "ci_culprits": [],
+   "open_prs": [
+    80,
+    78,
+    75,
+    73
    ],
-   "open_prs": [],
    "open_issues": [
     53
    ],
@@ -610,16 +724,13 @@
   },
   "eOffice": {
    "last_worked": null,
-   "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
+   "last_swept": "2026-12-06 (check-only: scripts/inventory.py REST snapshot about 20:50Z, mine)",
    "default_branch": "master",
-   "head": "921d6d8",
-   "head_date": "2026-11-13T18:56:10Z",
-   "ci_head": "no failing workflow in the newest 100 runs (worker read 2026-11-28)",
+   "head": "6713dcf",
+   "head_date": "2026-12-06T20:29:16Z",
+   "ci_head": "green",
    "ci_culprits": [],
-   "open_prs": [
-    95,
-    107
-   ],
+   "open_prs": [],
    "open_issues": [],
    "loop_branches": [],
    "commits": [],
@@ -628,31 +739,36 @@
   },
   "eBrowser": {
    "last_worked": null,
-   "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
+   "last_swept": "2026-12-06 (check-only: scripts/inventory.py REST snapshot about 20:50Z, mine)",
    "default_branch": "master",
-   "head": "ceff6ee",
-   "head_date": "2026-11-13T18:56:14Z",
-   "ci_head": "no failing workflow in the newest 100 runs (worker read 2026-11-28)",
+   "head": "3703adf",
+   "head_date": "2026-12-05T19:25:03Z",
+   "ci_head": "green",
    "ci_culprits": [],
-   "open_prs": [],
+   "open_prs": [
+    97,
+    95,
+    93,
+    87,
+    85,
+    82
+   ],
    "open_issues": [
     60,
     57
    ],
-   "loop_branches": [
-    "loop/2026-11-15-ebrowser-perf-fork"
-   ],
+   "loop_branches": [],
    "commits": [],
    "prs": [],
    "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: PR #59 (other loop, today) fixes perf workflow on fork PRs; #58 (Greeva48) held on that."
   },
   "eFlow": {
    "last_worked": null,
-   "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
+   "last_swept": "2026-12-06 (check-only: scripts/inventory.py REST snapshot about 20:50Z, mine)",
    "default_branch": "master",
-   "head": "7dda40b",
-   "head_date": "2026-11-11T18:51:47Z",
-   "ci_head": "no failing workflow in the newest 100 runs (worker read 2026-11-28)",
+   "head": "71e91f0",
+   "head_date": "2026-12-02T19:44:42Z",
+   "ci_head": "green",
    "ci_culprits": [],
    "open_prs": [],
    "open_issues": [],
@@ -663,17 +779,18 @@
   },
   "eVera": {
    "last_worked": null,
-   "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
+   "last_swept": "2026-12-06 (check-only: scripts/inventory.py REST snapshot about 20:50Z, mine)",
    "default_branch": "master",
-   "head": "298ffea",
-   "head_date": "2026-11-15T18:59:42Z",
-   "ci_head": "no failing workflow in the newest 100 runs (worker read 2026-11-28)",
+   "head": "3c22af0",
+   "head_date": "2026-12-06T20:29:40Z",
+   "ci_head": "green",
    "ci_culprits": [],
    "open_prs": [
-    65,
+    148,
+    146,
+    144,
     100,
-    122,
-    131
+    65
    ],
    "open_issues": [
     60,
@@ -688,11 +805,11 @@
   },
   "eFirmware": {
    "last_worked": null,
-   "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
+   "last_swept": "2026-12-06 (check-only: scripts/inventory.py REST snapshot about 20:50Z, mine)",
    "default_branch": "master",
    "head": "7f629cd",
-   "head_date": "2026-11-12T19:09:16Z",
-   "ci_head": "no failing workflow in the newest 100 runs (worker read 2026-11-28)",
+   "head_date": "2026-11-26T15:58:02Z",
+   "ci_head": "green",
    "ci_culprits": [],
    "open_prs": [],
    "open_issues": [],
@@ -703,15 +820,20 @@
   },
   "eos-health": {
    "last_worked": null,
-   "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
+   "last_swept": "2026-12-06 (check-only: scripts/inventory.py REST snapshot about 20:50Z, mine)",
    "default_branch": "main",
-   "head": "e39610b",
-   "head_date": "2026-11-15T18:58:47Z",
-   "ci_head": "no failing workflow in the newest 100 runs (worker read 2026-11-28)",
+   "head": "babc186",
+   "head_date": "2026-12-05T19:25:28Z",
+   "ci_head": "green",
    "ci_culprits": [],
    "open_prs": [
-    45,
-    47
+    63,
+    62,
+    61,
+    60,
+    56,
+    47,
+    45
    ],
    "open_issues": [
     2
@@ -723,13 +845,17 @@
   },
   "eos-aero": {
    "last_worked": null,
-   "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
+   "last_swept": "2026-12-06 (check-only: scripts/inventory.py REST snapshot about 20:50Z, mine)",
    "default_branch": "master",
-   "head": "2f9143a",
-   "head_date": "2026-10-17T17:53:31Z",
-   "ci_head": "no failing workflow in the newest 100 runs (worker read 2026-11-28)",
+   "head": "9e8c224",
+   "head_date": "2026-12-01T18:55:01Z",
+   "ci_head": "green",
    "ci_culprits": [],
-   "open_prs": [],
+   "open_prs": [
+    31,
+    29,
+    25
+   ],
    "open_issues": [],
    "loop_branches": [],
    "commits": [],
@@ -737,12 +863,12 @@
    "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run."
   },
   "eCAD-Hardware-Products": {
-   "last_worked": "2026-12-05",
-   "last_swept": "2026-11-28",
+   "last_worked": "2026-12-06",
+   "last_swept": "2026-12-06 (check-only: scripts/inventory.py REST snapshot about 20:50Z, mine)",
    "default_branch": "master",
-   "head": "8ecfad8",
-   "head_date": "2026-11-09T19:16:25Z",
-   "ci_head": "no failing workflow in the newest 100 runs (worker read 2026-11-28)",
+   "head": "89a5cdd",
+   "head_date": "2026-12-06T20:29:56Z",
+   "ci_head": "green",
    "ci_culprits": [],
    "open_prs": [],
    "open_issues": [
@@ -750,7 +876,9 @@
     28,
     27
    ],
-   "loop_branches": [],
+   "loop_branches": [
+    "loop/2026-11-24-scorecard-pin-2-5-0"
+   ],
    "commits": [],
    "prs": [
     {
@@ -781,7 +909,7 @@
      "review": "independent review at ae188c9 PASS-WITH-FINDINGS; fixes in d8551ab; comment 7292508944; regulatory text secondary"
     }
    ],
-   "notes": "5.2 GB clone; local checkout shows ~153 unrelated dirty files (LFS/line endings) - never git add -A here. PR #88 OPEN for #85 (loop/2026-11-16-ecad-v2x-dsrc-sunset @1ddb0e2, 3 commits, 6 docs; CI 19 success/0 fail per subagent; review NEEDS-WORK -> fixed). Issue #87 filed (scripts assert DSRC; not claimed). Other eRadar360 files still say DSRC (listed in PR comment). NEXT: G-UAS-02; G-SUS-02. | 2026-11-21: issue #93 filed (eEdu-Kit BOM). eCAD #92 (av_mando) covers #87/#89. | 2026-11-21 domain: head 2595a2a (ls-remote). Issues #94, #95 filed from the edge-ai step. PR #92 open (loop/2026-11-21-ecad-cv2x, not mine). 2026-11-23: issue #105 filed (eAccess-Pro datasheet vs BOM), signed av_grogu, not claimed. master 907015a. | 2026-11-23 domain run: issues #106 (BQ40Z80 vs 48 V pack) and #107 (eInspect-Site is one table row) filed, not claimed; head 907015a. | 2026-11-24 domain run: issue #111 filed (eHydro BOM vs datasheet/catalog; not claimed). | 2026-11-28: issue #118 filed (eWM-DN50 documents disagree), not claimed. Queued, not filed: eLeakDetect row only; taxonomy.json l.209-228 -> eWater_CAD_Design (no directory). | 2026-11-28 domain: issue #119 filed (eHUM-400 IPC class), not claimed. av_grogu | 2026-12-05: #125 head fc97e93 (footnote); waiver sentence and Part 108 recheck still owed",
+   "notes": "5.2 GB clone; local checkout shows ~153 unrelated dirty files (LFS/line endings) - never git add -A here. PR #88 OPEN for #85 (loop/2026-11-16-ecad-v2x-dsrc-sunset @1ddb0e2, 3 commits, 6 docs; CI 19 success/0 fail per subagent; review NEEDS-WORK -> fixed). Issue #87 filed (scripts assert DSRC; not claimed). Other eRadar360 files still say DSRC (listed in PR comment). NEXT: G-UAS-02; G-SUS-02. | 2026-11-21: issue #93 filed (eEdu-Kit BOM). eCAD #92 (av_mando) covers #87/#89. | 2026-11-21 domain: head 2595a2a (ls-remote). Issues #94, #95 filed from the edge-ai step. PR #92 open (loop/2026-11-21-ecad-cv2x, not mine). 2026-11-23: issue #105 filed (eAccess-Pro datasheet vs BOM), signed av_grogu, not claimed. master 907015a. | 2026-11-23 domain run: issues #106 (BQ40Z80 vs 48 V pack) and #107 (eInspect-Site is one table row) filed, not claimed; head 907015a. | 2026-11-24 domain run: issue #111 filed (eHydro BOM vs datasheet/catalog; not claimed). | 2026-11-28: issue #118 filed (eWM-DN50 documents disagree), not claimed. Queued, not filed: eLeakDetect row only; taxonomy.json l.209-228 -> eWater_CAD_Design (no directory). | 2026-11-28 domain: issue #119 filed (eHUM-400 IPC class), not claimed. av_grogu | 2026-12-05: #125 head fc97e93 (footnote); waiver sentence and Part 108 recheck still owed | 2026-12-06: #125 merged 89a5cdd by the other loop (#124 closed) WITHOUT the Part 107 waiver sentence and the Part 108 re-check: follow-up owed after a raw first-party read. Issue #132 filed (eHaul-Auto claims without BOM parts).",
    "issues_filed": [
     {
      "n": 85,
@@ -826,22 +954,20 @@
   },
   "embeddedos-stack": {
    "last_worked": "2026-11-16",
-   "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
+   "last_swept": "2026-12-06 (check-only: scripts/inventory.py REST snapshot about 20:50Z, mine)",
    "default_branch": "master",
    "head": "f4b9a20",
-   "head_date": "2026-11-09T19:16:32Z",
-   "ci_head": "red (worker 2026-11-28): CI eFab upload = artifact storage quota (quoted); 3 scheduled workflows fail in 2-3 s with no steps/logs (cause NOT READ)",
+   "head_date": "2026-11-23T20:31:23Z",
+   "ci_head": "red",
    "ci_culprits": [
-    "Coverage Summary & Release Table",
-    "Build Firmware -- ebuild",
-    "Build Firmware -- eNI",
-    "Build Firmware -- eAI",
-    "Build Electron Desktop -- eVera",
-    "Simulate -- eNI",
     "Build Web -- www.embeddedos.org",
-    "Build Web -- eOffice"
+    "Build Python -- eVera",
+    "Build Web -- www.embeddedos.org",
+    "Build Web -- www.embeddedos.org",
+    "Build Python -- eVera"
    ],
    "open_prs": [
+    53,
     34
    ],
    "open_issues": [
@@ -885,15 +1011,16 @@
   },
   "www.embeddedos.org": {
    "last_worked": null,
-   "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
+   "last_swept": "2026-12-06 (check-only: scripts/inventory.py REST snapshot about 20:50Z, mine)",
    "default_branch": "master",
-   "head": "5eb7398",
-   "head_date": "2026-11-07T17:25:54Z",
-   "ci_head": "red (worker 2026-11-28): CI run 45764290072 jobs php-tests, build-and-test; error NOT READ",
+   "head": "605c8d9",
+   "head_date": "2026-12-01T07:15:18Z",
+   "ci_head": "red",
    "ci_culprits": [
     "build-and-test"
    ],
    "open_prs": [
+    153,
     150
    ],
    "open_issues": [
@@ -905,7 +1032,8 @@
     26
    ],
    "loop_branches": [
-    "loop/2026-11-01-www-follow-redirects"
+    "loop/2026-11-01-www-follow-redirects",
+    "loop/2026-12-01-www-prettier"
    ],
    "commits": [],
    "prs": [],
@@ -913,21 +1041,23 @@
   },
   "embeddedos-org": {
    "last_worked": null,
-   "last_swept": "2026-11-28 (check-only: head by ls-remote, mine; CI per briefs/2026-11-28-ci-sweep.txt, a worker read)",
+   "last_swept": "2026-12-06 (check-only: scripts/inventory.py REST snapshot about 20:50Z, mine)",
    "default_branch": "master",
-   "head": "b40b750",
-   "head_date": "2026-11-10T19:05:43Z",
-   "ci_head": "red scheduled only (worker 2026-11-28): health-check 23 broken links - issue #16; PR #21 open 2026-11-28 retargets the crawl (author account Aswin-V; signature not read)",
+   "head": "b86cef6",
+   "head_date": "2026-11-29T18:58:17Z",
+   "ci_head": "red",
    "ci_culprits": [
-    "health-check (scheduled): Crawl developer portal - issue #16"
+    "Crawl live sites for broken links"
    ],
    "open_prs": [
-    21
+    22
    ],
    "open_issues": [
     16
    ],
-   "loop_branches": [],
+   "loop_branches": [
+    "loop/2026-11-28-healthcheck-retarget"
+   ],
    "commits": [],
    "prs": [],
    "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: Scheduled health-check failing since at least 2026-11-09 (issue #16, 22 broken links). Head CI green. No llms.txt."
@@ -1650,7 +1780,8 @@
    "court": "Aswin / a reviewer with approval rights",
    "since": "2026-11-30",
    "source": "run 2026-11-30 main",
-   "verified_live": true
+   "verified_live": true,
+   "note": "2026-12-06: eBoot #226 and eCAD #125 were merged by the other loop; eos #320 was closed unmerged. Observed (protection read by av_grogu): an approval by sourcery-ai[bot] satisfies the 1-approval rule, so mergeable_state reads clean with no person's review. Whether a bot approval is the approval Aswin wants is his call; asked 2026-11-30 as 'who approves my PRs', not re-asked. Open under this item now: eos #405, eBoot #244, EoSim #149."
   }
  ],
  "runs": {
@@ -1963,6 +2094,27 @@
    "signed": "av_grogu",
    "standup": "briefs/2026-12-05-domain-standup.md",
    "ended": "2026-12-06T01:27Z"
+  },
+  "2026-12-06": {
+   "wall_clock": "20:46Z to about 21:40Z by the container clock (unmeasured against the harness)",
+   "cost": "unmeasured (5 workers, about 727k worker tokens by the harness lines)",
+   "signed": "av_grogu",
+   "prs_opened": [
+    "eBoot #244",
+    "EoSim #149"
+   ],
+   "merged": [],
+   "merged_by_other_loop": [
+    "eBoot #226",
+    "eCAD #125",
+    "EoSim #140"
+   ],
+   "issues": [
+    "EoSim #150",
+    "EoSim #151",
+    "eCAD #132",
+    "eBoot #245"
+   ]
   }
  },
  "inventory": {
@@ -2023,6 +2175,22 @@
    "kind": "DELTA walk only (ls-tree of live trees for what this week's merges could change); not a full link-by-link walk",
    "brief": "briefs/2026-11-29-research.md §B",
    "changes": "ESP32 LX6 port in eos and esp32-qemu in EoSim, still no ESP32-H2 anywhere; eBoot stm32f4 stage-0 436 bytes free; RP2350 still without an EoSim platform; Linux-capable not checked"
+  },
+  "2026-12-06": {
+   "signed": "av_grogu",
+   "walkable": "0 of 6",
+   "links_exist": {
+    "RP2350": "0/8",
+    "ESP32-H2": "0/8",
+    "STM32F407": "5/8",
+    "Linux-capable": "3/8",
+    "Rover+Jetson": "1/8",
+    "iCE40": "1/8"
+   },
+   "counting": "EXISTS only; the 2026-11-22 figures counted PARTIAL as seen, so the two are not comparable",
+   "shared_gap": "cloud messaging (eos MQTT connect/disconnect only; publish/subscribe return -1) and monitoring absent for every target",
+   "brief": "briefs/2026-12-06-research.md §B",
+   "confidence": "worker read of origin/master in 11 clones + my spot-checks (rp2350, esp32-h2 greps; net.c:327-340)"
   }
  },
  "new_repos_seen": [
