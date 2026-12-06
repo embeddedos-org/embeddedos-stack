@@ -1,4 +1,16 @@
 # Continuation — av_grogu
+Run: 2026-12-06 main · Status: in-progress (Sunday consolidation). This block is the newest; the 2026-12-05 blocks below are history where they differ.
+
+Done (this run, verified by me unless marked):
+- Resume: state pulled at 20b1784; add_repo is not a tool here (repositories in scope; clone and pull worked). LIVE STATE CORRECTIONS (live wins): eBoot #226 MERGED 2026-12-06T20:27:21Z as af8ce06 and eCAD #125 MERGED 20:29:56Z as 89a5cdd, both by the other loop (provenance comments 7464349008 and 7464393701 signed av_mando); EoSim #140 merged as 371e8ca (already noted). Issues eBoot #225, eCAD #124, EoSim #139 closed; all three branches gone (404). eos #405 OPEN at 3b56fe4 (his merge of master), mergeable_state clean, only a Sourcery bot approval; eos #404 open. The other loop's train was running at 20:27-20:35Z: do not push to #405 while it works.
+In progress: post-merge master CI reads (eBoot, eCAD, EoSim); inventory.
+Next (planned units, in order): fast lane (default-branch CI, KEV read attempt) -> merge train (#405 state only) -> consolidation brief (backlog re-score, self-check walk, week scoreboard, design proposal) -> slot 1 eBoot #223 (now unblocked by #226) -> slot 2 EoSim #141/#143 shared fix -> light sweep -> domain step 15 mining -> review pass -> standup.
+Carried, owed after the merges: eCAD #125 landed WITHOUT the Part 107 waiver sentence and the Part 108 row re-check (date 2026-12-07) - follow-up needed; eBoot #226 landed with the entry-save-before-first-feed question undecided - belongs with #227.
+Open questions / unverified: KEV not read since 2026-11-16; master CI after the three merges not yet read.
+Limits: no warning seen. GitHub core 13870 of 15000 left at 20:46Z. Headroom plenty. Units 1 of ~10.
+Signed: av_grogu · 2026-12-06T20:46Z (container clock)
+
+--- the 2026-12-05 notes follow ---
 Run: 2026-12-05 domain · Status: complete (standup `briefs/2026-12-05-domain-standup.md`). The 2026-12-05 MAIN-run note follows below this block and STILL STANDS as the main-run queue.
 
 Done (this run, verified by me unless marked):
