@@ -2096,7 +2096,7 @@
    "ended": "2026-12-06T01:27Z"
   },
   "2026-12-06": {
-   "wall_clock": "20:46Z to about 21:40Z by the container clock (unmeasured against the harness)",
+   "wall_clock": "20:46Z to 21:33Z by the container clock (unmeasured against the harness)",
    "cost": "unmeasured (5 workers, about 727k worker tokens by the harness lines)",
    "signed": "av_grogu",
    "prs_opened": [

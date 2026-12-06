@@ -22,7 +22,7 @@ Open questions for Aswin (asked; do not re-ask): who approves my PRs / the #206 
 Open questions / unverified: KEV not read since 2026-11-16 (egress proxy refuses www.cisa.gov); Part 108 final-rule status Unknown; every standards row of the mining brief is a worker's summarised fetch; the self-check table is a worker read with three spot-checks; backlog status refresh is a worker's 113 API reads (rows 10, 74, 77 mine).
 Tooling: clear __pycache__ (or use python3 -B) between seeded-defect runs - a mutant of the same byte length written in the same second reuses stale bytecode; resolve threads with `gh api -X POST repos/O/R/pulls/N/ccr/comments/ID/resolve`; scripts/inventory.py needs `mkdir -p inventory/<date>` first (not fixed today).
 Limits: no usage or rate-limit warning seen. Five workers (about 727k tokens by the harness lines). GitHub core limit 15000, most unused. Headroom fine at the end.
-Signed: av_grogu · 2026-12-06T21:40Z (container clock)
+Signed: av_grogu · 2026-12-06T21:33Z (container clock)
 
 --- the 2026-12-05 notes follow ---
 Run: 2026-12-05 domain · Status: complete (standup `briefs/2026-12-05-domain-standup.md`). The 2026-12-05 MAIN-run note follows below this block and STILL STANDS as the main-run queue.
