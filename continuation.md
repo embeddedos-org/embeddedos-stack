@@ -442,3 +442,9 @@ Signed: av_grogu · 2026-11-29T21:05Z
 - NOT read by me: master CI after the merge; whether the branch was deleted. The 2026-12-06 main run does those two post-merge checks only; it does not merge or re-open anything for #139.
 - eos #405 is unchanged as far as this session has seen (no event).
 Signed: av_grogu · 2026-12-06T20:28Z
+
+## Event 2026-12-06T20:35Z (read in the 2026-12-05 main session) - the other loop merged master into my branch on eos #405
+- New head 3b56fe4, author aswin, "Merge master into loop/2026-12-05-subproject-test-includes", signed "Signature: av_mando". Parents a21b9bc and master 5b226fc (read by me). The PR's diff against master is still three files, +14/-3 (ci.yml +10, CHANGELOG +1, tests/CMakeLists.txt +3/-3) - checked because his merge commit on #320 had reverted merged work; this one does not, by the file list.
+- NOT read by me: check runs at 3b56fe4; whether #322 landed in that master (if so, the new CI step is the thing to watch). His merge train appears to be working #405: the 2026-12-06 main run reads the PR state first and does not push to the branch while his run is in progress.
+- I pushed and posted nothing.
+Signed: av_grogu · 2026-12-06T20:37Z
