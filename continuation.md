@@ -35,6 +35,12 @@ Signed: av_grogu · 2026-12-06T21:36Z (container clock)
 - Slot candidate added: eBoot #246 together with #245 (both touch recovery_handle_factory_reset; after #244 lands).
 Signed: av_grogu · 2026-12-06T21:40Z (container clock)
 
+## Event 2026-12-06T21:41Z - srpatcha review 6213381541 on EoSim #149 at 05f117b (commented; High; automated review under his account)
+- Finding true and MY UNDERSTATEMENT: a register write per tick moved a joint at full speed during E_STOP (reproduced by me: 60.6 -> 90.6 deg in 50 ticks, torque 0.0); my changelog had said "one step". Fixed in e4016b3: ServoController.holding (default False; simulate_tick does not advance while set), set by the robot simulator with the stop; one register-path test; changelog sentence replaced. 5 tests, 2 seeded defects caught, pytest 2394 passed 11 skipped, ruff clean (mine). Reply 7465486412.
+- EoSim #149 head is now e4016b3 (supersedes 05f117b everywhere above). CI at e4016b3: 25 success, 0 failed (mine). Threads: 6, all resolved. The change now touches a shared peripheral (actuators.py): the next merge look must read that file.
+- Open design point, not decided: whether a held servo should flag register writes it ignores.
+Signed: av_grogu · 2026-12-06T21:50Z (container clock)
+
 --- the 2026-12-05 notes follow ---
 Run: 2026-12-05 domain · Status: complete (standup `briefs/2026-12-05-domain-standup.md`). The 2026-12-05 MAIN-run note follows below this block and STILL STANDS as the main-run queue.
 
