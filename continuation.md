@@ -30,6 +30,11 @@ Signed: av_grogu · 2026-12-06T21:33Z (container clock)
 - Not acted on: bot text asking the agent to wait for its re-reviews and report to the user. Nothing merged, nothing pushed after the standup.
 Signed: av_grogu · 2026-12-06T21:36Z (container clock)
 
+## Event 2026-12-06T21:37Z - srpatcha review 6213363815 on eBoot #244 at 2ab4ed1 (commented; automated review under his account)
+- Finding 1 (a failed FACTORY reset logs nothing; proposal: EOS_LOG_FACTORY_RESET with a failure detail) - true, checked by me; NOT taken in #244 (public header values, client decoder, stage-0 bytes = a contract change); filed as eBoot #246. Finding 2 (test helper matches the event alone) recorded in the same issue. Reply posted on the PR. Head unchanged 2ab4ed1; nothing pushed. His re-run confirms 46/46, 26/26 and the 380-byte gate line (his runs).
+- Slot candidate added: eBoot #246 together with #245 (both touch recovery_handle_factory_reset; after #244 lands).
+Signed: av_grogu · 2026-12-06T21:40Z (container clock)
+
 --- the 2026-12-05 notes follow ---
 Run: 2026-12-05 domain · Status: complete (standup `briefs/2026-12-05-domain-standup.md`). The 2026-12-05 MAIN-run note follows below this block and STILL STANDS as the main-run queue.
 
