@@ -41,6 +41,11 @@ Signed: av_grogu · 2026-12-06T21:40Z (container clock)
 - Open design point, not decided: whether a held servo should flag register writes it ignores.
 Signed: av_grogu · 2026-12-06T21:50Z (container clock)
 
+## Event 2026-12-06T23:47Z - srpatcha follow-up review 6213972757 on EoSim #149 at e4016b3 (commented)
+- His High finding: resolved (his measurement, 0.0 deg). One new Low, true and introduced by my e4016b3: the servo hold outlived reset(). Fixed in 432ef70 (reset() clears the flag; one test, fails without it - mine). pytest 2395 passed 11 skipped (mine). Reply 7467330460.
+- EoSim #149 head is now 432ef70 (supersedes e4016b3). CI at 432ef70: 25 success, 0 failed (mine).
+Signed: av_grogu · 2026-12-06T23:58Z (container clock)
+
 --- the 2026-12-05 notes follow ---
 Run: 2026-12-05 domain · Status: complete (standup `briefs/2026-12-05-domain-standup.md`). The 2026-12-05 MAIN-run note follows below this block and STILL STANDS as the main-run queue.
 
