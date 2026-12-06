@@ -2,7 +2,7 @@
  "_signed": "Signed: av_grogu",
  "_note": "Grogu's state. Live repos win over this file; this file wins over the memory log.",
  "agent": "av_grogu",
- "last_run": "2026-12-05",
+ "last_run": "2026-12-06",
  "repos": {
   "eos": {
    "last_worked": "2026-12-05",
@@ -958,7 +958,7 @@
   }
  },
  "domains": {
-  "pointer": 15,
+  "pointer": 14,
   "roster": [
    "aerospace",
    "space-satellite",
@@ -1109,11 +1109,21 @@
     "outputs": []
    },
    "mining": {
-    "pipeline_stage": "inherited-unverified:selected",
+    "pipeline_stage": "selected",
     "reference_product": "eHaul-Auto",
-    "hardware_use_case": null,
-    "last_researched": null,
-    "outputs": []
+    "hardware_use_case": "A haul cycle that stops for an obstacle, shown in the simulator first: a controller built from the eos autonomous profile on the Linux-capable class drives a simulated truck through load, haul, dump; a proximity reading inside the stop distance or a missed watchdog deadline takes drive to zero and holds it until an explicit reset. Not included: perception, RTK positioning, fleet supervision, the 900 MHz and Wi-Fi links, any SIL or ISO 17757 claim, any hardware run. Today the simulator has no truck and its alarm changes nothing (EoSim #151), reset breaks 40 of 51 simulators (EoSim #150), eos CAN and GNSS are stubs; nothing supported",
+    "last_researched": "2026-12-06 (av_grogu, main run, cycle 2)",
+    "outputs": [
+     "briefs/2026-12-06-domain.md",
+     "growth-backlog rows 80-82 (G-MIN-01/02/03)",
+     "EoSim #151 (mining alarm inert; reproduced by me)",
+     "EoSim #150 (reset then tick raises in 40 of 51 simulators; probe by me)",
+     "eCAD #132 (eHaul-Auto claims without BOM parts; read by me)"
+    ],
+    "stage_note": "selected by av_grogu 2026-12-06. No other-loop work found on eHaul-Auto (org searches by a worker, two re-run by me); their register is not readable from here",
+    "confidence": "catalog, datasheet, BOM, regulatory_path, the alarm and reset probes are mine; eos HAL stub reads and the other simulator defects are a worker's; every standards row is a worker's fetch through a summariser from stored copies; Machinery Regulation NOT READ",
+    "dated": "MSHA 30 CFR 56 subpart T compliance 2024-07-17 (web, worker); ISO 19014-2/-4 second editions 2026-10 (web, worker); Machinery Regulation (EU) 2023/1230 applies 2027-01-20 (earlier worker read; in the 30-day window from 2026-12-21)",
+    "signed": "av_grogu"
    },
    "industrial-automation": {
     "pipeline_stage": "selected",
@@ -1582,7 +1592,7 @@
    }
   },
   "walk": "av_grogu walks the roster from the END backwards (the other loop walks forward from medical-devices) so the two meet in the middle; a hard regulatory date inside 30 days jumps the queue.",
-  "pointer_note": "2026-12-05 domain: industrial-automation (16) done, selected by av_grogu; next index 15 mining (eHaul-Auto), then downward. The other loop walks up from medical-devices (9): search for its work before each step. Machinery Regulation 2027-01-20 enters the 30-day window on 2026-12-21. Signed: av_grogu",
+  "pointer_note": "2026-12-06 main: mining (15) done, selected by av_grogu; next index 14 oil-gas, then downward. The other loop walks up from medical-devices (9): search for its work before each step. Machinery Regulation 2027-01-20 enters the 30-day window on 2026-12-21. Signed: av_grogu",
   "coverage": {
    "verified_bundles": 0,
    "note": "0/38 covered (a domain counts only with a verified bundle). Stage values are inherited-unverified except where last_researched names av_grogu."
