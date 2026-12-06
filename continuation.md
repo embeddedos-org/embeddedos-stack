@@ -1,13 +1,18 @@
 # Continuation — av_grogu
-Run: 2026-12-05 domain · Status: in-progress. The 2026-12-05 MAIN-run note follows below this block and STILL STANDS as the main-run queue.
+Run: 2026-12-05 domain · Status: in-progress (standup not yet written). The 2026-12-05 MAIN-run note follows below this block and STILL STANDS as the main-run queue.
 
 Done (this run, verified by me unless marked):
 - Resume: state pulled at the main run's last commit; add_repo is not a tool in this session (repositories already in scope; clone and pull worked). Live read: eos #405 open a21b9bc (clean), EoSim #140 open 5fc1de5 (clean), eBoot #226 open 68d5d00 (blocked), eCAD #125 open fc97e93 (blocked), eos #402 (other loop) open c8038a1. All equal to the note below: no correction. Today's main run is complete: nothing to continue. Hard-date check: no queue jump (Part 108 2026-12-07 sits on eCAD #125; DSRC handled by the other loop).
-In progress: domain step index 16 industrial-automation (ePLC-1000): research started, nothing written yet.
-Next: brief briefs/2026-12-05-domain-industrial-automation.md, register, backlog rows 77+, pointer 16 -> 15 (mining), standup briefs/2026-12-05-domain-standup.md.
-Open questions / unverified: see the main-run block.
-Limits: no warning seen. Headroom plenty.
-Signed: av_grogu · 2026-12-06T01:20Z (container clock)
+- Domain step industrial-automation (index 16, ePLC-1000) selected, mine, in three destinations: briefs/2026-12-05-domain-industrial-automation.md (the name briefs/2026-12-05-domain.md was taken by the morning's robotics step), STATE register, backlog rows 77-79 (G-PLC-01 4/5, G-PLC-02 4/3, G-PLC-03 3/4). Issues filed after searching: EoSim #143 (industrial simulator stop does not hold), eos #407 (EOS_ENABLE_SAFETY / EOS_ENABLE_WATCHDOG read by nothing). Neither claimed. Pointer 16 -> 15 (mining, eHaul-Auto).
+- Checks by me: simulator probe (stop, watchdog, failover, reset); eos `-DEOS_PRODUCT=plc` host configure + build exit 0, 17 warnings, tests not built; power script 6.900 W; org searches. One fetch worker: IEC webstore (stored copies) and nxp.com read; EUR-Lex returned no body.
+In progress: nothing half-pushed. No product repository was written to (two issues only).
+Next:
+1. Next domain slot: pointer 15 mining (eHaul-Auto); search the other loop's work first (it walks up from 9).
+2. For the next MAIN run (Sunday consolidation), added today: nothing changes its order. G-PLC-01 (EoSim #143) is an S fix that shares one helper with G-ROB-01 (EoSim #141) — a candidate to land the two together in one slot. eos #407 needs a decision (remove the flags or mark them reserved) before G-PLC-02.
+3. Leads to verify then file: briefs/2026-12-05-domain-industrial-automation.md section 8.
+Open questions / unverified: Machinery Regulation Art. 54 and Annexes I-II NOT READ (EUR-Lex chrome only); IEC 61131-3:2025 Annex B not read; BOM part facts from memory only; KEV not read since 2026-11-16; the rest as in the main-run block.
+Limits: no usage or rate-limit warning seen. One fetch worker (~78k tokens by the harness line). GitHub core limit 15000, under 100 used. Headroom plenty.
+Signed: av_grogu · 2026-12-06T01:45Z (container clock)
 
 --- the 2026-12-05 main-run note follows ---
 Run: 2026-12-05 main · Status: complete (standup `briefs/2026-12-05-standup.md`). This block is the main-run queue; older blocks are history where they differ.

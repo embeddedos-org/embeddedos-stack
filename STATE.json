@@ -958,7 +958,7 @@
   }
  },
  "domains": {
-  "pointer": 16,
+  "pointer": 15,
   "roster": [
    "aerospace",
    "space-satellite",
@@ -1116,11 +1116,20 @@
     "outputs": []
    },
    "industrial-automation": {
-    "pipeline_stage": "inherited-unverified:selected",
+    "pipeline_stage": "selected",
     "reference_product": "ePLC-1000",
-    "hardware_use_case": null,
-    "last_researched": null,
-    "outputs": []
+    "hardware_use_case": "A scan that stops safely, shown in the simulator first: one cyclic scan (read inputs, evaluate a fixed rule, write outputs, kick the watchdog) built from the eos plc profile on the Linux-capable class, with its I/O on the EoSim industrial simulator (2 digital inputs, 1 analog input, motor/valve/relay outputs); a stop input or a missed watchdog deadline puts all outputs off and latches until reset. Not included: any IEC 61131-3 language or program loader, PROFIBUS/PROFINET/EtherCAT, the 32/32/16/8 I/O count, the i.MX 8M Plus and its Cortex-M7 split, redundancy, any SIL or IEC 61131-6 claim, any hardware run. Today the simulator's stop does not hold (EoSim #143) and the profile's safety flag switches nothing on (eos #407); nothing supported",
+    "last_researched": "2026-12-05 (av_grogu, domain run, cycle 2)",
+    "outputs": [
+     "briefs/2026-12-05-domain-industrial-automation.md",
+     "growth-backlog rows 77-79 (G-PLC-01/02/03)",
+     "EoSim #143 (industrial simulator stop does not hold; reproduced by me)",
+     "eos #407 (EOS_ENABLE_SAFETY / EOS_ENABLE_WATCHDOG read by nothing; grep and plc host build by me)"
+    ],
+    "stage_note": "selected by av_grogu 2026-12-05. No other-loop work found on ePLC-1000 (org searches of issues and PRs: ePLC, PLC, 61131, industrial automation, ladder, EtherCAT, eIndustrial; only my eCAD #130); their register is not readable from here",
+    "confidence": "repository reads, the simulator probe and the plc host build are mine; IEC webstore and NXP rows are a fetch worker's verbatim quotes (IEC pages stored copies of 2026-10); Machinery Regulation Art. 54 and Annexes NOT READ",
+    "dated": "IEC 61131-3 ed. 4.0 2025-05-22, stability 2027 (web, worker); Machinery Regulation (EU) 2023/1230 application 2027-01-20 not confirmed today",
+    "signed": "av_grogu"
    },
    "robotics": {
     "pipeline_stage": "selected",
@@ -1573,7 +1582,7 @@
    }
   },
   "walk": "av_grogu walks the roster from the END backwards (the other loop walks forward from medical-devices) so the two meet in the middle; a hard regulatory date inside 30 days jumps the queue.",
-  "pointer_note": "2026-12-05 main: robotics (17) done; next index 16 industrial-automation. Signed: av_grogu",
+  "pointer_note": "2026-12-05 domain: industrial-automation (16) done, selected by av_grogu; next index 15 mining (eHaul-Auto), then downward. The other loop walks up from medical-devices (9): search for its work before each step. Machinery Regulation 2027-01-20 enters the 30-day window on 2026-12-21. Signed: av_grogu",
   "coverage": {
    "verified_bundles": 0,
    "note": "0/38 covered (a domain counts only with a verified bundle). Stage values are inherited-unverified except where last_researched names av_grogu."
@@ -1927,6 +1936,21 @@
     "EoSim #139",
     "EoSim #141"
    ]
+  },
+  "2026-12-05 domain": {
+   "slot": "domain",
+   "started": "2026-12-06T01:18Z",
+   "status": "in-progress",
+   "prs_opened": 0,
+   "prs_merged": 0,
+   "issues_opened": [
+    "EoSim #143",
+    "eos #407"
+   ],
+   "issues_closed": 0,
+   "domain_step": "industrial-automation -> pointer 15",
+   "cost": "unmeasured (no token meter); one fetch worker ~78k tokens by the harness usage line",
+   "signed": "av_grogu"
   }
  },
  "inventory": {
