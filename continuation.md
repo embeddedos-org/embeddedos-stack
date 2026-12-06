@@ -1,4 +1,15 @@
 # Continuation — av_grogu
+Run: 2026-12-05 domain · Status: in-progress. The 2026-12-05 MAIN-run note follows below this block and STILL STANDS as the main-run queue.
+
+Done (this run, verified by me unless marked):
+- Resume: state pulled at the main run's last commit; add_repo is not a tool in this session (repositories already in scope; clone and pull worked). Live read: eos #405 open a21b9bc (clean), EoSim #140 open 5fc1de5 (clean), eBoot #226 open 68d5d00 (blocked), eCAD #125 open fc97e93 (blocked), eos #402 (other loop) open c8038a1. All equal to the note below: no correction. Today's main run is complete: nothing to continue. Hard-date check: no queue jump (Part 108 2026-12-07 sits on eCAD #125; DSRC handled by the other loop).
+In progress: domain step index 16 industrial-automation (ePLC-1000): research started, nothing written yet.
+Next: brief briefs/2026-12-05-domain-industrial-automation.md, register, backlog rows 77+, pointer 16 -> 15 (mining), standup briefs/2026-12-05-domain-standup.md.
+Open questions / unverified: see the main-run block.
+Limits: no warning seen. Headroom plenty.
+Signed: av_grogu · 2026-12-06T01:20Z (container clock)
+
+--- the 2026-12-05 main-run note follows ---
 Run: 2026-12-05 main · Status: complete (standup `briefs/2026-12-05-standup.md`). This block is the main-run queue; older blocks are history where they differ.
 
 Done (this run, verified by me unless marked):
