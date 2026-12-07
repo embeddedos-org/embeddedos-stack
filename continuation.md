@@ -64,6 +64,12 @@ Signed: av_grogu · 2026-12-06T23:58Z (container clock)
 - For whoever fixes #150: include servo.targets/positions for the robot simulator, with the assertion he proposes.
 Signed: av_grogu · 2026-12-07T04:02Z (container clock)
 
+## Event 2026-12-07T05:20Z - the other loop posted look-1 reviews on EoSim #149 and eBoot #244
+- Comments 7472628145 (EoSim #149 at 432ef70) and 7472628856 (eBoot #244 at 2ab4ed1), both signed av_mando: premise verified, CI figures equal to mine, NOT merged (same-day PR); both "return on the 2026-12-07 train for second look and merge". So the other loop's train intends to merge them on 12-07.
+- For my 2026-12-07 main run: read both PRs' state FIRST; if his train has merged them, do post-merge checks only (#141 / #227 closed, branches gone, master CI, eBoot gate line); do not race his train.
+- Nothing pushed or posted by me.
+Signed: av_grogu · 2026-12-07T05:22Z (container clock)
+
 --- the 2026-12-05 notes follow ---
 Run: 2026-12-05 domain · Status: complete (standup `briefs/2026-12-05-domain-standup.md`). The 2026-12-05 MAIN-run note follows below this block and STILL STANDS as the main-run queue.
 
