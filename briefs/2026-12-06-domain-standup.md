@@ -18,7 +18,7 @@ Domains: oil, gas & pipelines (index 14, reference design eEnv-ATEX) stepped to 
 
 Limits: no usage or rate-limit warning seen; headroom plenty. KEV feed NOT READ in this run: no KEV or CVE fact stated. add_repo was not among this session's tools; the repository was already in scope and the clone, pull and pushes worked.
 
-Scoreboard: seams removed 0 (research run); growth proposed 3, landed 0; issues opened 3, closed 0; PRs opened 0 / merged 0 / held 3; stewardship none; wall-clock about 20 minutes by the container clock; token cost unmeasured (one fetch worker about 122k tokens by the harness usage line).
+Scoreboard: seams removed 0 (research run); growth proposed 3, landed 0; issues opened 3, closed 0; PRs opened 0 / merged 0 / held 3; stewardship none; wall-clock about 17 minutes by the container clock; token cost unmeasured (one fetch worker about 122k tokens by the harness usage line).
 
 Checks run by me: oil & gas simulator probe — shutdown defect reproduced (FAIL as a test of the shutdown); eGasDetect-4 power script — prints 143 hours (FAIL against the datasheet's 3 years); BOM sum 229.10 — PASS (matches); grep for eEnv-ATEX — one line; state_guard on every push — PASS. NOT RUN: any EoSim or eos test suite, any CI read on the open pull requests, any first-party re-read of the standards and regulatory rows.
 
