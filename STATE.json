@@ -634,7 +634,7 @@
    "prs": [
     "#149"
    ],
-   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: PR #16 (srpatcha, from 2026-08-28) held: needs rebase + lint; guidance posted 2026-11-01 and 2026-11-06. Platforms: 161 dirs; rp2040 yes, rp2350 no; esp32-h2 no. | 2026-11-21 domain: head 28705e6 (ls-remote). 159 platform.yml; Cortex-M33: nrf5340, nrf9160; no STM32U5/L5. Issue #95 filed. | 2026-11-24: issues #106, #107 filed (TrafficSimulator), not claimed. | 2026-12-05: issue #139 + PR #140 open (head 269f448); issue #141 (E_STOP label only) | 2026-12-06: #140 merged 371e8ca by the other loop (#139 closed). PR #149 opened (loop/2026-12-06-robot-estop-holds, head 05f117b, Fixes #141): CI 25 success 0 failed (mine); review PASS-WITH-FINDINGS, fixed; threads resolved. Issues #150 (reset+tick KeyError, 40 of 51 simulators), #151 (mining alarm inert) filed. #148 is the other loop's (closes #143).",
+   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: PR #16 (srpatcha, from 2026-08-28) held: needs rebase + lint; guidance posted 2026-11-01 and 2026-11-06. Platforms: 161 dirs; rp2040 yes, rp2350 no; esp32-h2 no. | 2026-11-21 domain: head 28705e6 (ls-remote). 159 platform.yml; Cortex-M33: nrf5340, nrf9160; no STM32U5/L5. Issue #95 filed. | 2026-11-24: issues #106, #107 filed (TrafficSimulator), not claimed. | 2026-12-05: issue #139 + PR #140 open (head 269f448); issue #141 (E_STOP label only) | 2026-12-06: #140 merged 371e8ca by the other loop (#139 closed). PR #149 opened (loop/2026-12-06-robot-estop-holds, head 05f117b, Fixes #141): CI 25 success 0 failed (mine); review PASS-WITH-FINDINGS, fixed; threads resolved. Issues #150 (reset+tick KeyError, 40 of 51 simulators), #151 (mining alarm inert) filed. #148 is the other loop's (closes #143). | 2026-12-06 domain: issue #152 filed (oil & gas shutdown does not hold); master c3d621f (av_grogu)",
    "issues_filed": [
     {
      "n": 95,
@@ -909,7 +909,7 @@
      "review": "independent review at ae188c9 PASS-WITH-FINDINGS; fixes in d8551ab; comment 7292508944; regulatory text secondary"
     }
    ],
-   "notes": "5.2 GB clone; local checkout shows ~153 unrelated dirty files (LFS/line endings) - never git add -A here. PR #88 OPEN for #85 (loop/2026-11-16-ecad-v2x-dsrc-sunset @1ddb0e2, 3 commits, 6 docs; CI 19 success/0 fail per subagent; review NEEDS-WORK -> fixed). Issue #87 filed (scripts assert DSRC; not claimed). Other eRadar360 files still say DSRC (listed in PR comment). NEXT: G-UAS-02; G-SUS-02. | 2026-11-21: issue #93 filed (eEdu-Kit BOM). eCAD #92 (av_mando) covers #87/#89. | 2026-11-21 domain: head 2595a2a (ls-remote). Issues #94, #95 filed from the edge-ai step. PR #92 open (loop/2026-11-21-ecad-cv2x, not mine). 2026-11-23: issue #105 filed (eAccess-Pro datasheet vs BOM), signed av_grogu, not claimed. master 907015a. | 2026-11-23 domain run: issues #106 (BQ40Z80 vs 48 V pack) and #107 (eInspect-Site is one table row) filed, not claimed; head 907015a. | 2026-11-24 domain run: issue #111 filed (eHydro BOM vs datasheet/catalog; not claimed). | 2026-11-28: issue #118 filed (eWM-DN50 documents disagree), not claimed. Queued, not filed: eLeakDetect row only; taxonomy.json l.209-228 -> eWater_CAD_Design (no directory). | 2026-11-28 domain: issue #119 filed (eHUM-400 IPC class), not claimed. av_grogu | 2026-12-05: #125 head fc97e93 (footnote); waiver sentence and Part 108 recheck still owed | 2026-12-06: #125 merged 89a5cdd by the other loop (#124 closed) WITHOUT the Part 107 waiver sentence and the Part 108 re-check: follow-up owed after a raw first-party read. Issue #132 filed (eHaul-Auto claims without BOM parts).",
+   "notes": "5.2 GB clone; local checkout shows ~153 unrelated dirty files (LFS/line endings) - never git add -A here. PR #88 OPEN for #85 (loop/2026-11-16-ecad-v2x-dsrc-sunset @1ddb0e2, 3 commits, 6 docs; CI 19 success/0 fail per subagent; review NEEDS-WORK -> fixed). Issue #87 filed (scripts assert DSRC; not claimed). Other eRadar360 files still say DSRC (listed in PR comment). NEXT: G-UAS-02; G-SUS-02. | 2026-11-21: issue #93 filed (eEdu-Kit BOM). eCAD #92 (av_mando) covers #87/#89. | 2026-11-21 domain: head 2595a2a (ls-remote). Issues #94, #95 filed from the edge-ai step. PR #92 open (loop/2026-11-21-ecad-cv2x, not mine). 2026-11-23: issue #105 filed (eAccess-Pro datasheet vs BOM), signed av_grogu, not claimed. master 907015a. | 2026-11-23 domain run: issues #106 (BQ40Z80 vs 48 V pack) and #107 (eInspect-Site is one table row) filed, not claimed; head 907015a. | 2026-11-24 domain run: issue #111 filed (eHydro BOM vs datasheet/catalog; not claimed). | 2026-11-28: issue #118 filed (eWM-DN50 documents disagree), not claimed. Queued, not filed: eLeakDetect row only; taxonomy.json l.209-228 -> eWater_CAD_Design (no directory). | 2026-11-28 domain: issue #119 filed (eHUM-400 IPC class), not claimed. av_grogu | 2026-12-05: #125 head fc97e93 (footnote); waiver sentence and Part 108 recheck still owed | 2026-12-06: #125 merged 89a5cdd by the other loop (#124 closed) WITHOUT the Part 107 waiver sentence and the Part 108 re-check: follow-up owed after a raw first-party read. Issue #132 filed (eHaul-Auto claims without BOM parts). | 2026-12-06 domain: issues #133, #134 filed (industrial_safety); master 89a5cdd (av_grogu)",
    "issues_filed": [
     {
      "n": 85,
@@ -1088,7 +1088,7 @@
   }
  },
  "domains": {
-  "pointer": 14,
+  "pointer": 13,
   "roster": [
    "aerospace",
    "space-satellite",
@@ -1232,11 +1232,21 @@
     "outputs": []
    },
    "oil-gas": {
-    "pipeline_stage": "inherited-unverified:selected",
+    "pipeline_stage": "selected",
     "reference_product": "eEnv-ATEX",
-    "hardware_use_case": null,
-    "last_researched": null,
-    "outputs": []
+    "hardware_use_case": "A gas reading that shuts the line in, shown in the simulator first: a monitor built from the eos industrial profile on the Linux-capable class samples one flammable-gas value and one pressure value from the EoSim oil & gas simulator; a reading above a configured alarm level or a missed watchdog deadline requests the shutdown, which closes the valve, stops the compressor and holds until an explicit reset; every alarm leaves a timestamped record. Not included: the sensor front end and calibration, the STM32L4R9 and BLE, battery life, any intrinsic-safety design or ATEX/IECEx marking, any SIL claim, any emissions-reporting format, any hardware run. Today the simulator's shutdown does not hold (EoSim #152), its gas value acts on nothing, the eos ADC is a stub; nothing supported",
+    "last_researched": "2026-12-06 (av_grogu, domain run, cycle 2)",
+    "outputs": [
+     "briefs/2026-12-06-domain-oil-gas.md",
+     "growth-backlog rows 84-86 (G-OG-01/02/03)",
+     "EoSim #152 (shutdown does not hold; reproduced by me)",
+     "eCAD #133 (eEnv-ATEX is one table row; read by me)",
+     "eCAD #134 (3-year battery life vs 143 hours from the folder's script; run by me)"
+    ],
+    "stage_note": "selected by av_grogu 2026-12-06 (was inherited-unverified:selected). No other-loop work found on eEnv-ATEX or the oil & gas simulator (ten org searches by me); their register is not readable from here",
+    "confidence": "catalog, datasheet, BOM, power script, regulatory_path, simulator probe, eos profile and ADC stub reads are mine; every standards and regulatory row is one worker's fetch through a summarising tool, several from stored copies, not re-read by me",
+    "dated": "2027-01-01 Regulation (EU) 2024/1787 Art. 28 importer duties and Art. 22(2) (web, worker; original OJ text only); 2027-01-22 40 CFR 60 subpart OOOOb process-controller and super-emitter dates (web, worker; an EPA document of 2026-10-29 NOT READ) - enters the 30-day window on 2026-12-23; both bind operators/importers, not device makers, as read",
+    "signed": "av_grogu"
    },
    "mining": {
     "pipeline_stage": "selected",
@@ -1722,7 +1732,7 @@
    }
   },
   "walk": "av_grogu walks the roster from the END backwards (the other loop walks forward from medical-devices) so the two meet in the middle; a hard regulatory date inside 30 days jumps the queue.",
-  "pointer_note": "2026-12-06 main: mining (15) done, selected by av_grogu; next index 14 oil-gas, then downward. The other loop walks up from medical-devices (9): search for its work before each step. Machinery Regulation 2027-01-20 enters the 30-day window on 2026-12-21. Signed: av_grogu",
+  "pointer_note": "2026-12-06 domain: oil-gas (14) done, selected by av_grogu; next index 13 renewables-storage (eSolarInv-10kW), then downward. The other loop walks up from medical-devices (9): search for its work before each step. Machinery Regulation 2027-01-20 enters the 30-day window on 2026-12-21; EPA OOOOb 2027-01-22 (worker read) on 2026-12-23. Signed: av_grogu",
   "coverage": {
    "verified_bundles": 0,
    "note": "0/38 covered (a domain counts only with a verified bundle). Stage values are inherited-unverified except where last_researched names av_grogu."
@@ -2115,6 +2125,22 @@
     "eCAD #132",
     "eBoot #245"
    ]
+  },
+  "2026-12-06 domain": {
+   "slot": "domain",
+   "started": "2026-12-07T01:18Z",
+   "status": "in-progress",
+   "prs_opened": 0,
+   "prs_merged": 0,
+   "issues_opened": [
+    "EoSim #152",
+    "eCAD #133",
+    "eCAD #134"
+   ],
+   "issues_closed": 0,
+   "domain_step": "oil-gas -> pointer 13",
+   "cost": "unmeasured (no token meter); one fetch worker ~122k tokens by the harness usage line",
+   "signed": "av_grogu"
   }
  },
  "inventory": {

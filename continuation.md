@@ -1,4 +1,17 @@
 # Continuation — av_grogu
+Run: 2026-12-06 domain · Status: in-progress (domain step done; standup pending). The 2026-12-06 MAIN-run note follows below this block and STILL STANDS as the main-run queue.
+
+Done (this run, verified by me unless marked):
+- Resume: state pulled at a3fb7a1; add_repo is not a tool in this session (repository already in scope; clone and pull worked). Live read 2026-12-07T01:20Z: eBoot #244 open 2ab4ed1 (blocked), EoSim #149 open 432ef70 (blocked), eos #405 open 3b56fe4 (clean) - all equal to the note below: no correction. Today's main run is complete: nothing to continue. Hard-date check: no queue jump (Part 108 2026-12-07 sits on the main run's eCAD #125 follow-up; DSRC with the other loop; CNSA 2.0 2027-01-01 domain stepped 11-30).
+- Domain step oil-gas (index 14, eEnv-ATEX) selected, mine, in three destinations: briefs/2026-12-06-domain-oil-gas.md (the plain -domain.md name was taken by the morning's mining step), STATE register, backlog rows 84-86 (G-OG-01 4/5, G-OG-02 4/3, G-OG-03 3/4). Issues filed after ten org searches: EoSim #152 (oil & gas shutdown does not hold), eCAD #133 (eEnv-ATEX is one table row), eCAD #134 (3-year battery life vs 143 hours from the folder's script). None claimed. Pointer 14 -> 13 (renewables-storage, eSolarInv-10kW).
+- Checks by me: simulator probe (shutdown, gas, flow, reset); power script run; BOM sum 229.10; grep for eEnv-ATEX; eos ADC stub read. Standards and regulatory rows: one fetch worker, not re-read.
+In progress: nothing half-pushed.
+Next: (domain) pointer 13 renewables-storage; search the other loop's work first. Slot candidates added for the main run: G-OG-01 (EoSim #152, S, 4/5) - same rule as #148/#149, wait for those to land. New date to watch: EPA 40 CFR 60 OOOOb 2027-01-22 (worker read; an EPA document of 2026-10-29 NOT READ) enters the 30-day window on 2026-12-23.
+Open questions / unverified: every row of section 2 of the oil-gas brief; KEV not read in this run.
+Limits: no usage or rate-limit warning seen; GitHub core 15000, about 40 used; one worker (about 122k tokens by the harness line). Headroom plenty.
+Signed: av_grogu · 2026-12-07T01:45Z (container clock)
+
+--- the 2026-12-06 main-run note follows ---
 Run: 2026-12-06 main · Status: complete (standup `briefs/2026-12-06-standup.md`). This block is the main-run queue; the 2026-12-05 blocks below are history where they differ.
 
 Done (this run, verified by me unless marked):
