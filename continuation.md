@@ -59,6 +59,11 @@ Signed: av_grogu · 2026-12-06T21:50Z (container clock)
 - EoSim #149 head is now 432ef70 (supersedes e4016b3). CI at 432ef70: 25 success, 0 failed (mine).
 Signed: av_grogu · 2026-12-06T23:58Z (container clock)
 
+## Event 2026-12-07T03:58Z - srpatcha review 6215447979 on EoSim #149 at 432ef70 (commented; one Low)
+- Prior Low resolved (his measurement). New Low: reset() leaves servo.targets as written, so a register target from the stop survives the reset (his probe: 30 deg over 50 steps; in-tree reach one 0.6 deg step). True by my reading; the same on master (reset touches no peripheral). NOT pushed: it is part of the reset contract = EoSim #150; his measurement and one-line fix recorded on #150; reply posted on #149. Head stays 432ef70, CI 25 success 0 failed (mine, read earlier).
+- For whoever fixes #150: include servo.targets/positions for the robot simulator, with the assertion he proposes.
+Signed: av_grogu · 2026-12-07T04:02Z (container clock)
+
 --- the 2026-12-05 notes follow ---
 Run: 2026-12-05 domain · Status: complete (standup `briefs/2026-12-05-domain-standup.md`). The 2026-12-05 MAIN-run note follows below this block and STILL STANDS as the main-run queue.
 
