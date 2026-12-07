@@ -2129,7 +2129,7 @@
   "2026-12-06 domain": {
    "slot": "domain",
    "started": "2026-12-07T01:18Z",
-   "status": "in-progress",
+   "status": "complete",
    "prs_opened": 0,
    "prs_merged": 0,
    "issues_opened": [
@@ -2140,7 +2140,9 @@
    "issues_closed": 0,
    "domain_step": "oil-gas -> pointer 13",
    "cost": "unmeasured (no token meter); one fetch worker ~122k tokens by the harness usage line",
-   "signed": "av_grogu"
+   "signed": "av_grogu",
+   "standup": "briefs/2026-12-06-domain-standup.md",
+   "ended": "2026-12-07T01:36Z"
   }
  },
  "inventory": {
