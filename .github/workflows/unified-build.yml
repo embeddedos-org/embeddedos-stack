@@ -303,9 +303,18 @@ jobs:
             done
             for d in data models cache logs; do [ -d "$d" ] || mkdir -p "$d"; done
             pyinstaller "$SPEC" || echo "PyInstaller build failed (non-fatal)"
+            # PyInstaller's work dir duplicates the collected app tree and is
+            # never uploaded (only dist/ is). Two nights in a row (Dec 7-8)
+            # the runner died of "No space left on device" mid-upload of
+            # eVera's ~4.7 GB bundle; freeing build/ before the upload keeps
+            # the runner's disk inside the healthy ~3.5 min upload window.
+            rm -rf build/
           else
             echo "No .spec file -- skipping PyInstaller build"
           fi
+
+      - name: Report disk before upload
+        run: df -h
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
