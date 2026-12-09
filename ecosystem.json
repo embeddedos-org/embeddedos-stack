@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
   "org": "embeddedos-org",
-  "generatedAt": "2026-06-01T00:00:00.000Z",
-  "totalRepos": 25,
-  "lastUpdated": "2026-08-29",
+  "generatedAt": "2026-12-09T03:02:26.404Z",
+  "totalRepos": 27,
+  "lastUpdated": "2026-12-09",
   "defaults": {
     "branch": "master",
     "nodeVersion": "22",
@@ -12,68 +12,34 @@
   },
   "projects": [
     {
-      "name": "eos",
-      "repo": "embeddedos-org/eos",
-      "path": "rtos/eos",
-      "type": "rtos",
-      "platform": "firmware",
+      "name": ".github",
+      "repo": "embeddedos-org/.github",
+      "path": "meta/.github",
+      "type": "meta",
+      "platform": "desktop",
       "stack": [
-        "c",
-        "makefile",
-        "cmake"
+        "markdown",
+        "yaml"
       ],
-      "tier": 1,
-      "description": "EoS Embedded Operating System \u2014 SMP multi-core RTOS with sub-1\u03bcs context switch, A/B OTA, TPM 2.0.",
-      "language": "C",
+      "tier": 5,
+      "description": "Org-wide configuration for the EmbeddedOS GitHub organisation. profile/README.md renders as the org company-profile page at https://github.com/embeddedos-org.",
+      "language": "Python",
       "defaultBranch": "master",
-      "testCommand": "make test",
-      "buildCommand": "make all",
-      "installCommand": "apt-get install -y cmake build-essential gcc-arm-none-eabi",
-      "releaseTarget": [
-        "binary",
-        "elf",
-        "hex"
-      ],
+      "testCommand": "echo 'Meta repo — no tests'",
+      "buildCommand": "echo 'Meta repo — no build'",
+      "installCommand": "echo 'No dependencies'",
+      "releaseTarget": [],
       "ciRunner": "ubuntu-latest",
       "requiresSecrets": [],
       "tags": [
-        "rtos",
-        "embedded",
-        "firmware",
-        "os"
+        "meta",
+        "org",
+        "templates"
       ],
-      "eosConfig": true
-    },
-    {
-      "name": "eBoot",
-      "repo": "embeddedos-org/eBoot",
-      "path": "firmware/eBoot",
-      "type": "firmware",
-      "platform": "firmware",
-      "stack": [
-        "c",
-        "cmake"
-      ],
-      "tier": 1,
-      "description": "eBoot \u2014 Bootloader for any hardware. A/B OTA updates, TPM 2.0 integration, secure boot chain.",
-      "language": "C",
-      "defaultBranch": "master",
-      "testCommand": "cmake --build build --target test",
-      "buildCommand": "cmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build",
-      "installCommand": "apt-get install -y cmake build-essential gcc-arm-none-eabi openssl",
-      "releaseTarget": [
-        "binary",
-        "elf"
-      ],
-      "ciRunner": "ubuntu-latest",
-      "requiresSecrets": [],
-      "tags": [
-        "bootloader",
-        "firmware",
-        "ota",
-        "tpm"
-      ],
-      "eosConfig": true
+      "eosConfig": false,
+      "archived": false,
+      "stars": 0,
+      "updatedAt": "2026-11-09T19:16:02Z"
     },
     {
       "name": "eAI",
@@ -87,7 +53,7 @@
         "cmsis-nn"
       ],
       "tier": 1,
-      "description": "eAI \u2014 AI Layer (AIL\u2192eBot). INT4 quantization, CMSIS-NN acceleration, 2.4x speedup. Integrates into EoS.",
+      "description": "AI Layer (AIL-> eBot) can be integrated into EoS",
       "language": "C",
       "defaultBranch": "master",
       "testCommand": "cmake --build build --target test",
@@ -103,9 +69,212 @@
         "ai",
         "embedded",
         "cmsis-nn",
-        "quantization"
+        "quantization",
+        "ai-agents",
+        "ai-assistant",
+        "ai-tools"
       ],
-      "eosConfig": true
+      "eosConfig": true,
+      "archived": false,
+      "stars": 10,
+      "updatedAt": "2026-11-18T16:04:39Z"
+    },
+    {
+      "name": "eApps",
+      "repo": "embeddedos-org/eApps",
+      "path": "web/eApps",
+      "type": "web",
+      "platform": "web",
+      "stack": [
+        "html",
+        "javascript"
+      ],
+      "tier": 3,
+      "description": "EoS Unified Marketplace & App Store",
+      "language": "HTML",
+      "defaultBranch": "master",
+      "testCommand": "npm test",
+      "buildCommand": "npm run build",
+      "installCommand": "npm install",
+      "releaseTarget": [
+        "web"
+      ],
+      "ciRunner": "ubuntu-latest",
+      "requiresSecrets": [],
+      "tags": [
+        "marketplace",
+        "appstore",
+        "web"
+      ],
+      "eosConfig": false,
+      "archived": false,
+      "stars": 11,
+      "updatedAt": "2026-11-10T21:41:18Z"
+    },
+    {
+      "name": "eBooks",
+      "repo": "embeddedos-org/eBooks",
+      "path": "unknown/eBooks",
+      "type": "unknown",
+      "platform": "unknown",
+      "stack": [],
+      "tier": 5,
+      "description": "eBooks from Embedded Operating Systems Research Foundation ",
+      "language": "",
+      "defaultBranch": "master",
+      "testCommand": "echo \"No test command defined\"",
+      "buildCommand": "echo \"No build command defined\"",
+      "installCommand": "echo \"No install command defined\"",
+      "releaseTarget": [],
+      "ciRunner": "ubuntu-latest",
+      "requiresSecrets": [],
+      "tags": [],
+      "eosConfig": false,
+      "archived": false,
+      "stars": 0,
+      "updatedAt": "2026-11-24T20:28:36Z"
+    },
+    {
+      "name": "eBoot",
+      "repo": "embeddedos-org/eBoot",
+      "path": "firmware/eBoot",
+      "type": "firmware",
+      "platform": "firmware",
+      "stack": [
+        "c",
+        "cmake"
+      ],
+      "tier": 1,
+      "description": "Project: Bootloader for Any Hardware",
+      "language": "C",
+      "defaultBranch": "master",
+      "testCommand": "cmake --build build --target test",
+      "buildCommand": "cmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build",
+      "installCommand": "apt-get install -y cmake build-essential gcc-arm-none-eabi openssl",
+      "releaseTarget": [
+        "binary",
+        "elf"
+      ],
+      "ciRunner": "ubuntu-latest",
+      "requiresSecrets": [],
+      "tags": [
+        "bootloader",
+        "firmware",
+        "ota",
+        "tpm",
+        "boot",
+        "uboot"
+      ],
+      "eosConfig": true,
+      "archived": false,
+      "stars": 15,
+      "updatedAt": "2026-11-10T21:46:17Z"
+    },
+    {
+      "name": "eBrowser",
+      "repo": "embeddedos-org/eBrowser",
+      "path": "apps/eBrowser",
+      "type": "desktop",
+      "platform": "firmware",
+      "stack": [
+        "c",
+        "webkit",
+        "cmake"
+      ],
+      "tier": 2,
+      "description": "Privacy-first web browser with custom rendering engine",
+      "language": "C",
+      "defaultBranch": "master",
+      "testCommand": "cmake --build build --target test",
+      "buildCommand": "cmake -B build && cmake --build build --config Release",
+      "installCommand": "apt-get install -y cmake build-essential libwebkit2gtk-4.0-dev",
+      "releaseTarget": [
+        "binary",
+        "appimage",
+        "dmg",
+        "exe"
+      ],
+      "ciRunner": "ubuntu-latest",
+      "requiresSecrets": [],
+      "tags": [
+        "browser",
+        "privacy",
+        "desktop"
+      ],
+      "eosConfig": true,
+      "archived": false,
+      "stars": 8,
+      "updatedAt": "2026-11-10T21:45:06Z"
+    },
+    {
+      "name": "ebuild",
+      "repo": "embeddedos-org/ebuild",
+      "path": "tools/ebuild",
+      "type": "tool",
+      "platform": "firmware",
+      "stack": [
+        "c",
+        "cmake"
+      ],
+      "tier": 1,
+      "description": "Next-gen embedded OS build tool",
+      "language": "C",
+      "defaultBranch": "master",
+      "testCommand": "cmake --build build --target test",
+      "buildCommand": "cmake -B build && cmake --build build --config Release",
+      "installCommand": "apt-get install -y cmake build-essential",
+      "releaseTarget": [
+        "binary"
+      ],
+      "ciRunner": "ubuntu-latest",
+      "requiresSecrets": [],
+      "tags": [
+        "build-tool",
+        "embedded",
+        "cmake",
+        "make",
+        "makefile"
+      ],
+      "eosConfig": true,
+      "archived": false,
+      "stars": 22,
+      "updatedAt": "2026-12-08T04:31:15Z"
+    },
+    {
+      "name": "eCAD-Hardware-Products",
+      "repo": "embeddedos-org/eCAD-Hardware-Products",
+      "path": "hardware/eCAD-Hardware-Products",
+      "type": "hardware",
+      "platform": "web",
+      "stack": [
+        "kicad",
+        "gerber",
+        "html"
+      ],
+      "tier": 2,
+      "description": "Hardware designs + EE docs + Board datasheets of Multiple products ",
+      "language": "TypeScript",
+      "defaultBranch": "master",
+      "testCommand": "python3 scripts/drc_check.py",
+      "buildCommand": "python3 scripts/generate_gerbers.py",
+      "installCommand": "pip install kicad-python",
+      "releaseTarget": [
+        "gerber",
+        "pdf",
+        "bom"
+      ],
+      "ciRunner": "ubuntu-latest",
+      "requiresSecrets": [],
+      "tags": [
+        "hardware",
+        "kicad",
+        "pcb",
+        "gerber"
+      ],
+      "eosConfig": true,
+      "archived": false,
+      "stars": 8,
+      "updatedAt": "2026-11-09T19:16:31Z"
     },
     {
       "name": "eDB",
@@ -119,7 +288,7 @@
         "fastapi"
       ],
       "tier": 1,
-      "description": "eDB \u2014 Lightweight embedded database manager. WAL mode, FTS5 full-text search, JSON1, AI-powered query assistant.",
+      "description": "Lightweight embedded database manager with SQL editor, AI-powered query assistance, and multi-model storage",
       "language": "Python",
       "defaultBranch": "master",
       "testCommand": "pytest",
@@ -137,19 +306,80 @@
         "embedded",
         "ai"
       ],
-      "eosConfig": true
+      "eosConfig": true,
+      "archived": false,
+      "stars": 7,
+      "updatedAt": "2026-11-11T20:06:26Z"
+    },
+    {
+      "name": "eFirmware",
+      "repo": "embeddedos-org/eFirmware",
+      "path": "distribution/eFirmware",
+      "type": "firmware",
+      "platform": "firmware",
+      "stack": [
+        "c",
+        "cmake"
+      ],
+      "tier": 5,
+      "description": "eFirmware",
+      "language": "C",
+      "defaultBranch": "master",
+      "testCommand": "make test",
+      "buildCommand": "make all",
+      "installCommand": "apt-get install -y cmake build-essential",
+      "releaseTarget": [
+        "binary"
+      ],
+      "ciRunner": "ubuntu-latest",
+      "requiresSecrets": [],
+      "tags": [
+        "firmware"
+      ],
+      "eosConfig": false,
+      "archived": false,
+      "stars": 4,
+      "updatedAt": "2026-11-09T19:16:05Z"
+    },
+    {
+      "name": "eFlow",
+      "repo": "embeddedos-org/eFlow",
+      "path": "tooling/eFlow",
+      "type": "tooling",
+      "platform": "desktop",
+      "stack": [
+        "c"
+      ],
+      "tier": 5,
+      "description": "eFlow — Visual programming and dataflow authoring for EmbeddedOS, layered on EoStudio and eBuild. Planned; no implementation yet.",
+      "language": "Python",
+      "defaultBranch": "master",
+      "testCommand": "echo \"No test command defined\"",
+      "buildCommand": "echo \"No build command defined\"",
+      "installCommand": "echo \"No install command defined\"",
+      "releaseTarget": [],
+      "ciRunner": "ubuntu-latest",
+      "requiresSecrets": [],
+      "tags": [
+        "tooling",
+        "planned"
+      ],
+      "eosConfig": false,
+      "archived": false,
+      "stars": 4,
+      "updatedAt": "2026-11-11T19:51:53Z"
     },
     {
       "name": "eIPC",
       "repo": "embeddedos-org/eIPC",
       "path": "backend/eIPC",
       "type": "backend",
-      "platform": "desktop",
+      "platform": "backend",
       "stack": [
         "go"
       ],
       "tier": 1,
-      "description": "eIPC \u2014 Secure IPC (NIA \u2192 AIL). High-performance inter-process communication for EoS.",
+      "description": "NIA ==>>  Secure IPC ==>> AIL",
       "language": "Go",
       "defaultBranch": "master",
       "testCommand": "go test ./...",
@@ -166,25 +396,151 @@
         "embedded",
         "security"
       ],
-      "eosConfig": true
+      "eosConfig": true,
+      "archived": false,
+      "stars": 10,
+      "updatedAt": "2026-11-11T19:48:50Z"
     },
     {
-      "name": "eosllm",
-      "repo": "embeddedos-org/eosllm",
-      "path": "firmware/eosllm",
+      "name": "embeddedos-org",
+      "repo": "embeddedos-org/embeddedos-org",
+      "path": "meta/embeddedos-org",
+      "type": "meta",
+      "platform": "web",
+      "stack": [
+        "markdown",
+        "python"
+      ],
+      "tier": 5,
+      "description": "embeddedos-org",
+      "language": "HTML",
+      "defaultBranch": "master",
+      "testCommand": "echo 'Meta repo — no tests'",
+      "buildCommand": "echo 'Meta repo — no build'",
+      "installCommand": "echo 'No dependencies'",
+      "releaseTarget": [],
+      "ciRunner": "ubuntu-latest",
+      "requiresSecrets": [],
+      "tags": [
+        "meta",
+        "org",
+        "profile"
+      ],
+      "eosConfig": false,
+      "archived": false,
+      "stars": 5,
+      "updatedAt": "2026-11-10T21:41:22Z"
+    },
+    {
+      "name": "embeddedos-org.github.io",
+      "repo": "embeddedos-org/embeddedos-org.github.io",
+      "path": "web/embeddedos-org.github.io",
+      "type": "web",
+      "platform": "web",
+      "stack": [
+        "html",
+        "markdown"
+      ],
+      "tier": 4,
+      "description": "EoS — Embedded Operating System Platform",
+      "language": "HTML",
+      "defaultBranch": "master",
+      "testCommand": "echo 'Static site — no tests'",
+      "buildCommand": "echo 'Static site — no build'",
+      "installCommand": "echo 'No dependencies'",
+      "releaseTarget": [
+        "web"
+      ],
+      "ciRunner": "ubuntu-latest",
+      "requiresSecrets": [],
+      "tags": [
+        "docs",
+        "github-pages",
+        "web"
+      ],
+      "eosConfig": false,
+      "archived": false,
+      "stars": 10,
+      "updatedAt": "2026-10-08T04:53:17Z"
+    },
+    {
+      "name": "embeddedos-stack",
+      "repo": "embeddedos-org/embeddedos-stack",
+      "path": "infra/embeddedos-stack",
+      "type": "meta",
+      "platform": "desktop",
+      "stack": [
+        "json",
+        "yaml",
+        "javascript"
+      ],
+      "tier": 5,
+      "description": "EmbeddedOS unified build, test, and release manifest — orchestrates all repos in the embeddedos-org organization",
+      "language": "Python",
+      "defaultBranch": "master",
+      "testCommand": "node scripts/discover.mjs --dry-run",
+      "buildCommand": "echo 'Manifest repo — no build'",
+      "installCommand": "npm install",
+      "releaseTarget": [],
+      "ciRunner": "ubuntu-latest",
+      "requiresSecrets": [
+        "GH_TOKEN"
+      ],
+      "tags": [
+        "manifest",
+        "meta",
+        "ci",
+        "orchestration"
+      ],
+      "eosConfig": false,
+      "archived": false,
+      "stars": 1,
+      "updatedAt": "2026-11-09T19:16:39Z"
+    },
+    {
+      "name": "eNet",
+      "repo": "embeddedos-org/eNet",
+      "path": "platform/eNet",
+      "type": "platform",
+      "platform": "desktop",
+      "stack": [
+        "c"
+      ],
+      "tier": 5,
+      "description": "eNet — Networking subsystem for EmbeddedOS: TCP/IP, UDP, DHCP, DNS, MQTT, CoAP, discovery. Planned; implementation currently in eos/net.",
+      "language": "Python",
+      "defaultBranch": "master",
+      "testCommand": "echo \"No test command defined\"",
+      "buildCommand": "echo \"No build command defined\"",
+      "installCommand": "echo \"No install command defined\"",
+      "releaseTarget": [],
+      "ciRunner": "ubuntu-latest",
+      "requiresSecrets": [],
+      "tags": [
+        "platform",
+        "planned"
+      ],
+      "eosConfig": false,
+      "archived": false,
+      "stars": 4,
+      "updatedAt": "2026-11-09T18:54:36Z"
+    },
+    {
+      "name": "eNI",
+      "repo": "embeddedos-org/eNI",
+      "path": "firmware/eNI",
       "type": "firmware",
       "platform": "firmware",
       "stack": [
         "c",
-        "llama.cpp",
         "cmake"
       ],
-      "tier": 1,
-      "description": "eosLLM \u2014 On-device LLM runtime. Mistral-7B-Q4, speculative decoding, GPS context injection.",
+      "tier": 3,
+      "description": "Neural Interface Adapter",
       "language": "C",
       "defaultBranch": "master",
       "testCommand": "cmake --build build --target test",
-      "buildCommand": "cmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build",
+      "buildCommand": "cmake -B build && cmake --build build --config Release",
       "installCommand": "apt-get install -y cmake build-essential",
       "releaseTarget": [
         "binary",
@@ -193,29 +549,135 @@
       "ciRunner": "ubuntu-latest",
       "requiresSecrets": [],
       "tags": [
-        "llm",
-        "embedded",
-        "ai",
-        "inference"
+        "neural",
+        "interface",
+        "firmware",
+        "bci"
       ],
-      "eosConfig": true
+      "eosConfig": true,
+      "archived": false,
+      "stars": 9,
+      "updatedAt": "2026-11-10T21:43:52Z"
     },
     {
-      "name": "ebuild",
-      "repo": "embeddedos-org/ebuild",
-      "path": "tools/ebuild",
-      "type": "tool",
-      "platform": "desktop",
+      "name": "eOffice",
+      "repo": "embeddedos-org/eOffice",
+      "path": "apps/eOffice",
+      "type": "desktop",
+      "platform": "web",
+      "stack": [
+        "typescript",
+        "electron",
+        "react"
+      ],
+      "tier": 3,
+      "description": "Full office suite — eDocs, eSheets, eSlides, ePlanner, eNotes, eMail, eDrive, eConnect, eDB, eForms, eSway",
+      "language": "TypeScript",
+      "defaultBranch": "master",
+      "testCommand": "npm test",
+      "buildCommand": "npm run build && npm run dist",
+      "installCommand": "npm install",
+      "releaseTarget": [
+        "exe",
+        "dmg",
+        "appimage",
+        "deb"
+      ],
+      "ciRunner": "ubuntu-latest",
+      "requiresSecrets": [],
+      "tags": [
+        "office",
+        "desktop",
+        "electron",
+        "productivity"
+      ],
+      "eosConfig": false,
+      "archived": false,
+      "stars": 6,
+      "updatedAt": "2026-11-11T20:18:07Z"
+    },
+    {
+      "name": "eos",
+      "repo": "embeddedos-org/eos",
+      "path": "rtos/eos",
+      "type": "rtos",
+      "platform": "firmware",
+      "stack": [
+        "c",
+        "makefile",
+        "cmake"
+      ],
+      "tier": 1,
+      "description": "EoS Embedded Operating system",
+      "language": "C",
+      "defaultBranch": "master",
+      "testCommand": "make test",
+      "buildCommand": "make all",
+      "installCommand": "apt-get install -y cmake build-essential gcc-arm-none-eabi",
+      "releaseTarget": [
+        "binary",
+        "elf",
+        "hex"
+      ],
+      "ciRunner": "ubuntu-latest",
+      "requiresSecrets": [],
+      "tags": [
+        "rtos",
+        "embedded",
+        "firmware",
+        "os",
+        "linux"
+      ],
+      "eosConfig": true,
+      "archived": false,
+      "stars": 22,
+      "updatedAt": "2026-12-08T17:41:33Z"
+    },
+    {
+      "name": "eos-aero",
+      "repo": "embeddedos-org/eos-aero",
+      "path": "solutions/eos-aero",
+      "type": "solution",
+      "platform": "web",
+      "stack": [
+        "typescript"
+      ],
+      "tier": 5,
+      "description": "EoS Aero — reference vertical solution for aerospace.",
+      "language": "TypeScript",
+      "defaultBranch": "master",
+      "testCommand": "npm test",
+      "buildCommand": "npm run build",
+      "installCommand": "npm ci",
+      "releaseTarget": [
+        "web"
+      ],
+      "ciRunner": "ubuntu-latest",
+      "requiresSecrets": [],
+      "tags": [
+        "solution"
+      ],
+      "eosConfig": false,
+      "archived": false,
+      "stars": 5,
+      "updatedAt": "2026-10-17T17:53:37Z"
+    },
+    {
+      "name": "eos-health",
+      "repo": "embeddedos-org/eos-health",
+      "path": "solutions/eos-health",
+      "type": "solution",
+      "platform": "firmware",
       "stack": [
         "c",
         "cmake"
       ],
-      "tier": 1,
-      "description": "ebuild \u2014 Next-gen embedded OS build tool. Replaces Make/CMake for the full EoS stack.",
+      "tier": 5,
+      "description": "EoS Health — Unified mono-repo for all health devices: HEALTH-KEY ULTRA, HEALTH-BAND Neuro, Smart Ring Pro, Smart Patch Pro. Single Health Hub mobile app, firmware, patents, and academic portfolio.",
       "language": "C",
-      "defaultBranch": "master",
-      "testCommand": "cmake --build build --target test",
-      "buildCommand": "cmake -B build && cmake --build build --config Release",
+      "defaultBranch": "main",
+      "testCommand": "make test",
+      "buildCommand": "make all",
       "installCommand": "apt-get install -y cmake build-essential",
       "releaseTarget": [
         "binary"
@@ -223,11 +685,12 @@
       "ciRunner": "ubuntu-latest",
       "requiresSecrets": [],
       "tags": [
-        "build-tool",
-        "embedded",
-        "cmake"
+        "solution"
       ],
-      "eosConfig": true
+      "eosConfig": false,
+      "archived": false,
+      "stars": 5,
+      "updatedAt": "2026-11-10T21:41:16Z"
     },
     {
       "name": "EoSim",
@@ -241,7 +704,7 @@
         "pyqt"
       ],
       "tier": 2,
-      "description": "EoSim \u2014 Hardware and platform simulator. 63+ boards, QEMU, GUI renderer, full EoS stack emulation.",
+      "description": "Hardware and platform simulator — 63+ boards, QEMU, GUI renderers",
       "language": "Python",
       "defaultBranch": "master",
       "testCommand": "pytest",
@@ -261,7 +724,45 @@
         "embedded",
         "desktop"
       ],
-      "eosConfig": true
+      "eosConfig": true,
+      "archived": false,
+      "stars": 8,
+      "updatedAt": "2026-11-18T15:57:14Z"
+    },
+    {
+      "name": "eosllm",
+      "repo": "embeddedos-org/eosllm",
+      "path": "firmware/eosllm",
+      "type": "firmware",
+      "platform": "firmware",
+      "stack": [
+        "c",
+        "llama.cpp",
+        "cmake"
+      ],
+      "tier": 1,
+      "description": "eos-llm",
+      "language": "C",
+      "defaultBranch": "master",
+      "testCommand": "cmake --build build --target test",
+      "buildCommand": "cmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build",
+      "installCommand": "apt-get install -y cmake build-essential",
+      "releaseTarget": [
+        "binary",
+        "lib"
+      ],
+      "ciRunner": "ubuntu-latest",
+      "requiresSecrets": [],
+      "tags": [
+        "llm",
+        "embedded",
+        "ai",
+        "inference"
+      ],
+      "eosConfig": true,
+      "archived": false,
+      "stars": 5,
+      "updatedAt": "2026-11-10T21:40:35Z"
     },
     {
       "name": "EoStudio",
@@ -275,7 +776,7 @@
         "opengl"
       ],
       "tier": 2,
-      "description": "EoStudio \u2014 Visual design IDE. UI, 3D, CAD, games, hardware, code generation for EoS.",
+      "description": "Visual design IDE — UI, 3D, CAD, games, hardware, code generation",
       "language": "Python",
       "defaultBranch": "master",
       "testCommand": "pytest",
@@ -296,412 +797,27 @@
         "3d",
         "cad"
       ],
-      "eosConfig": true
-    },
-    {
-      "name": "eBrowser",
-      "repo": "embeddedos-org/eBrowser",
-      "path": "apps/eBrowser",
-      "type": "desktop",
-      "platform": "desktop",
-      "stack": [
-        "c",
-        "webkit",
-        "cmake"
-      ],
-      "tier": 2,
-      "description": "eBrowser \u2014 Privacy-first web browser with custom rendering engine.",
-      "language": "C",
-      "defaultBranch": "master",
-      "testCommand": "cmake --build build --target test",
-      "buildCommand": "cmake -B build && cmake --build build --config Release",
-      "installCommand": "apt-get install -y cmake build-essential libwebkit2gtk-4.0-dev",
-      "releaseTarget": [
-        "binary",
-        "appimage",
-        "dmg",
-        "exe"
-      ],
-      "ciRunner": "ubuntu-latest",
-      "requiresSecrets": [],
-      "tags": [
-        "browser",
-        "privacy",
-        "desktop"
-      ],
-      "eosConfig": true
-    },
-    {
-      "name": "eCAD-Hardware-Products",
-      "repo": "embeddedos-org/eCAD-Hardware-Products",
-      "path": "hardware/eCAD-Hardware-Products",
-      "type": "hardware",
-      "platform": "hardware",
-      "stack": [
-        "kicad",
-        "gerber",
-        "html"
-      ],
-      "tier": 2,
-      "description": "eCAD \u2014 Hardware designs, EE docs, board datasheets for multiple EmbeddedOS products.",
-      "language": "HTML",
-      "defaultBranch": "master",
-      "testCommand": "python3 scripts/drc_check.py",
-      "buildCommand": "python3 scripts/generate_gerbers.py",
-      "installCommand": "pip install kicad-python",
-      "releaseTarget": [
-        "gerber",
-        "pdf",
-        "bom"
-      ],
-      "ciRunner": "ubuntu-latest",
-      "requiresSecrets": [],
-      "tags": [
-        "hardware",
-        "kicad",
-        "pcb",
-        "gerber"
-      ],
-      "eosConfig": true
-    },
-    {
-      "name": "eNI",
-      "repo": "embeddedos-org/eNI",
-      "path": "firmware/eNI",
-      "type": "firmware",
-      "platform": "firmware",
-      "stack": [
-        "c",
-        "cmake"
-      ],
-      "tier": 3,
-      "description": "eNI \u2014 Neural Interface Adapter. Connects neural hardware to the EoS AI layer.",
-      "language": "C",
-      "defaultBranch": "master",
-      "testCommand": "cmake --build build --target test",
-      "buildCommand": "cmake -B build && cmake --build build --config Release",
-      "installCommand": "apt-get install -y cmake build-essential",
-      "releaseTarget": [
-        "binary",
-        "lib"
-      ],
-      "ciRunner": "ubuntu-latest",
-      "requiresSecrets": [],
-      "tags": [
-        "neural",
-        "interface",
-        "firmware",
-        "bci"
-      ],
-      "eosConfig": true
-    },
-    {
-      "name": "eOffice",
-      "repo": "embeddedos-org/eOffice",
-      "path": "apps/eOffice",
-      "type": "desktop",
-      "platform": "desktop",
-      "stack": [
-        "typescript",
-        "electron",
-        "react"
-      ],
-      "tier": 3,
-      "description": "eOffice \u2014 Full office suite: eDocs, eSheets, eSlides, ePlanner, eNotes. Works offline.",
-      "language": "TypeScript",
-      "defaultBranch": "master",
-      "testCommand": "npm test",
-      "buildCommand": "npm run build && npm run dist",
-      "installCommand": "npm install",
-      "releaseTarget": [
-        "exe",
-        "dmg",
-        "appimage",
-        "deb"
-      ],
-      "ciRunner": "ubuntu-latest",
-      "requiresSecrets": [],
-      "tags": [
-        "office",
-        "desktop",
-        "electron",
-        "productivity"
-      ],
-      "eosConfig": false
-    },
-    {
-      "name": "eApps",
-      "repo": "embeddedos-org/eApps",
-      "path": "web/eApps",
-      "type": "web",
-      "platform": "web",
-      "stack": [
-        "html",
-        "javascript"
-      ],
-      "tier": 3,
-      "description": "eApps \u2014 EoS Unified Marketplace and App Store for all EmbeddedOS applications.",
-      "language": "HTML",
-      "defaultBranch": "master",
-      "testCommand": "npm test",
-      "buildCommand": "npm run build",
-      "installCommand": "npm install",
-      "releaseTarget": [
-        "web"
-      ],
-      "ciRunner": "ubuntu-latest",
-      "requiresSecrets": [],
-      "tags": [
-        "marketplace",
-        "appstore",
-        "web"
-      ],
-      "eosConfig": false
-    },
-    {
-      "name": "www.embeddedos.org",
-      "repo": "embeddedos-org/www.embeddedos.org",
-      "path": "web/www.embeddedos.org",
-      "type": "web",
-      "platform": "web",
-      "stack": [
-        "typescript",
-        "react",
-        "vite"
-      ],
-      "tier": 4,
-      "description": "Official EmbeddedOS Foundation website \u2014 10 pages, Stripe donation portal, GPS volunteer matching, admin dashboard.",
-      "language": "TypeScript",
-      "defaultBranch": "master",
-      "testCommand": "npm test",
-      "buildCommand": "npm run build",
-      "installCommand": "npm install",
-      "releaseTarget": [
-        "web"
-      ],
-      "ciRunner": "ubuntu-latest",
-      "requiresSecrets": [
-        "STRIPE_SECRET_KEY",
-        "VITE_STRIPE_PUBLISHABLE_KEY"
-      ],
-      "tags": [
-        "website",
-        "web",
-        "nonprofit",
-        "stripe"
-      ],
-      "eosConfig": false
-    },
-    {
-      "name": "embeddedos-org.github.io",
-      "repo": "embeddedos-org/embeddedos-org.github.io",
-      "path": "web/embeddedos-org.github.io",
-      "type": "web",
-      "platform": "web",
-      "stack": [
-        "html",
-        "markdown"
-      ],
-      "tier": 4,
-      "description": "EoS GitHub Pages \u2014 developer documentation, API references, and project guides.",
-      "language": "HTML",
-      "defaultBranch": "master",
-      "testCommand": "echo 'Static site \u2014 no tests'",
-      "buildCommand": "echo 'Static site \u2014 no build'",
-      "installCommand": "echo 'No dependencies'",
-      "releaseTarget": [
-        "web"
-      ],
-      "ciRunner": "ubuntu-latest",
-      "requiresSecrets": [],
-      "tags": [
-        "docs",
-        "github-pages",
-        "web"
-      ],
-      "eosConfig": false
-    },
-    {
-      "name": ".github",
-      "repo": "embeddedos-org/.github",
-      "path": "meta/.github",
-      "type": "meta",
-      "platform": "meta",
-      "stack": [
-        "markdown",
-        "yaml"
-      ],
-      "tier": 5,
-      "description": "Org-wide configuration for the EmbeddedOS GitHub organisation \u2014 issue templates, PR templates, community health files.",
-      "language": "Python",
-      "defaultBranch": "master",
-      "testCommand": "echo 'Meta repo \u2014 no tests'",
-      "buildCommand": "echo 'Meta repo \u2014 no build'",
-      "installCommand": "echo 'No dependencies'",
-      "releaseTarget": [],
-      "ciRunner": "ubuntu-latest",
-      "requiresSecrets": [],
-      "tags": [
-        "meta",
-        "org",
-        "templates"
-      ],
-      "eosConfig": false
-    },
-    {
-      "name": "embeddedos-org",
-      "repo": "embeddedos-org/embeddedos-org",
-      "path": "meta/embeddedos-org",
-      "type": "meta",
-      "platform": "meta",
-      "stack": [
-        "markdown",
-        "python"
-      ],
-      "tier": 5,
-      "description": "GitHub organization profile and central coordination repository for all EmbeddedOS Foundation projects.",
-      "language": "Python",
-      "defaultBranch": "master",
-      "testCommand": "echo 'Meta repo \u2014 no tests'",
-      "buildCommand": "echo 'Meta repo \u2014 no build'",
-      "installCommand": "echo 'No dependencies'",
-      "releaseTarget": [],
-      "ciRunner": "ubuntu-latest",
-      "requiresSecrets": [],
-      "tags": [
-        "meta",
-        "org",
-        "profile"
-      ],
-      "eosConfig": false
-    },
-    {
-      "name": "embeddedos-stack",
-      "repo": "embeddedos-org/embeddedos-stack",
-      "path": "infra/embeddedos-stack",
-      "type": "meta",
-      "platform": "meta",
-      "stack": [
-        "json",
-        "yaml",
-        "javascript"
-      ],
-      "tier": 5,
-      "description": "EmbeddedOS Stack \u2014 the ecosystem declaration and the build, release and validation control plane for every repository in the org.",
-      "language": "JavaScript",
-      "defaultBranch": "master",
-      "testCommand": "node scripts/discover.mjs --dry-run",
-      "buildCommand": "echo 'Manifest repo \u2014 no build'",
-      "installCommand": "npm install",
-      "releaseTarget": [],
-      "ciRunner": "ubuntu-latest",
-      "requiresSecrets": [
-        "GH_TOKEN"
-      ],
-      "tags": [
-        "manifest",
-        "meta",
-        "ci",
-        "orchestration"
-      ],
-      "eosConfig": false
-    },
-    {
-      "name": "eFirmware",
-      "repo": "embeddedos-org/eFirmware",
-      "path": "distribution/eFirmware",
-      "type": "firmware",
-      "platform": "firmware",
-      "stack": [
-        "c",
-        "cmake"
-      ],
-      "tier": 2,
-      "description": "eFirmware \u2014 firmware artifact and package/distribution model.",
-      "language": "C",
-      "defaultBranch": "master",
-      "testCommand": "make test",
-      "buildCommand": "make all",
-      "installCommand": "apt-get install -y cmake build-essential",
-      "releaseTarget": [
-        "binary"
-      ],
-      "ciRunner": "ubuntu-latest",
-      "requiresSecrets": [],
-      "tags": [
-        "firmware"
-      ],
-      "eosConfig": false
-    },
-    {
-      "name": "eos-aero",
-      "repo": "embeddedos-org/eos-aero",
-      "path": "solutions/eos-aero",
-      "type": "solution",
-      "platform": "web",
-      "stack": [
-        "typescript"
-      ],
-      "tier": 3,
-      "description": "EoS Aero \u2014 reference vertical solution for aerospace.",
-      "language": "TypeScript",
-      "defaultBranch": "master",
-      "testCommand": "npm test",
-      "buildCommand": "npm run build",
-      "installCommand": "npm ci",
-      "releaseTarget": [
-        "web"
-      ],
-      "ciRunner": "ubuntu-latest",
-      "requiresSecrets": [],
-      "tags": [
-        "solution"
-      ],
-      "eosConfig": false
-    },
-    {
-      "name": "eos-health",
-      "repo": "embeddedos-org/eos-health",
-      "path": "solutions/eos-health",
-      "type": "solution",
-      "platform": "firmware",
-      "stack": [
-        "c",
-        "cmake"
-      ],
-      "tier": 3,
-      "description": "EoS Health \u2014 unified mono-repo for HEALTH-KEY ULTRA, HEALTH-BAND Neuro, Smart Ring Pro and Smart Patch Pro: firmware, patents and clinical portfolio.",
-      "language": "C",
-      "defaultBranch": "main",
-      "testCommand": "make test",
-      "buildCommand": "make all",
-      "installCommand": "apt-get install -y cmake build-essential",
-      "releaseTarget": [
-        "binary"
-      ],
-      "ciRunner": "ubuntu-latest",
-      "requiresSecrets": [],
-      "tags": [
-        "solution"
-      ],
-      "eosConfig": false
+      "eosConfig": true,
+      "archived": false,
+      "stars": 4,
+      "updatedAt": "2026-11-10T21:41:13Z"
     },
     {
       "name": "eSec",
       "repo": "embeddedos-org/eSec",
       "path": "platform/eSec",
       "type": "platform",
-      "platform": "firmware",
+      "platform": "desktop",
       "stack": [
         "c"
       ],
-      "tier": 2,
-      "description": "eSec \u2014 security framework. Planned; implementation lives in eos/services/security and eos/services/crypto (\u00a711, ADR-012).",
-      "language": "C",
+      "tier": 5,
+      "description": "eSec — Security framework for EmbeddedOS: crypto abstraction, key management, device identity, attestation. Planned; implementation currently in eos/services/security.",
+      "language": "Python",
       "defaultBranch": "master",
-      "testCommand": "",
-      "buildCommand": "",
-      "installCommand": "",
+      "testCommand": "echo \"No test command defined\"",
+      "buildCommand": "echo \"No build command defined\"",
+      "installCommand": "echo \"No install command defined\"",
       "releaseTarget": [],
       "ciRunner": "ubuntu-latest",
       "requiresSecrets": [],
@@ -710,62 +826,69 @@
         "planned"
       ],
       "eosConfig": false,
-      "status": "planned",
-      "implementedIn": "eos"
+      "archived": false,
+      "stars": 4,
+      "updatedAt": "2026-11-09T19:15:56Z"
     },
     {
-      "name": "eNet",
-      "repo": "embeddedos-org/eNet",
-      "path": "platform/eNet",
-      "type": "platform",
-      "platform": "firmware",
+      "name": "eSyncBridge-Agents",
+      "repo": "embeddedos-org/eSyncBridge-Agents",
+      "path": "desktop/eSyncBridge-Agents",
+      "type": "desktop",
+      "platform": "desktop",
       "stack": [
-        "c"
+        "python"
+      ],
+      "tier": 5,
+      "description": "Open-source, self-hostable workplace sync for Slack, Teams, Google Chat, Zoom, Webex and Outlook, plus AI agents via REST and MCP. Apache-2.0 OR MIT.",
+      "language": "Python",
+      "defaultBranch": "master",
+      "testCommand": "echo \"No test command defined\"",
+      "buildCommand": "echo \"No build command defined\"",
+      "installCommand": "echo \"No install command defined\"",
+      "releaseTarget": [],
+      "ciRunner": "ubuntu-latest",
+      "requiresSecrets": [],
+      "tags": [
+        "ai-agents",
+        "chat-bridge",
+        "google-chat",
+        "mcp",
+        "microsoft-teams",
+        "self-hosted",
+        "slack",
+        "webex",
+        "zoom"
+      ],
+      "eosConfig": false,
+      "archived": false,
+      "stars": 0,
+      "updatedAt": "2026-12-09T01:07:32Z"
+    },
+    {
+      "name": "eVera",
+      "repo": "embeddedos-org/eVera",
+      "path": "desktop/eVera",
+      "type": "desktop",
+      "platform": "desktop",
+      "stack": [
+        "python"
       ],
       "tier": 2,
-      "description": "eNet \u2014 networking subsystem. Planned; implementation lives in eos/net (\u00a712, ADR-014).",
-      "language": "C",
+      "description": "Just \"Vera\" fully autonomous Agent for Human Life ",
+      "language": "Python",
       "defaultBranch": "master",
-      "testCommand": "",
-      "buildCommand": "",
-      "installCommand": "",
+      "testCommand": "echo \"No test command defined\"",
+      "buildCommand": "echo \"No build command defined\"",
+      "installCommand": "echo \"No install command defined\"",
       "releaseTarget": [],
       "ciRunner": "ubuntu-latest",
       "requiresSecrets": [],
-      "tags": [
-        "platform",
-        "planned"
-      ],
-      "eosConfig": false,
-      "status": "planned",
-      "implementedIn": "eos"
-    },
-    {
-      "name": "eFlow",
-      "repo": "embeddedos-org/eFlow",
-      "path": "tooling/eFlow",
-      "type": "tooling",
-      "platform": "firmware",
-      "stack": [
-        "c"
-      ],
-      "tier": 3,
-      "description": "eFlow \u2014 visual programming, layered on EoStudio and eBuild. Planned; no implementation yet (\u00a722, deferred by \u00a729).",
-      "language": "C",
-      "defaultBranch": "master",
-      "testCommand": "",
-      "buildCommand": "",
-      "installCommand": "",
-      "releaseTarget": [],
-      "ciRunner": "ubuntu-latest",
-      "requiresSecrets": [],
-      "tags": [
-        "tooling",
-        "planned"
-      ],
-      "eosConfig": false,
-      "status": "planned",
-      "implementedIn": "eos"
+      "tags": [],
+      "eosConfig": true,
+      "archived": false,
+      "stars": 2,
+      "updatedAt": "2026-11-10T21:40:36Z"
     }
   ]
 }
