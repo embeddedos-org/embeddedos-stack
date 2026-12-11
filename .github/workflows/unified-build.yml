@@ -294,6 +294,18 @@ jobs:
             echo "No coverage data generated" >> $GITHUB_STEP_SUMMARY
           fi
 
+      # eVera's PyInstaller bundle is ~4.7 GB; build/ + dist/ together
+      # exhaust the runner disk DURING the build (Dec 10 run 48461198705
+      # died in this step, runner log itself unwritable), so freeing
+      # build/ afterwards is too late. Reclaim the preinstalled
+      # toolchains this job never uses BEFORE building.
+      - name: Free runner disk before PyInstaller
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/share/swift || true
+          pip cache purge || true
+          df -h /
+
       - name: Build binary (PyInstaller)
         run: |
           SPEC=$(ls *.spec 2>/dev/null | head -1)
@@ -303,9 +315,18 @@ jobs:
             done
             for d in data models cache logs; do [ -d "$d" ] || mkdir -p "$d"; done
             pyinstaller "$SPEC" || echo "PyInstaller build failed (non-fatal)"
+            # PyInstaller's work dir duplicates the collected app tree and is
+            # never uploaded (only dist/ is). Two nights in a row (Dec 7-8)
+            # the runner died of "No space left on device" mid-upload of
+            # eVera's ~4.7 GB bundle; freeing build/ before the upload keeps
+            # the runner's disk inside the healthy ~3.5 min upload window.
+            rm -rf build/
           else
             echo "No .spec file -- skipping PyInstaller build"
           fi
+
+      - name: Report disk before upload
+        run: df -h
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
