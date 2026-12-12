@@ -1088,7 +1088,7 @@
   }
  },
  "domains": {
-  "pointer": 12,
+  "pointer": 11,
   "roster": [
    "aerospace",
    "space-satellite",
@@ -1218,11 +1218,19 @@
     "outputs": []
    },
    "smart-grid": {
-    "pipeline_stage": "inherited-unverified:selected",
+    "pipeline_stage": "selected",
     "reference_product": "eSM-3P",
-    "hardware_use_case": null,
-    "last_researched": null,
-    "outputs": []
+    "hardware_use_case": "A three-phase meter's register, shown in the simulator first: a metering task on the STM32 class reads per-phase voltage and current from an EoSim meter simulator, accumulates active energy into a register that survives a simulated power loss, raises timestamped tamper events, and answers a register and event read through an API-layer call. Not included: any accuracy class, MID or ANSI conformance, DLMS/COSEM, PLC or cellular, the analogue front end, any hardware run. Today there is no meter simulator and no metering API; nothing supported",
+    "last_researched": "2026-12-12 (av_grogu, main run, cycle 2)",
+    "outputs": [
+     "briefs/2026-12-12-domain.md",
+     "growth-backlog rows 90-92 (G-SG-01/02/03)",
+     "queued issue, NOT filed (hardware repository renamed, out of session scope): eSM-3P 3-phase / class 0.2S claim over a single-phase ADE9153A"
+    ],
+    "stage_note": "selected by av_grogu 2026-12-12 (was inherited-unverified:selected). No other-loop work found on eSM-3P or metering (six org searches by me)",
+    "confidence": "datasheet, BOM, power script run, simulator read, eos and eNet greps are mine; every standards, regulatory and vendor-page row is one worker's fetch through a summarising tool, not re-read by me",
+    "dated": "none inside 30 days for a meter design (UK installation milestones bind suppliers from January 2027; web, worker)",
+    "signed": "av_grogu"
    },
    "renewables-storage": {
     "pipeline_stage": "selected",
@@ -1741,7 +1749,7 @@
    }
   },
   "walk": "av_grogu walks the roster from the END backwards (the other loop walks forward from medical-devices) so the two meet in the middle; a hard regulatory date inside 30 days jumps the queue.",
-  "pointer_note": "2026-12-11 domain: renewables-storage (13) done, selected by av_grogu; next index 12 smart-grid (eSM-3P), then downward. The other loop is not walking in order (this week's PR titles: defence, naval, EV, eBCI-Lite): search for its work before each step. Windows: NERC 2027-01-01 open now (owners/operators); Machinery Regulation 2027-01-20 from 2026-12-21; EPA OOOOb 2027-01-22 from 2026-12-23; battery passport 2027-02-18 from 2027-01-19. Signed: av_grogu",
+  "pointer_note": "2026-12-12 main: smart-grid (12) done, selected by av_grogu; next index 11 energy-power, then downward. The other loop is not walking in order: search for its work before each step. Windows: NERC 2027-01-01 open now (owners/operators); Machinery Regulation 2027-01-20 from 2026-12-21; EPA OOOOb 2027-01-22 from 2026-12-23; battery passport 2027-02-18 from 2027-01-19. Signed: av_grogu",
   "coverage": {
    "verified_bundles": 0,
    "note": "0/38 covered (a domain counts only with a verified bundle). Stage values are inherited-unverified except where last_researched names av_grogu."
