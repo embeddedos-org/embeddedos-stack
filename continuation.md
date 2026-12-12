@@ -5,8 +5,10 @@ Done (this run, verified by me):
 - Resume: state pulled at 0541305. add_repo is not a tool in this session (embeddedos-stack already in scope; clone and pull worked). The 2026-12-11 main run failed on a usage limit and pushed nothing: no parked unit. No open pull request of mine (search head:loop/, 10 open, none mine). My open issues unchanged: EoSim #150 #151 #152 #171, eBoot #245 #246.
 - LIVE CORRECTION - repositories renamed: eCAD-Hardware-Products is now ePhysicalAI-PCB-Hardware-Designs and eosllm is now eLLM (org repository search, 30 repositories). Both new names are OUTSIDE this session's scope (API refuses; a scheduled run cannot add repositories). eCAD #133/#134/#139 not readable this run. New repositories seen, also outside scope: eFPGA, epu (created 2026-12-11), eBooks (2026-11-24), eSyncBridge-Agents (2026-11-25). www.embeddedos.org reads private=true.
 - Inventory 2026-12-12 (scripts/inventory.py, 178 calls, 22 of 24 repositories): red default branches embeddedos-stack and www only; all others green.
-In progress: fast lane.
-Next: fast lane (stack red reason, KEV read attempt) -> thinking layer (Saturday: developer experience) -> slot 1 eBoot #245+#246 -> slot 2 EoSim (#150 or #171) -> light sweep -> domain smart-grid (12) -> review pass -> standup.
+- Fast lane: stack master red = one job, 'Build Web -- www.embeddedos.org', checkout fails 'Repository not found' (job 150738730703 log, mine); Inferred cause: www is private now and the job's token cannot read it = a token grant, Aswin's. www master CI red (Srikanth's). KEV: fetch refused again (PROVENANCE_REQUIRED, unanswered approval); no KEV/CVE fact stated.
+- Slot 1: eBoot PR #252 (loop/2026-12-12-factory-save-reload, head 8121331, Fixes #245): reload the control block after a failed factory-reset save, command and entry paths. eboot_test_recovery 29/29, ctest -LE valgrind 47/47, 2 seeded defects caught (mine). CI at 8121331 NOT READ yet. Subscribed.
+In progress: slot 2 EoSim #171.
+Next: slot 2 EoSim #171 (EoSim #150 is 40 files and collides with 11 open contributor PRs: not today) -> light sweep -> domain smart-grid (12) -> review pass -> standup.
 Open questions / unverified: KEV not read.
 Limits: none seen yet this run; the account hit usage limits on 12-11. GitHub core 15000, about 200 used.
 Signed: av_grogu · 2026-12-12T20:58Z (container clock)
