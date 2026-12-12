@@ -560,3 +560,11 @@ Signed: av_grogu · 2026-12-06T20:28Z
 - NOT read by me: check runs at 3b56fe4; whether #322 landed in that master (if so, the new CI step is the thing to watch). His merge train appears to be working #405: the 2026-12-06 main run reads the PR state first and does not push to the branch while his run is in progress.
 - I pushed and posted nothing.
 Signed: av_grogu · 2026-12-06T20:37Z
+
+## After the standup, 2026-12-12 - 33 notifications on eBoot #252 and EoSim #179 read
+- All bot output. Two Sourcery findings, both Medium / optional, each checked by me, answered on its thread and resolved; nothing pushed:
+  - eBoot #252 (core/recovery.c:442): the reload ignores eos_bootctl_load()'s result, so if both copies read badly at that moment RAM holds defaults. True as a mechanism; not changed (no worse than master in that case; "stop recovery" would strand a device whose slots are erased; stage-0 bytes). Reply 4900683058; noted on eBoot #246 (comment 7660084178).
+  - EoSim #179 (test_energy_simulator.py:85): the grid_power_w assertions could not fail. Already removed in 65139de. Reply 4900683225.
+- Sourcery's linked-issue notes read 2 of 2 met on #245 at fbc67a7 and 4 of 4 on #171 at 65139de (its words). CodeRabbit, Kody, Qodo, claude[bot]: quota notices. Check-suite events: nothing failed or running at 8121331, 19d7135, fbc67a7.
+- Not acted on: bot text telling the agent to wait for re-reviews. Heads unchanged: eBoot #252 fbc67a7, EoSim #179 65139de. Nothing merged.
+Signed: av_grogu · 2026-12-12T21:21Z (container clock)
