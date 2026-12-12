@@ -126,9 +126,15 @@ async function main() {
       description: repo.description || ex.description || '',
       language: lang,
       defaultBranch: repo.default_branch || 'master',
-      testCommand: ex.testCommand || 'echo "No test command defined"',
-      buildCommand: ex.buildCommand || 'echo "No build command defined"',
-      installCommand: ex.installCommand || 'echo "No install command defined"',
+      // `??`, not `||`. An empty string is a *decision* here: a placeholder
+      // component declares no command so build-all.sh skips it, and the
+      // falsy-test substituted the boilerplate over that decision on every
+      // refresh. eSec, eNet and eFlow each lost all three this way, which
+      // tests/unit/test_ecosystem.py::TestPlaceholderComponents caught.
+      // `eosConfig` below already used `??` for exactly this reason.
+      testCommand: ex.testCommand ?? 'echo "No test command defined"',
+      buildCommand: ex.buildCommand ?? 'echo "No build command defined"',
+      installCommand: ex.installCommand ?? 'echo "No install command defined"',
       releaseTarget: ex.releaseTarget || [],
       ciRunner: ex.ciRunner || 'ubuntu-latest',
       requiresSecrets: ex.requiresSecrets || [],
@@ -138,6 +144,15 @@ async function main() {
       stars: repo.stargazers_count || 0,
       updatedAt: repo.updated_at,
     };
+
+    // Curated fields with no discoverable equivalent. They were not carried
+    // across at all, so a refresh silently deleted them: eSec, eNet and
+    // eFlow each lost `status: "planned"`, and eSec and eNet also lost the
+    // `implementedIn` pointer saying the code lives in `eos`. Copied only
+    // when present, so this adds no key to a component that never had one.
+    for (const field of ['status', 'implementedIn']) {
+      if (ex[field] !== undefined) project[field] = ex[field];
+    }
 
     projects.push(project);
 
