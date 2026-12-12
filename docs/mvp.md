@@ -4,10 +4,10 @@
 
 | # | Stage | Project | What has to be true |
 |---|---|---|---|
-| 1 | `ecad.golden` | eCAD-Hardware-Products | MuJoCo statics of `robotic_joint_001` reproduce the closed-form holding torque (REF-MECH-001, ±1e-6 N·m) |
+| 1 | `ecad.golden` | ePhysicalAI-PCB-Hardware-Designs | MuJoCo statics of `robotic_joint_001` reproduce the closed-form holding torque (REF-MECH-001, ±1e-6 N·m) |
 | 2 | `firmware` | ebuild + eos | `ebuild init` + `ebuild sim` boots the rtos template on the EoS kernel under QEMU, and its consumer prints `id=3 value=40` |
 | 3 | `neural` | eNI | `eni run-fw` decodes simulated intents and executes them (no `tool not found`). The executed intents form the trace for stage 4 |
-| 4 | `physical` | eCAD (MuJoCo) | That live trace drives the joint in closed loop (`intent_tracking`) within REQ-MECH-006..010: torque ≤ 3.0 N·m, speed ≤ 5.0 rad/s, every setpoint reached, no range violation, no saturation |
+| 4 | `physical` | ePhysicalAI-PCB-Hardware-Designs (MuJoCo) | That live trace drives the joint in closed loop (`intent_tracking`) within REQ-MECH-006..010: torque ≤ 3.0 N·m, speed ≤ 5.0 rad/s, every setpoint reached, no range violation, no saturation |
 | 5 | `image` | MuJoCo renderer | The final pose is rendered to PNG |
 
 ## Run it (Ubuntu / WSL2)
@@ -19,9 +19,9 @@ pip install mujoco pillow \
   "embeddedos-eosim @ git+https://github.com/embeddedos-org/EoSim"
 ebuild setup
 ebuild repos update   # setup never pulls an existing ~/.ebuild/repos clone (ebuild#180)
-git clone https://github.com/embeddedos-org/eCAD-Hardware-Products
+git clone https://github.com/embeddedos-org/ePhysicalAI-PCB-Hardware-Designs
 git clone https://github.com/embeddedos-org/eNI && cmake -S eNI -B eNI/build && cmake --build eNI/build -j
-python3 scripts/mvp_pipeline.py --ecad eCAD-Hardware-Products --eni-bin eNI/build/cli/eni --out /tmp/mvp --strict
+python3 scripts/mvp_pipeline.py --ecad ePhysicalAI-PCB-Hardware-Designs --eni-bin eNI/build/cli/eni --out /tmp/mvp --strict
 ```
 
 Output from verified runs (Ubuntu 20.04 WSL2, 2026-10-01; re-run 2026-10-06 against eos dc13c59, eNI 1667dce, ebuild 3.0.1, identical verdicts):
@@ -41,5 +41,5 @@ Stage 4 metrics for that trace (`move_left, move_right, select, scroll_up, scrol
 - Rendering needs an OpenGL context. Without one (a headless runner with no EGL/OSMesa), the image stage is BLOCKED.
 
 ## Depends on
-- eCAD-Hardware-Products#44: the `intent_tracking` scenario and REQ-MECH-006..010.
+- ePhysicalAI-PCB-Hardware-Designs#44: the `intent_tracking` scenario and REQ-MECH-006..010.
 - eNI#34: `run-fw` executes intents and prints `[effector]` lines.

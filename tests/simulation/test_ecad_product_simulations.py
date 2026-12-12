@@ -2,7 +2,7 @@
 EmbeddedOS — eBuild CAD Product Simulation Test Suite
 ======================================================
 Runs power-budget simulations for all 12 CAD design divisions and
-35 product sub-categories defined in eCAD-Hardware-Products.
+35 product sub-categories defined in ePhysicalAI-PCB-Hardware-Designs.
 
 Each test:
   1. Locates the product's simulation/power_budget_sim.py
@@ -12,7 +12,7 @@ Each test:
 
 The tests are self-contained: they embed the simulation logic directly so
 the suite can run inside embeddedos-stack CI without requiring a full
-checkout of eCAD-Hardware-Products.  When eCAD-Hardware-Products IS checked
+checkout of ePhysicalAI-PCB-Hardware-Designs.  When ePhysicalAI-PCB-Hardware-Designs IS checked
 out (e.g. during a full-stack build), the ECAD_ROOT env-var can point to it
 and the tests will execute the real files instead.
 
@@ -44,7 +44,7 @@ _env_root = os.environ.get("ECAD_ROOT")
 if _env_root:
     ECAD_ROOT = Path(_env_root)
 
-# Inline simulation scripts (used when eCAD-Hardware-Products is not checked out)
+# Inline simulation scripts (used when ePhysicalAI-PCB-Hardware-Designs is not checked out)
 # Each entry: (division, product, script_source)
 INLINE_SIMULATIONS: list[tuple[str, str, str]] = [
 
@@ -629,7 +629,7 @@ def _run_file(path: Path) -> tuple[int, str, str]:
 # ---------------------------------------------------------------------------
 
 class EBuildCADSimulationTests(unittest.TestCase):
-    """Auto-generated tests for all eCAD product power-budget simulations."""
+    """Auto-generated tests for all ePhysicalAI-PCB-Hardware-Designs product power-budget simulations."""
     pass
 
 

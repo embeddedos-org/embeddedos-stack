@@ -23,7 +23,7 @@ def parse_coverage(output_file):
 
     status = '✓' if failed == 0 else '✗'
     print(
-        f"| eCAD-Hardware-Products | pytest | {cov}% | "
+        f"| ePhysicalAI-PCB-Hardware-Designs | pytest | {cov}% | "
         f"{passed} passed / {failed} failed / {errors} errors | {status} |"
     )
 

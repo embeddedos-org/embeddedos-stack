@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """EmbeddedOS MVP pipeline: one run through every stage, with evidence.
 
-    eCAD design data -> neural intents (eNI) -> physical simulation (MuJoCo)
+    ePhysicalAI-PCB-Hardware-Designs design data -> neural intents (eNI) -> physical simulation (MuJoCo)
     -> image output, plus the firmware path: ebuild -> EoS kernel on QEMU
 
 Each stage runs a real tool from its own repository and records what it did:
@@ -10,7 +10,7 @@ have, and is never reported as a pass. The script fails if any stage FAILs.
 With --strict, any BLOCKED stage fails it too.
 
     python3 scripts/mvp_pipeline.py \\
-        --ecad ~/eos/eCAD-Hardware-Products \\
+        --ecad ~/eos/ePhysicalAI-PCB-Hardware-Designs \\
         --eni-bin ~/eos/eNI/build/cli/eni \\
         --out /tmp/mvp
 
@@ -95,7 +95,7 @@ def load_joint_script(ecad: Path):
 
 
 class MissingEntryError(LookupError):
-    """An eCAD record the pipeline depends on is not in the file it should be in."""
+    """An ePhysicalAI-PCB-Hardware-Designs record the pipeline depends on is not in the file it should be in."""
 
 
 def find_entry(records: List[Dict[str, Any]], key: str, wanted: str, source: Path) -> Dict[str, Any]:
@@ -239,7 +239,7 @@ STAGES: List[Callable] = [stage_ecad, stage_firmware, stage_neural, stage_physic
 
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--ecad", type=Path, required=True, help="eCAD-Hardware-Products checkout")
+    parser.add_argument("--ecad", type=Path, required=True, help="ePhysicalAI-PCB-Hardware-Designs checkout")
     parser.add_argument("--eni-bin", type=Path, default=None, help="built eNI CLI (eni)")
     parser.add_argument("--out", type=Path, required=True, help="directory for evidence")
     parser.add_argument("--strict", action="store_true", help="treat BLOCKED stages as failures")

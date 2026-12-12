@@ -3,11 +3,11 @@
 EmbeddedOS eBuild — CAD Product Simulation Runner
 ==================================================
 Discovers and executes all power_budget_sim.py files across every
-eCAD-Hardware-Products division, then prints a build-time summary table.
+ePhysicalAI-PCB-Hardware-Designs division, then prints a build-time summary table.
 
 Usage:
-    # Run against local checkout of eCAD-Hardware-Products:
-    python3 scripts/run-ecad-simulations.py --ecad-root ../eCAD-Hardware-Products
+    # Run against local checkout of ePhysicalAI-PCB-Hardware-Designs:
+    python3 scripts/run-ecad-simulations.py --ecad-root ../ePhysicalAI-PCB-Hardware-Designs
 
     # Run with inline fallback simulations (no checkout needed):
     python3 scripts/run-ecad-simulations.py
@@ -102,21 +102,21 @@ def print_github_summary(results: list[tuple]) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description="EmbeddedOS eBuild CAD Simulation Runner")
     parser.add_argument("--ecad-root", type=Path,
-                        help="Path to eCAD-Hardware-Products checkout")
+                        help="Path to ePhysicalAI-PCB-Hardware-Designs checkout")
     parser.add_argument("--division", type=str, default=None,
                         help="Run only this division (e.g. eAerospace_CAD_Design)")
     parser.add_argument("--github-summary", action="store_true",
                         help="Output GitHub Actions Step Summary markdown")
     args = parser.parse_args()
 
-    # Resolve eCAD root
+    # Resolve ePhysicalAI-PCB-Hardware-Designs root
     ecad_root: Path | None = args.ecad_root
     if ecad_root is None:
         # Try common relative paths
         for candidate in [
-            Path("../eCAD-Hardware-Products"),
-            Path("../../eCAD-Hardware-Products"),
-            Path("/home/ubuntu/repo_merge/eCAD-Hardware-Products"),
+            Path("../ePhysicalAI-PCB-Hardware-Designs"),
+            Path("../../ePhysicalAI-PCB-Hardware-Designs"),
+            Path("/home/ubuntu/repo_merge/ePhysicalAI-PCB-Hardware-Designs"),
         ]:
             if candidate.exists():
                 ecad_root = candidate.resolve()
@@ -132,7 +132,7 @@ def main() -> int:
             return 0
 
         print(f"\n{BOLD}EmbeddedOS eBuild — CAD Product Simulation Runner{RESET}")
-        print(f"eCAD root: {ecad_root}")
+        print(f"ePhysicalAI-PCB-Hardware-Designs root: {ecad_root}")
         print(f"Products found: {len(sims)}\n")
 
         for division, product, sim_path in sims:
@@ -145,7 +145,7 @@ def main() -> int:
     else:
         # No checkout — run the pytest suite which has inline simulations
         print(f"\n{BOLD}EmbeddedOS eBuild — CAD Simulation (inline mode){RESET}")
-        print("No eCAD-Hardware-Products checkout found — running inline simulations via pytest\n")
+        print("No ePhysicalAI-PCB-Hardware-Designs checkout found — running inline simulations via pytest\n")
         rc = subprocess.run(
             [sys.executable, "-m", "pytest",
              "tests/simulation/test_ecad_product_simulations.py", "-v", "-s",

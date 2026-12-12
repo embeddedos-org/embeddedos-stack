@@ -21,7 +21,7 @@ captures the next batches. Each profile graduates into eFab only after:
 ## Out of scope (explicitly)
 
 - A `kids-mode` profile — that's content, not a product bundle.
-- A `hardware-only` profile — `eCAD-Hardware-Products` ships KiCad
+- A `hardware-only` profile — `ePhysicalAI-PCB-Hardware-Designs` ships KiCad
   artefacts, not buildable C; manifests don't help here.
 - A `books` profile — books are PDF artefacts, not a build graph.
 - A `meta` profile bundling other meta-repos (`embeddedos-org`,

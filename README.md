@@ -96,7 +96,7 @@ tier names follow `manifest-config.json`. Run `node scripts/stats.mjs` for the c
 | Tier | Repositories (27 total) |
 |------|-------------------------|
 | **1 — Core OS** | `eos`, `eBoot`, `eAI`, `eDB`, `eIPC`, `eosllm`, `ebuild` |
-| **2 — Platform tools** | `EoSim`, `EoStudio`, `eVera`, `eBrowser`, `eCAD-Hardware-Products` |
+| **2 — Platform tools** | `EoSim`, `EoStudio`, `eVera`, `eBrowser`, `ePhysicalAI-PCB-Hardware-Designs` |
 | **3 — Applications** | `eApps`, `eNI`, `eOffice` |
 | **4 — Web & docs** | `embeddedos-org.github.io` |
 | **5 — Meta / other** | `.github`, `embeddedos-org`, `embeddedos-stack`, `eBooks`, `eFirmware`, `eFlow`, `eNet`, `eSec`, `eos-aero`, `eos-health`, `eSyncBridge-Agents` |
@@ -357,7 +357,7 @@ cuts, and drill. A 4-layer package additionally requires top silkscreen.
 |--------|---------|
 | `scripts/kicad-erc-check.py` | Electrical rule check over a KiCad design |
 | `scripts/gerber-fab-readiness.py` | Fabrication-readiness report for a Gerber set |
-| `scripts/run-ecad-simulations.py` | Runs the eCAD product simulations |
+| `scripts/run-ecad-simulations.py` | Runs the ePhysicalAI-PCB-Hardware-Designs product simulations |
 
 `samples/eos_reference_board.kicad_pcb` is a sample board for exercising these.
 
@@ -369,7 +369,7 @@ cuts, and drill. A 4-layer package additionally requires top silkscreen.
 pytest tests/                 # full suite (194 tests collected)
 pytest tests/unit/            # unit
 pytest tests/functional/      # functional end-to-end
-pytest tests/simulation/      # eCAD / emulation simulations
+pytest tests/simulation/      # ePhysicalAI-PCB-Hardware-Designs / emulation simulations
 pytest tests/performance/     # benchmarks (needs pytest-benchmark)
 python3 run_all_tests.py      # unit + functional + performance + simulation, verbose
 ```

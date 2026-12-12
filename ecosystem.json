@@ -241,9 +241,9 @@
       "updatedAt": "2026-12-08T04:31:15Z"
     },
     {
-      "name": "eCAD-Hardware-Products",
-      "repo": "embeddedos-org/eCAD-Hardware-Products",
-      "path": "hardware/eCAD-Hardware-Products",
+      "name": "ePhysicalAI-PCB-Hardware-Designs",
+      "repo": "embeddedos-org/ePhysicalAI-PCB-Hardware-Designs",
+      "path": "hardware/ePhysicalAI-PCB-Hardware-Designs",
       "type": "hardware",
       "platform": "web",
       "stack": [

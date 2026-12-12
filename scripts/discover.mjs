@@ -34,7 +34,7 @@ const LANG_PLATFORM = {
 // Repo name patterns → tier
 function detectTier(name) {
   if (['eos', 'eBoot', 'eAI', 'eDB', 'eIPC', 'eosllm', 'ebuild'].includes(name)) return 1;
-  if (['EoSim', 'EoStudio', 'eVera', 'eBrowser', 'eCAD-Hardware-Products'].includes(name)) return 2;
+  if (['EoSim', 'EoStudio', 'eVera', 'eBrowser', 'ePhysicalAI-PCB-Hardware-Designs'].includes(name)) return 2;
   if (['eNI', 'HEALTH-BAND-Neuro', 'HealthKey-Ulta', 'eOffice', 'eApps'].includes(name)) return 3;
   if (['www.embeddedos.org', 'embeddedos-org.github.io'].includes(name)) return 4;
   return 5;

@@ -18,7 +18,7 @@
   },
   "tiers": {
     "1": "Core OS layer — EoS RTOS, eBoot, eAI, eDB, eIPC, eosllm",
-    "2": "Platform tools — EoSim, EoStudio, eVera, eBrowser, eCAD",
+    "2": "Platform tools — EoSim, EoStudio, eVera, eBrowser, ePhysicalAI-PCB-Hardware-Designs",
     "3": "Application layer — eOffice, eApps, HEALTH-BAND-Neuro, HealthKey-Ulta, eNI",
     "4": "Web & docs — www.embeddedos.org, embeddedos-org.github.io, eApps",
     "5": "Meta — embeddedos-org profile, embeddedos-stack"

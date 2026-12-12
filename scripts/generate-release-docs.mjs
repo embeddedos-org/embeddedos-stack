@@ -166,7 +166,7 @@ async function main() {
     'Mobile (APK/IPA)':           ['eVera', 'HealthKey-Ulta'],
     'VS Code Extension (VSIX)':   ['eVera'],
     'Web (Static ZIP)':           ['eApps', 'www.embeddedos.org', 'eOffice', 'HealthKey-Ulta'],
-    'Hardware (Gerber/BOM)':      ['eCAD-Hardware-Products'],
+    'Hardware (Gerber/BOM)':      ['ePhysicalAI-PCB-Hardware-Designs'],
   };
   for (const [type, repos] of Object.entries(artifactTypes)) {
     lines.push(`**${type}:** ${repos.map(r => `\`${r}\``).join(', ')}`);

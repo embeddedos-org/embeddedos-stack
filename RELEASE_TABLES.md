@@ -29,7 +29,7 @@ All Python repos target **100% line coverage** (`fail_under = 100` in `.coverage
 | [HealthKey-Ulta](https://github.com/embeddedos-org/HealthKey-Ulta) | Mobile/Web | pytest | coverage.py | 100% | Yes | ✅ |
 | [eApps](https://github.com/embeddedos-org/eApps) | Web | pytest | coverage.py | 100% | Yes | ✅ |
 | [www.embeddedos.org](https://github.com/embeddedos-org/www.embeddedos.org) | Web | Vitest | V8 | 100% | Yes | ✅ |
-| [eCAD-Hardware-Products](https://github.com/embeddedos-org/eCAD-Hardware-Products) | Hardware | N/A (CAD/HTML) | N/A | N/A | N/A | ✅ |
+| [ePhysicalAI-PCB-Hardware-Designs](https://github.com/embeddedos-org/ePhysicalAI-PCB-Hardware-Designs) | Hardware | N/A (CAD/HTML) | N/A | N/A | N/A | ✅ |
 
 ---
 

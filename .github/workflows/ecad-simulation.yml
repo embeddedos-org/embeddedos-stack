@@ -1,8 +1,8 @@
 name: EoS eBuild — CAD Product Simulation
 
-# Runs the full power-budget simulation suite for all eCAD-Hardware-Products
+# Runs the full power-budget simulation suite for all ePhysicalAI-PCB-Hardware-Designs
 # divisions at build time.  Triggered on every push to master/develop that
-# touches the simulation tests or the eCAD product files, and nightly.
+# touches the simulation tests or the ePhysicalAI-PCB-Hardware-Designs product files, and nightly.
 
 on:
   push:
@@ -26,7 +26,7 @@ on:
         required: false
         default: ''
       with_ecad_checkout:
-        description: 'Checkout eCAD-Hardware-Products for real file simulation'
+        description: 'Checkout ePhysicalAI-PCB-Hardware-Designs for real file simulation'
         required: false
         default: 'true'
 
@@ -74,21 +74,21 @@ jobs:
           name: ecad-inline-simulation-results
           path: output/sim/
 
-  # ── Phase 2: Real-file simulation (with eCAD-Hardware-Products checkout) ─
+  # ── Phase 2: Real-file simulation (with ePhysicalAI-PCB-Hardware-Designs checkout) ─
   real-file-simulation:
-    name: Real-file CAD Simulation (eCAD-Hardware-Products)
+    name: Real-file CAD Simulation (ePhysicalAI-PCB-Hardware-Designs)
     runs-on: ubuntu-latest
     if: ${{ github.event.inputs.with_ecad_checkout != 'false' }}
     steps:
       - name: Checkout embeddedos-stack
         uses: actions/checkout@v4
 
-      - name: Checkout eCAD-Hardware-Products
+      - name: Checkout ePhysicalAI-PCB-Hardware-Designs
         uses: actions/checkout@v4
         with:
-          repository: embeddedos-org/eCAD-Hardware-Products
+          repository: embeddedos-org/ePhysicalAI-PCB-Hardware-Designs
           token: ${{ secrets.GH_TOKEN || github.token }}
-          path: eCAD-Hardware-Products
+          path: ePhysicalAI-PCB-Hardware-Designs
 
       - name: Set up Python ${{ env.PYTHON_VERSION }}
         uses: actions/setup-python@v5
@@ -99,7 +99,7 @@ jobs:
         run: |
           mkdir -p output/sim
           python3 scripts/run-ecad-simulations.py \
-            --ecad-root eCAD-Hardware-Products \
+            --ecad-root ePhysicalAI-PCB-Hardware-Designs \
             ${{ github.event.inputs.division_filter && format('--division {0}', github.event.inputs.division_filter) || '' }} \
             2>&1 | tee output/sim/real-sim-output.txt
 
@@ -109,7 +109,7 @@ jobs:
           echo "## EmbeddedOS eBuild — Real-file CAD Simulation" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           python3 scripts/run-ecad-simulations.py \
-            --ecad-root eCAD-Hardware-Products \
+            --ecad-root ePhysicalAI-PCB-Hardware-Designs \
             --github-summary >> $GITHUB_STEP_SUMMARY 2>&1 || true
 
       - name: Upload simulation results

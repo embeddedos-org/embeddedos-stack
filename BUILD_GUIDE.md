@@ -15,7 +15,7 @@ This document explains how to build every component of the EmbeddedOS stack from
 | GCC / ARM toolchain | 13+ | eos, eBoot, eAI, eNI |
 | CMake | 3.28+ | Firmware repos |
 | Docker | 24+ | Containerized builds |
-| KiCad | 7+ | eCAD-Hardware-Products |
+| KiCad | 7+ | ePhysicalAI-PCB-Hardware-Designs |
 | QEMU | 8+ | EoSim |
 | Electron Builder | 24+ | Desktop apps |
 
@@ -78,7 +78,7 @@ Builds: `eos` (RTOS), `eBoot` (bootloader), `eAI` (AI layer), `eDB` (database), 
 bash scripts/build-all.sh --tier 2
 ```
 
-Builds: `EoSim` (QEMU simulator), `EoStudio` (IDE), `eVera` (AI agent), `eBrowser`, `eCAD-Hardware-Products`.
+Builds: `EoSim` (QEMU simulator), `EoStudio` (IDE), `eVera` (AI agent), `eBrowser`, `ePhysicalAI-PCB-Hardware-Designs`.
 
 ### Tier 3 — Applications
 

@@ -493,16 +493,16 @@ jobs:
 
   # 6. Hardware / KiCad builds
   build-hardware:
-    name: Build Hardware CAD -- eCAD-Hardware-Products
+    name: Build Hardware CAD -- ePhysicalAI-PCB-Hardware-Designs
     needs: discover
     runs-on: ubuntu-latest
     if: ${{ github.event.inputs.dry_run != 'true' }}
     steps:
       # ── 1. Checkout ──────────────────────────────────────────────────────
-      - name: Checkout eCAD-Hardware-Products
+      - name: Checkout ePhysicalAI-PCB-Hardware-Designs
         uses: actions/checkout@v4
         with:
-          repository: ${{ needs.discover.outputs.source_org }}/eCAD-Hardware-Products
+          repository: ${{ needs.discover.outputs.source_org }}/ePhysicalAI-PCB-Hardware-Designs
           token: ${{ env.GH_TOKEN }}
           ref: master
 
@@ -510,7 +510,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PYTHON_VERSION }}
-          # No cache:pip — eCAD-Hardware-Products has no requirements.txt/pyproject.toml
+          # No cache:pip — ePhysicalAI-PCB-Hardware-Designs has no requirements.txt/pyproject.toml
       - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
