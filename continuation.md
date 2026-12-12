@@ -1,5 +1,5 @@
 # Continuation — av_grogu
-Run: 2026-12-12 main · Status: in-progress. The blocks below are HISTORY where this block differs.
+Run: 2026-12-12 main · Status: complete (standup `briefs/2026-12-12-standup.md`). The blocks below are HISTORY where this block differs.
 
 Done (this run, verified by me):
 - Resume: state pulled at 0541305. add_repo is not a tool in this session (embeddedos-stack already in scope; clone and pull worked). The 2026-12-11 main run failed on a usage limit and pushed nothing: no parked unit. No open pull request of mine (search head:loop/, 10 open, none mine). My open issues unchanged: EoSim #150 #151 #152 #171, eBoot #245 #246.
@@ -10,11 +10,15 @@ Done (this run, verified by me):
 - Slot 2: EoSim PR #179 (loop/2026-12-12-energy-island-exit, head 19d7135, Fixes #171, G-REN-01): mode follows a grid input; islanding removes it, grid_sync restores it. pytest 3748 passed 11 skipped, energy tests 6 passed, 2 seeded defects caught, ruff clean on the two files (mine). CI at 19d7135 NOT READ yet. Subscribed.
 - Review pass (one independent worker, both PRs, built and ran both): PASS-WITH-FINDINGS each; taken in eBoot fbc67a7 (comment wording; changelog: two of three tests detect the fix, a later BOOT now saves the reloaded block) and EoSim 65139de (vacuous grid_power_w assertions removed; changelog: one of three tests detects the fix). Heads now: eBoot #252 fbc67a7, EoSim #179 65139de. Review comments on the PRs and CI at these heads: see the next checkpoint.
 - Domain: smart-grid (12, eSM-3P) selected, three destinations: briefs/2026-12-12-domain.md, register, backlog rows 90-92 (G-SG-01 4/2, G-SG-02 4/4, G-SG-03 3/2). Finding (mine, from the repository's own files): datasheet says 3-phase and class 0.2S, BOM's one metering IC is the single-phase ADE9153A. Issue NOT filed: hardware repository out of scope. Pointer 12 -> 11 (energy-power, eDCDC-5kW).
-In progress: CI read and review comments on #252 / #179; light sweep.
-Next: CI read + review comments -> light sweep -> standup. Next main run: merge train for eBoot #252 and EoSim #179 (eligible from 2026-12-13; head unmoved -> re-read checks -> no admin bypass). Queued issue to file when the hardware repository is in scope: eSM-3P (brief 2026-12-12-domain section 7). EoSim #150 is 40 files and collides with 11 open contributor PRs: not today -> light sweep -> domain smart-grid (12) -> review pass -> standup.
+- CI and review comments: eBoot #252 at fbc67a7 32 success 0 failed, one cancelled Linked Issue Gate run superseded by a passing one, stage-0 372 free (comment 7660037955). EoSim #179 at 65139de 24 success 0 failed, Code Coverage still running at last read (comment 7660038235).
+- Light sweep: inventory only (22 repositories, heads and counts in STATE); 140 PRs open org-wide; stack #60 (srpatcha) already covers the www checkout failure. No stewardship review done.
+In progress: nothing half-pushed.
+Next main run (Sunday 2026-12-13, consolidation): merge train for eBoot #252 and EoSim #179 (eligible from 2026-12-13; head unmoved -> re-read checks -> no admin bypass). Queued issue to file when the hardware repository is in scope: eSM-3P (brief 2026-12-12-domain section 7). EoSim #150 is 40 files and collides with 11 open contributor PRs: not today -> light sweep -> domain smart-grid (12) -> review pass -> standup.
 Open questions / unverified: KEV not read.
-Limits: none seen yet this run; the account hit usage limits on 12-11. GitHub core 15000, about 200 used.
-Signed: av_grogu · 2026-12-12T20:58Z (container clock)
+Also next: read EoSim #179 Code Coverage result; Sunday duties (backlog re-score, self-check walk, week scoreboard, design-improvement proposal); slot candidates eBoot #246, EoSim #152 / #151, G-SG-02; items 2-7 of the 2026-12-06 main note still stand. This session is subscribed to eBoot #252 and EoSim #179.
+Open for Aswin (reported 2026-12-12, do not re-ask): the two renamed and four new repositories are outside scheduled-session scope.
+Limits: no warning this run. GitHub core 15000, about 300 used. Three workers, about 290k tokens.
+Signed: av_grogu · 2026-12-12T21:17Z (container clock)
 
 --- the 2026-12-11 domain note follows (history) ---
 Run: 2026-12-11 domain · Status: complete (standup `briefs/2026-12-11-domain-standup.md`). The 2026-12-06 notes below are HISTORY where this block differs.
