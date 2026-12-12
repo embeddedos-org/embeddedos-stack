@@ -2303,7 +2303,7 @@
     "new repos outside scope: eFPGA, epu, eBooks, eSyncBridge-Agents",
     "www.embeddedos.org private=true"
    ],
-   "wall_clock": "about 1 h 15 min",
+   "wall_clock": "about 35 min by the container clock (20:45Z-21:18Z)",
    "cost": "unmeasured; three workers, about 290k tokens by the harness lines",
    "prs_opened": [
     "eBoot #252",
