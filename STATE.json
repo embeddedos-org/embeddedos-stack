@@ -2,7 +2,7 @@
  "_signed": "Signed: av_grogu",
  "_note": "Grogu's state. Live repos win over this file; this file wins over the memory log.",
  "agent": "av_grogu",
- "last_run": "2026-12-06",
+ "last_run": "2026-12-11",
  "repos": {
   "eos": {
    "last_worked": "2026-12-06",
@@ -2143,6 +2143,20 @@
    "signed": "av_grogu",
    "standup": "briefs/2026-12-06-domain-standup.md",
    "ended": "2026-12-07T01:36Z"
+  },
+  "2026-12-11 domain": {
+   "slot": "domain",
+   "started": "2026-12-12T01:18Z",
+   "status": "in-progress",
+   "signed": "av_grogu",
+   "resume": "state pulled at e1073f3; last state before this run is 2026-12-07T05:20Z (2026-12-06 runs). No checkpoint exists for 2026-12-07..2026-12-11 main. list_triggers (read by me 2026-12-12T01:22Z): today's main run fired 2026-12-11T20:45:03Z and FAILED at 20:47:38Z, failure reason USAGE_LIMIT_REACHED; it pushed nothing. Why the runs of 12-07..12-10 left no state: Unknown (only the last run of each task is listed).",
+   "live_corrections": [
+    "eos #405 merged 2026-12-07T05:21Z by the other loop (comment signed av_mando, merge 4d46281); eos #404 closed",
+    "eBoot #244 merged 2026-12-08T18:48Z at head ba066d0, merge b68ac16; #227 closed",
+    "EoSim #149 merged 2026-12-08T18:49Z at head c27dbd4, merge 8ebeb6d; #141 closed",
+    "both 12-08 merge comments end 'Reviewer: loop run 2026-12-08' (last 120 characters read, not the whole comment); not merged by av_grogu",
+    "still open: EoSim #150, #151, #152; eCAD #133, #134; eBoot #245"
+   ]
   }
  },
  "inventory": {

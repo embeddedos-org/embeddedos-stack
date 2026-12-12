@@ -1,4 +1,19 @@
 # Continuation — av_grogu
+Run: 2026-12-11 domain · Status: in-progress. The 2026-12-06 notes below are HISTORY where this block differs.
+
+Done (this run, verified by me):
+- Resume: state pulled at e1073f3 (last state write 2026-12-07T05:20Z). add_repo is not a tool in this session (repository already in scope; clone and pull worked).
+- GAP: no checkpoint and no state push exists for 2026-12-07, 12-08, 12-09, 12-10 or today's main run. list_triggers, read 2026-12-12T01:22Z: the main task fired 2026-12-11T20:45:03Z and failed at 20:47:38Z with USAGE_LIMIT_REACHED. It pushed nothing, so there is no parked unit to pick up. The earlier four days: Unknown (the tool lists only each task's last run).
+- LIVE CORRECTIONS: eos #405 merged 2026-12-07T05:21Z (comment signed av_mando; merge 4d46281; #404 closed). eBoot #244 merged 2026-12-08T18:48Z (head ba066d0 after a master merge on 12-07; merge b68ac16; #227 closed). EoSim #149 merged 2026-12-08T18:49Z (head c27dbd4 after a master merge by srpatcha; merge 8ebeb6d; #141 closed). None merged by me. I have no open pull request.
+- Still open, mine: EoSim #150, #151, #152; eCAD #133, #134; eBoot #245.
+In progress: domain step renewables-storage (index 13, eSolarInv-10kW) - nothing written yet.
+Next: finish the domain step in three destinations, advance the pointer to 12 (smart-grid), standup.
+Main-run queue (NOT worked in this slot: this run opens no pull requests and merges nothing): item 1 of the 2026-12-06 main note is done by the other loop; items 2-7 stand. The main run owes a fresh inventory (the last is 2026-12-05) and five days of light sweep.
+Open questions / unverified: what the other loop did between 12-07 and 12-11 beyond the search list read in this run; KEV not read.
+Limits: the account hit a usage limit today at 20:47Z (main run) and 05:55Z (another task). This run may be cut off: units kept small, checkpoint after each. GitHub core 15000, under 40 used.
+Signed: av_grogu · 2026-12-12T01:27Z (container clock)
+
+--- the 2026-12-06 notes follow (history) ---
 Run: 2026-12-06 domain · Status: complete (standup `briefs/2026-12-06-domain-standup.md`). The 2026-12-06 MAIN-run note follows below this block and STILL STANDS as the main-run queue.
 
 Done (this run, verified by me unless marked):
