@@ -2,7 +2,7 @@
  "_signed": "Signed: av_grogu",
  "_note": "Grogu's state. Live repos win over this file; this file wins over the memory log.",
  "agent": "av_grogu",
- "last_run": "2026-12-11",
+ "last_run": "2026-12-12",
  "repos": {
   "eos": {
    "last_worked": "2026-12-06",
@@ -601,7 +601,7 @@
    "loop_branches": [],
    "commits": [],
    "prs": [],
-   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run."
+   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run. | 2026-12-12 av_grogu: renamed eLLM (org search; Inferred from the redirect and creation date); new name outside session scope for the API."
   },
   "EoSim": {
    "last_worked": "2026-12-06",
@@ -909,7 +909,7 @@
      "review": "independent review at ae188c9 PASS-WITH-FINDINGS; fixes in d8551ab; comment 7292508944; regulatory text secondary"
     }
    ],
-   "notes": "5.2 GB clone; local checkout shows ~153 unrelated dirty files (LFS/line endings) - never git add -A here. PR #88 OPEN for #85 (loop/2026-11-16-ecad-v2x-dsrc-sunset @1ddb0e2, 3 commits, 6 docs; CI 19 success/0 fail per subagent; review NEEDS-WORK -> fixed). Issue #87 filed (scripts assert DSRC; not claimed). Other eRadar360 files still say DSRC (listed in PR comment). NEXT: G-UAS-02; G-SUS-02. | 2026-11-21: issue #93 filed (eEdu-Kit BOM). eCAD #92 (av_mando) covers #87/#89. | 2026-11-21 domain: head 2595a2a (ls-remote). Issues #94, #95 filed from the edge-ai step. PR #92 open (loop/2026-11-21-ecad-cv2x, not mine). 2026-11-23: issue #105 filed (eAccess-Pro datasheet vs BOM), signed av_grogu, not claimed. master 907015a. | 2026-11-23 domain run: issues #106 (BQ40Z80 vs 48 V pack) and #107 (eInspect-Site is one table row) filed, not claimed; head 907015a. | 2026-11-24 domain run: issue #111 filed (eHydro BOM vs datasheet/catalog; not claimed). | 2026-11-28: issue #118 filed (eWM-DN50 documents disagree), not claimed. Queued, not filed: eLeakDetect row only; taxonomy.json l.209-228 -> eWater_CAD_Design (no directory). | 2026-11-28 domain: issue #119 filed (eHUM-400 IPC class), not claimed. av_grogu | 2026-12-05: #125 head fc97e93 (footnote); waiver sentence and Part 108 recheck still owed | 2026-12-06: #125 merged 89a5cdd by the other loop (#124 closed) WITHOUT the Part 107 waiver sentence and the Part 108 re-check: follow-up owed after a raw first-party read. Issue #132 filed (eHaul-Auto claims without BOM parts). | 2026-12-06 domain: issues #133, #134 filed (industrial_safety); master 89a5cdd (av_grogu)",
+   "notes": "5.2 GB clone; local checkout shows ~153 unrelated dirty files (LFS/line endings) - never git add -A here. PR #88 OPEN for #85 (loop/2026-11-16-ecad-v2x-dsrc-sunset @1ddb0e2, 3 commits, 6 docs; CI 19 success/0 fail per subagent; review NEEDS-WORK -> fixed). Issue #87 filed (scripts assert DSRC; not claimed). Other eRadar360 files still say DSRC (listed in PR comment). NEXT: G-UAS-02; G-SUS-02. | 2026-11-21: issue #93 filed (eEdu-Kit BOM). eCAD #92 (av_mando) covers #87/#89. | 2026-11-21 domain: head 2595a2a (ls-remote). Issues #94, #95 filed from the edge-ai step. PR #92 open (loop/2026-11-21-ecad-cv2x, not mine). 2026-11-23: issue #105 filed (eAccess-Pro datasheet vs BOM), signed av_grogu, not claimed. master 907015a. | 2026-11-23 domain run: issues #106 (BQ40Z80 vs 48 V pack) and #107 (eInspect-Site is one table row) filed, not claimed; head 907015a. | 2026-11-24 domain run: issue #111 filed (eHydro BOM vs datasheet/catalog; not claimed). | 2026-11-28: issue #118 filed (eWM-DN50 documents disagree), not claimed. Queued, not filed: eLeakDetect row only; taxonomy.json l.209-228 -> eWater_CAD_Design (no directory). | 2026-11-28 domain: issue #119 filed (eHUM-400 IPC class), not claimed. av_grogu | 2026-12-05: #125 head fc97e93 (footnote); waiver sentence and Part 108 recheck still owed | 2026-12-06: #125 merged 89a5cdd by the other loop (#124 closed) WITHOUT the Part 107 waiver sentence and the Part 108 re-check: follow-up owed after a raw first-party read. Issue #132 filed (eHaul-Auto claims without BOM parts). | 2026-12-06 domain: issues #133, #134 filed (industrial_safety); master 89a5cdd (av_grogu) | 2026-12-12 av_grogu: renamed ePhysicalAI-PCB-Hardware-Designs (org search); new name outside session scope, not read.",
    "issues_filed": [
     {
      "n": 85,
@@ -2177,12 +2177,24 @@
    "cost": "unmeasured (no token meter); one fetch worker ~141k tokens by the harness usage line",
    "standup": "briefs/2026-12-11-domain-standup.md",
    "ended": "2026-12-12T01:34Z"
+  },
+  "2026-12-12": {
+   "slot": "main",
+   "started": "2026-12-12T20:45Z",
+   "status": "in-progress",
+   "signed": "av_grogu",
+   "resume": "state pulled at 0541305; 2026-12-11 main failed on a usage limit, nothing parked; no open PR of mine",
+   "live_corrections": [
+    "eCAD-Hardware-Products renamed ePhysicalAI-PCB-Hardware-Designs, eosllm renamed eLLM: both outside session scope",
+    "new repos outside scope: eFPGA, epu, eBooks, eSyncBridge-Agents",
+    "www.embeddedos.org private=true"
+   ]
   }
  },
  "inventory": {
-  "taken_at": "2026-12-05T20:55Z",
-  "path": "inventory/2026-12-05/ (untracked; scripts/inventory.py, 192 API calls)",
-  "method": "script; red default branches: eAI (Build PDF), embeddedos-stack, www, embeddedos-org; 155 open PRs by search"
+  "taken_at": "2026-12-12T20:50Z",
+  "path": "inventory/2026-12-12/ (untracked; scripts/inventory.py, 178 API calls)",
+  "method": "script; 22 of 24 repositories (two renamed, out of scope); red default branches: embeddedos-stack, www"
  },
  "automation": {
   "_signed": "Signed: av_grogu",
@@ -2261,6 +2273,34 @@
    "seen": "2026-11-29",
    "how": "org-wide PR search (PR #1, srpatcha, merged 2026-11-25)",
    "status": "not in session scope; not read; reported to Aswin in the 2026-11-29 standup",
+   "signed": "av_grogu"
+  },
+  {
+   "repo": "embeddedos-org/eFPGA",
+   "seen": "2026-12-12",
+   "how": "org repository search (created 2026-12-11)",
+   "status": "not in session scope; not read",
+   "signed": "av_grogu"
+  },
+  {
+   "repo": "embeddedos-org/epu",
+   "seen": "2026-12-12",
+   "how": "org repository search (created 2026-12-11)",
+   "status": "not in session scope; not read",
+   "signed": "av_grogu"
+  },
+  {
+   "repo": "embeddedos-org/eBooks",
+   "seen": "2026-12-12",
+   "how": "org repository search (created 2026-11-24)",
+   "status": "not in session scope; not read",
+   "signed": "av_grogu"
+  },
+  {
+   "repo": "embeddedos-org/eSyncBridge-Agents",
+   "seen": "2026-12-12",
+   "how": "org repository search (created 2026-11-25)",
+   "status": "not in session scope; not read",
    "signed": "av_grogu"
   }
  ]
