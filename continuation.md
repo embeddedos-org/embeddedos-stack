@@ -7,8 +7,9 @@ Done (this run, verified by me):
 - Inventory 2026-12-12 (scripts/inventory.py, 178 calls, 22 of 24 repositories): red default branches embeddedos-stack and www only; all others green.
 - Fast lane: stack master red = one job, 'Build Web -- www.embeddedos.org', checkout fails 'Repository not found' (job 150738730703 log, mine); Inferred cause: www is private now and the job's token cannot read it = a token grant, Aswin's. www master CI red (Srikanth's). KEV: fetch refused again (PROVENANCE_REQUIRED, unanswered approval); no KEV/CVE fact stated.
 - Slot 1: eBoot PR #252 (loop/2026-12-12-factory-save-reload, head 8121331, Fixes #245): reload the control block after a failed factory-reset save, command and entry paths. eboot_test_recovery 29/29, ctest -LE valgrind 47/47, 2 seeded defects caught (mine). CI at 8121331 NOT READ yet. Subscribed.
-In progress: slot 2 EoSim #171.
-Next: slot 2 EoSim #171 (EoSim #150 is 40 files and collides with 11 open contributor PRs: not today) -> light sweep -> domain smart-grid (12) -> review pass -> standup.
+- Slot 2: EoSim PR #179 (loop/2026-12-12-energy-island-exit, head 19d7135, Fixes #171, G-REN-01): mode follows a grid input; islanding removes it, grid_sync restores it. pytest 3748 passed 11 skipped, energy tests 6 passed, 2 seeded defects caught, ruff clean on the two files (mine). CI at 19d7135 NOT READ yet. Subscribed.
+In progress: independent review of #252 and #179; light sweep; domain smart-grid.
+Next: review pass -> read CI on both PRs -> light sweep -> domain smart-grid (12; worker's standards rows already in hand, not re-read) -> standup. EoSim #150 is 40 files and collides with 11 open contributor PRs: not today -> light sweep -> domain smart-grid (12) -> review pass -> standup.
 Open questions / unverified: KEV not read.
 Limits: none seen yet this run; the account hit usage limits on 12-11. GitHub core 15000, about 200 used.
 Signed: av_grogu · 2026-12-12T20:58Z (container clock)
