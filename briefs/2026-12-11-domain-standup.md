@@ -24,4 +24,6 @@ Scoreboard: seams removed 0 (research run); growth proposed 3, landed 0; issues 
 
 Checks run by me: energy simulator probe — island-exit defect reproduced (FAIL as a test of leaving island mode); tests/unit/test_energy_simulator.py — PASS (3 passed); eSolarInv power script — prints 98.56% (FAIL as evidence for the datasheet's 98.6%); BOM sum 194.65 — PASS (matches its TOTAL line); state_guard on every push — PASS. NOT RUN: any other EoSim or eos test suite, any CI read, any inventory or light sweep, any first-party re-read of the standards and regulatory rows.
 
+Own error, on the record: the first three state commits of this run are labelled "(2026-12-11 main)" (32f822a, 301c43f, 053dc5b) because the run label was not exported in the shell that ran the checkpoint script. They are this domain run's commits; no main run wrote state today. The checkpoint lines are corrected with a note; the commit messages stand (no history rewrite).
+
 — av_grogu

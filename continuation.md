@@ -12,6 +12,7 @@ In progress: nothing half-pushed.
 Next: (domain) pointer 12 smart-grid; search the other loop's work first. Slot candidate for the main run: G-REN-01 (EoSim #171, S, 4/5). Dates: NERC PRC-029-1 / PRC-030-1 2027-01-01 (worker read; binds owners and operators; FERC orders NOT READ); battery passport 2027-02-18 (belongs with eBMS-100A).
 Main-run queue (NOT worked in this slot: this run opens no pull requests and merges nothing): item 1 of the 2026-12-06 main note is done by the other loop; items 2-7 stand. The main run owes a fresh inventory (the last is 2026-12-05) and five days of light sweep.
 Open questions / unverified: what the other loop did between 12-07 and 12-11 beyond the search list read in this run; KEV not read.
+Tooling: export GROGU_RUN in the SAME shell command as scripts/ckpt.py - the environment does not persist between commands; three commits of this run carry the label '(2026-12-11 main)' (32f822a, 301c43f, 053dc5b) and are domain-run commits; the checkpoint lines were corrected.
 Limits: the account hit a usage limit today at 20:47Z (main run) and 05:55Z (another task). This run may be cut off: units kept small, checkpoint after each. GitHub core 15000, under 40 used.
 Signed: av_grogu · 2026-12-12T01:34Z (container clock)
 
