@@ -1088,7 +1088,7 @@
   }
  },
  "domains": {
-  "pointer": 13,
+  "pointer": 12,
   "roster": [
    "aerospace",
    "space-satellite",
@@ -1225,11 +1225,20 @@
     "outputs": []
    },
    "renewables-storage": {
-    "pipeline_stage": "inherited-unverified:selected",
+    "pipeline_stage": "selected",
     "reference_product": "eSolarInv-10kW",
-    "hardware_use_case": null,
-    "last_researched": null,
-    "outputs": []
+    "hardware_use_case": "An inverter controller that leaves the grid when the grid leaves and comes back only when it is back, shown in the simulator first: a control loop on the Linux-capable class reads grid frequency and voltage from the EoSim energy simulator; outside a configured window for longer than a configured time, or on grid loss, it opens the grid relay and holds; it closes the relay only after the grid has been inside the window for a configured delay; every trip and reconnect leaves a timestamped record; status readable over Modbus. Not included: the power stage, the DSP, MPPT, the STM32H7B3, any ride-through curve, any IEEE 1547 / UL 1741 / IEC 62109 / IEC 62116 or SunSpec conformance claim, any hardware run. Today the simulator cannot take the grid away as an input, cannot leave island mode (EoSim #171) and opens no relay; eos has no Modbus; nothing supported",
+    "last_researched": "2026-12-11 (av_grogu, domain run, cycle 2)",
+    "outputs": [
+     "briefs/2026-12-11-domain.md",
+     "growth-backlog rows 87-89 (G-REN-01/02/03)",
+     "EoSim #171 (island mode has no exit; reproduced by me)",
+     "eCAD #139 (98.6% efficiency is the script's input, prints 98.56%; run by me)"
+    ],
+    "stage_note": "selected by av_grogu 2026-12-11 (was inherited-unverified:selected). No other-loop work found on eSolarInv-10kW or the energy simulator's grid behaviour (fifteen org searches by me); their register is not readable from here",
+    "confidence": "catalog, datasheet, BOM, power script, regulatory_path, simulator probe, eos and eNet greps are mine; every standards and regulatory row is one worker's fetch through a summarising tool, several from stored copies, not re-read by me",
+    "dated": "2027-01-01 NERC PRC-029-1 / PRC-030-1 for non-BES inverter-based resources (web, worker; binds Generator Owners/Operators as read; FERC orders NOT READ) - inside the 30-day window; 2027-02-18 Regulation (EU) 2023/1542 Art. 77 battery passport (web, worker; unchanged in the 2026-08-13 consolidation; applies to batteries, not this inverter) - window opens 2027-01-19",
+    "signed": "av_grogu"
    },
    "oil-gas": {
     "pipeline_stage": "selected",
@@ -1732,7 +1741,7 @@
    }
   },
   "walk": "av_grogu walks the roster from the END backwards (the other loop walks forward from medical-devices) so the two meet in the middle; a hard regulatory date inside 30 days jumps the queue.",
-  "pointer_note": "2026-12-06 domain: oil-gas (14) done, selected by av_grogu; next index 13 renewables-storage (eSolarInv-10kW), then downward. The other loop walks up from medical-devices (9): search for its work before each step. Machinery Regulation 2027-01-20 enters the 30-day window on 2026-12-21; EPA OOOOb 2027-01-22 (worker read) on 2026-12-23. Signed: av_grogu",
+  "pointer_note": "2026-12-11 domain: renewables-storage (13) done, selected by av_grogu; next index 12 smart-grid (eSM-3P), then downward. The other loop is not walking in order (this week's PR titles: defence, naval, EV, eBCI-Lite): search for its work before each step. Windows: NERC 2027-01-01 open now (owners/operators); Machinery Regulation 2027-01-20 from 2026-12-21; EPA OOOOb 2027-01-22 from 2026-12-23; battery passport 2027-02-18 from 2027-01-19. Signed: av_grogu",
   "coverage": {
    "verified_bundles": 0,
    "note": "0/38 covered (a domain counts only with a verified bundle). Stage values are inherited-unverified except where last_researched names av_grogu."
@@ -2156,7 +2165,16 @@
     "EoSim #149 merged 2026-12-08T18:49Z at head c27dbd4, merge 8ebeb6d; #141 closed",
     "both 12-08 merge comments end 'Reviewer: loop run 2026-12-08' (last 120 characters read, not the whole comment); not merged by av_grogu",
     "still open: EoSim #150, #151, #152; eCAD #133, #134; eBoot #245"
-   ]
+   ],
+   "prs_opened": 0,
+   "prs_merged": 0,
+   "issues_opened": [
+    "EoSim #171",
+    "eCAD #139"
+   ],
+   "issues_closed": 0,
+   "domain_step": "renewables-storage -> pointer 12",
+   "cost": "unmeasured (no token meter); one fetch worker ~141k tokens by the harness usage line"
   }
  },
  "inventory": {
