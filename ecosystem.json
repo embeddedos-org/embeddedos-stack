@@ -354,9 +354,9 @@
       "description": "eFlow — Visual programming and dataflow authoring for EmbeddedOS, layered on EoStudio and eBuild. Planned; no implementation yet.",
       "language": "Python",
       "defaultBranch": "master",
-      "testCommand": "echo \"No test command defined\"",
-      "buildCommand": "echo \"No build command defined\"",
-      "installCommand": "echo \"No install command defined\"",
+      "testCommand": "",
+      "buildCommand": "",
+      "installCommand": "",
       "releaseTarget": [],
       "ciRunner": "ubuntu-latest",
       "requiresSecrets": [],
@@ -367,7 +367,9 @@
       "eosConfig": false,
       "archived": false,
       "stars": 4,
-      "updatedAt": "2026-11-11T19:51:53Z"
+      "updatedAt": "2026-11-11T19:51:53Z",
+      "status": "planned",
+      "implementedIn": "eos"
     },
     {
       "name": "eIPC",
@@ -510,9 +512,9 @@
       "description": "eNet — Networking subsystem for EmbeddedOS: TCP/IP, UDP, DHCP, DNS, MQTT, CoAP, discovery. Planned; implementation currently in eos/net.",
       "language": "Python",
       "defaultBranch": "master",
-      "testCommand": "echo \"No test command defined\"",
-      "buildCommand": "echo \"No build command defined\"",
-      "installCommand": "echo \"No install command defined\"",
+      "testCommand": "",
+      "buildCommand": "",
+      "installCommand": "",
       "releaseTarget": [],
       "ciRunner": "ubuntu-latest",
       "requiresSecrets": [],
@@ -523,7 +525,9 @@
       "eosConfig": false,
       "archived": false,
       "stars": 4,
-      "updatedAt": "2026-11-09T18:54:36Z"
+      "updatedAt": "2026-11-09T18:54:36Z",
+      "status": "planned",
+      "implementedIn": "eos"
     },
     {
       "name": "eNI",
@@ -815,9 +819,9 @@
       "description": "eSec — Security framework for EmbeddedOS: crypto abstraction, key management, device identity, attestation. Planned; implementation currently in eos/services/security.",
       "language": "Python",
       "defaultBranch": "master",
-      "testCommand": "echo \"No test command defined\"",
-      "buildCommand": "echo \"No build command defined\"",
-      "installCommand": "echo \"No install command defined\"",
+      "testCommand": "",
+      "buildCommand": "",
+      "installCommand": "",
       "releaseTarget": [],
       "ciRunner": "ubuntu-latest",
       "requiresSecrets": [],
@@ -828,7 +832,9 @@
       "eosConfig": false,
       "archived": false,
       "stars": 4,
-      "updatedAt": "2026-11-09T19:15:56Z"
+      "updatedAt": "2026-11-09T19:15:56Z",
+      "status": "planned",
+      "implementedIn": "eos"
     },
     {
       "name": "eSyncBridge-Agents",
