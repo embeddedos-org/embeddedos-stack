@@ -941,7 +941,7 @@
    "loop_branches": [],
    "commits": [],
    "prs": [],
-   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: Only workflow is linked-issue.yml: no build or test CI at all; head a7e45f29 has 0 check runs. Issue #2 (three CMake trees fail to configure) open since 2026-08-30. No llms.txt.",
+   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: Only workflow is linked-issue.yml: no build or test CI at all; head a7e45f29 has 0 check runs. Issue #2 (three CMake trees fail to configure) open since 2026-08-30. No llms.txt. | 2026-12-13: domain step digital-health; issues #97 (battery life / power budget), #98 (SpO2 'Validated') filed by av_grogu.",
    "ci": "green",
    "open_prs_count": 3,
    "open_issues_count": 1,
@@ -1208,7 +1208,7 @@
   }
  },
  "domains": {
-  "pointer": 10,
+  "pointer": 9,
   "roster": [
    "aerospace",
    "space-satellite",
@@ -1324,11 +1324,16 @@
     "outputs": []
    },
    "digital-health": {
-    "pipeline_stage": "inherited-unverified:selected",
+    "pipeline_stage": "selected",
     "reference_product": "HEALTH-KEY ULTRA",
-    "hardware_use_case": null,
-    "last_researched": null,
-    "outputs": []
+    "hardware_use_case": "A wellness-positioned vitals key on the nRF52840: PPG heart rate and SpO2 plus a single-lead ECG trace over BLE to the phone app, shown first in EoSim against a wearable plant whose battery drains. Not included: AFib detection or any diagnostic output, alcohol sensing, any accuracy figure, any regulatory class, any hardware run. Today there is no compilable firmware, no agreed parts list and no ECG channel in the simulator; nothing supported",
+    "last_researched": "2026-12-13 (av_grogu, main run, cycle 2)",
+    "outputs": [
+     "briefs/2026-12-13-domain.md",
+     "growth-backlog rows 96-98 (G-DH-01/02/03)",
+     "issues eos-health #97, #98; EoSim #181"
+    ],
+    "signed": "av_grogu"
    },
    "energy-power": {
     "pipeline_stage": "selected",
@@ -1877,7 +1882,7 @@
    }
   },
   "walk": "av_grogu walks the roster from the END backwards (the other loop walks forward from medical-devices) so the two meet in the middle; a hard regulatory date inside 30 days jumps the queue.",
-  "pointer_note": "2026-12-12 domain: energy-power (11) done, selected by av_grogu; next index 10 digital-health, then downward. The other loop walks forward from medical-devices (index 9) and is not walking in order: search for its work before each step; the two walks are about to meet. Windows: NERC 2027-01-01 open now (owners/operators); Machinery Regulation 2027-01-20 from 2026-12-21; EPA OOOOb 2027-01-22 from 2026-12-23; battery passport 2027-02-18 from 2027-01-19. Signed: av_grogu",
+  "pointer_note": "2026-12-13 main: digital-health (10) done, selected by av_grogu; next index 9 medical-devices, the index the other loop started from: search its work before the step, the walks meet here. Windows: NERC 2027-01-01 open now (owners/operators); Machinery Regulation 2027-01-20 from 2026-12-21; EPA OOOOb 2027-01-22 from 2026-12-23; battery passport 2027-02-18 from 2027-01-19. Signed: av_grogu",
   "coverage": {
    "verified_bundles": 0,
    "note": "0/38 covered (a domain counts only with a verified bundle). Stage values are inherited-unverified except where last_researched names av_grogu."
@@ -2361,7 +2366,14 @@
     "eBoot #253",
     "EoSim #180"
    ],
-   "merged": []
+   "merged": [],
+   "domain": "digital-health (10) selected; pointer 9",
+   "issues_opened": [
+    "eBoot #254",
+    "eos-health #97",
+    "eos-health #98",
+    "EoSim #181"
+   ]
   }
  },
  "inventory": {

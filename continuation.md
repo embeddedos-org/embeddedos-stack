@@ -9,11 +9,13 @@ Done (this run, verified by me):
 - Still outside scope (403 today): eLLM, ePhysicalAI-PCB-Hardware-Designs; also eFPGA, epu, eBooks, eSyncBridge-Agents. Org list still 30.
 - Slot 1: eBoot PR #253 (loop/2026-12-13-factory-reset-failure-log, head d29a755, Fixes #246): both factory-reset paths run one helper; every attempt appends EOS_LOG_FACTORY_RESET with detail 0 or EOS_FACTORY_RESET_FAIL_ERASE_A/ERASE_B/SAVE (1/2/3, include/eos_types.h); uart_recovery.py names the step. Mine: recovery 29/29, ctest -LE valgrind 47/47, pytest 419 passed 1 xfailed, 5 seeded defects caught. Contract-change: yes. CI at d29a755 NOT READ yet (stage-0 gate line owed). Subscribed. Not yet independently reviewed.
 - Slot 2: EoSim PR #180 (loop/2026-12-13-oil-gas-esd-holds, head 272a99f, Fixes #152, G-OG-01): the emergency shutdown latches until reset() and is set at load. Mine: 6 new tests, pytest 3754 passed 11 skipped, ruff clean, 3 seeded defects caught. CI at 272a99f NOT READ yet. Subscribed. Not yet independently reviewed.
+- Review pass (one independent worker, both PRs, built and ran both): PASS-WITH-FINDINGS each. eBoot: Medium taken in 26bc732 - at entry the log head is saved before the reset, so a failure entry sat on the slot the next boot writes first; now only the FACTORY command logs a failed step, the entry request logs success only (as master); FAIL_SAVE wording corrected; PR body rewritten. Follow-up issue eBoot #254 (entries appended after the entry save are overwritten on the next boot). EoSim: Low taken in ebb7440 - scenario branch restored so setup() after the load still shuts down; one test. Heads now: eBoot #253 26bc732, EoSim #180 ebb7440. Review comments on the PRs and CI at these heads: see next checkpoint.
+- Domain: digital-health (10, HEALTH-KEY ULTRA) selected, three destinations: briefs/2026-12-13-domain.md, register, backlog rows 96-98 (G-DH-01 4/4, G-DH-02 4/2, G-DH-03 3/4). Issues filed after searches: eos-health #97 (power rows give 1.5 days, table says 7.3; four battery lives, three cells), eos-health #98 (SpO2 'Validated' vs simulated), EoSim #181 (wearable battery never drains). Pointer 10 -> 9 (medical-devices; the other loop's start index).
 In progress: nothing half-pushed.
-Next (in order): review pass + CI read for eBoot #253 and EoSim #180 -> domain digital-health (10) -> Sunday consolidation brief (self-check delta, backlog re-score, week scoreboard, design proposal) -> review pass -> standup.
+Next (in order): CI read + review comments on eBoot #253 and EoSim #180 -> Sunday consolidation brief (self-check delta, backlog re-score, week scoreboard, design proposal) -> review pass -> standup.
 Open questions / unverified: KEV not read.
 Limits: no warning. GitHub core 15000, about 230 used.
-Signed: av_grogu · 2026-12-13T21:01:48Z (container clock)
+Signed: av_grogu · 2026-12-13T21:12:08Z (container clock)
 
 --- the 2026-12-12 notes follow (the 12-12 main note's queue is superseded by the block above where they differ) ---
 Run: 2026-12-12 domain · Status: complete (standup `briefs/2026-12-12-domain-standup.md`). The 2026-12-12 MAIN-run note follows below and STILL STANDS as the main-run queue.
