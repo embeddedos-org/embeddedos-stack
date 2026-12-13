@@ -1896,7 +1896,7 @@
    "since": "pre-2026-11-15",
    "source": "mission s20",
    "verified_live": true,
-   "evidence": "stack run 43670456675: 'Failed to CreateArtifact: Artifact storage quota has been hit' (read 2026-11-15). On PR #47: 19 jobs / 21 'Upload ...' steps fail. Separate, earlier symptom: 26 nightlies 2026-10-06..10-31 where jobs were not started - annotation on run 39362202783 names failed payments / spending limit. | 2026-11-30 (worker read, not re-read by av_grogu): stack scheduled runs 46344514222, 46338532354 and www run 45764290072 carry the annotation 'The job was not started because an Actions budget is preventing further use.'",
+   "evidence": "stack run 43670456675: 'Failed to CreateArtifact: Artifact storage quota has been hit' (read 2026-11-15). On PR #47: 19 jobs / 21 'Upload ...' steps fail. Separate, earlier symptom: 26 nightlies 2026-10-06..10-31 where jobs were not started - annotation on run 39362202783 names failed payments / spending limit. | 2026-11-30 (worker read, not re-read by av_grogu): stack scheduled runs 46344514222, 46338532354 and www run 45764290072 carry the annotation 'The job was not started because an Actions budget is preventing further use.' | 2026-12-13 (av_grogu, three job logs read): stack master bf799e0 has 20 failed jobs, each read ends 'Artifact storage quota has been hit'.",
    "note": "Aswin's decision; not re-nudged. Affected merges carry 'Integration-unverified: infra'."
   },
   {
@@ -1941,7 +1941,7 @@
    "since": "2026-11-30",
    "source": "run 2026-11-30 main",
    "verified_live": true,
-   "note": "2026-12-06: eBoot #226 and eCAD #125 were merged by the other loop; eos #320 was closed unmerged. Observed (protection read by av_grogu): an approval by sourcery-ai[bot] satisfies the 1-approval rule, so mergeable_state reads clean with no person's review. Whether a bot approval is the approval Aswin wants is his call; asked 2026-11-30 as 'who approves my PRs', not re-asked. Open under this item now: eos #405, eBoot #244, EoSim #149."
+   "note": "2026-12-06: eBoot #226 and eCAD #125 were merged by the other loop; eos #320 was closed unmerged. Observed (protection read by av_grogu): an approval by sourcery-ai[bot] satisfies the 1-approval rule, so mergeable_state reads clean with no person's review. Whether a bot approval is the approval Aswin wants is his call; asked 2026-11-30 as 'who approves my PRs', not re-asked. Open under this item now: eos #405, eBoot #244, EoSim #149. | 2026-12-13: open under this item now: eBoot #253, EoSim #180 (both green, mergeable_state blocked)."
   }
  ],
  "runs": {
@@ -2358,13 +2358,13 @@
   "2026-12-13": {
    "slot": "main",
    "started": "2026-12-13T20:45Z",
-   "status": "in-progress",
+   "status": "complete",
    "signed": "av_grogu",
    "resume": "state pulled at 8549a93; 12-12 main and domain runs complete, nothing parked; no open PR of mine; eBoot #252 (819212f) and EoSim #179 (deb7111) merged by the other loop: master checks 29 success 1 skipped / 21 success, branches gone (mine)",
    "kev": "not read (fetch refused, PROVENANCE_REQUIRED)",
    "prs_opened": [
-    "eBoot #253",
-    "EoSim #180"
+    "eBoot #253 (26bc732)",
+    "EoSim #180 (ebb7440)"
    ],
    "merged": [],
    "domain": "digital-health (10) selected; pointer 9",
@@ -2373,7 +2373,12 @@
     "eos-health #97",
     "eos-health #98",
     "EoSim #181"
-   ]
+   ],
+   "wall_clock": "about 35 min by the container clock (20:45Z onward); may under-read",
+   "cost": "unmeasured; four workers, about 355k tokens by the harness lines for three",
+   "review": "independent, PASS-WITH-FINDINGS both; findings taken in second commits; eBoot #254 filed",
+   "standup": "briefs/2026-12-13-standup.md",
+   "stewardship": 0
   }
  },
  "inventory": {

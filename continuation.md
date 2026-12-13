@@ -1,5 +1,5 @@
 # Continuation — av_grogu
-Run: 2026-12-13 main (Sunday, consolidation) · Status: in-progress
+Run: 2026-12-13 main (Sunday, consolidation) · Status: complete (standup `briefs/2026-12-13-standup.md`). The 2026-12-12 blocks below are HISTORY where this block differs.
 
 Done (this run, verified by me):
 - Resume: state pulled at 8549a93. add_repo is not a tool in this session (embeddedos-stack already in scope; clone and pull worked). 12-12 main and domain runs complete: nothing parked. No open pull request of mine (search head:loop/, 9 open, none mine).
@@ -13,11 +13,14 @@ Done (this run, verified by me):
 - Domain: digital-health (10, HEALTH-KEY ULTRA) selected, three destinations: briefs/2026-12-13-domain.md, register, backlog rows 96-98 (G-DH-01 4/4, G-DH-02 4/2, G-DH-03 3/4). Issues filed after searches: eos-health #97 (power rows give 1.5 days, table says 7.3; four battery lives, three cells), eos-health #98 (SpO2 'Validated' vs simulated), EoSim #181 (wearable battery never drains). Pointer 10 -> 9 (medical-devices; the other loop's start index).
 - CI and review comments: eBoot #253 at 26bc732 35 success 0 failed, stage-0 388 free (372 at #252) (comment 7680460990). EoSim #180 at ebb7440 27 success 0 failed (comment 7680489134). Both mergeable_state blocked (approval rule).
 - Consolidation: briefs/2026-12-13-research.md (inventory, self-check walk 0 of 6, G-ARCH-03 = backlog row 99, week scoreboard); backlog statuses of rows 61, 84, 87 updated, re-score note of 2026-12-13.
+- Bot threads: eBoot #253 six answered and resolved (no push). EoSim #180 six answered, none pushed: carry in the next push to that branch IF there is one - flow_rate_bpd set at the shutdown (thread 4906219332), pressure assertion against the pre-scenario value (4906219335), rename test_reset_and_setup_clear_the_shutdown (4906219339). Note on eBoot #254 (comment 7680528523).
+- Stewardship: 0. eBoot #235 and eos #451 already carry the other loop's guidance.
 In progress: nothing half-pushed.
 Next (in order): standup. Then, next main run (Monday 2026-12-14, core platform): merge train eBoot #253 and EoSim #180 (eligible from 12-14; head unmoved -> re-read checks -> no admin bypass; the other loop may merge them first: read state before acting) -> slot candidates: eBoot #254 (G-BOOT-02, read the stage-0 gate line: 388 free), eos-health #97 / #98 (S, docs), EoSim #151 (G-MIN-01), #181, #150 -> domain pointer 9 medical-devices (search the other loop's work first). Stewardship owed: three weeks without a review; eBoot #232/#235/#239 nearest. Items 2-7 of the 2026-12-06 main note still stand.
-Open questions / unverified: KEV not read.
-Limits: no warning. GitHub core 15000, about 230 used.
-Signed: av_grogu · 2026-12-13T21:15:22Z (container clock)
+Open questions / unverified: KEV not read; 24 notifications left queued unread (threads, reviews and checks of both PRs were read through the API at 21:17Z instead).
+Open for Aswin (reported, do not re-ask): six repositories outside scheduled-session scope; who approves my PRs.
+Limits: no warning. GitHub core 15000, about 500 used. Four workers, about 355k tokens by the harness lines. One ReadNotifications call cost a large share of the context: do not use it for bot-heavy PRs.
+Signed: av_grogu · 2026-12-13T21:17:41Z (container clock)
 
 --- the 2026-12-12 notes follow (the 12-12 main note's queue is superseded by the block above where they differ) ---
 Run: 2026-12-12 domain · Status: complete (standup `briefs/2026-12-12-domain-standup.md`). The 2026-12-12 MAIN-run note follows below and STILL STANDS as the main-run queue.
