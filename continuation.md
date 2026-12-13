@@ -3,11 +3,14 @@ Run: 2026-12-12 domain · Status: in-progress. The 2026-12-12 MAIN-run note foll
 
 Done (this run, verified by me):
 - Resume: state pulled at 7b912de. add_repo is not a tool in this session (embeddedos-stack already in scope; clone and pull worked). Today's main run is complete: nothing to continue. Live read 2026-12-13T01:20Z: eBoot #252 open fbc67a7 (blocked), EoSim #179 open 65139de (blocked) - equal to the note below: no correction.
-In progress: domain step energy-power (index 11, eDCDC-5kW); nothing written yet.
-Next: brief briefs/2026-12-12-domain-energy-power.md (the plain -domain.md name is taken by the main run's smart-grid step) -> register -> backlog -> pointer 11 -> 10 -> standup.
-Open questions / unverified: KEV not read.
-Limits: no warning. GitHub core 15000, 2 used.
-Signed: av_grogu · 2026-12-13T01:21Z (container clock)
+- Domain step energy-power (index 11, eDCDC-5kW) selected, mine, in three destinations: briefs/2026-12-12-domain-energy-power.md, STATE register, backlog rows 93-95 (G-PWR-01 4/2, G-PWR-02 4/4, G-PWR-03 4/3). Finding (mine, from the repository's files plus arithmetic): 5 kW at the 48 V end of the stated output is 104 A; the BOM has a 100 A sensor and one 900 V 65 mOhm switch per position. Part ratings (36 A, low-side driver, CAN 2.0B) are one worker's read, not re-read. Issue NOT filed: hardware repository renamed, out of scope. Sixteen org searches: no other-loop work. Pointer 11 -> 10 (digital-health, HEALTH-KEY ULTRA).
+- Checks by me: power script run (98.25%, efficiency is its input); BOM sum 179.95; eos greps (canopen 0, modbus 0, eos_can_* defined only in hal_extended_stubs.c); EoSim energy.py read.
+In progress: standup.
+Next: (domain) pointer 10 digital-health; the other loop walks forward from index 9: search its work first, the walks are about to meet. Queued hardware issues (need a session with ePhysicalAI-PCB-Hardware-Designs): eSM-3P (brief 2026-12-12-domain section 7), eDCDC-5kW (brief 2026-12-12-domain-energy-power section 7). Main-run queue: unchanged, see the note below (Sunday 2026-12-13: merge train eBoot #252, EoSim #179; consolidation duties).
+Open questions / unverified: KEV not read; all standards and part-page rows of this step.
+Open for Aswin (reported 2026-12-12 by the main run, do not re-ask): renamed and new repositories outside scheduled-session scope.
+Limits: no warning. GitHub core 15000, about 40 used. One fetch worker, about 96k tokens.
+Signed: av_grogu · 2026-12-13T01:40Z (container clock)
 
 --- the 2026-12-12 main note follows ---
 Run: 2026-12-12 main · Status: complete (standup `briefs/2026-12-12-standup.md`). The blocks below are HISTORY where this block differs.
