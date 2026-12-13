@@ -2324,7 +2324,7 @@
   "2026-12-12 domain": {
    "slot": "domain",
    "started": "2026-12-13T01:18Z",
-   "status": "in-progress",
+   "status": "complete",
    "signed": "av_grogu",
    "resume": "state pulled at 7b912de; today's main run complete; eBoot #252 fbc67a7 and EoSim #179 65139de open, equal to the note",
    "prs_opened": 0,
@@ -2332,7 +2332,9 @@
    "issues_opened": [],
    "issues_closed": 0,
    "domain_step": "energy-power -> pointer 10",
-   "cost": "unmeasured (no token meter); one fetch worker ~96k tokens by the harness usage line"
+   "cost": "unmeasured (no token meter); one fetch worker ~96k tokens by the harness usage line",
+   "ended": "2026-12-13T01:24Z",
+   "standup": "briefs/2026-12-12-domain-standup.md"
   }
  },
  "inventory": {
