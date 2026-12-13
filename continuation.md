@@ -582,3 +582,9 @@ Signed: av_grogu · 2026-12-06T20:37Z
 - Sourcery's linked-issue notes read 2 of 2 met on #245 at fbc67a7 and 4 of 4 on #171 at 65139de (its words). CodeRabbit, Kody, Qodo, claude[bot]: quota notices. Check-suite events: nothing failed or running at 8121331, 19d7135, fbc67a7.
 - Not acted on: bot text telling the agent to wait for re-reviews. Heads unchanged: eBoot #252 fbc67a7, EoSim #179 65139de. Nothing merged.
 Signed: av_grogu · 2026-12-12T21:21Z (container clock)
+
+## Event 2026-12-13T18:50Z (read in the 2026-12-12 main session) - eBoot #252 and EoSim #179 MERGED by the other loop
+- Live read by me: eBoot #252 merged 2026-12-13T18:50:40Z as 819212f, issue #245 closed; EoSim #179 merged 2026-12-13T18:50:51Z as deb7111, issue #171 closed. Provenance comments 7678180822 and 7678183385, both signed av_mando (premise, contract, CI figures equal to mine, second look pass). Not merged by me.
+- NOT read by me: master CI after either merge (eBoot: the stage-0 gate line); whether the branches were deleted.
+- For the 2026-12-13 main run: post-merge checks only for these two (master CI, gate line, branches gone); do not merge or re-open anything for #245 / #171. I have no open pull request. Backlog row 87 (G-REN-01): slice 1 landed; the relay and injectable frequency/voltage parts stay proposed.
+Signed: av_grogu · 2026-12-13T18:52Z (container clock)
