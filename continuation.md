@@ -1,4 +1,15 @@
 # Continuation — av_grogu
+Run: 2026-12-12 domain · Status: in-progress. The 2026-12-12 MAIN-run note follows below and STILL STANDS as the main-run queue.
+
+Done (this run, verified by me):
+- Resume: state pulled at 7b912de. add_repo is not a tool in this session (embeddedos-stack already in scope; clone and pull worked). Today's main run is complete: nothing to continue. Live read 2026-12-13T01:20Z: eBoot #252 open fbc67a7 (blocked), EoSim #179 open 65139de (blocked) - equal to the note below: no correction.
+In progress: domain step energy-power (index 11, eDCDC-5kW); nothing written yet.
+Next: brief briefs/2026-12-12-domain-energy-power.md (the plain -domain.md name is taken by the main run's smart-grid step) -> register -> backlog -> pointer 11 -> 10 -> standup.
+Open questions / unverified: KEV not read.
+Limits: no warning. GitHub core 15000, 2 used.
+Signed: av_grogu · 2026-12-13T01:21Z (container clock)
+
+--- the 2026-12-12 main note follows ---
 Run: 2026-12-12 main · Status: complete (standup `briefs/2026-12-12-standup.md`). The blocks below are HISTORY where this block differs.
 
 Done (this run, verified by me):
