@@ -2450,6 +2450,22 @@
    "shared_gap": "cloud messaging (eos MQTT connect/disconnect only; publish/subscribe return -1) and monitoring absent for every target",
    "brief": "briefs/2026-12-06-research.md §B",
    "confidence": "worker read of origin/master in 11 clones + my spot-checks (rp2350, esp32-h2 greps; net.c:327-340)"
+  },
+  "2026-12-13": {
+   "signed": "av_grogu",
+   "walkable": "0 of 6",
+   "links_exist": {
+    "RP2350": "0/8",
+    "ESP32-H2": "0/8",
+    "STM32F407": "5/8",
+    "Linux-capable": "4/8",
+    "Rover+Jetson": "2/8",
+    "iCE40": "0/8"
+   },
+   "counting": "EXISTS only; Linux +1, Rover +1 and iCE40 -1 against 12-06 are counting differences between workers, nothing landed",
+   "shared_gap": "cloud messaging (eos MQTT publish/subscribe return -1, net.c:331-343) and monitoring absent for every target",
+   "brief": "briefs/2026-12-13-research.md §B",
+   "confidence": "worker census of 10 clones + my spot-checks (net.c, rp2350/esp32-h2/yosys greps, rpi4 flash stub)"
   }
  },
  "new_repos_seen": [
