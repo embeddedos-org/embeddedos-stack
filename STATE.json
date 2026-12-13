@@ -2,7 +2,7 @@
  "_signed": "Signed: av_grogu",
  "_note": "Grogu's state. Live repos win over this file; this file wins over the memory log.",
  "agent": "av_grogu",
- "last_run": "2026-12-12",
+ "last_run": "2026-12-13",
  "repos": {
   "eos": {
    "last_worked": "2026-12-06",
@@ -153,13 +153,13 @@
    "ci": "green",
    "open_prs_count": 44,
    "open_issues_count": 45,
-   "swept": "2026-12-12 (av_grogu, inventory script)"
+   "swept": "2026-12-13 (av_grogu, inventory script)"
   },
   "eBoot": {
    "last_worked": "2026-12-12",
    "last_swept": "2026-12-06 (check-only: scripts/inventory.py REST snapshot about 20:50Z, mine)",
    "default_branch": "master",
-   "head": "1ea568625a",
+   "head": "819212f1bc",
    "head_date": "2026-12-06T20:27:20Z",
    "ci_head": "green",
    "ci_culprits": [],
@@ -350,7 +350,7 @@
    "ci": "green",
    "open_prs_count": 5,
    "open_issues_count": 12,
-   "swept": "2026-12-12 (av_grogu, inventory script)"
+   "swept": "2026-12-13 (av_grogu, inventory script)"
   },
   "ebuild": {
    "last_worked": null,
@@ -382,7 +382,7 @@
    "ci": "green",
    "open_prs_count": 13,
    "open_issues_count": 14,
-   "swept": "2026-12-12 (av_grogu, inventory script)"
+   "swept": "2026-12-13 (av_grogu, inventory script)"
   },
   "eIPC": {
    "last_worked": "2026-11-24",
@@ -453,7 +453,7 @@
    "ci": "green",
    "open_prs_count": 0,
    "open_issues_count": 0,
-   "swept": "2026-12-12 (av_grogu, inventory script)"
+   "swept": "2026-12-13 (av_grogu, inventory script)"
   },
   "eSec": {
    "last_worked": null,
@@ -479,13 +479,13 @@
    "ci": "green",
    "open_prs_count": 1,
    "open_issues_count": 1,
-   "swept": "2026-12-12 (av_grogu, inventory script)"
+   "swept": "2026-12-13 (av_grogu, inventory script)"
   },
   "eNet": {
    "last_worked": null,
    "last_swept": "2026-12-06 (check-only: scripts/inventory.py REST snapshot about 20:50Z, mine)",
    "default_branch": "master",
-   "head": "d365b12b6c",
+   "head": "d9f8e5d004",
    "head_date": "2026-12-06T20:13:35Z",
    "ci_head": "green",
    "ci_culprits": [],
@@ -513,7 +513,7 @@
    "ci": "green",
    "open_prs_count": 1,
    "open_issues_count": 1,
-   "swept": "2026-12-12 (av_grogu, inventory script)"
+   "swept": "2026-12-13 (av_grogu, inventory script)"
   },
   "eAI": {
    "last_worked": "2026-11-24",
@@ -583,7 +583,7 @@
    "ci": "green",
    "open_prs_count": 9,
    "open_issues_count": 13,
-   "swept": "2026-12-12 (av_grogu, inventory script)"
+   "swept": "2026-12-13 (av_grogu, inventory script)"
   },
   "eNI": {
    "last_worked": "2026-11-16",
@@ -627,7 +627,7 @@
    "ci": "green",
    "open_prs_count": 5,
    "open_issues_count": 10,
-   "swept": "2026-12-12 (av_grogu, inventory script)"
+   "swept": "2026-12-13 (av_grogu, inventory script)"
   },
   "eosllm": {
    "last_worked": null,
@@ -648,7 +648,7 @@
    "last_worked": "2026-12-12",
    "last_swept": "2026-12-06 (check-only: scripts/inventory.py REST snapshot about 20:50Z, mine)",
    "default_branch": "master",
-   "head": "9c69c5a203",
+   "head": "deb7111b79",
    "head_date": "2026-12-06T20:27:45Z",
    "ci_head": "green",
    "ci_culprits": [],
@@ -697,13 +697,13 @@
    "ci": "green",
    "open_prs_count": 11,
    "open_issues_count": 23,
-   "swept": "2026-12-12 (av_grogu, inventory script)"
+   "swept": "2026-12-13 (av_grogu, inventory script)"
   },
   "EoStudio": {
    "last_worked": null,
    "last_swept": "2026-12-06 (check-only: scripts/inventory.py REST snapshot about 20:50Z, mine)",
    "default_branch": "master",
-   "head": "99be72b376",
+   "head": "e99e6370b3",
    "head_date": "2026-12-06T20:27:54Z",
    "ci_head": "green",
    "ci_culprits": [],
@@ -732,7 +732,7 @@
    "ci": "green",
    "open_prs_count": 13,
    "open_issues_count": 18,
-   "swept": "2026-12-12 (av_grogu, inventory script)"
+   "swept": "2026-12-13 (av_grogu, inventory script)"
   },
   "eDB": {
    "last_worked": null,
@@ -760,7 +760,7 @@
    "ci": "green",
    "open_prs_count": 6,
    "open_issues_count": 16,
-   "swept": "2026-12-12 (av_grogu, inventory script)"
+   "swept": "2026-12-13 (av_grogu, inventory script)"
   },
   "eApps": {
    "last_worked": null,
@@ -786,7 +786,7 @@
    "ci": "green",
    "open_prs_count": 6,
    "open_issues_count": 9,
-   "swept": "2026-12-12 (av_grogu, inventory script)"
+   "swept": "2026-12-13 (av_grogu, inventory script)"
   },
   "eOffice": {
    "last_worked": null,
@@ -805,7 +805,7 @@
    "ci": "green",
    "open_prs_count": 0,
    "open_issues_count": 6,
-   "swept": "2026-12-12 (av_grogu, inventory script)"
+   "swept": "2026-12-13 (av_grogu, inventory script)"
   },
   "eBrowser": {
    "last_worked": null,
@@ -834,7 +834,7 @@
    "ci": "green",
    "open_prs_count": 3,
    "open_issues_count": 6,
-   "swept": "2026-12-12 (av_grogu, inventory script)"
+   "swept": "2026-12-13 (av_grogu, inventory script)"
   },
   "eFlow": {
    "last_worked": null,
@@ -853,7 +853,7 @@
    "ci": "green",
    "open_prs_count": 0,
    "open_issues_count": 0,
-   "swept": "2026-12-12 (av_grogu, inventory script)"
+   "swept": "2026-12-13 (av_grogu, inventory script)"
   },
   "eVera": {
    "last_worked": null,
@@ -883,7 +883,7 @@
    "ci": "green",
    "open_prs_count": 5,
    "open_issues_count": 7,
-   "swept": "2026-12-12 (av_grogu, inventory script)"
+   "swept": "2026-12-13 (av_grogu, inventory script)"
   },
   "eFirmware": {
    "last_worked": null,
@@ -902,7 +902,7 @@
    "ci": "green",
    "open_prs_count": 0,
    "open_issues_count": 0,
-   "swept": "2026-12-12 (av_grogu, inventory script)"
+   "swept": "2026-12-13 (av_grogu, inventory script)"
   },
   "eos-health": {
    "last_worked": null,
@@ -931,7 +931,7 @@
    "ci": "green",
    "open_prs_count": 3,
    "open_issues_count": 1,
-   "swept": "2026-12-12 (av_grogu, inventory script)"
+   "swept": "2026-12-13 (av_grogu, inventory script)"
   },
   "eos-aero": {
    "last_worked": null,
@@ -954,7 +954,7 @@
    "ci": "green",
    "open_prs_count": 0,
    "open_issues_count": 6,
-   "swept": "2026-12-12 (av_grogu, inventory script)"
+   "swept": "2026-12-13 (av_grogu, inventory script)"
   },
   "eCAD-Hardware-Products": {
    "last_worked": "2026-12-06",
@@ -1050,7 +1050,7 @@
    "last_worked": "2026-11-16",
    "last_swept": "2026-12-06 (check-only: scripts/inventory.py REST snapshot about 20:50Z, mine)",
    "default_branch": "master",
-   "head": "abf8523406",
+   "head": "bf799e0a23",
    "head_date": "2026-11-23T20:31:23Z",
    "ci_head": "red",
    "ci_culprits": [
@@ -1105,7 +1105,7 @@
    "ci": "red",
    "open_prs_count": 1,
    "open_issues_count": 4,
-   "swept": "2026-12-12 (av_grogu, inventory script)"
+   "swept": "2026-12-13 (av_grogu, inventory script)"
   },
   "www.embeddedos.org": {
    "last_worked": null,
@@ -1139,7 +1139,7 @@
    "ci": "red",
    "open_prs_count": 4,
    "open_issues_count": 10,
-   "swept": "2026-12-12 (av_grogu, inventory script)"
+   "swept": "2026-12-13 (av_grogu, inventory script)"
   },
   "embeddedos-org": {
    "last_worked": null,
@@ -1166,7 +1166,7 @@
    "ci": "green",
    "open_prs_count": 0,
    "open_issues_count": 0,
-   "swept": "2026-12-12 (av_grogu, inventory script)"
+   "swept": "2026-12-13 (av_grogu, inventory script)"
   },
   ".github": {
    "last_worked": null,
@@ -2335,12 +2335,22 @@
    "cost": "unmeasured (no token meter); one fetch worker ~96k tokens by the harness usage line",
    "ended": "2026-12-13T01:24Z",
    "standup": "briefs/2026-12-12-domain-standup.md"
+  },
+  "2026-12-13": {
+   "slot": "main",
+   "started": "2026-12-13T20:45Z",
+   "status": "in-progress",
+   "signed": "av_grogu",
+   "resume": "state pulled at 8549a93; 12-12 main and domain runs complete, nothing parked; no open PR of mine; eBoot #252 (819212f) and EoSim #179 (deb7111) merged by the other loop: master checks 29 success 1 skipped / 21 success, branches gone (mine)",
+   "kev": "not read (fetch refused, PROVENANCE_REQUIRED)",
+   "prs_opened": [],
+   "merged": []
   }
  },
  "inventory": {
-  "taken_at": "2026-12-12T20:50Z",
-  "path": "inventory/2026-12-12/ (untracked; scripts/inventory.py, 178 API calls)",
-  "method": "script; 22 of 24 repositories (two renamed, out of scope); red default branches: embeddedos-stack, www"
+  "taken_at": "2026-12-13T20:49Z",
+  "path": "inventory/2026-12-13/ (untracked; scripts/inventory.py, 178 API calls)",
+  "method": "script; 22 of 24 repositories (two renamed, out of scope); red default branches: embeddedos-stack (20 failed jobs at bf799e0, artifact storage quota), www"
  },
  "automation": {
   "_signed": "Signed: av_grogu",

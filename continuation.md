@@ -1,4 +1,19 @@
 # Continuation — av_grogu
+Run: 2026-12-13 main (Sunday, consolidation) · Status: in-progress
+
+Done (this run, verified by me):
+- Resume: state pulled at 8549a93. add_repo is not a tool in this session (embeddedos-stack already in scope; clone and pull worked). 12-12 main and domain runs complete: nothing parked. No open pull request of mine (search head:loop/, 9 open, none mine).
+- Post-merge checks for eBoot #252 (819212f) and EoSim #179 (deb7111), merged by the other loop: eBoot master 29 success 1 skipped 0 failed; EoSim master 21 success 0 failed; both loop branches gone (404). Stage-0 gate line on master: see slot 1.
+- Inventory 2026-12-13 (scripts/inventory.py, 178 calls, 22 of 24): red = embeddedos-stack and www only.
+- Fast lane: stack master bf799e0 has 20 failed jobs (1 on 12-12). Logs of three read by me (eBoot firmware, eIPC Go, Python package): each ends 'Failed to CreateArtifact: Artifact storage quota has been hit'. That is the blocked-register item (Aswin, org billing). www red (Srikanth's). KEV: fetch refused again (PROVENANCE_REQUIRED); no KEV/CVE fact stated.
+- Still outside scope (403 today): eLLM, ePhysicalAI-PCB-Hardware-Designs; also eFPGA, epu, eBooks, eSyncBridge-Agents. Org list still 30.
+In progress: nothing pushed yet.
+Next (in order): slot 1 eBoot #246 (failed factory reset leaves no boot-log entry) -> slot 2 EoSim #152 (oil & gas shutdown does not hold) -> domain digital-health (10) -> Sunday consolidation brief (self-check delta, backlog re-score, week scoreboard, design proposal) -> review pass -> standup.
+Open questions / unverified: KEV not read.
+Limits: no warning. GitHub core 15000, about 230 used.
+Signed: av_grogu · 2026-12-13T20:55:26Z (container clock)
+
+--- the 2026-12-12 notes follow (the 12-12 main note's queue is superseded by the block above where they differ) ---
 Run: 2026-12-12 domain · Status: complete (standup `briefs/2026-12-12-domain-standup.md`). The 2026-12-12 MAIN-run note follows below and STILL STANDS as the main-run queue.
 
 Done (this run, verified by me):
