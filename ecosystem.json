@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
   "org": "embeddedos-org",
-  "generatedAt": "2026-12-09T03:02:26.404Z",
-  "totalRepos": 27,
-  "lastUpdated": "2026-12-09",
+  "generatedAt": "2026-12-13T03:02:15.693Z",
+  "totalRepos": 29,
+  "lastUpdated": "2026-12-13",
   "defaults": {
     "branch": "master",
     "nodeVersion": "22",
@@ -22,7 +22,7 @@
         "yaml"
       ],
       "tier": 5,
-      "description": "Org-wide configuration for the EmbeddedOS GitHub organisation. profile/README.md renders as the org company-profile page at https://github.com/embeddedos-org.",
+      "description": "Org-wide configuration for the EmbeddedOS GitHub organization: profile page, default community-health files, issue and PR templates, reusable CI (linked-issue policy, SBOM, CISA KEV scan, server.json check, install-eosim action) and the repository governance registry.",
       "language": "Python",
       "defaultBranch": "master",
       "testCommand": "echo 'Meta repo — no tests'",
@@ -34,12 +34,22 @@
       "tags": [
         "meta",
         "org",
-        "templates"
+        "templates",
+        "community-health-files",
+        "embedded-systems",
+        "embeddedos",
+        "github-actions",
+        "github-community-health",
+        "governance",
+        "issue-templates",
+        "organization-profile",
+        "reusable-workflows",
+        "sbom"
       ],
       "eosConfig": false,
       "archived": false,
       "stars": 0,
-      "updatedAt": "2026-11-09T19:16:02Z"
+      "updatedAt": "2026-12-12T01:03:26Z"
     },
     {
       "name": "eAI",
@@ -53,7 +63,7 @@
         "cmsis-nn"
       ],
       "tier": 1,
-      "description": "AI Layer (AIL-> eBot) can be integrated into EoS",
+      "description": "Experimental on-device AI layer for EmbeddedOS, written in C11: a model runtime contract, the EAI-Min agent runtime and EAI-Framework industrial platform, GGUF/ONNX parsers, a CPU tensor backend, a BCI pipeline, MQTT/Modbus/CAN connectors (OPC UA handshake only), platform adapters and the eai CLI.",
       "language": "C",
       "defaultBranch": "master",
       "testCommand": "cmake --build build --target test",
@@ -72,12 +82,23 @@
         "quantization",
         "ai-agents",
         "ai-assistant",
-        "ai-tools"
+        "ai-tools",
+        "brain-computer-interface",
+        "c",
+        "cmake",
+        "edge-ai",
+        "embedded-ai",
+        "embedded-systems",
+        "embeddedos",
+        "gguf",
+        "industrial-iot",
+        "llama-cpp",
+        "on-device-ai"
       ],
       "eosConfig": true,
       "archived": false,
       "stars": 10,
-      "updatedAt": "2026-11-18T16:04:39Z"
+      "updatedAt": "2026-12-12T01:03:28Z"
     },
     {
       "name": "eApps",
@@ -90,7 +111,7 @@
         "javascript"
       ],
       "tier": 3,
-      "description": "EoS Unified Marketplace & App Store",
+      "description": "EoS app catalog and multi-platform app monorepo: validated apps.json catalog with a static GitHub Pages storefront, C/LVGL native apps (CMake, SDL2/Android/iOS/Web/EoS ports), plus Flutter, web, browser-extension, IDE, CLI and enterprise app folders. Experimental; many apps are scaffolds.",
       "language": "HTML",
       "defaultBranch": "master",
       "testCommand": "npm test",
@@ -104,12 +125,22 @@
       "tags": [
         "marketplace",
         "appstore",
-        "web"
+        "web",
+        "app-catalog",
+        "app-store",
+        "browser-extension",
+        "cmake",
+        "embedded-c",
+        "embeddedos",
+        "flutter",
+        "github-pages",
+        "lvgl",
+        "monorepo"
       ],
       "eosConfig": false,
       "archived": false,
       "stars": 11,
-      "updatedAt": "2026-11-10T21:41:18Z"
+      "updatedAt": "2026-12-12T01:03:30Z"
     },
     {
       "name": "eBooks",
@@ -119,7 +150,7 @@
       "platform": "unknown",
       "stack": [],
       "tier": 5,
-      "description": "eBooks from Embedded Operating Systems Research Foundation ",
+      "description": "GitBook source for books and long-form documentation from the EmbeddedOS (EoS) Research Foundation. Early scaffold: GitBook config and an introduction page; no book content published yet.",
       "language": "",
       "defaultBranch": "master",
       "testCommand": "echo \"No test command defined\"",
@@ -128,11 +159,20 @@
       "releaseTarget": [],
       "ciRunner": "ubuntu-latest",
       "requiresSecrets": [],
-      "tags": [],
+      "tags": [
+        "documentation",
+        "ebooks",
+        "education",
+        "embedded-systems",
+        "embeddedos",
+        "gitbook",
+        "markdown",
+        "operating-systems"
+      ],
       "eosConfig": false,
       "archived": false,
       "stars": 0,
-      "updatedAt": "2026-11-24T20:28:36Z"
+      "updatedAt": "2026-12-12T01:03:31Z"
     },
     {
       "name": "eBoot",
@@ -145,7 +185,7 @@
         "cmake"
       ],
       "tier": 1,
-      "description": "Project: Bootloader for Any Hardware",
+      "description": "Experimental two-stage verified bootloader in C11 for EmbeddedOS: Ed25519-signed images, A/B slots, anti-rollback, UART recovery and AES-GCM encrypted updates on a portable HAL. 83 board ports; stm32f4 is the most complete. Not yet validated on hardware.",
       "language": "C",
       "defaultBranch": "master",
       "testCommand": "cmake --build build --target test",
@@ -163,12 +203,21 @@
         "ota",
         "tpm",
         "boot",
-        "uboot"
+        "uboot",
+        "ab-update",
+        "c",
+        "cmake",
+        "ed25519",
+        "embedded",
+        "embeddedos",
+        "firmware-update",
+        "secure-boot",
+        "verified-boot"
       ],
       "eosConfig": true,
       "archived": false,
-      "stars": 15,
-      "updatedAt": "2026-11-10T21:46:17Z"
+      "stars": 16,
+      "updatedAt": "2026-12-12T01:03:33Z"
     },
     {
       "name": "eBrowser",
@@ -182,7 +231,7 @@
         "cmake"
       ],
       "tier": 2,
-      "description": "Privacy-first web browser with custom rendering engine",
+      "description": "Small, privacy-oriented web browser in C11 for embedded devices and desktops. It has its own HTML/CSS/DOM/layout engine, an LVGL UI and mbedTLS for TLS, and builds for SDL2, the EmbeddedOS platform and WebAssembly. Experimental.",
       "language": "C",
       "defaultBranch": "master",
       "testCommand": "cmake --build build --target test",
@@ -199,12 +248,23 @@
       "tags": [
         "browser",
         "privacy",
-        "desktop"
+        "desktop",
+        "c",
+        "css-parser",
+        "embedded",
+        "embeddedos",
+        "html-parser",
+        "layout-engine",
+        "lvgl",
+        "mbedtls",
+        "sdl2",
+        "web-browser",
+        "webassembly"
       ],
       "eosConfig": true,
       "archived": false,
-      "stars": 8,
-      "updatedAt": "2026-11-10T21:45:06Z"
+      "stars": 9,
+      "updatedAt": "2026-12-12T01:03:35Z"
     },
     {
       "name": "ebuild",
@@ -217,7 +277,7 @@
         "cmake"
       ],
       "tier": 1,
-      "description": "Next-gen embedded OS build tool",
+      "description": "Python build tool for EmbeddedOS (EoS): describe a project in build.yaml, resolve packages and toolchains, and drive CMake, Make, Meson, Cargo, Kbuild or generated Ninja builds, plus RTOS firmware, Linux image and board/project scaffolding workflows.",
       "language": "C",
       "defaultBranch": "master",
       "testCommand": "cmake --build build --target test",
@@ -233,48 +293,21 @@
         "embedded",
         "cmake",
         "make",
-        "makefile"
+        "makefile",
+        "build-system",
+        "cli",
+        "embedded-linux",
+        "embeddedos",
+        "firmware",
+        "freertos",
+        "ninja",
+        "python",
+        "zephyr"
       ],
       "eosConfig": true,
       "archived": false,
-      "stars": 22,
-      "updatedAt": "2026-12-08T04:31:15Z"
-    },
-    {
-      "name": "ePhysicalAI-PCB-Hardware-Designs",
-      "repo": "embeddedos-org/ePhysicalAI-PCB-Hardware-Designs",
-      "path": "hardware/ePhysicalAI-PCB-Hardware-Designs",
-      "type": "hardware",
-      "platform": "web",
-      "stack": [
-        "kicad",
-        "gerber",
-        "html"
-      ],
-      "tier": 2,
-      "description": "Hardware designs + EE docs + Board datasheets of Multiple products ",
-      "language": "TypeScript",
-      "defaultBranch": "master",
-      "testCommand": "python3 scripts/drc_check.py",
-      "buildCommand": "python3 scripts/generate_gerbers.py",
-      "installCommand": "pip install kicad-python",
-      "releaseTarget": [
-        "gerber",
-        "pdf",
-        "bom"
-      ],
-      "ciRunner": "ubuntu-latest",
-      "requiresSecrets": [],
-      "tags": [
-        "hardware",
-        "kicad",
-        "pcb",
-        "gerber"
-      ],
-      "eosConfig": true,
-      "archived": false,
-      "stars": 8,
-      "updatedAt": "2026-11-09T19:16:31Z"
+      "stars": 24,
+      "updatedAt": "2026-12-12T01:03:37Z"
     },
     {
       "name": "eDB",
@@ -288,7 +321,7 @@
         "fastapi"
       ],
       "tier": 1,
-      "description": "Lightweight embedded database manager with SQL editor, AI-powered query assistance, and multi-model storage",
+      "description": "Multi-model database on SQLite: relational, document, key-value, graph and full-text search behind one Python handle, with an edb CLI, a FastAPI HTTP API (JWT/RBAC, audit) and an optional query assistant. Includes a React UI prototype. Alpha.",
       "language": "Python",
       "defaultBranch": "master",
       "testCommand": "pytest",
@@ -304,12 +337,20 @@
         "database",
         "sqlite",
         "embedded",
-        "ai"
+        "ai",
+        "document-store",
+        "embeddedos",
+        "fastapi",
+        "full-text-search",
+        "graph-database",
+        "key-value-store",
+        "multi-model-database",
+        "python"
       ],
       "eosConfig": true,
       "archived": false,
       "stars": 7,
-      "updatedAt": "2026-11-11T20:06:26Z"
+      "updatedAt": "2026-12-12T01:03:41Z"
     },
     {
       "name": "eFirmware",
@@ -322,7 +363,7 @@
         "cmake"
       ],
       "tier": 5,
-      "description": "eFirmware",
+      "description": "C11 firmware image toolkit for EoS: a library and the efwtool host CLI that pack, inspect and verify firmware images in eBoot's 156-byte header layout (SHA-256 payload integrity), plus a CRC-32 primitive. Signing, the device update agent and transports are not implemented yet.",
       "language": "C",
       "defaultBranch": "master",
       "testCommand": "make test",
@@ -334,12 +375,22 @@
       "ciRunner": "ubuntu-latest",
       "requiresSecrets": [],
       "tags": [
-        "firmware"
+        "firmware",
+        "bootloader",
+        "c11",
+        "cmake",
+        "crc32",
+        "embedded",
+        "embeddedos",
+        "esp32",
+        "firmware-image",
+        "sha256",
+        "stm32"
       ],
       "eosConfig": false,
       "archived": false,
       "stars": 4,
-      "updatedAt": "2026-11-09T19:16:05Z"
+      "updatedAt": "2026-12-12T01:03:43Z"
     },
     {
       "name": "eFlow",
@@ -351,7 +402,7 @@
         "c"
       ],
       "tier": 5,
-      "description": "eFlow — Visual programming and dataflow authoring for EmbeddedOS, layered on EoStudio and eBuild. Planned; no implementation yet.",
+      "description": "Dataflow authoring for EmbeddedOS. Host-side Python prototype: JSON flow schema, a validator and deterministic tick-based interpreter, a validate-before-run CLI, and a read-only MCP validate tool. Target code generation and EoStudio visual editors are planned.",
       "language": "Python",
       "defaultBranch": "master",
       "testCommand": "",
@@ -362,14 +413,60 @@
       "requiresSecrets": [],
       "tags": [
         "tooling",
-        "planned"
+        "planned",
+        "dataflow",
+        "embedded-systems",
+        "embeddedos",
+        "flow-based-programming",
+        "interpreter",
+        "json-schema",
+        "mcp",
+        "mcp-server",
+        "model-context-protocol",
+        "python"
       ],
       "eosConfig": false,
       "archived": false,
       "stars": 4,
-      "updatedAt": "2026-11-11T19:51:53Z",
+      "updatedAt": "2026-12-12T01:03:45Z",
       "status": "planned",
       "implementedIn": "eos"
+    },
+    {
+      "name": "eFPGA",
+      "repo": "embeddedos-org/eFPGA",
+      "path": "desktop/eFPGA",
+      "type": "desktop",
+      "platform": "desktop",
+      "stack": [
+        "python"
+      ],
+      "tier": 5,
+      "description": "Research starter for a vendor-neutral, parameterized FPGA/eFPGA fabric: architecture proposals, 12 proposed S/M/L x G1-G4 profiles, a demo LUT4 tile in SystemVerilog and a Python profile validator and demo packet tool. Early draft; no routing fabric or silicon yet.",
+      "language": "Python",
+      "defaultBranch": "master",
+      "testCommand": "echo \"No test command defined\"",
+      "buildCommand": "echo \"No build command defined\"",
+      "installCommand": "echo \"No install command defined\"",
+      "releaseTarget": [],
+      "ciRunner": "ubuntu-latest",
+      "requiresSecrets": [],
+      "tags": [
+        "efpga",
+        "embeddedos",
+        "fpga",
+        "fpga-architecture",
+        "hardware-research",
+        "lut",
+        "open-hardware",
+        "reconfigurable-computing",
+        "rtl",
+        "systemverilog"
+      ],
+      "eosConfig": false,
+      "archived": false,
+      "stars": 0,
+      "updatedAt": "2026-12-12T01:03:46Z"
     },
     {
       "name": "eIPC",
@@ -381,7 +478,7 @@
         "go"
       ],
       "tier": 1,
-      "description": "NIA ==>>  Secure IPC ==>> AIL",
+      "description": "Authenticated IPC library in Go with a C SDK: framed messages over TCP/TLS and Unix sockets, with HMAC-SHA256 frame signing, replay protection, capability checks, and broker/registry/policy/audit services. Part of EmbeddedOS (EoS). Experimental.",
       "language": "Go",
       "defaultBranch": "master",
       "testCommand": "go test ./...",
@@ -396,12 +493,59 @@
         "ipc",
         "go",
         "embedded",
-        "security"
+        "security",
+        "c-sdk",
+        "capability-based-security",
+        "embedded-systems",
+        "embeddedos",
+        "golang",
+        "hmac",
+        "inter-process-communication",
+        "message-broker",
+        "unix-sockets"
       ],
       "eosConfig": true,
       "archived": false,
-      "stars": 10,
-      "updatedAt": "2026-11-11T19:48:50Z"
+      "stars": 11,
+      "updatedAt": "2026-12-12T10:12:43Z"
+    },
+    {
+      "name": "eLLM",
+      "repo": "embeddedos-org/eLLM",
+      "path": "firmware/eLLM",
+      "type": "firmware",
+      "platform": "firmware",
+      "stack": [
+        "c",
+        "cmake"
+      ],
+      "tier": 5,
+      "description": "On-device LLM inference engine in portable C99 (eAI LLM). Static library with a C ABI, CLI and local HTTP/SSE server. Experimental: greedy text generation from Llama/Qwen2-class GGUF models on POSIX with scalar, AVX2 and NEON kernels.",
+      "language": "C",
+      "defaultBranch": "master",
+      "testCommand": "echo \"No test command defined\"",
+      "buildCommand": "echo \"No build command defined\"",
+      "installCommand": "echo \"No install command defined\"",
+      "releaseTarget": [],
+      "ciRunner": "ubuntu-latest",
+      "requiresSecrets": [],
+      "tags": [
+        "avx2",
+        "c99",
+        "edge-ai",
+        "embedded",
+        "embeddedos",
+        "gguf",
+        "llm",
+        "llm-inference",
+        "neon",
+        "on-device-ai",
+        "quantization"
+      ],
+      "eosConfig": false,
+      "archived": false,
+      "stars": 5,
+      "updatedAt": "2026-12-12T01:03:49Z"
     },
     {
       "name": "embeddedos-org",
@@ -414,7 +558,7 @@
         "python"
       ],
       "tier": 5,
-      "description": "embeddedos-org",
+      "description": "Landing index for the EmbeddedOS (EoS) GitHub organization: links to every EoS repository, the websites and the book library, plus a static copy of the EmbeddedOS developer-portal pages with Python and Playwright tests.",
       "language": "HTML",
       "defaultBranch": "master",
       "testCommand": "echo 'Meta repo — no tests'",
@@ -426,12 +570,21 @@
       "tags": [
         "meta",
         "org",
-        "profile"
+        "profile",
+        "developer-portal",
+        "documentation",
+        "embedded-systems",
+        "embeddedos",
+        "github-organization",
+        "landing-page",
+        "operating-system",
+        "rtos",
+        "static-site"
       ],
       "eosConfig": false,
       "archived": false,
       "stars": 5,
-      "updatedAt": "2026-11-10T21:41:22Z"
+      "updatedAt": "2026-12-12T01:03:51Z"
     },
     {
       "name": "embeddedos-org.github.io",
@@ -444,7 +597,7 @@
         "markdown"
       ],
       "tier": 4,
-      "description": "EoS — Embedded Operating System Platform",
+      "description": "Source for the EmbeddedOS (EoS) developer portal at embeddedos-org.github.io: static HTML/CSS/JS pages covering the EoS ecosystem, per-component reference pages, books, hardware lab and getting-started guides, with Playwright and Python tests.",
       "language": "HTML",
       "defaultBranch": "master",
       "testCommand": "echo 'Static site — no tests'",
@@ -458,12 +611,19 @@
       "tags": [
         "docs",
         "github-pages",
-        "web"
+        "web",
+        "developer-portal",
+        "documentation",
+        "embedded-systems",
+        "embeddedos",
+        "html-css-javascript",
+        "playwright",
+        "static-site"
       ],
       "eosConfig": false,
       "archived": false,
       "stars": 10,
-      "updatedAt": "2026-10-08T04:53:17Z"
+      "updatedAt": "2026-12-12T01:03:53Z"
     },
     {
       "name": "embeddedos-stack",
@@ -477,7 +637,7 @@
         "javascript"
       ],
       "tier": 5,
-      "description": "EmbeddedOS unified build, test, and release manifest — orchestrates all repos in the embeddedos-org organization",
+      "description": "Org manifest for embeddedos-org: ecosystem.json listing the org's repos, pinned stack profiles (eai-edge), discovery/validation/build/release scripts and the unified CI pipeline with a CISA KEV gate. Also ships efab, a stdlib-only Python toolkit for PCB BOM, IPC-2221B DRC and Gerber checks.",
       "language": "Python",
       "defaultBranch": "master",
       "testCommand": "node scripts/discover.mjs --dry-run",
@@ -492,12 +652,23 @@
         "manifest",
         "meta",
         "ci",
-        "orchestration"
+        "orchestration",
+        "bom",
+        "build-orchestration",
+        "ci-cd",
+        "cmake",
+        "design-rule-check",
+        "embeddedos",
+        "gerber",
+        "github-actions",
+        "pcb",
+        "release-automation",
+        "sbom"
       ],
       "eosConfig": false,
       "archived": false,
       "stars": 1,
-      "updatedAt": "2026-11-09T19:16:39Z"
+      "updatedAt": "2026-12-12T01:03:55Z"
     },
     {
       "name": "eNet",
@@ -509,7 +680,7 @@
         "c"
       ],
       "tier": 5,
-      "description": "eNet — Networking subsystem for EmbeddedOS: TCP/IP, UDP, DHCP, DNS, MQTT, CoAP, discovery. Planned; implementation currently in eos/net.",
+      "description": "Design record for eNet, the EmbeddedOS networking component (TCP/IP, MQTT, DNS, discovery, radio links). Docs only: DNS/MQTT hardening requirements, MCP device-bridge evaluations, radio and fieldbus studies. Partial code lives in eos/net. Mostly planned.",
       "language": "Python",
       "defaultBranch": "master",
       "testCommand": "",
@@ -520,12 +691,24 @@
       "requiresSecrets": [],
       "tags": [
         "platform",
-        "planned"
+        "planned",
+        "design-docs",
+        "documentation",
+        "embedded-systems",
+        "embeddedos",
+        "iot",
+        "lorawan",
+        "lwip",
+        "matter",
+        "mqtt",
+        "networking",
+        "tcp-ip",
+        "thread"
       ],
       "eosConfig": false,
       "archived": false,
       "stars": 4,
-      "updatedAt": "2026-11-09T18:54:36Z",
+      "updatedAt": "2026-12-12T01:03:56Z",
       "status": "planned",
       "implementedIn": "eos"
     },
@@ -540,7 +723,7 @@
         "cmake"
       ],
       "tier": 3,
-      "description": "Neural Interface Adapter",
+      "description": "Experimental C11 neural interface adapter for EmbeddedOS: simulated BCI/EEG providers, DSP, intent decoders, a small NN inference engine, stimulation safety limits, EDF+/BDF+/XDF I/O, sessions/calibration, and an eni CLI. Research use only.",
       "language": "C",
       "defaultBranch": "master",
       "testCommand": "cmake --build build --target test",
@@ -556,12 +739,22 @@
         "neural",
         "interface",
         "firmware",
-        "bci"
+        "bci",
+        "biosignal-processing",
+        "brain-computer-interface",
+        "cmake",
+        "edf",
+        "eeg",
+        "embedded-c",
+        "embeddedos",
+        "neurotechnology",
+        "signal-processing",
+        "xdf"
       ],
       "eosConfig": true,
       "archived": false,
       "stars": 9,
-      "updatedAt": "2026-11-10T21:43:52Z"
+      "updatedAt": "2026-12-12T01:03:58Z"
     },
     {
       "name": "eOffice",
@@ -575,7 +768,7 @@
         "react"
       ],
       "tier": 3,
-      "description": "Full office suite — eDocs, eSheets, eSlides, ePlanner, eNotes, eMail, eDrive, eConnect, eDB, eForms, eSway",
+      "description": "Experimental office suite for EmbeddedOS: 11 React/TypeScript apps (docs, sheets, slides, notes, mail, planner, drive, forms, DB, chat, stories), a launcher and an Express API server with pluggable AI (eBot), in a pnpm monorepo with Electron and extension builds.",
       "language": "TypeScript",
       "defaultBranch": "master",
       "testCommand": "npm test",
@@ -593,12 +786,22 @@
         "office",
         "desktop",
         "electron",
-        "productivity"
+        "productivity",
+        "embeddedos",
+        "express",
+        "office-suite",
+        "pnpm-monorepo",
+        "pwa",
+        "react",
+        "spreadsheet",
+        "typescript",
+        "vite",
+        "word-processor"
       ],
       "eosConfig": false,
       "archived": false,
       "stars": 6,
-      "updatedAt": "2026-11-11T20:18:07Z"
+      "updatedAt": "2026-12-12T01:04:00Z"
     },
     {
       "name": "eos",
@@ -612,7 +815,7 @@
         "cmake"
       ],
       "tier": 1,
-      "description": "EoS Embedded Operating system",
+      "description": "Experimental embedded OS framework in C11: small RTOS kernel (Cortex-M and ESP32/Xtensa ports), HAL, drivers, networking, power and runtime services. Builds on Linux/macOS hosts, cross-compiles for MCUs, runs under QEMU. Part of EmbeddedOS.",
       "language": "C",
       "defaultBranch": "master",
       "testCommand": "make test",
@@ -630,12 +833,21 @@
         "embedded",
         "firmware",
         "os",
-        "linux"
+        "linux",
+        "c11",
+        "cmake",
+        "cortex-m",
+        "embeddedos",
+        "esp32",
+        "hal",
+        "microcontroller",
+        "operating-system",
+        "qemu"
       ],
       "eosConfig": true,
       "archived": false,
-      "stars": 22,
-      "updatedAt": "2026-12-08T17:41:33Z"
+      "stars": 24,
+      "updatedAt": "2026-12-12T01:04:02Z"
     },
     {
       "name": "eos-aero",
@@ -647,7 +859,7 @@
         "typescript"
       ],
       "tier": 5,
-      "description": "EoS Aero — reference vertical solution for aerospace.",
+      "description": "EmbeddedOS aerospace domain repo (research/concept stage): AeroSwift solar-hybrid VTOL design docs and BOMs, a React control dashboard running on simulated telemetry, a Python energy-optimizer model with tests, and non-compiling firmware sketches.",
       "language": "TypeScript",
       "defaultBranch": "master",
       "testCommand": "npm test",
@@ -659,12 +871,24 @@
       "ciRunner": "ubuntu-latest",
       "requiresSecrets": [],
       "tags": [
-        "solution"
+        "solution",
+        "aerospace",
+        "embeddedos",
+        "evtol",
+        "flight-control",
+        "functional-safety",
+        "python",
+        "react",
+        "research",
+        "telemetry-dashboard",
+        "typescript",
+        "urban-air-mobility",
+        "vtol"
       ],
       "eosConfig": false,
       "archived": false,
       "stars": 5,
-      "updatedAt": "2026-10-17T17:53:37Z"
+      "updatedAt": "2026-12-12T01:04:04Z"
     },
     {
       "name": "eos-health",
@@ -677,7 +901,7 @@
         "cmake"
       ],
       "tier": 5,
-      "description": "EoS Health — Unified mono-repo for all health devices: HEALTH-KEY ULTRA, HEALTH-BAND Neuro, Smart Ring Pro, Smart Patch Pro. Single Health Hub mobile app, firmware, patents, and academic portfolio.",
+      "description": "Experimental mono-repo for four wearable health device designs (HEALTH-KEY ULTRA, HEALTH-BAND Neuro, HEALTH-RING, HEALTH-LAB): partial firmware with host unit tests, simulations, verification scripts, a simulated-data web app, and design/patent docs. Not a medical device.",
       "language": "C",
       "defaultBranch": "main",
       "testCommand": "make test",
@@ -689,12 +913,23 @@
       "ciRunner": "ubuntu-latest",
       "requiresSecrets": [],
       "tags": [
-        "solution"
+        "solution",
+        "biosignal-processing",
+        "ecg",
+        "embedded-firmware",
+        "embeddedos",
+        "health-monitoring",
+        "kicad",
+        "medical-devices-research",
+        "nrf52840",
+        "open-hardware",
+        "wearables",
+        "zephyr-rtos"
       ],
       "eosConfig": false,
       "archived": false,
       "stars": 5,
-      "updatedAt": "2026-11-10T21:41:16Z"
+      "updatedAt": "2026-12-12T01:04:06Z"
     },
     {
       "name": "EoSim",
@@ -708,7 +943,7 @@
         "pyqt"
       ],
       "tier": 2,
-      "description": "Hardware and platform simulator — 63+ boards, QEMU, GUI renderers",
+      "description": "Python toolkit for simulating and testing embedded targets: 161 YAML platform definitions, CLI, QEMU/Renode launchers, a limited native engine, domain simulators, optional Tkinter GUI, OpenOCD-based HIL helpers, and a stdio MCP server for AI agents.",
       "language": "Python",
       "defaultBranch": "master",
       "testCommand": "pytest",
@@ -726,47 +961,22 @@
         "simulator",
         "qemu",
         "embedded",
-        "desktop"
+        "desktop",
+        "cli",
+        "embedded-systems",
+        "embeddedos",
+        "emulation",
+        "firmware-testing",
+        "hardware-in-the-loop",
+        "mcp-server",
+        "python",
+        "renode",
+        "simulation"
       ],
       "eosConfig": true,
       "archived": false,
       "stars": 8,
-      "updatedAt": "2026-11-18T15:57:14Z"
-    },
-    {
-      "name": "eosllm",
-      "repo": "embeddedos-org/eosllm",
-      "path": "firmware/eosllm",
-      "type": "firmware",
-      "platform": "firmware",
-      "stack": [
-        "c",
-        "llama.cpp",
-        "cmake"
-      ],
-      "tier": 1,
-      "description": "eos-llm",
-      "language": "C",
-      "defaultBranch": "master",
-      "testCommand": "cmake --build build --target test",
-      "buildCommand": "cmake -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build",
-      "installCommand": "apt-get install -y cmake build-essential",
-      "releaseTarget": [
-        "binary",
-        "lib"
-      ],
-      "ciRunner": "ubuntu-latest",
-      "requiresSecrets": [],
-      "tags": [
-        "llm",
-        "embedded",
-        "ai",
-        "inference"
-      ],
-      "eosConfig": true,
-      "archived": false,
-      "stars": 5,
-      "updatedAt": "2026-11-10T21:40:35Z"
+      "updatedAt": "2026-12-12T01:04:07Z"
     },
     {
       "name": "EoStudio",
@@ -780,7 +990,7 @@
         "opengl"
       ],
       "tier": 2,
-      "description": "Visual design IDE — UI, 3D, CAD, games, hardware, code generation",
+      "description": "Experimental Python IDE and design tool for EmbeddedOS: Tkinter visual editors (UI, 3D, CAD, game, UML, hardware), code generators, SVG/DXF/STL/OBJ/glTF export, optional AI assistance, plugins, and an ebuild front end.",
       "language": "Python",
       "defaultBranch": "master",
       "testCommand": "pytest",
@@ -799,12 +1009,103 @@
         "studio",
         "desktop",
         "3d",
-        "cad"
+        "cad",
+        "3d-modeling",
+        "code-generation",
+        "developer-tools",
+        "ebuild",
+        "embeddedos",
+        "plugin-system",
+        "python",
+        "tkinter",
+        "visual-editor"
       ],
       "eosConfig": true,
       "archived": false,
-      "stars": 4,
-      "updatedAt": "2026-11-10T21:41:13Z"
+      "stars": 5,
+      "updatedAt": "2026-12-12T11:17:40Z"
+    },
+    {
+      "name": "ePhysicalAI-PCB-Hardware-Designs",
+      "repo": "embeddedos-org/ePhysicalAI-PCB-Hardware-Designs",
+      "path": "hardware/ePhysicalAI-PCB-Hardware-Designs",
+      "type": "hardware",
+      "platform": "web",
+      "stack": [
+        "kicad",
+        "gerber",
+        "html"
+      ],
+      "tier": 2,
+      "description": "Hardware design data and Python tooling for EmbeddedOS: domain product datasheets, BOMs and power budgets; 21 original KiCad dev boards built from design files; a dev-board CAD database and mirror; and a V0-V4 validation pipeline that writes evidence receipts. Design stage only.",
+      "language": "TypeScript",
+      "defaultBranch": "master",
+      "testCommand": "python3 scripts/drc_check.py",
+      "buildCommand": "python3 scripts/generate_gerbers.py",
+      "installCommand": "pip install kicad-python",
+      "releaseTarget": [
+        "gerber",
+        "pdf",
+        "bom"
+      ],
+      "ciRunner": "ubuntu-latest",
+      "requiresSecrets": [],
+      "tags": [
+        "hardware",
+        "kicad",
+        "pcb",
+        "gerber",
+        "bill-of-materials",
+        "development-boards",
+        "ecad",
+        "embeddedos",
+        "hardware-design",
+        "hardware-validation",
+        "open-hardware-tools",
+        "pcb-design",
+        "python",
+        "verilog"
+      ],
+      "eosConfig": true,
+      "archived": false,
+      "stars": 8,
+      "updatedAt": "2026-12-12T01:47:31Z"
+    },
+    {
+      "name": "epu",
+      "repo": "embeddedos-org/epu",
+      "path": "desktop/epu",
+      "type": "desktop",
+      "platform": "desktop",
+      "stack": [
+        "python"
+      ],
+      "tier": 5,
+      "description": "Architecture planning for the EPU (Embedded Processing Unit), a proposed CPU/real-time/DSP/AI processor for EmbeddedOS. R0.1 research stage: 12 core-mix profiles across 4 generations, plus a Python checker and tests. No RTL or hardware yet.",
+      "language": "Python",
+      "defaultBranch": "master",
+      "testCommand": "echo \"No test command defined\"",
+      "buildCommand": "echo \"No build command defined\"",
+      "installCommand": "echo \"No install command defined\"",
+      "releaseTarget": [],
+      "ciRunner": "ubuntu-latest",
+      "requiresSecrets": [],
+      "tags": [
+        "computer-architecture",
+        "dsp",
+        "edge-ai",
+        "embedded-processing-unit",
+        "embeddedos",
+        "heterogeneous-computing",
+        "physical-ai",
+        "processor-design",
+        "real-time",
+        "research"
+      ],
+      "eosConfig": false,
+      "archived": false,
+      "stars": 0,
+      "updatedAt": "2026-12-12T01:04:11Z"
     },
     {
       "name": "eSec",
@@ -816,7 +1117,7 @@
         "c"
       ],
       "tier": 5,
-      "description": "eSec — Security framework for EmbeddedOS: crypto abstraction, key management, device identity, attestation. Planned; implementation currently in eos/services/security.",
+      "description": "Security framework for EmbeddedOS (planned): crypto, keys, device identity, attestation. Holds the org-wide security policy (SECURITY.md, security.txt, CVD/CRA docs). Code currently lives in eos services/crypto and services/security.",
       "language": "Python",
       "defaultBranch": "master",
       "testCommand": "",
@@ -827,12 +1128,22 @@
       "requiresSecrets": [],
       "tags": [
         "platform",
-        "planned"
+        "planned",
+        "attestation",
+        "cryptography",
+        "cyber-resilience-act",
+        "device-identity",
+        "embedded-security",
+        "embeddedos",
+        "key-management",
+        "security-policy",
+        "security-txt",
+        "vulnerability-disclosure"
       ],
       "eosConfig": false,
       "archived": false,
       "stars": 4,
-      "updatedAt": "2026-11-09T19:15:56Z",
+      "updatedAt": "2026-12-12T01:04:12Z",
       "status": "planned",
       "implementedIn": "eos"
     },
@@ -846,7 +1157,7 @@
         "python"
       ],
       "tier": 5,
-      "description": "Open-source, self-hostable workplace sync for Slack, Teams, Google Chat, Zoom, Webex and Outlook, plus AI agents via REST and MCP. Apache-2.0 OR MIT.",
+      "description": "Self-hosted message sync between Slack, Microsoft Teams, Google Chat, Webex, Zoom Team Chat (experimental), Outlook and Gmail, plus multi-agent AI (Gemini, Claude, OpenAI, local models) and MCP tools via REST and MCP. Beta, unreleased. Apache-2.0 OR MIT.",
       "language": "Python",
       "defaultBranch": "master",
       "testCommand": "echo \"No test command defined\"",
@@ -864,12 +1175,15 @@
         "self-hosted",
         "slack",
         "webex",
-        "zoom"
+        "zoom",
+        "fastapi",
+        "message-sync",
+        "python"
       ],
       "eosConfig": false,
       "archived": false,
       "stars": 0,
-      "updatedAt": "2026-12-09T01:07:32Z"
+      "updatedAt": "2026-12-12T01:04:14Z"
     },
     {
       "name": "eVera",
@@ -881,7 +1195,7 @@
         "python"
       ],
       "tier": 2,
-      "description": "Just \"Vera\" fully autonomous Agent for Human Life ",
+      "description": "Local-first multi-agent AI assistant (beta): a Python/FastAPI backend with 41 built-in agents and LOCAL/LAN/WWW modes. Runs on Ollama, LM Studio, Jan or llama.cpp, or on cloud LLMs. Includes a web UI with a 3D avatar, plus Electron, VS Code, browser-extension and in-progress mobile clients.",
       "language": "Python",
       "defaultBranch": "master",
       "testCommand": "echo \"No test command defined\"",
@@ -890,11 +1204,24 @@
       "releaseTarget": [],
       "ciRunner": "ubuntu-latest",
       "requiresSecrets": [],
-      "tags": [],
+      "tags": [
+        "ai-assistant",
+        "electron",
+        "embeddedos",
+        "fastapi",
+        "litellm",
+        "llm",
+        "local-first",
+        "multi-agent",
+        "ollama",
+        "python",
+        "voice-assistant",
+        "vscode-extension"
+      ],
       "eosConfig": true,
       "archived": false,
       "stars": 2,
-      "updatedAt": "2026-11-10T21:40:36Z"
+      "updatedAt": "2026-12-12T01:04:16Z"
     }
   ]
 }
