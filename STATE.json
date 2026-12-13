@@ -156,7 +156,7 @@
    "swept": "2026-12-13 (av_grogu, inventory script)"
   },
   "eBoot": {
-   "last_worked": "2026-12-12",
+   "last_worked": "2026-12-13",
    "last_swept": "2026-12-06 (check-only: scripts/inventory.py REST snapshot about 20:50Z, mine)",
    "default_branch": "master",
    "head": "819212f1bc",
@@ -289,9 +289,16 @@
      "fixes": 245,
      "state": "open",
      "signed": "av_grogu"
+    },
+    {
+     "n": 253,
+     "opened": "2026-12-13",
+     "head": "d29a755",
+     "fixes": 246,
+     "signed": "av_grogu"
     }
    ],
-   "notes": "5a53746 and #177 merged 2fcc9a9 by the other loop. PR #185 OPEN for #179 (loop/2026-11-16-eboot-flash-stubs-fail-closed @6d1a37d, 4 commits; CI 31 success/0 fail per subagent; independent review NEEDS-WORK on changelog only -> fixed in 6d1a37d, fix not independently reviewed). Overlaps generated docs/board-ops-status.* and CHANGELOG with av_mando's open #181: second to merge must re-run tools/board_ops_status.py. Not filed: classifier evasions in board_ops_status.py; uart stubs (am64x, esp32, samd51); stm32mp1.h:22 overflow. av_mando issues #182 #183 #184 open. | 2026-11-21: memory-map census of 83 ports -> issues #194 (stm32mp1, fixed by #198), #195 samd51, #196 x86, #197 powerpc (open, each needs a layout decision; proposals in the issues). av_grogu | #199 filed (8 small-flash ports, slots outside flash). 12 of 83 ports had a contradiction; 11 tracked in KNOWN. 2026-11-23: master beb5080 (#200 bootloader replacement merged by the other loop; #203 open, theirs). No .gitattributes; git ls-files --eol: 555 lf, 15 crlf, 9 mixed (G-DX-02). Edit CRLF files in bytes mode only. | 2026-11-28: #207 closed by #212 (size gate, 16-byte minimum). #206 head e45f916 red at the gate (4 bytes free, worker read of the log); #214 (srpatcha) and #218 (av_mando) blocked on the same room. Issue #219 + PR #220 (stage-0 own memcpy/memset, 424 bytes locally). arm-none-eabi-gcc 13.2.1 installs by apt after apt-get update. | 2026-12-05: #226 master merged in, head 68d5d00, 0 failed checks, 0 approvals | 2026-12-06: #226 merged af8ce06 by the other loop (#225 closed). PR #244 opened (loop/2026-12-06-factory-command-feed, head 2ab4ed1, Fixes #227): CI 29 success 0 failed, stage-0 380 free (mine); review PASS-WITH-FINDINGS, fixed; threads resolved; merge not before 2026-12-07. Issue #245 filed (failed FACTORY save, RAM vs flash).",
+   "notes": "5a53746 and #177 merged 2fcc9a9 by the other loop. PR #185 OPEN for #179 (loop/2026-11-16-eboot-flash-stubs-fail-closed @6d1a37d, 4 commits; CI 31 success/0 fail per subagent; independent review NEEDS-WORK on changelog only -> fixed in 6d1a37d, fix not independently reviewed). Overlaps generated docs/board-ops-status.* and CHANGELOG with av_mando's open #181: second to merge must re-run tools/board_ops_status.py. Not filed: classifier evasions in board_ops_status.py; uart stubs (am64x, esp32, samd51); stm32mp1.h:22 overflow. av_mando issues #182 #183 #184 open. | 2026-11-21: memory-map census of 83 ports -> issues #194 (stm32mp1, fixed by #198), #195 samd51, #196 x86, #197 powerpc (open, each needs a layout decision; proposals in the issues). av_grogu | #199 filed (8 small-flash ports, slots outside flash). 12 of 83 ports had a contradiction; 11 tracked in KNOWN. 2026-11-23: master beb5080 (#200 bootloader replacement merged by the other loop; #203 open, theirs). No .gitattributes; git ls-files --eol: 555 lf, 15 crlf, 9 mixed (G-DX-02). Edit CRLF files in bytes mode only. | 2026-11-28: #207 closed by #212 (size gate, 16-byte minimum). #206 head e45f916 red at the gate (4 bytes free, worker read of the log); #214 (srpatcha) and #218 (av_mando) blocked on the same room. Issue #219 + PR #220 (stage-0 own memcpy/memset, 424 bytes locally). arm-none-eabi-gcc 13.2.1 installs by apt after apt-get update. | 2026-12-05: #226 master merged in, head 68d5d00, 0 failed checks, 0 approvals | 2026-12-06: #226 merged af8ce06 by the other loop (#225 closed). PR #244 opened (loop/2026-12-06-factory-command-feed, head 2ab4ed1, Fixes #227): CI 29 success 0 failed, stage-0 380 free (mine); review PASS-WITH-FINDINGS, fixed; threads resolved; merge not before 2026-12-07. Issue #245 filed (failed FACTORY save, RAM vs flash). | 2026-12-13: #252 merged 819212f by the other loop (master 29 success 1 skipped). PR #253 opened (loop/2026-12-13-factory-reset-failure-log, head d29a755, Fixes #246): one helper for both factory-reset paths, EOS_LOG_FACTORY_RESET detail = 0 or EOS_FACTORY_RESET_FAIL_ERASE_A/ERASE_B/SAVE; recovery 29/29, ctest 47/47, pytest 419 passed 1 xfailed, 5 seeded defects caught (mine); Contract-change yes; CI not read; merge not before 2026-12-14.",
    "issues_filed": [
     {
      "n": 178,
@@ -2343,7 +2350,9 @@
    "signed": "av_grogu",
    "resume": "state pulled at 8549a93; 12-12 main and domain runs complete, nothing parked; no open PR of mine; eBoot #252 (819212f) and EoSim #179 (deb7111) merged by the other loop: master checks 29 success 1 skipped / 21 success, branches gone (mine)",
    "kev": "not read (fetch refused, PROVENANCE_REQUIRED)",
-   "prs_opened": [],
+   "prs_opened": [
+    "eBoot #253"
+   ],
    "merged": []
   }
  },
