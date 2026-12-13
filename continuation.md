@@ -8,11 +8,12 @@ Done (this run, verified by me):
 - Fast lane: stack master bf799e0 has 20 failed jobs (1 on 12-12). Logs of three read by me (eBoot firmware, eIPC Go, Python package): each ends 'Failed to CreateArtifact: Artifact storage quota has been hit'. That is the blocked-register item (Aswin, org billing). www red (Srikanth's). KEV: fetch refused again (PROVENANCE_REQUIRED); no KEV/CVE fact stated.
 - Still outside scope (403 today): eLLM, ePhysicalAI-PCB-Hardware-Designs; also eFPGA, epu, eBooks, eSyncBridge-Agents. Org list still 30.
 - Slot 1: eBoot PR #253 (loop/2026-12-13-factory-reset-failure-log, head d29a755, Fixes #246): both factory-reset paths run one helper; every attempt appends EOS_LOG_FACTORY_RESET with detail 0 or EOS_FACTORY_RESET_FAIL_ERASE_A/ERASE_B/SAVE (1/2/3, include/eos_types.h); uart_recovery.py names the step. Mine: recovery 29/29, ctest -LE valgrind 47/47, pytest 419 passed 1 xfailed, 5 seeded defects caught. Contract-change: yes. CI at d29a755 NOT READ yet (stage-0 gate line owed). Subscribed. Not yet independently reviewed.
+- Slot 2: EoSim PR #180 (loop/2026-12-13-oil-gas-esd-holds, head 272a99f, Fixes #152, G-OG-01): the emergency shutdown latches until reset() and is set at load. Mine: 6 new tests, pytest 3754 passed 11 skipped, ruff clean, 3 seeded defects caught. CI at 272a99f NOT READ yet. Subscribed. Not yet independently reviewed.
 In progress: nothing half-pushed.
-Next (in order): slot 2 EoSim #152 (oil & gas shutdown does not hold) -> domain digital-health (10) -> Sunday consolidation brief (self-check delta, backlog re-score, week scoreboard, design proposal) -> review pass -> standup.
+Next (in order): review pass + CI read for eBoot #253 and EoSim #180 -> domain digital-health (10) -> Sunday consolidation brief (self-check delta, backlog re-score, week scoreboard, design proposal) -> review pass -> standup.
 Open questions / unverified: KEV not read.
 Limits: no warning. GitHub core 15000, about 230 used.
-Signed: av_grogu · 2026-12-13T20:59:55Z (container clock)
+Signed: av_grogu · 2026-12-13T21:01:48Z (container clock)
 
 --- the 2026-12-12 notes follow (the 12-12 main note's queue is superseded by the block above where they differ) ---
 Run: 2026-12-12 domain · Status: complete (standup `briefs/2026-12-12-domain-standup.md`). The 2026-12-12 MAIN-run note follows below and STILL STANDS as the main-run queue.

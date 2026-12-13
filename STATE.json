@@ -652,7 +652,7 @@
    "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run. | 2026-12-12 av_grogu: renamed eLLM (org search; Inferred from the redirect and creation date); new name outside session scope for the API."
   },
   "EoSim": {
-   "last_worked": "2026-12-12",
+   "last_worked": "2026-12-13",
    "last_swept": "2026-12-06 (check-only: scripts/inventory.py REST snapshot about 20:50Z, mine)",
    "default_branch": "master",
    "head": "deb7111b79",
@@ -689,9 +689,16 @@
      "fixes": 171,
      "state": "open",
      "signed": "av_grogu"
+    },
+    {
+     "n": 180,
+     "opened": "2026-12-13",
+     "head": "272a99f",
+     "fixes": 152,
+     "signed": "av_grogu"
     }
    ],
-   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: PR #16 (srpatcha, from 2026-08-28) held: needs rebase + lint; guidance posted 2026-11-01 and 2026-11-06. Platforms: 161 dirs; rp2040 yes, rp2350 no; esp32-h2 no. | 2026-11-21 domain: head 28705e6 (ls-remote). 159 platform.yml; Cortex-M33: nrf5340, nrf9160; no STM32U5/L5. Issue #95 filed. | 2026-11-24: issues #106, #107 filed (TrafficSimulator), not claimed. | 2026-12-05: issue #139 + PR #140 open (head 269f448); issue #141 (E_STOP label only) | 2026-12-06: #140 merged 371e8ca by the other loop (#139 closed). PR #149 opened (loop/2026-12-06-robot-estop-holds, head 05f117b, Fixes #141): CI 25 success 0 failed (mine); review PASS-WITH-FINDINGS, fixed; threads resolved. Issues #150 (reset+tick KeyError, 40 of 51 simulators), #151 (mining alarm inert) filed. #148 is the other loop's (closes #143). | 2026-12-06 domain: issue #152 filed (oil & gas shutdown does not hold); master c3d621f (av_grogu)",
+   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: PR #16 (srpatcha, from 2026-08-28) held: needs rebase + lint; guidance posted 2026-11-01 and 2026-11-06. Platforms: 161 dirs; rp2040 yes, rp2350 no; esp32-h2 no. | 2026-11-21 domain: head 28705e6 (ls-remote). 159 platform.yml; Cortex-M33: nrf5340, nrf9160; no STM32U5/L5. Issue #95 filed. | 2026-11-24: issues #106, #107 filed (TrafficSimulator), not claimed. | 2026-12-05: issue #139 + PR #140 open (head 269f448); issue #141 (E_STOP label only) | 2026-12-06: #140 merged 371e8ca by the other loop (#139 closed). PR #149 opened (loop/2026-12-06-robot-estop-holds, head 05f117b, Fixes #141): CI 25 success 0 failed (mine); review PASS-WITH-FINDINGS, fixed; threads resolved. Issues #150 (reset+tick KeyError, 40 of 51 simulators), #151 (mining alarm inert) filed. #148 is the other loop's (closes #143). | 2026-12-06 domain: issue #152 filed (oil & gas shutdown does not hold); master c3d621f (av_grogu) | 2026-12-13: #179 merged deb7111 by the other loop (master 21 success). PR #180 opened (loop/2026-12-13-oil-gas-esd-holds, head 272a99f, Fixes #152, G-OG-01): ESD latches until reset(), set at load; pytest 3754 passed 11 skipped, 6 new tests, 3 seeded defects caught, ruff clean (mine); CI not read; merge not before 2026-12-14.",
    "issues_filed": [
     {
      "n": 95,
@@ -2351,7 +2358,8 @@
    "resume": "state pulled at 8549a93; 12-12 main and domain runs complete, nothing parked; no open PR of mine; eBoot #252 (819212f) and EoSim #179 (deb7111) merged by the other loop: master checks 29 success 1 skipped / 21 success, branches gone (mine)",
    "kev": "not read (fetch refused, PROVENANCE_REQUIRED)",
    "prs_opened": [
-    "eBoot #253"
+    "eBoot #253",
+    "EoSim #180"
    ],
    "merged": []
   }
