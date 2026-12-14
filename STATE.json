@@ -2408,13 +2408,14 @@
    "started": "2026-12-14T20:47Z",
    "status": "in-progress",
    "signed": "av_grogu",
-   "resume": "state pulled at 2e1a842; 12-13 main and domain runs complete, nothing parked; no open PR of mine (org search head:loop/, 9 open, none mine); eBoot #253 (37bab41) and EoSim #180 (c8fe5b0) merged by the other loop: master checks 29 success 1 skipped / 21 success, both loop branches gone, #246 and #152 closed (mine)"
+   "resume": "state pulled at 2e1a842; 12-13 main and domain runs complete, nothing parked; no open PR of mine (org search head:loop/, 9 open, none mine); eBoot #253 (37bab41) and EoSim #180 (c8fe5b0) merged by the other loop: master checks 29 success 1 skipped / 21 success, both loop branches gone, #246 and #152 closed (mine)",
+   "kev": "not read (fetch refused, PROVENANCE_REQUIRED)"
   }
  },
  "inventory": {
-  "taken_at": "2026-12-13T20:49Z",
-  "path": "inventory/2026-12-13/ (untracked; scripts/inventory.py, 178 API calls)",
-  "method": "script; 22 of 24 repositories (two renamed, out of scope); red default branches: embeddedos-stack (20 failed jobs at bf799e0, artifact storage quota), www"
+  "taken_at": "2026-12-14T20:52Z",
+  "path": "inventory/2026-12-14/ (untracked; scripts/inventory.py, 178 API calls)",
+  "method": "script; 22 of 24 repositories (two renamed, out of scope); red default branches: embeddedos-stack (bf799e0, artifact storage quota, three logs read), www, embeddedos-org (weekly link crawl: one HTTP 429 from github.com counted as broken)"
  },
  "automation": {
   "_signed": "Signed: av_grogu",
