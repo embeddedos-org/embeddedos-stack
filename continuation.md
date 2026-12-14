@@ -5,11 +5,12 @@ Done (this run, verified by me):
 - Resume: state pulled at 2e1a842. add_repo is not a tool in this session (embeddedos-stack already in scope; clone and pull worked). 12-13 main and domain runs complete: nothing parked. No open pull request of mine (search head:loop/, 9 open, none mine).
 - Post-merge checks for eBoot #253 (37bab41) and EoSim #180 (c8fe5b0), merged by the other loop: eBoot master 29 success 1 skipped 0 failed; EoSim master 21 success 0 failed; both loop branches gone (404); issues #246 and #152 closed.
 - Inventory 2026-12-14 (scripts/inventory.py, 178 calls, 22 of 24; eosllm and the hardware repository refuse the old names). Red default branches: embeddedos-stack bf799e0 (three job logs read by me: Build Python Package, Inline CAD Simulation, Real-file CAD Simulation each end 'Artifact storage quota has been hit'; blocked register, Aswin), www (Srikanth's), embeddedos-org (weekly health-check run 49226219769: 152 links, 1 'broken' = HTTP 429 from github.com on .github SECURITY.md; rate limit, not a dead link; head CI otherwise green). KEV: fetch refused again (PROVENANCE_REQUIRED, unanswered permission); no KEV/CVE fact stated.
-In progress: thinking layer, slot 1
+- Slot 1 (foundation): eBoot PR #256 (loop/2026-12-14-boot-log-resume-past-written, head 0f11517, Fixes #254): eos_boot_log_init() opens the log at the first erased slot at or after the persisted head; full ring unchanged. Mine: boot-log tests 17/17, recovery 31/31, ctest -LE valgrind 47/47, pytest 420 passed 1 xfailed, five seeded defects caught. Contract-change: yes, additive. CI at 0f11517 NOT READ yet (stage-0 gate line owed: the change adds stage-0 code; 380 free before). Subscribed. Not yet independently reviewed. Issue filed after a search: eBoot #255 (nothing erases the log sector; a full ring is not writable).
+In progress: slot 2; review pass for #256 owed
 Next (in order): inventory -> fast lane (KEV attempt) -> thinking layer (core platform) -> slot 1 eBoot #254 (foundation) -> slot 2 (S candidates: EoSim #182/#181/#151/#150, eos-health #97/#98) -> light sweep -> domain pointer 8 transport-logistics -> review pass -> standup.
 Open questions / unverified: KEV not read (refused).
 Limits: no warning. GitHub core 15000, about 20 used.
-Signed: av_grogu · 2026-12-14T20:55Z (container clock)
+Signed: av_grogu · 2026-12-14T21:02Z (container clock)
 
 --- the 2026-12-13 notes follow ---
 Run: 2026-12-13 domain · Status: complete (standup `briefs/2026-12-13-domain-standup.md`). The 2026-12-13 MAIN-run note follows below and STILL STANDS as the main-run queue.
