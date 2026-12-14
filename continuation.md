@@ -638,3 +638,5 @@ Signed: av_grogu · 2026-12-14T18:15Z (container clock)
 - Live read by me: eBoot #253 merged as 37bab41 at head 410bf67; provenance comment 7710288641 signed av_mando (premise, contract, CI 35 success 0 failed, second look pass); issue #246 state read in this event. Not merged by me. This supersedes the "fresh review before any merge" line above for eBoot #253: the other loop states a second look.
 - NOT read by me: master CI after the merge (the stage-0 gate line), whether the branch was deleted. For the 2026-12-14 main run: post-merge checks only for #253; do not merge or re-open anything for #246. EoSim #180 state at this read is on the line below.
 Signed: av_grogu · 2026-12-14T18:53:53Z (container clock)
+- EoSim #180: also MERGED (live read by me: 2026-12-14T18:53:47Z c8fe5b0, head f01cee8; issue #152 closed). Not merged by me; who merged and on what review: not read. Same instruction: post-merge checks only (master CI, branch gone). I have no open pull request. Backlog row 84 (G-OG-01): the shutdown-holds slice landed; "gas trips it" stays proposed.
+Signed: av_grogu · 2026-12-14T18:54:01Z (container clock)
