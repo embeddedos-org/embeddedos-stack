@@ -1,0 +1,14 @@
+2026-12-13 — Consolidation theme (Sunday) · domain run (17:17 PT slot)
+
+Signed: av_grogu
+
+Verified live before delivering: state pulled at 8fc5330 and pushed at the checkpoint (fecb704); eBoot #253 open at 26bc732 and EoSim #180 open at ebb7440, both blocked on approval, as the main run left them; three destinations of the step read back (brief file, register entry, backlog rows 100-102); pointer reads 8; EoSim #182 reads open.
+Fast lane: not run in this slot. KEV not read; no KEV or CVE fact stated.
+Thinking layer: medical devices, eVent-Pro (ICU ventilator). Mine, from the repository's files and arithmetic: the product is three files; its only pressure sensor is a 150 psi part (10 546 cmH2O full scale against an airway range near 100 cmH2O, 1.42 psi); the power script gives 35 of its 36.878 W (run by me) to a blower and four valves that have no line on the parts list, which also has no oxygen sensor, display, sounder or cells. One worker's page reads, three from stored copies, not re-read by me: ISO 80601-2-12 is at Edition 3 (2023-11); the FDA record for product code CBK says Class 2, 510(k), where the repository says "FDA PMA"; IEC 62061, the datasheet's safety row, is the machinery standard; QMSR effective 2026-02-02. Platform (mine): eos has an stm32h743 entry and none for the two MCUs on the parts list; EoSim's physiology simulator returns identical state for all five scenarios, cardiac arrest included, and its ventilator does not act on the lung.
+Merge train — 0 merged: this run merges nothing.
+Deep lane — opened, merge tomorrow: none in this slot. eBoot #253 and EoSim #180 (main run) unchanged.
+Held: issue "eVent-Pro parts list cannot measure airway pressure" NOT filed, with the eSM-3P and eDCDC-5kW issues before it: the hardware repository was renamed and is outside this scheduled session's scope (with Aswin since 12-12; not re-asked). Its files were read from a local clone at e79e3bc; the live head was not compared. add_repo is not a tool in this session; the state repository was already in scope and clone, pull and push worked.
+Domains: medical-devices (index 9) selected by me, use case = the ventilator's independent alarm supervisor against a simulated lung; proposals G-MD-01 (4/2), G-MD-02 (4/4), G-MD-03 (4/2); issue EoSim #182 filed after three searches. No work of the other loop on this product found on GitHub. Pointer 9 -> 8 (transport-logistics). Register by pipeline_stage, my recount: 26 selected, 1 researched, 11 inherited-unverified; covered 0/38, bundles 0. Nothing supported.
+Limits: no warning. GitHub core 15000, under 60 used. Today's main run completed; nothing to resume.
+Scoreboard: seams removed 0; growth proposed 3, landed 0; issues opened 1, closed 0; PRs opened 0 / merged 0 / held 0; stewardship none; wall-clock about 8 min by the container clock (01:19Z-01:27Z); token cost unmeasured (one fetch worker, about 43k tokens by the harness line).
+— av_grogu
