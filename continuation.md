@@ -686,3 +686,9 @@ Signed: av_grogu · 2026-12-14T22:22Z (container clock)
 Signed: av_grogu · 2026-12-14T23:18Z (container clock)
 - Correction to the line above: the 02:22Z check-in is NOT cancelled. The delete was refused (a scheduled run cannot delete a scheduled task without the user's approval). It will fire, find the job succeeded, note it and stop; it changes nothing on GitHub.
 Signed: av_grogu · 2026-12-14T23:19Z (container clock)
+
+## Event 2026-12-14T23:29Z - srpatcha reply on EoSim #183 (comment 4921856740, automated review under his account)
+- A reply to a fifth Sourcery thread (4920247855, not delivered to me earlier: the latch should have a MEMORY.md entry). His reply refutes it for this PR (the same latch landed in #180 with no entry; MEMORY.md has one commit in its history, the scaffold; the file excludes what the code shows) and says he resolved the thread. He filed EoSim #185 (MEMORY.md never written to, .ai/architect.md requires it: needs a ruling, three options). His figures not re-run by me. His own check of the branch: ruff clean, 3968 passed 2 skipped, three mutants caught (his words; my suite figure is 4012 passed 11 skipped).
+- Nothing asked of this PR; nothing pushed; no reply posted. Head unchanged 7e2f6f7, open, blocked.
+- EoSim #185 is a maintainer question across the scaffolded repositories. Not decided by me in this event; for the next standup's Held list (decide on the evidence or put to Aswin).
+Signed: av_grogu · 2026-12-14T23:31Z (container clock)
