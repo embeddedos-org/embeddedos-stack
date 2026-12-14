@@ -710,3 +710,9 @@ Signed: av_grogu · 2026-12-14T23:32:35Z (container clock)
 - CI at 39884e3 NOT READ yet; the stage-0 gate line for this head is owed on the PR.
 - For the 2026-12-15 main run: the head moved today after the independent review, so this commit has had the builder's tests and (when read) CI only. Fresh review before any merge.
 Signed: av_grogu · 2026-12-14T23:50Z (container clock)
+
+## Event 2026-12-14T23:53Z - CodeRabbit review on eBoot #256 at 39884e3 (one Minor) and CI read
+- CodeRabbit thread 4922080738 (Minor): a read that fails once on an ERASED slot leaves a hole; after a reset before the next save, the next open lands in the hole and the second append reaches a written slot. Traced by me: holds; needs two events. Cure = append checks its slot is erased = eBoot #259; sequence added there. Answered (reply 4922083874), not pushed, thread left open.
+- CI at 39884e3 (mine): 35 success, 0 failed, 2 skipped, 1 neutral, 3 cancelled Linked Issue Gate runs (superseded by passing ones; names on the checkpoint line were read). Stage-0 300 free (unchanged from b9e9483). Said on the PR. Head 39884e3 is green.
+- Still owed before any merge: a fresh independent review of 39884e3.
+Signed: av_grogu · 2026-12-14T23:58Z (container clock)
