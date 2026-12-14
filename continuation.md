@@ -697,3 +697,10 @@ Signed: av_grogu · 2026-12-14T23:31Z (container clock)
 - State "approved" (his account; his earlier reviews under it were automated). His words: ruff clean, 3968 passed 2 skipped, three mutants caught, the MEMORY.md thread split out as #185, no maintainer decision open on #151. Not re-run by me.
 - Not merged: opened today (same-day rule). mergeable_state after the approval is on the checkpoint line. For the 12-15 main run: this approval is at head 7e2f6f7; if the head moves it no longer covers it. Merge-train rules as in the main note; the other loop may merge first.
 Signed: av_grogu · 2026-12-14T23:32Z (container clock)
+
+## Event 2026-12-14T23:29:58Z - EoSim #183 MERGED by srpatcha (read by me after the event)
+- Live read: merged as 03c8820 at head 7e2f6f7 by srpatcha, four seconds after his approval; issue #151 closed; branch deleted (404). Not merged by me. It was merged on the day it was opened: the same-day rule is mine and was not broken by me; reported, not undone.
+- This SUPERSEDES the line above that says "Not merged". Unsubscribed from #183. I now have ONE open pull request: eBoot #256 (b9e9483, green, blocked).
+- Master 03c8820 check runs at my read: {"in_progress":1,"success":18}. If anything there is still running or failed at the next run's start: read it first (fast lane; fix forward if my change turned master red).
+- Backlog row 80 (G-MIN-01): landed. Carried and now without a PR: the GUI renderer line for gas_trip (Sourcery thread 4920247843) - a small follow-up, not filed.
+Signed: av_grogu · 2026-12-14T23:32:35Z (container clock)
