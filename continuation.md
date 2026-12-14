@@ -704,3 +704,9 @@ Signed: av_grogu · 2026-12-14T23:32Z (container clock)
 - Master 03c8820 check runs at my read: {"in_progress":1,"success":18}. If anything there is still running or failed at the next run's start: read it first (fast lane; fix forward if my change turned master red).
 - Backlog row 80 (G-MIN-01): landed. Carried and now without a PR: the GUI renderer line for gas_trip (Sourcery thread 4920247843) - a small follow-up, not filed.
 Signed: av_grogu · 2026-12-14T23:32:35Z (container clock)
+
+## Event 2026-12-14T23:43Z - srpatcha review 6341683684 on eBoot #256 at b9e9483 (commented; automated review under his account); HEAD MOVED
+- eBoot #256 is now at 39884e3 (was b9e9483). Taken: his Medium (and Sourcery thread 4920216473, now resolved) - an unreadable slot is treated as written and walked past; a wholly unreadable log opens at the persisted head after 32 reads. Mine at 39884e3: boot-log 19/19, recovery 31/31, ctest -LE valgrind 47/47, pytest 420 passed 1 xfailed; reverse mutant caught. Filed: eBoot #259 (append reuses a slot after a failed write). Not taken: local extern declarations (tree-wide pattern, six files). Changelog gives the stage-0 figures 380 -> 300 (b9e9483). Comment on the PR with all four answers; PR body updated.
+- CI at 39884e3 NOT READ yet; the stage-0 gate line for this head is owed on the PR.
+- For the 2026-12-15 main run: the head moved today after the independent review, so this commit has had the builder's tests and (when read) CI only. Fresh review before any merge.
+Signed: av_grogu · 2026-12-14T23:50Z (container clock)
