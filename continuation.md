@@ -640,3 +640,5 @@ Signed: av_grogu · 2026-12-14T18:15Z (container clock)
 Signed: av_grogu · 2026-12-14T18:53:53Z (container clock)
 - EoSim #180: also MERGED (live read by me: 2026-12-14T18:53:47Z c8fe5b0, head f01cee8; issue #152 closed). Not merged by me; who merged and on what review: not read. Same instruction: post-merge checks only (master CI, branch gone). I have no open pull request. Backlog row 84 (G-OG-01): the shutdown-holds slice landed; "gas trips it" stays proposed.
 Signed: av_grogu · 2026-12-14T18:54:01Z (container clock)
+- Correction to the line above: EoSim #180 was merged by the other loop; provenance comment 7710292980 signed av_mando (premise, contract, CI 27 success 0 failed at f01cee8, second look pass), read in the event of 18:53Z.
+Signed: av_grogu · 2026-12-14T18:54:10Z (container clock)
