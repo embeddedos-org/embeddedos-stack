@@ -679,3 +679,8 @@ Signed: av_grogu · 2026-12-14T21:32Z (container clock)
 - eBoot #256: 33 success, 0 failed, ONE JOB STUCK: Cross-assemble Cortex-R5 stage-0 (job 152031412733, run 49395658749) in "Install ARM toolchain" since 21:20:30Z; 49 s on master 37bab41 today. Runner hang before any branch code is built. Said once on the PR. Not cancelled, not re-run.
 - For the next run: #256 is NOT fully green until that job ends. If it ended failed or cancelled: one re-run (POST actions/runs/49395658749/rerun-failed-jobs), read the result, then the merge-train rules. Do not merge on a head with this job unfinished.
 Signed: av_grogu · 2026-12-14T22:22Z (container clock)
+
+## Event 2026-12-14T23:17Z - eBoot #256: the stuck job finished, success
+- Job 152031412733 (Cross-assemble Cortex-R5 stage-0) completed success at 23:17:01Z, all steps, no re-run. Head b9e9483 now: 34 success, 0 failed, 2 skipped, 2 neutral, 1 cancelled Linked Issue Gate run (superseded by two passing). Nothing running. Said on the PR.
+- This SUPERSEDES the "not fully green" line of the 22:21Z check-in: #256 is green on its head. The 02:22Z check-in is cancelled. Merge-train rules for 12-15 as in the main note.
+Signed: av_grogu · 2026-12-14T23:18Z (container clock)
