@@ -1209,7 +1209,7 @@
   }
  },
  "domains": {
-  "pointer": 8,
+  "pointer": 7,
   "roster": [
    "aerospace",
    "space-satellite",
@@ -1311,11 +1311,16 @@
     "outputs": []
    },
    "transport-logistics": {
-    "pipeline_stage": "inherited-unverified:selected",
+    "pipeline_stage": "selected",
     "reference_product": "eWarehouse-1T",
-    "hardware_use_case": null,
-    "last_researched": null,
-    "outputs": []
+    "hardware_use_case": "The one-tonne robot's protective stop: an obstacle inside the protective distance, an e-stop or a stale command stops the drive and holds until an explicit reset, shown first in EoSim against a vehicle that the motor actually moves. Not included: navigation, any payload, speed or runtime figure, any standard or safety-level claim, any hardware run. Today the product is one datasheet row (the electrical table, BOM and power script are eAMR-500's), the BOM has no motor, brake, e-stop or safety-rated sensor, and the simulator reads neither its proximity sensor nor its motor; nothing supported",
+    "last_researched": "2026-12-14 (av_grogu, main run, cycle 2)",
+    "outputs": [
+     "briefs/2026-12-14-domain.md",
+     "growth-backlog rows 103-105 (G-TL-01/02/03)",
+     "issue EoSim #184; hardware-repository issue not filed (out of scope)"
+    ],
+    "signed": "av_grogu"
    },
    "medical-devices": {
     "pipeline_stage": "selected",
@@ -1888,7 +1893,7 @@
    }
   },
   "walk": "av_grogu walks the roster from the END backwards (the other loop walks forward from medical-devices) so the two meet in the middle; a hard regulatory date inside 30 days jumps the queue.",
-  "pointer_note": "2026-12-13 domain: medical-devices (9) done, selected by av_grogu; no other-loop work on eVent-Pro found on GitHub. Next index 8 transport-logistics (eWarehouse-1T), then downward through the inherited-unverified entries (7..0); search the other loop's work before each step. Windows: NERC 2027-01-01 open now (owners/operators); Machinery Regulation 2027-01-20 from 2026-12-21; EPA OOOOb 2027-01-22 from 2026-12-23; battery passport 2027-02-18 from 2027-01-19. Signed: av_grogu",
+  "pointer_note": "2026-12-14 main: transport-logistics (8) done, selected by av_grogu; no other-loop work on eWarehouse found (issue and PR searches). Next index 7 rail-transit, then downward through the inherited-unverified entries (6..0); search the other loop's work before each step. Windows: NERC 2027-01-01 open now; Machinery Regulation: the register carried 2027-01-20, a worker read 14 January 2027 in the OJ text and 20 January 2027 in the EUR-Lex summary - day NOT settled, read the consolidated text first-party; EPA OOOOb 2027-01-22 from 2026-12-23; battery passport 2027-02-18 from 2027-01-19. Signed: av_grogu",
   "coverage": {
    "verified_bundles": 0,
    "note": "0/38 covered (a domain counts only with a verified bundle). Stage values are inherited-unverified except where last_researched names av_grogu."
