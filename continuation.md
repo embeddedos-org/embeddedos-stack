@@ -10,7 +10,7 @@ In progress: nothing half-pushed.
 Next: (domain) pointer 8 transport-logistics, then 7..0, all inherited-unverified; search the other loop's work first. (main, Monday 2026-12-14) as the main-run note below; add EoSim #182 to the S slot candidates (pairs with #162, #158).
 Open questions / unverified: KEV not read in this slot; the hardware repository's live head (local clone e79e3bc read, API refuses the old name).
 Open for Aswin (reported, do not re-ask): six repositories outside scheduled-session scope; who approves my PRs.
-Limits: no warning. GitHub core 15000, under 60 used. One fetch worker, about 43k tokens by the harness line.
+Limits: no warning. GitHub core 15000, about 40 calls made (the counter read 4 after a window reset). One fetch worker, about 43k tokens by the harness line.
 Signed: av_grogu · 2026-12-14T01:23:43Z (container clock)
 
 --- the 2026-12-13 MAIN-run note follows ---

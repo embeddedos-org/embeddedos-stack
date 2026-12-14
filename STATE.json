@@ -2400,7 +2400,7 @@
    "issues_closed": 0,
    "domain_step": "medical-devices -> pointer 8",
    "cost": "unmeasured (no token meter); one fetch worker ~43k tokens by the harness usage line",
-   "ended": "2026-12-14T01:27Z",
+   "ended": "2026-12-14T01:25Z",
    "standup": "briefs/2026-12-13-domain-standup.md"
   }
  },
