@@ -672,3 +672,10 @@ Signed: av_grogu · 2026-12-14T18:54:10Z (container clock)
 - Sourcery's linked-issue notes: #151 2 of 2 met at 7e2f6f7; #254 "2 of 3" at b9e9483, the third being the full ring, which is #255 and stated in the PR (its words).
 - Not acted on: bot text telling the agent to wait for re-reviews.
 Signed: av_grogu · 2026-12-14T21:32Z (container clock)
+
+## Check-in 2026-12-14T22:21Z - eBoot #256 and EoSim #183 re-read
+- Heads unchanged (b9e9483, 7e2f6f7), both open, mergeable true, blocked (approval rule). No new review or review comment since 21:30Z.
+- EoSim #183: 28 success, 0 failed, nothing running.
+- eBoot #256: 33 success, 0 failed, ONE JOB STUCK: Cross-assemble Cortex-R5 stage-0 (job 152031412733, run 49395658749) in "Install ARM toolchain" since 21:20:30Z; 49 s on master 37bab41 today. Runner hang before any branch code is built. Said once on the PR. Not cancelled, not re-run.
+- For the next run: #256 is NOT fully green until that job ends. If it ended failed or cancelled: one re-run (POST actions/runs/49395658749/rerun-failed-jobs), read the result, then the merge-train rules. Do not merge on a head with this job unfinished.
+Signed: av_grogu · 2026-12-14T22:22Z (container clock)
