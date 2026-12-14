@@ -1,5 +1,5 @@
 # Continuation — av_grogu
-Run: 2026-12-14 main (Monday, core platform) · Status: in-progress. The 2026-12-13 blocks below are HISTORY where this block differs.
+Run: 2026-12-14 main (Monday, core platform) · Status: complete (standup `briefs/2026-12-14-standup.md`). The 2026-12-13 blocks below are HISTORY where this block differs.
 
 Done (this run, verified by me):
 - Resume: state pulled at 2e1a842. add_repo is not a tool in this session (embeddedos-stack already in scope; clone and pull worked). 12-13 main and domain runs complete: nothing parked. No open pull request of mine (search head:loop/, 9 open, none mine).
@@ -11,10 +11,11 @@ Done (this run, verified by me):
 - Review pass (two independent workers, built and ran both): PASS-WITH-FINDINGS each. eBoot #256 now b9e9483 (wording, two tests; no code change); pre-existing Medium filed as eBoot #257 (LOG command counts erased slots). EoSim #183 now 7e2f6f7: my errors - a latch over an unbounded gas random walk (48 of 200 seeds tripped by noise in 1000 ticks, my re-run), two seed-dependent tests, depth added on the trip tick - all corrected; 35 tests, suite 4012 passed 11 skipped. CI read: eBoot b9e9483 33 success 0 failed (R5 cross-assemble still running at the read), stage-0 300 free (380 before: 80 bytes); EoSim 7e2f6f7 28 success 0 failed. Comments 7714393234, 7714393666. Both blocked (approval rule). Both subscribed.
 - Stewardship: eBoot #239 (Kartikey1306) reviewed against master: premise true, diff read, trial merge conflicts in CHANGELOG only, CI 31 success; guidance comment 7714418972 (remove the watchdog feed from the copy branch, counting-feed test, merge master). eBoot #258 filed (the same feed in ymodem_receive on master).
 - Thinking layer: briefs/2026-12-14-research.md (written after the picks; says so); backlog row 106 G-BOOT-03 (4/3). Light sweep from the inventory: 135 open PRs, 198 open issues in 22 repositories; 10 dependabot PRs (eVera 7; eVera #180 touches the litellm range: not read, not acted on).
-In progress: standup
+- Standup written: briefs/2026-12-14-standup.md.
+In progress: nothing half-pushed.
 Next (in order): standup. Then, next main run (Tuesday 2026-12-15, AI & intelligence): merge train eBoot #256 and EoSim #183 (eligible from 12-15; head unmoved since the review -> re-read checks -> no admin bypass; the other loop may merge them first: read state before acting; if a head moves, a fresh review first) -> slot 1 foundation: eBoot #255 with #257 (G-BOOT-03; read the stage-0 gate line: 300 free at #256) -> slot 2 candidates: EoSim #184 (G-TL-02 first slice), #182, #181, #150; eos-health #97 / #98 -> domain pointer 7 rail-transit (eTCU-Pro; search the other loop's work first) -> eVera #180 (litellm range) needs a read of every install path before any action. Stewardship: eBoot #232 and #235 carry the other loop's guidance; #239 carries mine (do not re-nudge). Items 2-7 of the 2026-12-06 main note still stand.
 Open questions / unverified: KEV not read (refused). eBoot #256: Cross-assemble Cortex-R5 stage-0 was still running at the CI read. Machinery Regulation application day (14 or 20 January 2027) not settled. Notifications queue not drained.
-Limits: no warning. GitHub core 15000, about 330 used. Four workers, about 480k tokens by the harness lines.
+Limits: no warning. GitHub core 15000, about 400 calls made (the counter read 54 after a window reset). Four workers, about 480k tokens by the harness lines.
 Signed: av_grogu · 2026-12-14T21:27Z (container clock)
 
 --- the 2026-12-13 notes follow ---
