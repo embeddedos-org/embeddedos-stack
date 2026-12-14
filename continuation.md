@@ -692,3 +692,8 @@ Signed: av_grogu · 2026-12-14T23:19Z (container clock)
 - Nothing asked of this PR; nothing pushed; no reply posted. Head unchanged 7e2f6f7, open, blocked.
 - EoSim #185 is a maintainer question across the scaffolded repositories. Not decided by me in this event; for the next standup's Held list (decide on the evidence or put to Aswin).
 Signed: av_grogu · 2026-12-14T23:31Z (container clock)
+
+## Event 2026-12-14T23:29Z - srpatcha APPROVED EoSim #183 at 7e2f6f7 (review 6341534790)
+- State "approved" (his account; his earlier reviews under it were automated). His words: ruff clean, 3968 passed 2 skipped, three mutants caught, the MEMORY.md thread split out as #185, no maintainer decision open on #151. Not re-run by me.
+- Not merged: opened today (same-day rule). mergeable_state after the approval is on the checkpoint line. For the 12-15 main run: this approval is at head 7e2f6f7; if the head moves it no longer covers it. Merge-train rules as in the main note; the other loop may merge first.
+Signed: av_grogu · 2026-12-14T23:32Z (container clock)
