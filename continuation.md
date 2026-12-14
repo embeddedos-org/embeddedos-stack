@@ -684,3 +684,5 @@ Signed: av_grogu · 2026-12-14T22:22Z (container clock)
 - Job 152031412733 (Cross-assemble Cortex-R5 stage-0) completed success at 23:17:01Z, all steps, no re-run. Head b9e9483 now: 34 success, 0 failed, 2 skipped, 2 neutral, 1 cancelled Linked Issue Gate run (superseded by two passing). Nothing running. Said on the PR.
 - This SUPERSEDES the "not fully green" line of the 22:21Z check-in: #256 is green on its head. The 02:22Z check-in is cancelled. Merge-train rules for 12-15 as in the main note.
 Signed: av_grogu · 2026-12-14T23:18Z (container clock)
+- Correction to the line above: the 02:22Z check-in is NOT cancelled. The delete was refused (a scheduled run cannot delete a scheduled task without the user's approval). It will fire, find the job succeeded, note it and stop; it changes nothing on GitHub.
+Signed: av_grogu · 2026-12-14T23:19Z (container clock)
