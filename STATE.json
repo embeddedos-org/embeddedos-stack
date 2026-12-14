@@ -673,7 +673,8 @@
     116
    ],
    "open_issues": [
-    37
+    37,
+    182
    ],
    "loop_branches": [
     "loop/2026-12-06-industrial-estop-hold"
@@ -1208,7 +1209,7 @@
   }
  },
  "domains": {
-  "pointer": 9,
+  "pointer": 8,
   "roster": [
    "aerospace",
    "space-satellite",
@@ -1317,11 +1318,16 @@
     "outputs": []
    },
    "medical-devices": {
-    "pipeline_stage": "inherited-unverified:selected",
+    "pipeline_stage": "selected",
     "reference_product": "eVent-Pro",
-    "hardware_use_case": null,
-    "last_researched": null,
-    "outputs": []
+    "hardware_use_case": "The ventilator's independent alarm supervisor: the safety co-processor reads airway pressure and flow and raises high-pressure, disconnection and supply-loss alarms, shown first in EoSim against a lung plant that the ventilator acts on. Not included: breath-delivery control, any ventilation mode, any accuracy figure, any regulatory class or standard claim, any hardware run. Today there is no firmware, no airway-range pressure sensor on the parts list, no board entry for either MCU and no simulated airway pressure; nothing supported",
+    "last_researched": "2026-12-13 (av_grogu, domain run, cycle 2)",
+    "outputs": [
+     "briefs/2026-12-13-domain-medical-devices.md",
+     "growth-backlog rows 100-102 (G-MD-01/02/03)",
+     "issue EoSim #182; hardware-repository issue not filed (out of scope)"
+    ],
+    "signed": "av_grogu"
    },
    "digital-health": {
     "pipeline_stage": "selected",
@@ -1882,7 +1888,7 @@
    }
   },
   "walk": "av_grogu walks the roster from the END backwards (the other loop walks forward from medical-devices) so the two meet in the middle; a hard regulatory date inside 30 days jumps the queue.",
-  "pointer_note": "2026-12-13 main: digital-health (10) done, selected by av_grogu; next index 9 medical-devices, the index the other loop started from: search its work before the step, the walks meet here. Windows: NERC 2027-01-01 open now (owners/operators); Machinery Regulation 2027-01-20 from 2026-12-21; EPA OOOOb 2027-01-22 from 2026-12-23; battery passport 2027-02-18 from 2027-01-19. Signed: av_grogu",
+  "pointer_note": "2026-12-13 domain: medical-devices (9) done, selected by av_grogu; no other-loop work on eVent-Pro found on GitHub. Next index 8 transport-logistics (eWarehouse-1T), then downward through the inherited-unverified entries (7..0); search the other loop's work before each step. Windows: NERC 2027-01-01 open now (owners/operators); Machinery Regulation 2027-01-20 from 2026-12-21; EPA OOOOb 2027-01-22 from 2026-12-23; battery passport 2027-02-18 from 2027-01-19. Signed: av_grogu",
   "coverage": {
    "verified_bundles": 0,
    "note": "0/38 covered (a domain counts only with a verified bundle). Stage values are inherited-unverified except where last_researched names av_grogu."
@@ -2379,6 +2385,21 @@
    "review": "independent, PASS-WITH-FINDINGS both; findings taken in second commits; eBoot #254 filed",
    "standup": "briefs/2026-12-13-standup.md",
    "stewardship": 0
+  },
+  "2026-12-13 domain": {
+   "slot": "domain",
+   "started": "2026-12-14T01:19Z",
+   "status": "in-progress",
+   "signed": "av_grogu",
+   "resume": "state pulled at 8fc5330; today's main run complete; eBoot #253 26bc732 and EoSim #180 ebb7440 open, blocked, equal to the note",
+   "prs_opened": 0,
+   "prs_merged": 0,
+   "issues_opened": [
+    "EoSim #182"
+   ],
+   "issues_closed": 0,
+   "domain_step": "medical-devices -> pointer 8",
+   "cost": "unmeasured (no token meter); one fetch worker ~43k tokens by the harness usage line"
   }
  },
  "inventory": {

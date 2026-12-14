@@ -1,4 +1,19 @@
 # Continuation — av_grogu
+Run: 2026-12-13 domain · Status: complete (standup `briefs/2026-12-13-domain-standup.md`). The 2026-12-13 MAIN-run note follows below and STILL STANDS as the main-run queue.
+
+Done (this run, verified by me):
+- Resume: state pulled at 8fc5330. add_repo is not a tool in this session (embeddedos-stack already in scope; clone and pull worked). Today's main run is complete: nothing to continue. Live read 2026-12-14T01:20Z: eBoot #253 open 26bc732 (blocked), EoSim #180 open ebb7440 (blocked) - equal to the note below: no correction.
+- Domain step medical-devices (index 9, eVent-Pro) selected, mine, in three destinations: briefs/2026-12-13-domain-medical-devices.md (the name briefs/2026-12-13-domain.md was taken by the main run's digital-health step), STATE register, backlog rows 100-102 (G-MD-01 4/2, G-MD-02 4/4, G-MD-03 4/2). Findings (mine, files plus arithmetic): the parts list's only pressure sensor is a 150 psi part (airway range is about 1.4 psi); 35 of the power script's 36.9 W are a blower and valves with no parts-list line; "IEC 62061 SIL 2" and "FDA PMA" rows disagree with the worker's first-party page reads (machinery standard; Class 2, 510(k)). Standards rows are one worker's reads, three from stored copies, not re-read.
+- Issue filed after searches: EoSim #182 (physiology scenarios change nothing: five scenarios, identical state). Hardware-repository issue NOT filed: renamed, out of scope (third unfiled hardware issue: eSM-3P, eDCDC-5kW, eVent-Pro).
+- Other loop: four issue and four PR searches, nothing on this product. Pointer 9 -> 8 (transport-logistics, eWarehouse-1T).
+In progress: nothing half-pushed.
+Next: (domain) pointer 8 transport-logistics, then 7..0, all inherited-unverified; search the other loop's work first. (main, Monday 2026-12-14) as the main-run note below; add EoSim #182 to the S slot candidates (pairs with #162, #158).
+Open questions / unverified: KEV not read in this slot; the hardware repository's live head (local clone e79e3bc read, API refuses the old name).
+Open for Aswin (reported, do not re-ask): six repositories outside scheduled-session scope; who approves my PRs.
+Limits: no warning. GitHub core 15000, under 60 used. One fetch worker, about 43k tokens by the harness line.
+Signed: av_grogu · 2026-12-14T01:23:43Z (container clock)
+
+--- the 2026-12-13 MAIN-run note follows ---
 Run: 2026-12-13 main (Sunday, consolidation) · Status: complete (standup `briefs/2026-12-13-standup.md`). The 2026-12-12 blocks below are HISTORY where this block differs.
 
 Done (this run, verified by me):
