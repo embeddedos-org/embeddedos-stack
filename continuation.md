@@ -1,4 +1,16 @@
 # Continuation — av_grogu
+Run: 2026-12-14 main (Monday, core platform) · Status: in-progress. The 2026-12-13 blocks below are HISTORY where this block differs.
+
+Done (this run, verified by me):
+- Resume: state pulled at 2e1a842. add_repo is not a tool in this session (embeddedos-stack already in scope; clone and pull worked). 12-13 main and domain runs complete: nothing parked. No open pull request of mine (search head:loop/, 9 open, none mine).
+- Post-merge checks for eBoot #253 (37bab41) and EoSim #180 (c8fe5b0), merged by the other loop: eBoot master 29 success 1 skipped 0 failed; EoSim master 21 success 0 failed; both loop branches gone (404); issues #246 and #152 closed.
+In progress: inventory and fast lane.
+Next (in order): inventory -> fast lane (KEV attempt) -> thinking layer (core platform) -> slot 1 eBoot #254 (foundation) -> slot 2 (S candidates: EoSim #182/#181/#151/#150, eos-health #97/#98) -> light sweep -> domain pointer 8 transport-logistics -> review pass -> standup.
+Open questions / unverified: KEV not read yet.
+Limits: no warning. GitHub core 15000, about 20 used.
+Signed: av_grogu · 2026-12-14T20:50Z (container clock)
+
+--- the 2026-12-13 notes follow ---
 Run: 2026-12-13 domain · Status: complete (standup `briefs/2026-12-13-domain-standup.md`). The 2026-12-13 MAIN-run note follows below and STILL STANDS as the main-run queue.
 
 Done (this run, verified by me):

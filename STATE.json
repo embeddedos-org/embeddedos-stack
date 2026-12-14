@@ -2,7 +2,7 @@
  "_signed": "Signed: av_grogu",
  "_note": "Grogu's state. Live repos win over this file; this file wins over the memory log.",
  "agent": "av_grogu",
- "last_run": "2026-12-13",
+ "last_run": "2026-12-14",
  "repos": {
   "eos": {
    "last_worked": "2026-12-06",
@@ -2402,6 +2402,13 @@
    "cost": "unmeasured (no token meter); one fetch worker ~43k tokens by the harness usage line",
    "ended": "2026-12-14T01:25Z",
    "standup": "briefs/2026-12-13-domain-standup.md"
+  },
+  "2026-12-14": {
+   "slot": "main",
+   "started": "2026-12-14T20:47Z",
+   "status": "in-progress",
+   "signed": "av_grogu",
+   "resume": "state pulled at 2e1a842; 12-13 main and domain runs complete, nothing parked; no open PR of mine (org search head:loop/, 9 open, none mine); eBoot #253 (37bab41) and EoSim #180 (c8fe5b0) merged by the other loop: master checks 29 success 1 skipped / 21 success, both loop branches gone, #246 and #152 closed (mine)"
   }
  },
  "inventory": {
