@@ -13,7 +13,8 @@ import pathlib
 import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-WORKFLOW = ROOT / ".github" / "workflows" / "unified-build.yml"
+# The unified build (old unified-build.yml) now lives in ci.yml.
+WORKFLOW = ROOT / ".github" / "workflows" / "ci.yml"
 
 SBOM_STEP = "Generate CycloneDX SBOM"
 SCAN_STEP = "Scan SBOM against CISA KEV catalog"

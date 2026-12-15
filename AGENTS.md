@@ -90,6 +90,8 @@ description of changes and test results. Keep changes scoped, follow the
 top-level entry is major), and link a same-repository issue with a closing
 keyword.
 
+- Do not add GitHub Actions workflow files. This repository may only have the workflow files listed in governance/workflows.json in embeddedos-org/.github (ci.yml, pr-policy.yml, codeql.yml, scorecard.yml, scheduled.yml, release.yml, docs.yml). Add a job to one of those files; CI's workflow-guard job fails on any other file.
+
 ## Security
 
 See `SECURITY.md`. This repo ships no product code: vulnerabilities in fetched

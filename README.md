@@ -6,7 +6,6 @@ GitHub organization, pins component versions into named stack profiles, and
 drives the org-wide build, test and release workflows. It also contains
 `efab`, a small standard-library-only Python toolkit for PCB fabrication checks.
 
-[![Unified Build](https://github.com/embeddedos-org/embeddedos-stack/actions/workflows/unified-build.yml/badge.svg)](https://github.com/embeddedos-org/embeddedos-stack/actions/workflows/unified-build.yml)
 [![CI](https://github.com/embeddedos-org/embeddedos-stack/actions/workflows/ci.yml/badge.svg)](https://github.com/embeddedos-org/embeddedos-stack/actions/workflows/ci.yml)
 [![Repos](https://img.shields.io/badge/repos-27-blue)](ecosystem.json)
 [![License](https://img.shields.io/badge/license-MIT-orange)](LICENSE)
@@ -24,7 +23,7 @@ drives the org-wide build, test and release workflows. It also contains
 | Part | Maturity | Notes |
 |------|----------|-------|
 | `ecosystem.json` manifest + Node scripts | In use | Updated automatically by CI (`lastUpdated` 2026-12-09, 27 entries). Some entries are placeholders whose build/test commands are `echo "No ... command defined"`. |
-| `unified-build.yml` org-wide pipeline | In use | Runs on manifest changes, pull requests, nightly and `v*` tags. Jobs for repos the workflow token cannot read fail at checkout (see [docs/token-scope-runbook.md](docs/token-scope-runbook.md)). |
+| Unified build (org-wide pipeline in `ci.yml`) | In use | Runs on manifest changes, pull requests, nightly and `v*` tags. Jobs for repos the workflow token cannot read fail at checkout (see [docs/token-scope-runbook.md](docs/token-scope-runbook.md)). |
 | `efab` Python package (BOM / DRC / Gerber) | Beta (`Development Status :: 4 - Beta` in `pyproject.toml`) | Standard library only; covered by the test suite. |
 | `eai-edge` stack profile | v0.1.0, the only shipped profile | See [Stack profiles](#stack-profiles). Further profiles are planned in [docs/roadmap.md](docs/roadmap.md). |
 | Component manifest schema (`components.embeddedos.org/v1`) | Spec + validator | One worked example: `manifests/enet-wifi.yml`. |
@@ -71,8 +70,8 @@ repositories are built together, at which versions, for which use case
   `gh` and network).
 - **Local orchestration** — `scripts/build-all.sh`, `scripts/sync.sh` and
   `scripts/release-all.sh` clone, build, test, sync and tag the listed repos.
-- **Unified CI** — [`.github/workflows/unified-build.yml`](.github/workflows/unified-build.yml)
-  builds the listed repos per toolchain and creates GitHub Releases on `v*` tags.
+- **Unified CI** — the unified-build jobs in [`.github/workflows/ci.yml`](.github/workflows/ci.yml)
+  build the listed repos per toolchain and create GitHub Releases on `v*` tags.
 - **CISA KEV gate** — the unified build scans an SBOM of this repository against the CISA
   Known Exploited Vulnerabilities catalog with `scripts/kev_scan.py`
   (see [docs/kev-gate.md](docs/kev-gate.md) for what a green gate does and
@@ -177,12 +176,18 @@ abridged):
 
 | Workflow | Triggers | Purpose |
 |----------|----------|---------|
-| [`unified-build.yml`](.github/workflows/unified-build.yml) | push to `master`/`develop` touching the manifest files, PRs to `master`, nightly 03:00 UTC, `v*` tags, manual | Org-wide build, test and release |
-| [`ci.yml`](.github/workflows/ci.yml) | push to `master`/`develop`, PRs to `master`, `v*` tags | `efab` tests on Python 3.11–3.13 (Ubuntu, macOS, Windows), wheel build, release |
-| [`ecad-simulation.yml`](.github/workflows/ecad-simulation.yml) | push/PRs touching the simulation tests or script, nightly 02:00 UTC, manual | CAD product simulations |
-| [`check-canon.yml`](.github/workflows/check-canon.yml) | changes to `.md` / `.html` files | Runs `scripts/check-product-canon.py` |
-| [`sync-release-branch.yml`](.github/workflows/sync-release-branch.yml) | `vX.Y.Z` / `vX.Y.Z-rc.N` tag push | Points the `release` branch at the latest released tag |
-| [`linked-issue.yml`](.github/workflows/linked-issue.yml) | `pull_request_target` | Org linked-issue policy |
+| [`ci.yml`](.github/workflows/ci.yml) — unified build (`kev-gate` … `release`) | push to `master`/`develop` touching the manifest files, approved PRs to `master`, nightly 03:00 UTC, `v*` tags, manual | Org-wide build, test and release |
+| [`ci.yml`](.github/workflows/ci.yml) — `test`, `build`, `efab-release` | push to `master`/`develop`, approved PRs to `master`, `v*` tags | `efab` tests on Python 3.11–3.13 (Ubuntu, macOS, Windows), wheel build, release |
+| [`ci.yml`](.github/workflows/ci.yml) — `inline-simulation`, `real-file-simulation`, `simulation-summary` | push to `master`/`develop` and approved PRs to `master` touching the simulation tests or script, nightly 02:00 UTC, manual | CAD product simulations |
+| [`ci.yml`](.github/workflows/ci.yml) — `validate` | pushes to `master`/`develop` and approved PRs changing `.md` / `.html` files, every tag push, manual | Runs `scripts/check-product-canon.py` |
+| [`ci.yml`](.github/workflows/ci.yml) — `workflow-guard` | every push and PR (before review) | Fails when `.github/workflows/` holds a file the org allowlist does not allow |
+| [`release.yml`](.github/workflows/release.yml) — `sync` | `vX.Y.Z` / `vX.Y.Z-rc.N` tag push | Points the `release` branch at the latest released tag |
+| [`pr-policy.yml`](.github/workflows/pr-policy.yml) — `policy` | `pull_request` (before review) | Org linked-issue policy |
+
+`governance/workflows.json` in `embeddedos-org/.github` limits this repository
+to a fixed set of workflow files; add a job to an existing file instead of
+adding a file. On pull requests the CI/CD jobs in `ci.yml` run only after an
+approving review; the workflow guard and the PR policy run before review.
 
 Unified build job flow:
 
@@ -225,7 +230,7 @@ kev-gate   discover (resolve source org, read manifest)
 
 `manifest-config.json` sets `source_org`. When you fork this repository, set
 `source_org` (or `override_org`) to your organization and add a `GH_TOKEN`
-secret with read access to the source repositories; `unified-build.yml` reads
+secret with read access to the source repositories; the unified build in `ci.yml` reads
 the org at runtime. Note that `scripts/discover.mjs` currently hard-codes
 `embeddedos-org`.
 

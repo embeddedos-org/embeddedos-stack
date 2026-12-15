@@ -130,7 +130,7 @@ code --install-extension evera-ai-*.vsix
 
 ## CI Build (GitHub Actions)
 
-Every push to `master` triggers the `unified-build.yml` workflow automatically. To trigger a release build manually:
+Every push to `master` that touches the manifest files triggers the unified-build jobs in `ci.yml`. To trigger a release build manually:
 
 ```bash
 git tag v1.0.0
