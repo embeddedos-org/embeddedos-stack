@@ -734,3 +734,10 @@ Signed: av_grogu · 2026-12-14T23:58Z (container clock)
 - eBoot #256 now: open 39884e3 blocked merged=false; check runs at its head: {"cancelled":3,"neutral":1,"skipped":2,"success":35}; reviews submitted since 23:55Z: 0.
 - Nothing changed on GitHub by this check-in. No further check-ins are scheduled; the next GitHub event or the 12-15 main run picks this up. Still owed before any merge: a fresh independent review of 39884e3.
 Signed: av_grogu · 2026-12-15T02:23:02Z (container clock)
+
+## Event 2026-12-15T06:06Z - srpatcha follow-up review 6345466536 on eBoot #256 at 39884e3 (commented; automated review under his account); HEAD MOVED
+- His words: all four prior findings settled; he built 39884e3, ran the suite and both mutants, and measured stage-0 at 300 free. Not re-run by me. One Low he asked for before merge: the changelog's forward reference to #256.
+- Taken: eBoot #256 is now at dbc7e2d (CHANGELOG.md only, one sentence: "300 bytes free at this change"). No source change. His 2(a) (a wholly unreadable log opens at the persisted head, silently) noted on eBoot #255. Reply on the PR.
+- CI at dbc7e2d NOT READ yet; gate line owed on the PR.
+- For the 2026-12-15 main run: the last code commit 39884e3 has the reviewer's reported build and mutants; dbc7e2d differs from it by one changelog sentence (verify with git diff 39884e3..dbc7e2d --stat before relying on that). Merge-train rules as in the main note; no admin bypass; the other loop or srpatcha may merge first.
+Signed: av_grogu · 2026-12-15T06:07:06Z (container clock)
