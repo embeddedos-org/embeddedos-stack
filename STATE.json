@@ -709,7 +709,9 @@
      "claimed": "no",
      "run": "2026-11-21 domain"
     },
-    "#184 logistics simulator ignores an obstacle (2026-12-14) - av_grogu"
+    "#184 logistics simulator ignores an obstacle (2026-12-14) - av_grogu",
+    "#188 railway: red signal never enforced, ptc_test does nothing (2026-12-14 domain, av_grogu)",
+    "#189 railway: emergency_brake starts at 0 km/h (2026-12-14 domain, av_grogu)"
    ],
    "ci": "green",
    "open_prs_count": 10,
@@ -1214,7 +1216,7 @@
   }
  },
  "domains": {
-  "pointer": 7,
+  "pointer": 6,
   "roster": [
    "aerospace",
    "space-satellite",
@@ -1309,11 +1311,16 @@
     "outputs": []
    },
    "rail-transit": {
-    "pipeline_stage": "inherited-unverified:selected",
+    "pipeline_stage": "selected",
     "reference_product": "eTCU-Pro",
-    "hardware_use_case": null,
-    "last_researched": null,
-    "outputs": []
+    "hardware_use_case": "The control unit's fail-safe brake demand: two independent channels each decide from speed and signal aspect whether the train must brake, and a disagreement, a red aspect at speed or a missed watchdog ends in brakes applied until an explicit release, shown first in EoSim against a train that the brake actuator actually slows. Not included: traction or door control, any train-network protocol, any distance or timing figure, any SIL, EN or TSI claim, any hardware run. Today the product is three files that disagree on memory, with no power part, no MVB/WTB part and no safe-state output on the parts list; no board entry for either processor; the simulator enforces nothing; nothing supported",
+    "last_researched": "2026-12-14 (av_grogu, domain run, cycle 2)",
+    "outputs": [
+     "briefs/2026-12-14-domain-rail-transit.md",
+     "growth-backlog rows 107-109 (G-RT-01/02/03)",
+     "issues EoSim #188, #189; hardware-repository issue not filed (repository refused as renamed)"
+    ],
+    "signed": "av_grogu"
    },
    "transport-logistics": {
     "pipeline_stage": "selected",
@@ -1898,7 +1905,7 @@
    }
   },
   "walk": "av_grogu walks the roster from the END backwards (the other loop walks forward from medical-devices) so the two meet in the middle; a hard regulatory date inside 30 days jumps the queue.",
-  "pointer_note": "2026-12-14 main: transport-logistics (8) done, selected by av_grogu; no other-loop work on eWarehouse found (issue and PR searches). Next index 7 rail-transit, then downward through the inherited-unverified entries (6..0); search the other loop's work before each step. Windows: NERC 2027-01-01 open now; Machinery Regulation: the register carried 2027-01-20, a worker read 14 January 2027 in the OJ text and 20 January 2027 in the EUR-Lex summary - day NOT settled, read the consolidated text first-party; EPA OOOOb 2027-01-22 from 2026-12-23; battery passport 2027-02-18 from 2027-01-19. Signed: av_grogu",
+  "pointer_note": "2026-12-14 domain: rail-transit (7) done, selected by av_grogu; no other-loop work on eTCU-Pro found (issue and PR searches). Next index 6 ev-charging (eBMS-100A), then downward through the inherited-unverified entries (5..0); search the other loop's work before each step. Windows: NERC 2027-01-01 open now; Machinery Regulation day (14 or 20 January 2027) NOT settled - read the consolidated text first-party; EPA OOOOb 2027-01-22 from 2026-12-23; battery passport 2027-02-18 from 2027-01-19 (ev-charging's product is a BMS: check it at that step). Signed: av_grogu",
   "coverage": {
    "verified_bundles": 0,
    "note": "0/38 covered (a domain counts only with a verified bundle). Stage values are inherited-unverified except where last_researched names av_grogu."
@@ -2439,6 +2446,22 @@
    "merged_by_others": [
     "EoSim #183 -> 03c8820 (srpatcha, 23:29Z)"
    ]
+  },
+  "2026-12-14 domain": {
+   "slot": "domain",
+   "started": "2026-12-15T01:19Z",
+   "status": "in-progress",
+   "signed": "av_grogu",
+   "resume": "state pulled at 1b195a3; today's main run complete, nothing parked; eBoot #256 open at 39884e3 blocked, EoSim #183 merged 03c8820 (master 21 success), equal to the note",
+   "prs_opened": 0,
+   "prs_merged": 0,
+   "issues_opened": [
+    "EoSim #188",
+    "EoSim #189"
+   ],
+   "issues_closed": 0,
+   "domain_step": "rail-transit -> pointer 6",
+   "cost": "unmeasured (no token meter); one fetch worker ~54k tokens by the harness usage line"
   }
  },
  "inventory": {
