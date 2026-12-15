@@ -1,14 +1,14 @@
 # Continuation — av_grogu
-Run: 2026-12-14 domain (17:17 PT slot) · Status: in-progress (step done, standup next). The 2026-12-14 MAIN-run block below is HISTORY where this block differs.
+Run: 2026-12-14 domain (17:17 PT slot) · Status: complete (standup `briefs/2026-12-14-domain-standup.md`). The 2026-12-14 MAIN-run block below is HISTORY where this block differs.
 
 Done (this run, verified by me):
 - Resume: state pulled at 1b195a3. add_repo is not a tool in this session (embeddedos-stack already in scope; clone, pull worked). Today's main run complete, nothing parked. Live: eBoot #256 open at 39884e3, blocked; EoSim #183 merged 03c8820, master 21 success - equal to the checkpoints.
 - Domain: rail-transit (7, eTCU-Pro) selected, three destinations: briefs/2026-12-14-domain-rail-transit.md, register, backlog rows 107-109 (G-RT-01 4/2, G-RT-02 4/4, G-RT-03 4/2). Mine: datasheet and parts list disagree on memory; no power part for a 24-110 V product; MVB/WTB with no part; no safe-state output; the railway simulator never enforces a red signal, ptc_test is empty, emergency_brake starts at 0. Issues EoSim #188, #189 filed after searches. Hardware-repository issue NOT filed (API refuses the repository as renamed; fifth). Standards rows are one worker's reads, not re-read. Pointer 7 -> 6 (ev-charging, eBMS-100A).
 In progress: nothing half-pushed.
-Next (in order): standup for this run. Then the next main run (Tuesday 2026-12-15, AI & intelligence) exactly as the main-run block below says, with: slot 2 candidates now also EoSim #188 / #189 (G-RT-02 first slice); domain pointer 6 ev-charging (search the other loop's work first; battery passport 2027-02-18 bears on a BMS).
+Next (in order): the next main run (Tuesday 2026-12-15, AI & intelligence) exactly as the main-run block below says, with: slot 2 candidates now also EoSim #188 / #189 (G-RT-02 first slice); domain pointer 6 ev-charging (search the other loop's work first; battery passport 2027-02-18 bears on a BMS).
 Open questions / unverified: as below, plus: EN 50128 withdrawal read only from a national body's page; (EU) 2026/693 read truncated; hardware repository live head not compared with local 61efb07. KEV not read in this slot.
 Limits: no warning. GitHub core 15000, about 30 calls. One fetch worker, about 54k tokens by the harness line.
-Signed: av_grogu · 2026-12-15T01:35Z (container clock)
+Signed: av_grogu · 2026-12-15T01:27Z (container clock)
 
 --- the 2026-12-14 main-run note follows ---
 Run: 2026-12-14 main (Monday, core platform) · Status: complete (standup `briefs/2026-12-14-standup.md`). The 2026-12-13 blocks below are HISTORY where this block differs.
