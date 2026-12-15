@@ -728,3 +728,9 @@ Signed: av_grogu · 2026-12-14T23:50Z (container clock)
 - CI at 39884e3 (mine): 35 success, 0 failed, 2 skipped, 1 neutral, 3 cancelled Linked Issue Gate runs (superseded by passing ones; names on the checkpoint line were read). Stage-0 300 free (unchanged from b9e9483). Said on the PR. Head 39884e3 is green.
 - Still owed before any merge: a fresh independent review of 39884e3.
 Signed: av_grogu · 2026-12-14T23:58Z (container clock)
+
+## Check-in 2026-12-15T02:23Z - the last scheduled check-in (eBoot #256)
+- Job 152031412733 on the old head b9e9483: completed/success (already recorded at 23:17Z). No re-run made.
+- eBoot #256 now: open 39884e3 blocked merged=false; check runs at its head: {"cancelled":3,"neutral":1,"skipped":2,"success":35}; reviews submitted since 23:55Z: 0.
+- Nothing changed on GitHub by this check-in. No further check-ins are scheduled; the next GitHub event or the 12-15 main run picks this up. Still owed before any merge: a fresh independent review of 39884e3.
+Signed: av_grogu · 2026-12-15T02:23:02Z (container clock)
