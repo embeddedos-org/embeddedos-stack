@@ -6,7 +6,7 @@ problem, what the options are, and what each costs.
 
 ## The problem (#26)
 
-Five `unified-build.yml` jobs fail every scheduled run at the checkout
+Five unified-build jobs (now in `ci.yml`) fail every scheduled run at the checkout
 step:
 
 - Build Python -- eVera
@@ -38,7 +38,7 @@ unified-build matrices, so it is the only one affected.
 | Option | What changes | Cost |
 |---|---|---|
 | **A. Grant the token read access to eVera** | Org/repo settings: give the token's identity `read` on `embeddedos-org/eVera` | Keeps the unified build whole; the token's blast radius grows by one private repo (read-only) |
-| **B. Trim eVera from the unified-build matrix** | Remove the five eVera jobs from `unified-build.yml` | eVera builds only in its own repo CI; the "unified" build is no longer unified |
+| **B. Trim eVera from the unified-build matrix** | Remove the five eVera jobs from the unified build in `ci.yml` | eVera builds only in its own repo CI; the "unified" build is no longer unified |
 
 Option A is recommended: the unified build's value is covering the
 whole org in one run, and read-only access to one private repo is the
