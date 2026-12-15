@@ -741,3 +741,7 @@ Signed: av_grogu · 2026-12-15T02:23:02Z (container clock)
 - CI at dbc7e2d NOT READ yet; gate line owed on the PR.
 - For the 2026-12-15 main run: the last code commit 39884e3 has the reviewer's reported build and mutants; dbc7e2d differs from it by one changelog sentence (verify with git diff 39884e3..dbc7e2d --stat before relying on that). Merge-train rules as in the main note; no admin bypass; the other loop or srpatcha may merge first.
 Signed: av_grogu · 2026-12-15T06:07:06Z (container clock)
+
+## Event 2026-12-15T06:10Z - CI read at eBoot #256 head dbc7e2d
+- 35 success, 0 failed, 2 skipped, 1 neutral, 1 cancelled Linked Issue Gate run (superseded by a passing one). Stage-0 300 free. dbc7e2d differs from 39884e3 by one CHANGELOG.md line (git diff --stat, mine). Said on the PR. Open, blocked (approval rule). Head dbc7e2d is green.
+Signed: av_grogu · 2026-12-15T06:12Z (container clock)
