@@ -62,6 +62,33 @@ Dependabot is configured for the `github-actions` ecosystem only; the pip, npm, 
 | CISA KEV CSV feed | `scripts/kev_scan.py` | Known Exploited Vulnerabilities catalog |
 | Codecov | `.github/workflows/ci.yml` | Coverage upload (`fail_ci_if_error: false`) |
 
+### Vendored and embedded components
+
+No third-party source tree, submodule or lockfile is committed at bf799e0 (`git ls-files` holds no `vendor/`, `third_party/`, `node_modules/`, `.gitmodules`, `package-lock.json` or `poetry.lock`). Three things are embedded copies or samples rather than dependencies, and are named here so that the dependency picture is complete:
+
+| Embedded item | What it copies | Path | Note |
+| --- | --- | --- | --- |
+| Inline power-budget simulations | Simulation logic of ePhysicalAI-PCB-Hardware-Designs products, embedded so the suite runs without that repository | `tests/simulation/test_ecad_product_simulations.py` | Duplicate of hardware-domain code (gap CD-8 in [COMPONENT-DESIGN.md](COMPONENT-DESIGN.md)) |
+| Product-name canon list | The organisation-wide forbidden-name list, kept in sync by hand with other repositories | `scripts/check-product-canon.py` | No single source (gap CD-10) |
+| Reference board | A KiCad board file used as sample input | `samples/eos_reference_board.kicad_pcb` | Sample data; no build depends on it |
+
+### Exact organisation repositories built by `unified-build.yml`
+
+| Job | Repositories | Ref |
+| --- | --- | --- |
+| `build-firmware` | eos, eBoot, eAI, eosllm, ebuild, eNI | `master` |
+| `build-python` | eDB, EoSim, EoStudio, eVera | `master` |
+| `build-go` | eIPC | `master` |
+| `build-web` | eApps, `www.embeddedos.org`, eOffice | `master` |
+| `build-hardware` | ePhysicalAI-PCB-Hardware-Designs | `master` |
+| `build-health-firmware`, `build-healthkey-app` | eos-health | `main` |
+| `build-mobile` | EoSim, eVera | `master` |
+| `build-browser-extension` | eBrowser, eVera | `master` |
+| `build-vscode-extension`, `build-electron-desktop` | eVera | `master` |
+| `build-simulation` | EoSim, eNI | `master` |
+
+Each checkout uses `${{ needs.discover.outputs.source_org }}/<repo>` (`.github/workflows/unified-build.yml`). `eosllm` is the historical name of eLLM ([crosswalk](https://github.com/embeddedos-org/.github/blob/master/docs/ecosystem/crosswalk.md)); `ecosystem.json` lists eLLM, not eosllm (gap CD-3).
+
 ## Organisation repositories consumed and consuming
 
 | Direction | Repository | How | Evidence |

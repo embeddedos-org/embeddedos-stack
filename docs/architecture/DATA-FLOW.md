@@ -22,6 +22,30 @@
 | `efab` results | Python data classes; CSV or JSON from `BOMGenerator.to_csv` and `to_json` | `efab/` | Library callers | None; advisory only (ADR-203 decision 6) |
 | Second project list | JSON `docs/manifest.json` (21 projects, `license: Apache-2.0`) | Hand-edited | Not referenced by any script or workflow | None; see gap DF-5 |
 
+## Field-level formats
+
+| Object | Fields read from the code | Defined in |
+| --- | --- | --- |
+| `ecosystem.json` project entry | `name`, `repo`, `path`, `type`, `platform`, `stack`, `tier`, `description`, `language`, `defaultBranch`, `testCommand`, `buildCommand`, `installCommand`, `releaseTarget`, `ciRunner`, `requiresSecrets`, `tags`, `eosConfig`, `archived`, `stars`, `updatedAt`; optional `status`, `implementedIn` | `scripts/discover.mjs` (`project` object) |
+| Profile `efab.embeddedos.org/v1` | `metadata`, `dataflow[]` (`source`, `transport`, `sink`), `repos[]` (`name`, `url`, `rev`, `role`, `description`), `integration_tests[]` (`id`, `path`, `timeout_seconds`, `description`), `known_good_targets[]` | `manifests/eai-edge.yml` |
+| Component `components.embeddedos.org/v1` | `apiVersion`, `kind`, `metadata` (`name`, `version`, `license`, `description`, `maintainers`), `target` (`board`, `arch`), `components[]` (`name@version`), `capabilities[]` (`domain/name`), `permissions[]` (closed set), `resources` (`flash_max`, `ram_max`), `integrity.sha256`, `compliance.licenses[]` | `schemas/component-v1.md`; `scripts/validate_component_manifest.py` (`TOP_LEVEL_FIELDS`) |
+| `mvp-evidence.json` | JSON list of `Stage` records: `name`, `verdict` (`PASS`, `FAIL`, `BLOCKED`), `summary`, `evidence` (stage-specific: for example `exit_code`, `guest_output`, `executed_intents`, `metrics`, `violations`, `png`, `pixel_std`) | `scripts/mvp_pipeline.py` (`Stage`, `main`) |
+| `RELEASE.md` | Header; "Projects in This Release" (tier, name, platform, language, head commit of `master`, description); fixed "Compatibility Matrix", host-support and runtime-dependency tables; release binaries; then `COVERAGE_REPORT.md` and `RELEASE_TABLES.md` appended | `scripts/generate-release-docs.mjs`; `unified-build.yml` job `release` |
+| `COVERAGE_REPORT.md` | Per non-meta inventory entry: line and branch coverage parsed from `coverage.xml` or Go `coverage.out` when a `coverage-*` artifact exists, status `PASS 100%`, `WARN n%` or `Built` | `scripts/generate-coverage-report.mjs` |
+| KEV scan input and output | SBOM component names (CycloneDX `components[].name`; SPDX `packages[].name` except `NOASSERTION`); KEV CSV rows `cveID`, `product`; output lines `::error::` with CVE ID, KEV product and dependency | `scripts/kev_scan.py` |
+
+## Flow-matrix participation
+
+Rows are taken from the baseline [flow matrix](https://github.com/embeddedos-org/.github/blob/master/docs/ecosystem/baseline/flow-matrix.csv). embeddedos-stack runs only in zone Z5 (ADR-207); it takes part in the engineering-plane flows below. Runtime flows between zones Z0 to Z4 and Z6 (flow F01 to flow F18, flow F20, flow F21, flow F23, flow F26, flow F27) have no participant in this repository and are not listed. The composer's own data movement (inventory, profile, component manifests, artifacts) is internal to Z5 and has no flow-matrix row.
+
+| Flow | Source to destination | Class | Role of embeddedos-stack | Required authority or constraint | Negative acceptance | State at bf799e0 |
+| --- | --- | --- | --- | --- | --- | --- |
+| flow F24 | Z5 CI to Z5 independent signer | candidate/evidence | Produces integrated release candidates (stage 7) | Source digest, tests, role separation | Unapproved candidate rejected; no key export | Not implemented: no flow F24 intake exists in this repository; releases come from `unified-build.yml` job `release` and `ci.yml` job `release` (gap EF-5; EB:B13; EI01) |
+| flow F25 | Z5 independent signer to Z6 artifact service | release | None directly; the EC08 release record references the signed manifest and artifact digest | Signed manifest and actual artifact digest | Consumer verification failure | Not applicable to this repository's code; no release record exists (gap CD-1) |
+| flow F19 | Z6 artifact service to Z4 updated | artifact | Indirect: the stack lock is the compatible set whose digests the updater verifies | Verified metadata and digest, size and trust epoch | Wrong signer, corrupt or expired package | Not implemented (no stack lock) |
+| flow F22 | Z6 fleet to Z2 local management | desired state | Indirect: profile and fleet records kept here until eFleet exists ([architecture.md §2](https://github.com/embeddedos-org/.github/blob/master/docs/ecosystem/architecture.md#2-repository-and-artifact-ownership)) | Site identity, version, no physical authority | Cross-site denied, partition reconciliation | Not implemented; which record feeds it is not stated (gap RD-6 in [README.md](README.md)) |
+| flow F31 | Z5 coding agent or CI identity to Z5 production signing key | forbidden | Must deny | DENY | Attempt to self-sign or self-approve rejected | No workflow references a key or a signing tool (`.github/workflows/`); no negative test (see [SECURITY-ARCHITECTURE.md](SECURITY-ARCHITECTURE.md)) |
+
 ## Flow diagram
 
 ```mermaid
@@ -83,6 +107,7 @@ ADR-205 and ADR-208 ask for typed evidence per exact target, operation and artif
 - **Maintenance record (EC12).** A ledger in this repository records exact configuration, support term, owners, funding, upstream end of life, spares and migration, and drill results (ADR-210; EI12).
 - **Evidence store.** The evidence store, its retention and its owner are named; uploads are conditional and the artifact quota is fixed (EI18).
 - **One inventory.** The OD-1 inventory is the source; this repository derives or validates its list against it (EI01).
+- **Engineering-plane flows.** Integrated release candidates leave the composer only through flow F24 (reviewed intake to an independent signer, with source digest, tests and role separation); flow F31 stays denied for every CI and agent identity in this repository (ADR-205; EB:B13). Release notes state compatibility only from the stack lock and receipts (register CP12, F10).
 
 ## Gaps
 
@@ -94,3 +119,4 @@ ADR-205 and ADR-208 ask for typed evidence per exact target, operation and artif
 | DF-4 | No EC06 receipt is consumed, `mvp-evidence.json` is not EC06-shaped, and no evidence store, retention or owner is named beyond 3 to 7 day workflow artifacts | `scripts/mvp_pipeline.py` (`Stage` fields); `retention-days` in `.github/workflows/unified-build.yml` | EC06; ADR-208 decisions 2 and 7 | EI18 |
 | DF-5 | `docs/manifest.json` is a further project list (21 entries) that no script reads, and it declares `license: Apache-2.0` while the repository `LICENSE` is MIT | `docs/manifest.json`; `LICENSE` | OD-1 (one inventory); ADR-208 decision 6 | EI01 |
 | DF-6 | 18 MB of committed video under `docs/videos/` | `docs/videos/efab_marketing.mp4` (`du -sh docs/videos`: 18M) | EI18 acceptance (large media removed with owner approval); ADR-208 decision 7 | EI18 |
+| DF-7 | Every unified release body carries compatibility, host-support and coverage claims that are written as literals, not derived from pinned artifacts or receipts: `generate-release-docs.mjs` emits a fixed "Compatibility Matrix" and host-support table with check marks, `RELEASE_TABLES.md` lists 100 % line targets and "CI Status" check marks for other repositories, and `generate-coverage-report.mjs` reports "Built" for an entry with no coverage artifact | `scripts/generate-release-docs.mjs` ("Compatibility Matrix" section of string literals); `RELEASE_TABLES.md` (section "1. Test Coverage Table"); `scripts/generate-coverage-report.mjs` (status `'Built'`); `unified-build.yml` job `release` (`body_path: RELEASE.md`) | Register CP12 ("generate from pinned artifacts and actual target evidence"), F10, V1032; ADR-208 decisions 3 and 6 | tracked in [embeddedos-stack#74](https://github.com/embeddedos-org/embeddedos-stack/issues/74) |

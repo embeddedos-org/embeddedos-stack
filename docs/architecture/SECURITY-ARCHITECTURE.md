@@ -52,6 +52,39 @@ flowchart LR
 | 3 External services | GitHub REST API, CISA KEV CSV, Codecov, third-party actions | Supply-chain controls of EB:B13 |
 | 4 Publication | GitHub Releases and the `release` branch | Signed artifacts and a release record from an independent signer and reviewer (ADR-205; EB:B13) |
 
+## Zones and forbidden flows as required controls
+
+**Zones.** ADR-207 decision 1 keeps seven trust zones. embeddedos-stack runs only in Z5 (engineering, CI, simulation and offline signing): its code runs on developer machines and GitHub-hosted runners. It ships nothing that runs in Z0 to Z4 or Z6. In `diagrams/06-runtime.mmd` it has no node; what it contributes there is the profile and stack lock that say which units are installed. In `diagrams/04-hardware-authorization.mmd` the `efab` toolkit and the CAD helpers (S13, S14 in [COMPONENT-DESIGN.md](COMPONENT-DESIGN.md)) belong beside PREVIEW ("Separate local preview: not a hardware authorization"): their output must never reach GATE (ADR-203 decision 6).
+
+**Forbidden flows.** The baseline flow matrix lists seven forbidden flows. The table states, for each, the control the design requires of this repository. These are design requirements stated generically; they say nothing about the current state of any code path.
+
+| Forbidden flow | Rule in the flow matrix | Required control in embeddedos-stack | Design source |
+| --- | --- | --- | --- |
+| flow F31 | Z5 coding agent or CI identity to Z5 production signing key: DENY; self-sign or self-approve attempt rejected | Workflows and agent roles in this repository hold no signing identity; integrated releases reach a separate signer only through reviewed intake (flow F24); a negative test shows a CI or agent identity cannot sign or approve its own candidate | ADR-205 decisions 1, 8 and 9; register V1034; EB:B13 |
+| flow F28 | Z3 any to Z0 output or driver: DENY | A recorded profile does not admit a component whose design gives Z3 code a direct path to outputs; profile admission records EI15 status per component | ADR-207 decisions 2 and 9; EI15 |
+| flow F29 | Z3 any to Z1 key export or audit delete: DENY | As flow F28: profile admission only | ADR-207 decision 9 |
+| flow F30 | Z2 ordinary or Z3 any to Z4 activation or slot write: DENY | Stack locks and release records name the maintenance authority and migrations explicitly; EC08 negative test "unauthorized recovery" fails closed | Contract index EC08; ADR-205 decision 1 |
+| flow F32 | Z6 cloud or fleet to Z0 actuator: DENY | Fleet records kept here before eFleet exists carry desired configuration only, never actuator commands | ADR-207 decision 2; architecture.md §2 (fleet lifecycle) |
+| flow F33 | Z3 model worker to arbitrary network or device node: DENY unless a separate contract exists | Profile admission only | ADR-207 decisions 9 and 10 |
+| flow F34 | MQTT any topic to Z0 raw actuation: DENY without authenticated ingress checks | Profile admission only | ADR-207 decisions 2 and 6 |
+
+```mermaid
+flowchart LR
+  subgraph z5["Z5 (this repository runs here)"]
+    ci["Composer CI and agents"]
+    signer["Independent signer"]
+  end
+  key["Production signing key"]
+  prof["Profile and stack lock"]
+  rt["Runtime zones Z0 to Z4, Z6"]
+  ci -->|"flow F24: reviewed intake (target)"| signer
+  ci -.-x|"flow F31: DENY"| key
+  signer --> key
+  prof -->|"admission: F28 to F30, F32 to F34 must stay denied"| rt
+```
+
+The diagram is target state.
+
 ## Identities, keys and signing (ADR-205)
 
 - The composer's authority is to pin tested combinations and record profiles and support; it must never sign artifacts or override component owners' releases ([end-to-end flow authority table](https://github.com/embeddedos-org/.github/blob/master/docs/ecosystem/end-to-end-flow.md#cross-stage-authority-and-credential-separation)).
@@ -92,7 +125,6 @@ These are design requirements, stated generically; they do not describe the curr
 | A component with open private P0 or P1 security findings does not enter any profile until they are fixed or owner-accepted; the admission status is recorded per component | ADR-207 decision 9; EI15; EI08 acceptance |
 | At least two CODEOWNERS for each repository in a profile, and a release reviewer who is not the change author | ADR-210 decision 5; OD-7 |
 | Public open-project material, customer-private material, restricted vendor material and sensitive security evidence stay in separate evidence classes | [architecture.md §11](https://github.com/embeddedos-org/.github/blob/master/docs/ecosystem/architecture.md#11-evidence-and-lts-across-the-ecosystem) |
-| Security disclosure goes through private advisories; vulnerability details are never published in issues or design documents | EI15; end-to-end flow stage 12 "Do not" |
 
 ## Current state
 

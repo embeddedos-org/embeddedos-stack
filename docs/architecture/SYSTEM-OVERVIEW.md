@@ -16,6 +16,8 @@ At bf799e0 the repository holds five kinds of content, all cited in [COMPONENT-D
 4. Organisation-wide build, test and release orchestration: `.github/workflows/unified-build.yml` and the local scripts `scripts/build-all.sh`, `scripts/sync.sh` and `scripts/release-all.sh`.
 5. Non-composition code: the legacy `efab` PCB toolkit (`efab/bom.py`, `efab/drc.py`, `efab/gerber.py`), CAD helper scripts, a CISA KEV scanner (`scripts/kev_scan.py`) and a cross-repository MVP pipeline (`scripts/mvp_pipeline.py`).
 
+The [README subsystem coverage table](README.md#subsystem-coverage) splits these into 19 subsystems (S1 to S19), each described in [COMPONENT-DESIGN.md](COMPONENT-DESIGN.md#subsystem-detail). Three of them have no home in the organisation design: the MVP pipeline, the CAD helpers and simulations, and the content checks (gaps CD-8 to CD-10).
+
 ## Out of scope
 
 - Product implementation. ADR-203 decision 1 says the composer contains no product implementation (target); the legacy `efab` toolkit stays, advisory only, until OD-5 decides where it goes.

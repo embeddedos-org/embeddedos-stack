@@ -81,6 +81,41 @@ sequenceDiagram
   S-->>CT: exit 0 (pass) or 1 (fail)
 ```
 
+### MVP pipeline (manual)
+
+```mermaid
+sequenceDiagram
+  participant Dev as Developer
+  participant MVP as mvp_pipeline.py
+  participant HW as ePhysicalAI checkout
+  participant EB as ebuild and QEMU
+  participant ENI as eNI CLI
+  participant MJ as MuJoCo
+  Dev->>MVP: ecad DIR, eni-bin FILE, out DIR, optional strict flag
+  MVP->>HW: load robotic_joint_001, golden case REF-MECH-001
+  MVP->>EB: ebuild init mvp-app, then ebuild sim expecting id=3 value=40
+  MVP->>ENI: eni run-fw 30, parse effector trace
+  MVP->>MJ: intent_tracking with the trace, check TRACKING_LIMITS
+  MVP->>MJ: render final pose to PNG
+  MVP-->>Dev: mvp-evidence.json, exit 1 on FAIL or on BLOCKED in strict mode
+```
+
+## Commands run by the workflow jobs
+
+| Workflow and job | Commands (from the workflow file) |
+| --- | --- |
+| `unified-build.yml` `kev-gate` | `anchore/sbom-action` writes `sbom.cyclonedx.json` with no artifact upload; `python3 scripts/kev_scan.py sbom.cyclonedx.json` |
+| `unified-build.yml` `discover` | `npm install`; `node scripts/resolve-org.mjs`; `node scripts/validate-schema.mjs`; an `actions/github-script` step builds matrix outputs |
+| `unified-build.yml` `build-firmware` | `apt-get install` cmake, gcc-arm-none-eabi, ninja-build, lcov, gcovr and others; `cmake -S ... -B build -DCMAKE_C_FLAGS="--coverage"` or `make all`; `cmake --build build --target test` or `make test`; artifacts with 7-day retention |
+| `unified-build.yml` `build-hardware` | `python3 scripts/kicad-erc-check.py`, `python3 scripts/gerber-fab-readiness.py`, `python3 scripts/parse-hardware-coverage.py`, `python3 scripts/md-to-pdf.py` against the ePhysicalAI-PCB-Hardware-Designs checkout |
+| `unified-build.yml` `coverage-summary` | `actions/download-artifact`; `node scripts/generate-coverage-report.mjs`; `anchore/sbom-action` |
+| `unified-build.yml` `update-manifest` | `npm install`; `node scripts/discover.mjs`; `peter-evans/create-pull-request` on branch `automation/manifest-update` titled "chore: auto-update manifest" |
+| `unified-build.yml` `release` | `node scripts/generate-release-docs.mjs`; append `COVERAGE_REPORT.md` and `RELEASE_TABLES.md`; zip artifacts; `softprops/action-gh-release` with `body_path: RELEASE.md` |
+| `ci.yml` `test` | `pip install -e ".[dev]"`; `ruff check . --select=E,F,W --ignore=E501`; `mypy . --ignore-missing-imports --no-strict-optional`; `python -m pytest tests/ --ignore=tests/performance -q --tb=short --cov=efab ...`; `python -m pytest tests/performance/ --benchmark-json=benchmark.json` |
+| `ci.yml` `build`, `release` | `python -m build`; upload `efab-wheel`; `softprops/action-gh-release` with `generate_release_notes: true` on `v*` tags |
+| `check-canon.yml` `validate` | `python scripts/check-product-canon.py` |
+| `ecad-simulation.yml` | `python3 scripts/run-ecad-simulations.py` (inline and with `--ecad-root ePhysicalAI-PCB-Hardware-Designs`); `python3 scripts/parse-hardware-coverage.py` |
+
 ## Build, test and release flow through the workflows
 
 | Workflow | Triggers | Jobs | On the organisation allowlist |
@@ -107,6 +142,38 @@ The organisation allowlist is `ci.yml`, `pr-policy.yml`, `codeql.yml`, `scorecar
 | 12 Feedback and change | Support ledger | Nothing in this repository |
 
 Source: [end-to-end flow](https://github.com/embeddedos-org/.github/blob/master/docs/ecosystem/end-to-end-flow.md), stages 1, 2, 6, 7, 9, 11 and 12.
+
+## Place in the build DAG, update loop and qualification lanes
+
+| Diagram | Node | Role of embeddedos-stack | State at bf799e0 |
+| --- | --- | --- | --- |
+| `diagrams/05-build-dag.mmd` | RES "Resolve project + target + exact lock" | Supplies the exact stack lock that the ebuild plan resolves against (EC08, input only) | Not implemented: no `stack.lock`; `unified-build.yml` builds branch heads |
+| `diagrams/05-build-dag.mmd` | LOCK "Published release + exact compatibility record" | Holds the compatibility record and release record after independent review and signature | Not implemented: the release body carries a fixed matrix ([DATA-FLOW.md](DATA-FLOW.md) gap DF-7) |
+| `diagrams/07-update-feedback.mmd` | PLAN "New immutable plan and lock" | Issues a revised stack lock after an accepted change | Not implemented |
+| `diagrams/07-update-feedback.mmd` | COMMIT "Confirm compatible set + maintenance ledger EI12" | Records the confirmed compatible set in the ledger | Not implemented (gap CD-5) |
+| `diagrams/08-qualification-lanes.mmd` | E0 "G0: inventory, contracts, ownership ..." | Inventory reconciled to the organisation, contract index maintained (EI01, EI02) | Partial: `ecosystem.json` lists 29 entries; no drift job |
+| `diagrams/08-qualification-lanes.mmd` | G6 "reference product pilot" | `ci.yml:superproject` and `release.yml` are the G6 lanes named for this repository ([architecture.md §12](https://github.com/embeddedos-org/.github/blob/master/docs/ecosystem/architecture.md#12-revised-execution-plan-and-cross-project-dependencies)) | Not implemented (gaps EF-3, EF-5) |
+| `diagrams/08-qualification-lanes.mmd` | E4 "G7-G8: reproduce, recover, funded LTS" | `scheduled.yml` drills and the ledger (V1036; EI12) | Not implemented |
+
+The B-lane nodes of diagram 08 (EB:B01 to EB:B10, EI06, EI11a) belong to ebuild and the hardware repository; embeddedos-stack has no node there.
+
+```mermaid
+flowchart LR
+  subgraph today["At bf799e0"]
+    heads["component master heads"] --> ub["unified-build.yml builds"]
+    ub --> ghrel["GitHub Release with fixed matrix"]
+  end
+  subgraph target["Target: diagrams 05, 07, 08"]
+    lock["stack.lock (EC08)"] --> res["ebuild RES: resolve exact lock"]
+    res --> cand["candidate + receipts (EC06)"]
+    cand --> sign["independent review and signer (flow F24)"]
+    sign --> rec["release.json + compatibility record"]
+    rec --> ledger["maintenance ledger (EC12, EI12)"]
+    ledger -.->|"change request"| lock
+  end
+```
+
+The "target" subgraph is target state.
 
 ## Current state
 
