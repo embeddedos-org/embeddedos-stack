@@ -2,14 +2,14 @@
  "_signed": "Signed: av_grogu",
  "_note": "Grogu's state. Live repos win over this file; this file wins over the memory log.",
  "agent": "av_grogu",
- "last_run": "2026-12-18",
+ "last_run": "2026-12-19",
  "repos": {
   "eos": {
    "last_worked": "2026-12-06",
-   "last_swept": "2026-12-14",
+   "last_swept": "2026-12-19",
    "default_branch": "master",
-   "head": "d094fe4f79",
-   "head_date": "2026-12-12T18:50:13Z",
+   "head": "f1c210cae7",
+   "head_date": "2026-12-18T05:43:32Z",
    "ci_head": "green",
    "ci_culprits": [],
    "open_prs": [
@@ -149,18 +149,20 @@
     399
    ],
    "ci": "green",
-   "open_prs_count": 46,
-   "open_issues_count": 45,
-   "swept": "2026-12-13 (av_grogu, inventory script)"
+   "open_prs_count": 160,
+   "open_issues_count": 466,
+   "swept": "2026-12-19 (av_grogu, inventory script)"
   },
   "eBoot": {
-   "last_worked": "2026-12-14",
-   "last_swept": "2026-12-14",
+   "last_worked": "2026-12-19",
+   "last_swept": "2026-12-19",
    "default_branch": "master",
-   "head": "37bab41ea2",
-   "head_date": "2026-12-14T18:53:36Z",
-   "ci_head": "green",
-   "ci_culprits": [],
+   "head": "7edfd00ae6",
+   "head_date": "2026-12-18T23:40:17Z",
+   "ci_head": "red",
+   "ci_culprits": [
+    "Static Analysis"
+   ],
    "open_prs": [
     239,
     235,
@@ -296,9 +298,10 @@
      "signed": "av_grogu"
     },
     "#256 loop/2026-12-14-boot-log-resume-past-written, Fixes #254, opened 2026-12-14, head b9e9483, CI 33 success 0 failed at the read (one job running), stage-0 300 free, reviewed PASS-WITH-FINDINGS, open (blocked: approval rule) - av_grogu",
-    "#253 merged 37bab41 by the other loop 2026-12-14T18:53Z; post-merge master 29 success 1 skipped, branch gone (read 2026-12-14)"
+    "#253 merged 37bab41 by the other loop 2026-12-14T18:53Z; post-merge master 29 success 1 skipped, branch gone (read 2026-12-14)",
+    "#344 loop/2026-12-19-rtsvc-delete-const, Fixes #343, opened 2026-12-19, head 25d7abe, one const (master red on Static Analysis since #302); cppcheck job command exit 0, ctest 48/48 (mine); CI not read at opening - av_grogu"
    ],
-   "notes": "5a53746 and #177 merged 2fcc9a9 by the other loop. PR #185 OPEN for #179 (loop/2026-11-16-eboot-flash-stubs-fail-closed @6d1a37d, 4 commits; CI 31 success/0 fail per subagent; independent review NEEDS-WORK on changelog only -> fixed in 6d1a37d, fix not independently reviewed). Overlaps generated docs/board-ops-status.* and CHANGELOG with av_mando's open #181: second to merge must re-run tools/board_ops_status.py. Not filed: classifier evasions in board_ops_status.py; uart stubs (am64x, esp32, samd51); stm32mp1.h:22 overflow. av_mando issues #182 #183 #184 open. | 2026-11-21: memory-map census of 83 ports -> issues #194 (stm32mp1, fixed by #198), #195 samd51, #196 x86, #197 powerpc (open, each needs a layout decision; proposals in the issues). av_grogu | #199 filed (8 small-flash ports, slots outside flash). 12 of 83 ports had a contradiction; 11 tracked in KNOWN. 2026-11-23: master beb5080 (#200 bootloader replacement merged by the other loop; #203 open, theirs). No .gitattributes; git ls-files --eol: 555 lf, 15 crlf, 9 mixed (G-DX-02). Edit CRLF files in bytes mode only. | 2026-11-28: #207 closed by #212 (size gate, 16-byte minimum). #206 head e45f916 red at the gate (4 bytes free, worker read of the log); #214 (srpatcha) and #218 (av_mando) blocked on the same room. Issue #219 + PR #220 (stage-0 own memcpy/memset, 424 bytes locally). arm-none-eabi-gcc 13.2.1 installs by apt after apt-get update. | 2026-12-05: #226 master merged in, head 68d5d00, 0 failed checks, 0 approvals | 2026-12-06: #226 merged af8ce06 by the other loop (#225 closed). PR #244 opened (loop/2026-12-06-factory-command-feed, head 2ab4ed1, Fixes #227): CI 29 success 0 failed, stage-0 380 free (mine); review PASS-WITH-FINDINGS, fixed; threads resolved; merge not before 2026-12-07. Issue #245 filed (failed FACTORY save, RAM vs flash). | 2026-12-13: #252 merged 819212f by the other loop (master 29 success 1 skipped). PR #253 opened (loop/2026-12-13-factory-reset-failure-log, head d29a755, Fixes #246): one helper for both factory-reset paths, EOS_LOG_FACTORY_RESET detail = 0 or EOS_FACTORY_RESET_FAIL_ERASE_A/ERASE_B/SAVE; recovery 29/29, ctest 47/47, pytest 419 passed 1 xfailed, 5 seeded defects caught (mine); Contract-change yes; CI not read; merge not before 2026-12-14. | 2026-12-14 (13 main session, PR event): srpatcha review 6327276967 on #253 taken in 410bf67 - failures are EOS_LOG_FACTORY_RESET_FAILED (0x0D), 0x0A keeps its meaning; watchdog fed before the failure entry; recovery 30/30, ctest 47/47, pytest 420 passed 1 xfailed, 3 seeded defects caught (mine); CI 35 success 0 failed, stage-0 380 free; his finding 3 (append ignores a failed write) does not match core/boot_log.c, answered.",
+   "notes": "5a53746 and #177 merged 2fcc9a9 by the other loop. PR #185 OPEN for #179 (loop/2026-11-16-eboot-flash-stubs-fail-closed @6d1a37d, 4 commits; CI 31 success/0 fail per subagent; independent review NEEDS-WORK on changelog only -> fixed in 6d1a37d, fix not independently reviewed). Overlaps generated docs/board-ops-status.* and CHANGELOG with av_mando's open #181: second to merge must re-run tools/board_ops_status.py. Not filed: classifier evasions in board_ops_status.py; uart stubs (am64x, esp32, samd51); stm32mp1.h:22 overflow. av_mando issues #182 #183 #184 open. | 2026-11-21: memory-map census of 83 ports -> issues #194 (stm32mp1, fixed by #198), #195 samd51, #196 x86, #197 powerpc (open, each needs a layout decision; proposals in the issues). av_grogu | #199 filed (8 small-flash ports, slots outside flash). 12 of 83 ports had a contradiction; 11 tracked in KNOWN. 2026-11-23: master beb5080 (#200 bootloader replacement merged by the other loop; #203 open, theirs). No .gitattributes; git ls-files --eol: 555 lf, 15 crlf, 9 mixed (G-DX-02). Edit CRLF files in bytes mode only. | 2026-11-28: #207 closed by #212 (size gate, 16-byte minimum). #206 head e45f916 red at the gate (4 bytes free, worker read of the log); #214 (srpatcha) and #218 (av_mando) blocked on the same room. Issue #219 + PR #220 (stage-0 own memcpy/memset, 424 bytes locally). arm-none-eabi-gcc 13.2.1 installs by apt after apt-get update. | 2026-12-05: #226 master merged in, head 68d5d00, 0 failed checks, 0 approvals | 2026-12-06: #226 merged af8ce06 by the other loop (#225 closed). PR #244 opened (loop/2026-12-06-factory-command-feed, head 2ab4ed1, Fixes #227): CI 29 success 0 failed, stage-0 380 free (mine); review PASS-WITH-FINDINGS, fixed; threads resolved; merge not before 2026-12-07. Issue #245 filed (failed FACTORY save, RAM vs flash). | 2026-12-13: #252 merged 819212f by the other loop (master 29 success 1 skipped). PR #253 opened (loop/2026-12-13-factory-reset-failure-log, head d29a755, Fixes #246): one helper for both factory-reset paths, EOS_LOG_FACTORY_RESET detail = 0 or EOS_FACTORY_RESET_FAIL_ERASE_A/ERASE_B/SAVE; recovery 29/29, ctest 47/47, pytest 419 passed 1 xfailed, 5 seeded defects caught (mine); Contract-change yes; CI not read; merge not before 2026-12-14. | 2026-12-14 (13 main session, PR event): srpatcha review 6327276967 on #253 taken in 410bf67 - failures are EOS_LOG_FACTORY_RESET_FAILED (0x0D), 0x0A keeps its meaning; watchdog fed before the failure entry; recovery 30/30, ctest 47/47, pytest 420 passed 1 xfailed, 3 seeded defects caught (mine); CI 35 success 0 failed, stage-0 380 free; his finding 3 (append ignores a failed write) does not match core/boot_log.c, answered. | 2026-12-19: master 7edfd00 red on Static Analysis (build.yml cppcheck, constVariablePointer runtime_services.c:84) since 1a8eb63 (#302); #343/#344. #256 head fbaadf8 (srpatcha commit on my branch), fresh review owed. 38 open PRs (29 tharundharavath92). av_grogu",
    "issues_filed": [
     {
      "n": 178,
@@ -344,7 +347,8 @@
      "title": "FACTORY command erases unfed",
      "signed": "av_grogu"
     },
-    "#255 boot log sector never erased (2026-12-14); #257 LOG command counts erased slots (2026-12-14); #258 ymodem duplicate feeds the watchdog (2026-12-14) - av_grogu"
+    "#255 boot log sector never erased (2026-12-14); #257 LOG command counts erased slots (2026-12-14); #258 ymodem duplicate feeds the watchdog (2026-12-14) - av_grogu",
+    "#343 (2026-12-19) master red on Static Analysis since #302 - av_grogu"
    ],
    "reviews": [
     {
@@ -356,19 +360,21 @@
     },
     "#239 (Kartikey1306) guidance comment 7714418972, 2026-12-14: remove the watchdog feed from the copy branch, test, merge master - av_grogu"
    ],
-   "ci": "green",
-   "open_prs_count": 5,
-   "open_issues_count": 11,
-   "swept": "2026-12-13 (av_grogu, inventory script)"
+   "ci": "red",
+   "open_prs_count": 38,
+   "open_issues_count": 36,
+   "swept": "2026-12-19 (av_grogu, inventory script)"
   },
   "ebuild": {
    "last_worked": null,
-   "last_swept": "2026-12-14",
+   "last_swept": "2026-12-19",
    "default_branch": "master",
-   "head": "77527afabf",
-   "head_date": "2026-12-12T18:50:26Z",
-   "ci_head": "green",
-   "ci_culprits": [],
+   "head": "d30ae52766",
+   "head_date": "2026-12-15T18:04:33Z",
+   "ci_head": "pending",
+   "ci_culprits": [
+    "EoSim imx8m"
+   ],
    "open_prs": [
     292,
     290,
@@ -388,17 +394,17 @@
    "commits": [],
    "prs": [],
    "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: PR #191 (rsasuresh) blocked only on its body lacking 'Closes #192'; two nudges by the other loop (11-10, 11-11), no response. Vendors a copy of eos under core/eos. | 2026-11-15: vendors core/eos/core/include/eos/config.h with the old guard EOS_CONFIG_H; eos_ai/eos_project_generator.py:1084 emits a header guarded EOS_CONFIG_H; book workflow carries the header/footer defect seen in eBoot's PDF. | 2026-11-16: new contributor PRs #195 #196 #197 (harshini-5040), not reviewed by me.",
-   "ci": "green",
-   "open_prs_count": 15,
-   "open_issues_count": 14,
-   "swept": "2026-12-13 (av_grogu, inventory script)"
+   "ci": "pending",
+   "open_prs_count": 262,
+   "open_issues_count": 364,
+   "swept": "2026-12-19 (av_grogu, inventory script)"
   },
   "eIPC": {
    "last_worked": "2026-11-24",
-   "last_swept": "2026-12-14",
+   "last_swept": "2026-12-19",
    "default_branch": "master",
-   "head": "ae9714ec3d",
-   "head_date": "2026-12-12T18:03:59Z",
+   "head": "3634d3798a",
+   "head_date": "2026-12-16T17:44:38Z",
    "ci_head": "green",
    "ci_culprits": [],
    "open_prs": [
@@ -461,16 +467,16 @@
     }
    ],
    "ci": "green",
-   "open_prs_count": 2,
-   "open_issues_count": 1,
-   "swept": "2026-12-13 (av_grogu, inventory script)"
+   "open_prs_count": 7,
+   "open_issues_count": 11,
+   "swept": "2026-12-19 (av_grogu, inventory script)"
   },
   "eSec": {
    "last_worked": null,
-   "last_swept": "2026-12-14",
+   "last_swept": "2026-12-19",
    "default_branch": "master",
-   "head": "a7e75ed65a",
-   "head_date": "2026-12-12T08:35:05Z",
+   "head": "e2263533a9",
+   "head_date": "2026-12-17T11:40:12Z",
    "ci_head": "green",
    "ci_culprits": [],
    "open_prs": [
@@ -487,16 +493,16 @@
    "prs": [],
    "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run.",
    "ci": "green",
-   "open_prs_count": 1,
-   "open_issues_count": 1,
-   "swept": "2026-12-13 (av_grogu, inventory script)"
+   "open_prs_count": 2,
+   "open_issues_count": 5,
+   "swept": "2026-12-19 (av_grogu, inventory script)"
   },
   "eNet": {
    "last_worked": null,
-   "last_swept": "2026-12-14",
+   "last_swept": "2026-12-19",
    "default_branch": "master",
-   "head": "d9f8e5d004",
-   "head_date": "2026-12-13T18:50:59Z",
+   "head": "c005e99209",
+   "head_date": "2026-12-17T11:32:30Z",
    "ci_head": "green",
    "ci_culprits": [],
    "open_prs": [
@@ -520,13 +526,13 @@
    "prs": [],
    "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: PR #14 (other loop, today): Linked Issue policy red at inventory time.",
    "ci": "green",
-   "open_prs_count": 0,
-   "open_issues_count": 1,
-   "swept": "2026-12-13 (av_grogu, inventory script)"
+   "open_prs_count": 2,
+   "open_issues_count": 8,
+   "swept": "2026-12-19 (av_grogu, inventory script)"
   },
   "eAI": {
    "last_worked": "2026-11-24",
-   "last_swept": "2026-12-14",
+   "last_swept": "2026-12-19",
    "default_branch": "master",
    "head": "f90c37462f",
    "head_date": "2026-12-14T18:48:58Z",
@@ -588,13 +594,13 @@
     137
    ],
    "ci": "green",
-   "open_prs_count": 9,
-   "open_issues_count": 13,
-   "swept": "2026-12-13 (av_grogu, inventory script)"
+   "open_prs_count": 76,
+   "open_issues_count": 33,
+   "swept": "2026-12-19 (av_grogu, inventory script)"
   },
   "eNI": {
    "last_worked": "2026-11-16",
-   "last_swept": "2026-12-14",
+   "last_swept": "2026-12-19",
    "default_branch": "master",
    "head": "8d4eb23465",
    "head_date": "2026-12-12T18:52:08Z",
@@ -632,9 +638,9 @@
     }
    ],
    "ci": "green",
-   "open_prs_count": 5,
-   "open_issues_count": 10,
-   "swept": "2026-12-13 (av_grogu, inventory script)"
+   "open_prs_count": 58,
+   "open_issues_count": 71,
+   "swept": "2026-12-19 (av_grogu, inventory script)"
   },
   "eosllm": {
    "last_worked": null,
@@ -653,10 +659,10 @@
   },
   "EoSim": {
    "last_worked": "2026-12-14",
-   "last_swept": "2026-12-14",
+   "last_swept": "2026-12-19",
    "default_branch": "master",
-   "head": "c8fe5b0dfd",
-   "head_date": "2026-12-14T18:53:46Z",
+   "head": "9dbc07920d",
+   "head_date": "2026-12-16T05:32:18Z",
    "ci_head": "green",
    "ci_culprits": [],
    "open_prs": [
@@ -714,16 +720,16 @@
     "#189 railway: emergency_brake starts at 0 km/h (2026-12-14 domain, av_grogu)"
    ],
    "ci": "green",
-   "open_prs_count": 10,
-   "open_issues_count": 22,
-   "swept": "2026-12-13 (av_grogu, inventory script)"
+   "open_prs_count": 21,
+   "open_issues_count": 40,
+   "swept": "2026-12-19 (av_grogu, inventory script)"
   },
   "EoStudio": {
    "last_worked": null,
-   "last_swept": "2026-12-14",
+   "last_swept": "2026-12-19",
    "default_branch": "master",
-   "head": "e99e6370b3",
-   "head_date": "2026-12-13T18:52:24Z",
+   "head": "108a70372e",
+   "head_date": "2026-12-16T11:30:35Z",
    "ci_head": "green",
    "ci_culprits": [],
    "open_prs": [
@@ -749,16 +755,16 @@
    "prs": [],
    "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run. | 2026-11-15: eostudio/codegen/hardware.py:178 emits a header guarded EOS_CONFIG_H.",
    "ci": "green",
-   "open_prs_count": 12,
-   "open_issues_count": 17,
-   "swept": "2026-12-13 (av_grogu, inventory script)"
+   "open_prs_count": 21,
+   "open_issues_count": 33,
+   "swept": "2026-12-19 (av_grogu, inventory script)"
   },
   "eDB": {
    "last_worked": null,
-   "last_swept": "2026-12-14",
+   "last_swept": "2026-12-19",
    "default_branch": "master",
-   "head": "7726eacd3d",
-   "head_date": "2026-12-12T18:50:40Z",
+   "head": "262d28455c",
+   "head_date": "2026-12-15T23:32:44Z",
    "ci_head": "green",
    "ci_culprits": [],
    "open_prs": [
@@ -777,16 +783,16 @@
    "prs": [],
    "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: 4 contributor PRs (#130, #119, #117, #107) held by the other loop on conflict/rebase/CI; guidance already posted 2026-11-13 and 2026-11-15. Not re-nudged.",
    "ci": "green",
-   "open_prs_count": 8,
-   "open_issues_count": 16,
-   "swept": "2026-12-13 (av_grogu, inventory script)"
+   "open_prs_count": 28,
+   "open_issues_count": 37,
+   "swept": "2026-12-19 (av_grogu, inventory script)"
   },
   "eApps": {
    "last_worked": null,
-   "last_swept": "2026-12-14",
+   "last_swept": "2026-12-19",
    "default_branch": "master",
-   "head": "2aa67a8fb9",
-   "head_date": "2026-12-14T17:41:24Z",
+   "head": "0cb927e2ad",
+   "head_date": "2026-12-15T05:57:40Z",
    "ci_head": "green",
    "ci_culprits": [],
    "open_prs": [
@@ -803,13 +809,13 @@
    "prs": [],
    "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run.",
    "ci": "green",
-   "open_prs_count": 1,
-   "open_issues_count": 5,
-   "swept": "2026-12-13 (av_grogu, inventory script)"
+   "open_prs_count": 10,
+   "open_issues_count": 17,
+   "swept": "2026-12-19 (av_grogu, inventory script)"
   },
   "eOffice": {
    "last_worked": null,
-   "last_swept": "2026-12-14",
+   "last_swept": "2026-12-19",
    "default_branch": "master",
    "head": "c5e985a426",
    "head_date": "2026-12-14T08:01:30Z",
@@ -822,16 +828,16 @@
    "prs": [],
    "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run.",
    "ci": "green",
-   "open_prs_count": 0,
-   "open_issues_count": 6,
-   "swept": "2026-12-13 (av_grogu, inventory script)"
+   "open_prs_count": 7,
+   "open_issues_count": 21,
+   "swept": "2026-12-19 (av_grogu, inventory script)"
   },
   "eBrowser": {
    "last_worked": null,
-   "last_swept": "2026-12-14",
+   "last_swept": "2026-12-19",
    "default_branch": "master",
-   "head": "c20e17cfc0",
-   "head_date": "2026-12-14T08:01:34Z",
+   "head": "2ee8d7a9ef",
+   "head_date": "2026-12-16T17:38:47Z",
    "ci_head": "green",
    "ci_culprits": [],
    "open_prs": [
@@ -851,16 +857,16 @@
    "prs": [],
    "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: PR #59 (other loop, today) fixes perf workflow on fork PRs; #58 (Greeva48) held on that.",
    "ci": "green",
-   "open_prs_count": 3,
-   "open_issues_count": 6,
-   "swept": "2026-12-13 (av_grogu, inventory script)"
+   "open_prs_count": 11,
+   "open_issues_count": 15,
+   "swept": "2026-12-19 (av_grogu, inventory script)"
   },
   "eFlow": {
    "last_worked": null,
-   "last_swept": "2026-12-14",
+   "last_swept": "2026-12-19",
    "default_branch": "master",
-   "head": "09b9fd2bd0",
-   "head_date": "2026-12-12T08:25:09Z",
+   "head": "94eaea3f7e",
+   "head_date": "2026-12-17T17:54:30Z",
    "ci_head": "green",
    "ci_culprits": [],
    "open_prs": [],
@@ -870,18 +876,25 @@
    "prs": [],
    "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run.",
    "ci": "green",
-   "open_prs_count": 0,
-   "open_issues_count": 0,
-   "swept": "2026-12-13 (av_grogu, inventory script)"
+   "open_prs_count": 3,
+   "open_issues_count": 6,
+   "swept": "2026-12-19 (av_grogu, inventory script)"
   },
   "eVera": {
-   "last_worked": null,
-   "last_swept": "2026-12-14",
+   "last_worked": "2026-12-19",
+   "last_swept": "2026-12-19",
    "default_branch": "master",
-   "head": "cf9c673cbb",
-   "head_date": "2026-12-14T08:01:19Z",
-   "ci_head": "green",
-   "ci_culprits": [],
+   "head": "1eb4fa286a",
+   "head_date": "2026-12-16T23:50:45Z",
+   "ci_head": "red",
+   "ci_culprits": [
+    "🧪 Test — Python 3.11 / macos-latest",
+    "🧪 Test — Python 3.12 / windows-2022",
+    "🧪 Test — Python 3.12 / macos-latest",
+    "🧪 Test — Python 3.11 / windows-2022",
+    "🧪 Test — Python 3.11 / ubuntu-22.04",
+    "🧪 Test — Python 3.12 / ubuntu-22.04"
+   ],
    "open_prs": [
     148,
     146,
@@ -897,19 +910,25 @@
     "loop/2026-11-01-coverage-config"
    ],
    "commits": [],
-   "prs": [],
-   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: LiteLLM is NOT pinned exactly. All four install paths (requirements.txt:14, pyproject.toml:27, setup_vera.py:125, setup.sh:112) say litellm>=1.106.6,<1.107.0; PyPI today lists 1.106.6..1.106.10 (no 1.107.x), so a fresh install resolves to 1.106.10. Mission states the standing decision as ==1.106.6. Not touched. PR #65 (loop, coverage config) held since 2026-11-01 on the fail_under number (45 vs measured 19.49%). | 2026-11-16: av_mando PR #103 / issue #104 (LiteLLM >=1.106.9,<1.107.0) open; dependabot #97-#101 open incl. #99 litellm range. Not touched by me.",
-   "ci": "green",
-   "open_prs_count": 11,
-   "open_issues_count": 7,
-   "swept": "2026-12-13 (av_grogu, inventory script)"
+   "prs": [
+    "#221 loop/2026-12-19-scheduler-test-clock, Fixes #220, opened 2026-12-19, head 2c35559, test-only (clock pinned in the upcoming-event test); CI not read at opening - av_grogu"
+   ],
+   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: LiteLLM is NOT pinned exactly. All four install paths (requirements.txt:14, pyproject.toml:27, setup_vera.py:125, setup.sh:112) say litellm>=1.106.6,<1.107.0; PyPI today lists 1.106.6..1.106.10 (no 1.107.x), so a fresh install resolves to 1.106.10. Mission states the standing decision as ==1.106.6. Not touched. PR #65 (loop, coverage config) held since 2026-11-01 on the fail_under number (45 vs measured 19.49%). | 2026-11-16: av_mando PR #103 / issue #104 (LiteLLM >=1.106.9,<1.107.0) open; dependabot #97-#101 open incl. #99 litellm range. Not touched by me. | 2026-12-19: master red at 1eb4fa2 = one time-of-day test (log read); #220/#221. #180 litellm range >=1.113.2,<1.114.0 is merged on master (e132250): observed, install paths NOT read. av_grogu",
+   "ci": "red",
+   "open_prs_count": 23,
+   "open_issues_count": 26,
+   "swept": "2026-12-19 (av_grogu, inventory script)",
+   "issues_filed": [
+    "#219 (2026-12-19) scheduler: event just after midnight gets no heads-up - av_grogu",
+    "#220 (2026-12-19) upcoming-event test fails 23:50-23:59, master red at 1eb4fa2 - av_grogu"
+   ]
   },
   "eFirmware": {
    "last_worked": null,
-   "last_swept": "2026-12-14",
+   "last_swept": "2026-12-19",
    "default_branch": "master",
-   "head": "7fcaac796a",
-   "head_date": "2026-12-12T18:04:14Z",
+   "head": "61e882767e",
+   "head_date": "2026-12-15T01:15:37Z",
    "ci_head": "green",
    "ci_culprits": [],
    "open_prs": [],
@@ -919,16 +938,16 @@
    "prs": [],
    "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run.",
    "ci": "green",
-   "open_prs_count": 0,
-   "open_issues_count": 0,
-   "swept": "2026-12-13 (av_grogu, inventory script)"
+   "open_prs_count": 7,
+   "open_issues_count": 10,
+   "swept": "2026-12-19 (av_grogu, inventory script)"
   },
   "eos-health": {
    "last_worked": null,
-   "last_swept": "2026-12-14",
+   "last_swept": "2026-12-19",
    "default_branch": "main",
-   "head": "c2584682a5",
-   "head_date": "2026-12-14T18:51:08Z",
+   "head": "269623f568",
+   "head_date": "2026-12-16T05:45:27Z",
    "ci_head": "green",
    "ci_culprits": [],
    "open_prs": [
@@ -948,13 +967,13 @@
    "prs": [],
    "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: Only workflow is linked-issue.yml: no build or test CI at all; head a7e45f29 has 0 check runs. Issue #2 (three CMake trees fail to configure) open since 2026-08-30. No llms.txt. | 2026-12-13: domain step digital-health; issues #97 (battery life / power budget), #98 (SpO2 'Validated') filed by av_grogu.",
    "ci": "green",
-   "open_prs_count": 0,
-   "open_issues_count": 3,
-   "swept": "2026-12-13 (av_grogu, inventory script)"
+   "open_prs_count": 51,
+   "open_issues_count": 51,
+   "swept": "2026-12-19 (av_grogu, inventory script)"
   },
   "eos-aero": {
    "last_worked": null,
-   "last_swept": "2026-12-14",
+   "last_swept": "2026-12-19",
    "default_branch": "master",
    "head": "c4df0d5dc5",
    "head_date": "2026-12-12T18:04:17Z",
@@ -971,9 +990,9 @@
    "prs": [],
    "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run.",
    "ci": "green",
-   "open_prs_count": 0,
-   "open_issues_count": 6,
-   "swept": "2026-12-13 (av_grogu, inventory script)"
+   "open_prs_count": 3,
+   "open_issues_count": 12,
+   "swept": "2026-12-19 (av_grogu, inventory script)"
   },
   "eCAD-Hardware-Products": {
    "last_worked": "2026-12-06",
@@ -1067,20 +1086,15 @@
   },
   "embeddedos-stack": {
    "last_worked": "2026-11-16",
-   "last_swept": "2026-12-14",
+   "last_swept": "2026-12-19",
    "default_branch": "master",
    "head": "bf799e0a23",
    "head_date": "2026-12-13T18:53:16Z",
    "ci_head": "red",
    "ci_culprits": [
-    "Coverage Summary & Release Table",
-    "Build Firmware -- eBoot",
-    "Build Mobile -- eVera",
-    "Build Mobile -- EoSim",
-    "Build Firmware -- eAI",
-    "Build Firmware -- eNI",
-    "Build Firmware -- ebuild",
-    "Simulate -- eNI"
+    "Build Web -- www.embeddedos.org",
+    "Build Web -- www.embeddedos.org",
+    "Build Web -- www.embeddedos.org"
    ],
    "open_prs": [
     53,
@@ -1125,16 +1139,16 @@
     }
    ],
    "ci": "red",
-   "open_prs_count": 2,
-   "open_issues_count": 4,
-   "swept": "2026-12-13 (av_grogu, inventory script)"
+   "open_prs_count": 5,
+   "open_issues_count": 17,
+   "swept": "2026-12-19 (av_grogu, inventory script)"
   },
   "www.embeddedos.org": {
    "last_worked": null,
-   "last_swept": "2026-12-14",
+   "last_swept": "2026-12-19",
    "default_branch": "master",
-   "head": "784bbd711b",
-   "head_date": "2026-12-12T18:02:06Z",
+   "head": "e9445645b5",
+   "head_date": "2026-12-16T11:43:25Z",
    "ci_head": "red",
    "ci_culprits": [
     "build-and-test"
@@ -1159,20 +1173,18 @@
    "prs": [],
    "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: Srikanth's. master red at ebf7328c: step 'Security tests', tests/security/security.test.ts 'has no critical or high advisories in production dependencies' -> 1 high. PR #127 (loop, follow-redirects bump) and #144 (contributor) await him. Issue #128 (PHP host patch) open. No action by me.",
    "ci": "red",
-   "open_prs_count": 4,
-   "open_issues_count": 10,
-   "swept": "2026-12-13 (av_grogu, inventory script)"
+   "open_prs_count": 6,
+   "open_issues_count": 16,
+   "swept": "2026-12-19 (av_grogu, inventory script)"
   },
   "embeddedos-org": {
    "last_worked": null,
-   "last_swept": "2026-12-14",
+   "last_swept": "2026-12-19",
    "default_branch": "master",
-   "head": "01ec5a51f3",
-   "head_date": "2026-12-12T18:04:07Z",
-   "ci_head": "red",
-   "ci_culprits": [
-    "Crawl live sites for broken links"
-   ],
+   "head": "cba2d280c9",
+   "head_date": "2026-12-17T23:39:23Z",
+   "ci_head": "green",
+   "ci_culprits": [],
    "open_prs": [
     22
    ],
@@ -1186,9 +1198,9 @@
    "prs": [],
    "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: Scheduled health-check failing since at least 2026-11-09 (issue #16, 22 broken links). Head CI green. No llms.txt. | 2026-12-14: weekly health-check run 49226219769 failed on one HTTP 429 from github.com (152 links scanned); not a dead link.",
    "ci": "green",
-   "open_prs_count": 1,
-   "open_issues_count": 0,
-   "swept": "2026-12-13 (av_grogu, inventory script)"
+   "open_prs_count": 2,
+   "open_issues_count": 4,
+   "swept": "2026-12-19 (av_grogu, inventory script)"
   },
   ".github": {
    "last_worked": null,
@@ -2488,12 +2500,29 @@
    "ended": "2026-12-19T01:32Z",
    "standup": "briefs/2026-12-18-domain-standup.md",
    "correction": "checkpoint line 'domain-standup' at ed02cc0 is labelled '2026-12-18 main' in error (run variable unset); it belongs to this domain run; no main run happened on 2026-12-18"
+  },
+  "2026-12-19": {
+   "slot": "main",
+   "started": "2026-12-19T20:47Z",
+   "status": "in-progress",
+   "signed": "av_grogu",
+   "resume": "state pulled at 8049730; newest state 2026-12-18 domain, complete; no main run recorded 12-15..12-18; nothing parked",
+   "prs_opened": [
+    "eVera #221 (2c35559)",
+    "eBoot #344 (25d7abe)"
+   ],
+   "issues_opened": [
+    "eVera #219",
+    "eVera #220",
+    "eBoot #343"
+   ],
+   "merged": []
   }
  },
  "inventory": {
-  "taken_at": "2026-12-14T20:52Z",
-  "path": "inventory/2026-12-14/ (untracked; scripts/inventory.py, 178 API calls)",
-  "method": "script; 22 of 24 repositories (two renamed, out of scope); red default branches: embeddedos-stack (bf799e0, artifact storage quota, three logs read), www, embeddedos-org (weekly link crawl: one HTTP 429 from github.com counted as broken)"
+  "taken_at": "2026-12-19T20:47:59Z",
+  "path": "inventory/2026-12-19/ (untracked; scripts/inventory.py, 178 API calls)",
+  "method": "script; 22 of 24 repositories (eosllm and the hardware repository refuse the old names); open PRs 803, open issues 1299 (mine, counted from the dumps); red default branches: eBoot (Static Analysis since #302), eVera (one time-of-day test), embeddedos-stack (bf799e0, unchanged), www"
  },
  "automation": {
   "_signed": "Signed: av_grogu",
