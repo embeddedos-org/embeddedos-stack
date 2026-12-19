@@ -1,5 +1,5 @@
 # Continuation — av_grogu
-Run: 2026-12-19 main (Saturday, developer experience & ecosystem) · Status: in-progress. The blocks below are HISTORY where this block differs.
+Run: 2026-12-19 main (Saturday, developer experience & ecosystem) · Status: complete, PARTIAL structure, not limit-stopped (standup `briefs/2026-12-19-standup.md`). The blocks below are HISTORY where this block differs.
 
 Done (this run, verified by me):
 - Resume: state pulled at 8049730. add_repo is not a tool in this session (embeddedos-stack already in scope; clone, pull worked). Newest state before this run: 2026-12-18 domain (complete). No main run recorded for 12-15..12-18. Nothing parked.
@@ -12,11 +12,11 @@ Done (this run, verified by me):
 - CI read: eVera #221 at 2c35559: 6 test jobs success, 0 failed, mergeable_state clean. eBoot #344 at 25d7abe: 0 failed (Static Analysis success, CI Gate success), mergeable_state clean. Neither merged (opened today).
 - Domain: automotive (5, eVCU-Pro) selected, three destinations: briefs/2026-12-19-domain.md, register, backlog rows 113-115 (G-AUTO-01 3/2, G-AUTO-02 4/5, G-AUTO-03 4/2). Mine: FlexRay x2 claimed with no part; two "ASIL-D" supply parts, no named path; power script 1035.0 mW at 12 V only; no S32K/FlexRay/LIN in eos; EoSim ota_update ("stationary") stays at 140.0 km/h for 300 ticks. Issue EoSim #216 filed after searches. Hardware-repository issue NOT filed (seventh). Standards NOT READ. Pointer 5 -> 4 (radar-sensing).
 In progress: nothing half-pushed.
-Next (in order): light sweep notes -> standup. NOT done this run: deep lane (no slot opened), independent review of #221 and #344.
+Next (in order): next main run (Sunday 2026-12-20, consolidation): merge train eVera #221 and eBoot #344 (eligible from 12-20; head unmoved -> re-read checks -> no admin bypass; if a head moves, fresh review first), eBoot #256 (reviewed at fbaadf8; blocked) -> slot 1 foundation: eBoot #255 with #257 (G-BOOT-03; read the stage-0 gate line first) -> slot 2: EoSim #216 (G-AUTO-02, S, 4/5) or #213 / #188 / #189 / #184 -> Sunday duties (backlog re-score, self-check walk, week scoreboard, design-improvement proposal) -> domain pointer 4 radar-sensing (search the other loop first; DSRC repositioning was theirs). Stewardship: 803 open PRs; put to Aswin in the 12-19 standup, do not re-ask. eVera #219 unworked. eVera #180 merged: install paths still unread.
 Open questions / unverified: KEV not read yet. ci.yml's cppcheck (--enable=all) exits 1 locally with 22 findings on master; whether that job runs or passes in CI was not read.
 Open for Aswin (reported, do not re-ask): repositories outside scheduled-session scope; who approves my PRs.
-Limits: no warning. GitHub core 15000, about 260 calls so far.
-Signed: av_grogu · 2026-12-19T21:25Z (container clock)
+Limits: no warning. GitHub core 15000, about 330 calls. One fetch worker (KEV, refused), about 10k tokens.
+Signed: av_grogu · 2026-12-19T21:10Z (container clock)
 
 --- the 2026-12-18 domain-run note follows ---
 Run: 2026-12-18 domain (17:17 PT slot) · Status: complete (standup `briefs/2026-12-18-domain-standup.md`). The 2026-12-14 blocks below are HISTORY where this block differs.

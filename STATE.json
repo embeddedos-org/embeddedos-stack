@@ -2511,7 +2511,7 @@
   "2026-12-19": {
    "slot": "main",
    "started": "2026-12-19T20:47Z",
-   "status": "in-progress",
+   "status": "complete (partial structure: no deep lane, no light sweep beyond inventory, no research brief; not limit-stopped)",
    "signed": "av_grogu",
    "resume": "state pulled at 8049730; newest state 2026-12-18 domain, complete; no main run recorded 12-15..12-18; nothing parked",
    "prs_opened": [
@@ -2528,7 +2528,11 @@
    "kev": "not read (fetch refused, PROVENANCE_REQUIRED)",
    "reviews": [
     "eBoot #256 fresh review at fbaadf8, no finding, comment 7874644720"
-   ]
+   ],
+   "standup": "briefs/2026-12-19-standup.md",
+   "review": "own PRs: independent review NOT RUN",
+   "stewardship": "1 fresh review (eBoot #256); 0 contributor reviews; 803 open PRs org-wide",
+   "cost": "unmeasured; one fetch worker, about 10k tokens by the harness line"
   }
  },
  "inventory": {
