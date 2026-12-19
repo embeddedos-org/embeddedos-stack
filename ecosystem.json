@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
   "org": "embeddedos-org",
-  "generatedAt": "2026-12-13T03:02:15.693Z",
-  "totalRepos": 29,
-  "lastUpdated": "2026-12-13",
+  "generatedAt": "2026-12-19T03:02:12.250Z",
+  "totalRepos": 30,
+  "lastUpdated": "2026-12-19",
   "defaults": {
     "branch": "master",
     "nodeVersion": "22",
@@ -97,8 +97,8 @@
       ],
       "eosConfig": true,
       "archived": false,
-      "stars": 10,
-      "updatedAt": "2026-12-12T01:03:28Z"
+      "stars": 11,
+      "updatedAt": "2026-12-17T09:37:30Z"
     },
     {
       "name": "eApps",
@@ -306,8 +306,8 @@
       ],
       "eosConfig": true,
       "archived": false,
-      "stars": 24,
-      "updatedAt": "2026-12-12T01:03:37Z"
+      "stars": 34,
+      "updatedAt": "2026-12-18T10:03:55Z"
     },
     {
       "name": "eDB",
@@ -507,7 +507,7 @@
       "eosConfig": true,
       "archived": false,
       "stars": 11,
-      "updatedAt": "2026-12-12T10:12:43Z"
+      "updatedAt": "2026-12-17T09:33:40Z"
     },
     {
       "name": "eLLM",
@@ -667,8 +667,8 @@
       ],
       "eosConfig": false,
       "archived": false,
-      "stars": 1,
-      "updatedAt": "2026-12-12T01:03:55Z"
+      "stars": 0,
+      "updatedAt": "2026-12-15T04:45:54Z"
     },
     {
       "name": "eNet",
@@ -846,8 +846,8 @@
       ],
       "eosConfig": true,
       "archived": false,
-      "stars": 24,
-      "updatedAt": "2026-12-12T01:04:02Z"
+      "stars": 34,
+      "updatedAt": "2026-12-18T10:02:50Z"
     },
     {
       "name": "eos-aero",
@@ -1146,6 +1146,31 @@
       "updatedAt": "2026-12-12T01:04:12Z",
       "status": "planned",
       "implementedIn": "eos"
+    },
+    {
+      "name": "eSkill-Pilot",
+      "repo": "embeddedos-org/eSkill-Pilot",
+      "path": "web/eSkill-Pilot",
+      "type": "web",
+      "platform": "web",
+      "stack": [
+        "javascript"
+      ],
+      "tier": 5,
+      "description": "ePilot-Skill",
+      "language": "JavaScript",
+      "defaultBranch": "master",
+      "testCommand": "echo \"No test command defined\"",
+      "buildCommand": "echo \"No build command defined\"",
+      "installCommand": "echo \"No install command defined\"",
+      "releaseTarget": [],
+      "ciRunner": "ubuntu-latest",
+      "requiresSecrets": [],
+      "tags": [],
+      "eosConfig": false,
+      "archived": false,
+      "stars": 0,
+      "updatedAt": "2026-12-15T05:24:02Z"
     },
     {
       "name": "eSyncBridge-Agents",
