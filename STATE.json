@@ -2,7 +2,7 @@
  "_signed": "Signed: av_grogu",
  "_note": "Grogu's state. Live repos win over this file; this file wins over the memory log.",
  "agent": "av_grogu",
- "last_run": "2026-12-14",
+ "last_run": "2026-12-18",
  "repos": {
   "eos": {
    "last_worked": "2026-12-06",
@@ -1216,7 +1216,7 @@
   }
  },
  "domains": {
-  "pointer": 6,
+  "pointer": 5,
   "roster": [
    "aerospace",
    "space-satellite",
@@ -1304,11 +1304,17 @@
     "outputs": []
    },
    "ev-charging": {
-    "pipeline_stage": "inherited-unverified:selected",
+    "pipeline_stage": "selected",
     "reference_product": "eBMS-100A",
-    "hardware_use_case": null,
-    "last_researched": null,
-    "outputs": []
+    "hardware_use_case": "Inside the other loop's use case (eBMS-100A as battery guardian of a depot charging post, eNet #8 and #31), the guardian half alone: the BMS's charge-inhibit decision - from per-cell voltage, pack current and temperature it publishes charge limits and, on a cell over voltage, pack over current or over temperature, opens the charge path and holds it open until an explicit clear - shown first in EoSim against a pack whose cells can diverge and whose state of charge follows the current. Not included: the charger, OCPP, ISO 15118 or any vehicle link (the other loop's lane), balancing, state-of-health estimation, any timing figure, any IEC, UL or EU-regulation claim, any hardware run. Today the product is three files; the parts list has no part that can interrupt current, no shunt, no temperature sensor and no supply part; no STM32G4 board entry; the simulator's pack charges at one rate whatever the current and cannot hold a cell fault; nothing supported",
+    "last_researched": "2026-12-18 (av_grogu, domain run, cycle 2)",
+    "outputs": [
+     "briefs/2026-12-18-domain.md",
+     "growth-backlog rows 110-112 (G-EV-01/02/03)",
+     "issue EoSim #213; hardware-repository issue not filed (repository refused in this session)"
+    ],
+    "other_loop": "eNet #8 (EV1, OCPP target and use case) and #31 (EV8/EV3), both merged; found by search 2026-12-18",
+    "signed": "av_grogu"
    },
    "rail-transit": {
     "pipeline_stage": "selected",
@@ -1905,7 +1911,7 @@
    }
   },
   "walk": "av_grogu walks the roster from the END backwards (the other loop walks forward from medical-devices) so the two meet in the middle; a hard regulatory date inside 30 days jumps the queue.",
-  "pointer_note": "2026-12-14 domain: rail-transit (7) done, selected by av_grogu; no other-loop work on eTCU-Pro found (issue and PR searches). Next index 6 ev-charging (eBMS-100A), then downward through the inherited-unverified entries (5..0); search the other loop's work before each step. Windows: NERC 2027-01-01 open now; Machinery Regulation day (14 or 20 January 2027) NOT settled - read the consolidated text first-party; EPA OOOOb 2027-01-22 from 2026-12-23; battery passport 2027-02-18 from 2027-01-19 (ev-charging's product is a BMS: check it at that step). Signed: av_grogu",
+  "pointer_note": "2026-12-18 domain: ev-charging (6) done, selected by av_grogu inside the other loop's use case (eNet #8, #31). Next index 5 automotive, then downward (4..0), all inherited-unverified; search the other loop's work before each step (its eNet notes say eBMS-100A has a peer role in the automotive lane: read docs/ocpp-target-decision.md lines 65-69 first). Windows: AFIR (EU) 2025/656 1 January 2027 (public and private points installed or renovated from that day; worker read of a stored first-party copy) - nothing here is a recharging point; NERC 2027-01-01; Machinery Regulation day (14 or 20 January 2027) NOT settled; EPA OOOOb 2027-01-22 from 2026-12-23; battery passport 2027-02-18 from 2027-01-19 (the 2026-08-13 consolidation of (EU) 2023/1542 was not readable: re-check the date). Signed: av_grogu",
   "coverage": {
    "verified_bundles": 0,
    "note": "0/38 covered (a domain counts only with a verified bundle). Stage values are inherited-unverified except where last_researched names av_grogu."
@@ -2464,6 +2470,21 @@
    "cost": "unmeasured (no token meter); one fetch worker ~54k tokens by the harness usage line",
    "ended": "2026-12-15T01:27Z",
    "standup": "briefs/2026-12-14-domain-standup.md"
+  },
+  "2026-12-18 domain": {
+   "slot": "domain",
+   "started": "2026-12-19T01:19Z",
+   "status": "in-progress",
+   "signed": "av_grogu",
+   "resume": "state pulled at 8a37d78; add_repo not a tool (stack already in scope; clone, pull worked). No run of mine recorded for 2026-12-15, -16, -17 or today's main slot: nothing parked, nothing to continue. Live differs from the note: eBoot #256 head fbaadf8 (note: dbc7e2d), commit by srpatcha 2026-12-15T11:50Z, open, blocked",
+   "prs_opened": 0,
+   "prs_merged": 0,
+   "issues_opened": [
+    "EoSim #213"
+   ],
+   "issues_closed": 0,
+   "domain_step": "ev-charging -> pointer 5",
+   "cost": "unmeasured (no token meter); two fetch workers ~151k tokens by the harness usage lines"
   }
  },
  "inventory": {
