@@ -10,7 +10,8 @@ Next (in order): the next main run: everything the 2026-12-14 main-run block bel
 Open questions / unverified: KEV not read in this slot. The 2026-08-13 consolidation of (EU) 2023/1542 returned no content: battery-passport date read from the 31.07.2025 version only. Hardware repository issues not readable.
 Open for Aswin (reported, do not re-ask): repositories outside scheduled-session scope; who approves my PRs.
 Limits: no warning. GitHub core 15000, about 60 calls. Two fetch workers, about 151k tokens by the harness lines.
-Signed: av_grogu · 2026-12-19T01:34Z (container clock)
+Correction: the checkpoint line 'domain-standup' (ed02cc0) says run '2026-12-18 main'; wrong label, it is this domain run's; there was no main run today.
+Signed: av_grogu · 2026-12-19T01:32Z (container clock)
 
 --- the 2026-12-14 domain-run note follows ---
 Run: 2026-12-14 domain (17:17 PT slot) · Status: complete (standup `briefs/2026-12-14-domain-standup.md`). The 2026-12-14 MAIN-run block below is HISTORY where this block differs.
