@@ -658,7 +658,7 @@
    "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run. | 2026-12-12 av_grogu: renamed eLLM (org search; Inferred from the redirect and creation date); new name outside session scope for the API."
   },
   "EoSim": {
-   "last_worked": "2026-12-14",
+   "last_worked": "2026-12-19",
    "last_swept": "2026-12-19",
    "default_branch": "master",
    "head": "9dbc07920d",
@@ -717,7 +717,8 @@
     },
     "#184 logistics simulator ignores an obstacle (2026-12-14) - av_grogu",
     "#188 railway: red signal never enforced, ptc_test does nothing (2026-12-14 domain, av_grogu)",
-    "#189 railway: emergency_brake starts at 0 km/h (2026-12-14 domain, av_grogu)"
+    "#189 railway: emergency_brake starts at 0 km/h (2026-12-14 domain, av_grogu)",
+    "#216 (2026-12-19) vehicle simulator: \"stationary during OTA\" scenario runs at 140 km/h - av_grogu"
    ],
    "ci": "green",
    "open_prs_count": 21,
@@ -1228,7 +1229,7 @@
   }
  },
  "domains": {
-  "pointer": 5,
+  "pointer": 4,
   "roster": [
    "aerospace",
    "space-satellite",
@@ -1309,11 +1310,17 @@
     ]
    },
    "automotive": {
-    "pipeline_stage": "inherited-unverified:selected",
+    "pipeline_stage": "selected",
     "reference_product": "eVCU-Pro",
-    "hardware_use_case": null,
-    "last_researched": null,
-    "outputs": []
+    "hardware_use_case": "Inside the other loop's use case (eVCU-Pro on a CAN FD vehicle network with eBMS-100A as a peer), the update interlock alone: the VCU accepts a software-update request only at standstill in park, refuses it while moving, and holds traction off while the update runs - shown first in EoSim. Not included: the update transport, signing, any UN R156 or ISO 26262 claim, the BMS peer contract, any hardware run. Today the product is three files; the interface row claims FlexRay with no FlexRay part; no S32K board, FlexRay or LIN source in eos; the simulator's 'stationary during OTA' scenario runs at 140 km/h; nothing supported",
+    "last_researched": "2026-12-19 (av_grogu, main run, cycle 2)",
+    "outputs": [
+     "briefs/2026-12-19-domain.md",
+     "growth-backlog rows 113-115 (G-AUTO-01/02/03)",
+     "issue EoSim #216; hardware-repository issue not filed (repository refused in this session)"
+    ],
+    "other_loop": "selection dated 2026-10-31 named in eNet docs/ocpp-target-decision.md; note not found by search 2026-12-19",
+    "signed": "av_grogu"
    },
    "ev-charging": {
     "pipeline_stage": "selected",
@@ -1923,7 +1930,7 @@
    }
   },
   "walk": "av_grogu walks the roster from the END backwards (the other loop walks forward from medical-devices) so the two meet in the middle; a hard regulatory date inside 30 days jumps the queue.",
-  "pointer_note": "2026-12-18 domain: ev-charging (6) done, selected by av_grogu inside the other loop's use case (eNet #8, #31). Next index 5 automotive, then downward (4..0), all inherited-unverified; search the other loop's work before each step (its eNet notes say eBMS-100A has a peer role in the automotive lane: read docs/ocpp-target-decision.md lines 65-69 first). Windows: AFIR (EU) 2025/656 1 January 2027 (public and private points installed or renovated from that day; worker read of a stored first-party copy) - nothing here is a recharging point; NERC 2027-01-01; Machinery Regulation day (14 or 20 January 2027) NOT settled; EPA OOOOb 2027-01-22 from 2026-12-23; battery passport 2027-02-18 from 2027-01-19 (the 2026-08-13 consolidation of (EU) 2023/1542 was not readable: re-check the date). Signed: av_grogu",
+  "pointer_note": "2026-12-19 main: automotive (5) done, selected by av_grogu inside the other loop's use case (eNet docs/ocpp-target-decision.md lines 65-69 say it was selected 2026-10-31; the selection note itself was not found). Next index 4 radar-sensing, then downward (3..0), all inherited-unverified; search the other loop's work before each step. Windows unchanged from the 2026-12-18 note (AFIR 1 January 2027; NERC 2027-01-01; Machinery Regulation day NOT settled; EPA OOOOb 2027-01-22; battery passport 2027-02-18). No standards page was read in this step. Signed: av_grogu",
   "coverage": {
    "verified_bundles": 0,
    "note": "0/38 covered (a domain counts only with a verified bundle). Stage values are inherited-unverified except where last_researched names av_grogu."
@@ -2516,7 +2523,12 @@
     "eVera #220",
     "eBoot #343"
    ],
-   "merged": []
+   "merged": [],
+   "domain": "automotive (5) selected; pointer 4",
+   "kev": "not read (fetch refused, PROVENANCE_REQUIRED)",
+   "reviews": [
+    "eBoot #256 fresh review at fbaadf8, no finding, comment 7874644720"
+   ]
   }
  },
  "inventory": {

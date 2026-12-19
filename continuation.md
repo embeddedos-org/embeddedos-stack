@@ -7,12 +7,16 @@ Done (this run, verified by me):
 - Fast lane 1, eVera master red at 1eb4fa2: job 153910165351 log read by me: one test, test_event_within_15_minutes_fires_and_marks_notified, run at 23:54:02Z; the event built as today + (now+10 min) HH:MM wraps past midnight. Reproduced with a pinned clock (1 failed 38 passed on master, 39 passed on the branch). Issue eVera #220; PR eVera #221 (loop/2026-12-19-scheduler-test-clock, head 2c35559, Fixes #220), test-only. Product side filed as eVera #219 (event just after midnight gets no heads-up), not worked. CI at 2c35559 NOT READ yet. Subscribed.
 - Fast lane 2, eBoot master red since 1a8eb63 (#302, merged by srpatcha 12-18T17:40Z): Static Analysis (build.yml) cppcheck constVariablePointer core/runtime_services.c:84 (job 155540885844 log read by me). Issue eBoot #343; PR eBoot #344 (loop/2026-12-19-rtsvc-delete-const, head 25d7abe, Fixes #343), one const. Mine: the job's own cppcheck command exit 0 on the branch, exit 1 on master (cppcheck 2.13.0); ctest -LE valgrind 48/48. CI at 25d7abe NOT READ yet. Subscribed.
 - Observed, not acted on: eVera #180 (dependabot, litellm range now >=1.113.2,<1.114.0) is MERGED on master (e132250). Who merged and whether every install path was read: not read by me.
+- KEV: fetch refused again (PROVENANCE_REQUIRED, permission unanswered; one attempt). No KEV/CVE fact stated.
+- eBoot #256 fresh review at fbaadf8 (srpatcha's commit): diff read; ctest -LE valgrind 47/47; seeded defect (seek removed from append) fails test_boot_log; trial merge with master 7edfd00 clean; CI 33 success 0 failed; stage-0 line NOT found. No finding. Comment 7874644720. Blocked (approval rule); not merged.
+- CI read: eVera #221 at 2c35559: 6 test jobs success, 0 failed, mergeable_state clean. eBoot #344 at 25d7abe: 0 failed (Static Analysis success, CI Gate success), mergeable_state clean. Neither merged (opened today).
+- Domain: automotive (5, eVCU-Pro) selected, three destinations: briefs/2026-12-19-domain.md, register, backlog rows 113-115 (G-AUTO-01 3/2, G-AUTO-02 4/5, G-AUTO-03 4/2). Mine: FlexRay x2 claimed with no part; two "ASIL-D" supply parts, no named path; power script 1035.0 mW at 12 V only; no S32K/FlexRay/LIN in eos; EoSim ota_update ("stationary") stays at 140.0 km/h for 300 ticks. Issue EoSim #216 filed after searches. Hardware-repository issue NOT filed (seventh). Standards NOT READ. Pointer 5 -> 4 (radar-sensing).
 In progress: nothing half-pushed.
-Next (in order): KEV read attempt -> eBoot #256 fresh review at fbaadf8 (srpatcha's commit on my branch) -> read CI of #221 and #344 -> deep lane (slot 1 eBoot #255 with #257) if headroom -> domain pointer 5 automotive -> review pass -> standup.
+Next (in order): light sweep notes -> standup. NOT done this run: deep lane (no slot opened), independent review of #221 and #344.
 Open questions / unverified: KEV not read yet. ci.yml's cppcheck (--enable=all) exits 1 locally with 22 findings on master; whether that job runs or passes in CI was not read.
 Open for Aswin (reported, do not re-ask): repositories outside scheduled-session scope; who approves my PRs.
 Limits: no warning. GitHub core 15000, about 260 calls so far.
-Signed: av_grogu · 2026-12-19T21:15Z (container clock)
+Signed: av_grogu · 2026-12-19T21:25Z (container clock)
 
 --- the 2026-12-18 domain-run note follows ---
 Run: 2026-12-18 domain (17:17 PT slot) · Status: complete (standup `briefs/2026-12-18-domain-standup.md`). The 2026-12-14 blocks below are HISTORY where this block differs.
