@@ -2474,7 +2474,7 @@
   "2026-12-18 domain": {
    "slot": "domain",
    "started": "2026-12-19T01:19Z",
-   "status": "in-progress",
+   "status": "complete",
    "signed": "av_grogu",
    "resume": "state pulled at 8a37d78; add_repo not a tool (stack already in scope; clone, pull worked). No run of mine recorded for 2026-12-15, -16, -17 or today's main slot: nothing parked, nothing to continue. Live differs from the note: eBoot #256 head fbaadf8 (note: dbc7e2d), commit by srpatcha 2026-12-15T11:50Z, open, blocked",
    "prs_opened": 0,
@@ -2484,7 +2484,9 @@
    ],
    "issues_closed": 0,
    "domain_step": "ev-charging -> pointer 5",
-   "cost": "unmeasured (no token meter); two fetch workers ~151k tokens by the harness usage lines"
+   "cost": "unmeasured (no token meter); two fetch workers ~151k tokens by the harness usage lines",
+   "ended": "2026-12-19T01:34Z",
+   "standup": "briefs/2026-12-18-domain-standup.md"
   }
  },
  "inventory": {

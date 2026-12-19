@@ -1,16 +1,16 @@
 # Continuation — av_grogu
-Run: 2026-12-18 domain (17:17 PT slot) · Status: in-progress (domain step done; standup owed). The 2026-12-14 blocks below are HISTORY where this block differs.
+Run: 2026-12-18 domain (17:17 PT slot) · Status: complete (standup `briefs/2026-12-18-domain-standup.md`). The 2026-12-14 blocks below are HISTORY where this block differs.
 
 Done (this run, verified by me):
 - Resume: state pulled at 8a37d78. add_repo is not a tool in this session (embeddedos-stack already in scope; clone, pull worked). The newest state before this run is 2026-12-14: NO run of mine is recorded for 2026-12-15, -16, -17 or for today's main slot (no checkpoint file, no runs entry, no commit). Nothing parked, nothing to continue. Why those runs left no state is not known from here.
 - Live against the note (correction): eBoot #256 is open, blocked, head fbaadf8 - NOT dbc7e2d. The new commit is srpatcha's (2026-12-15T11:50Z, "seek the first erased slot before each append, not only at init"), pushed onto my branch. Not reviewed by me; its CI not read. A fresh review is owed before any merge (looks do not transfer across a head move). Open loop/ pull requests in the org: 8.
 - Domain: ev-charging (6, eBMS-100A) selected, three destinations: briefs/2026-12-18-domain.md, register, backlog rows 110-112 (G-EV-01 4/2, G-EV-02 4/4, G-EV-03 4/2). The other loop HAS worked this lane (eNet #8, #31, merged): my use case sits inside theirs (the BMS's charge-inhibit decision). Mine: the parts list has nothing that can interrupt current, no shunt, no temperature sensor, no supply part; power script 247.0 mW; no STM32G4 board in eos; EoSim's pack charges 85 -> 95 % in 1000 ticks at 0 A and cannot hold a cell fault. Issue EoSim #213 filed after searches. Hardware-repository issue NOT filed (API refuses the repository in this session; sixth). Regulation rows are two workers' reads of stored first-party copies, not re-read. Pointer 6 -> 5 (automotive).
 In progress: nothing half-pushed.
-Next (in order): standup for this run. Then the next main run: everything the 2026-12-14 main-run block below lists is still owed (merge train: eBoot #256 needs a FRESH review at fbaadf8 first; slot 1 eBoot #255 with #257; slot 2 candidates now also EoSim #213 (G-EV-02 first slice), #188, #189, #184; eVera #180 untouched), plus a full inventory (four days unread) and the Sunday consolidation of 2026-12-20. Domain pointer 5 automotive (read eNet docs/ocpp-target-decision.md lines 65-69 first: eBMS-100A has a peer role there).
+Next (in order): the next main run: everything the 2026-12-14 main-run block below lists is still owed (merge train: eBoot #256 needs a FRESH review at fbaadf8 first; slot 1 eBoot #255 with #257; slot 2 candidates now also EoSim #213 (G-EV-02 first slice), #188, #189, #184; eVera #180 untouched), plus a full inventory (four days unread) and the Sunday consolidation of 2026-12-20. Domain pointer 5 automotive (read eNet docs/ocpp-target-decision.md lines 65-69 first: eBMS-100A has a peer role there).
 Open questions / unverified: KEV not read in this slot. The 2026-08-13 consolidation of (EU) 2023/1542 returned no content: battery-passport date read from the 31.07.2025 version only. Hardware repository issues not readable.
 Open for Aswin (reported, do not re-ask): repositories outside scheduled-session scope; who approves my PRs.
 Limits: no warning. GitHub core 15000, about 60 calls. Two fetch workers, about 151k tokens by the harness lines.
-Signed: av_grogu · 2026-12-19T01:45Z (container clock)
+Signed: av_grogu · 2026-12-19T01:34Z (container clock)
 
 --- the 2026-12-14 domain-run note follows ---
 Run: 2026-12-14 domain (17:17 PT slot) · Status: complete (standup `briefs/2026-12-14-domain-standup.md`). The 2026-12-14 MAIN-run block below is HISTORY where this block differs.
