@@ -2,11 +2,11 @@
  "_signed": "Signed: av_grogu",
  "_note": "Grogu's state. Live repos win over this file; this file wins over the memory log.",
  "agent": "av_grogu",
- "last_run": "2026-12-19",
+ "last_run": "2026-12-20",
  "repos": {
   "eos": {
    "last_worked": "2026-12-06",
-   "last_swept": "2026-12-19",
+   "last_swept": "2026-12-20",
    "default_branch": "master",
    "head": "f1c210cae7",
    "head_date": "2026-12-18T05:43:32Z",
@@ -155,13 +155,13 @@
   },
   "eBoot": {
    "last_worked": "2026-12-19",
-   "last_swept": "2026-12-19",
+   "last_swept": "2026-12-20",
    "default_branch": "master",
    "head": "7edfd00ae6",
    "head_date": "2026-12-18T23:40:17Z",
    "ci_head": "red",
    "ci_culprits": [
-    "Static Analysis"
+    "Static Analysis (read from check-runs page 2; the inventory script reads 100 only)"
    ],
    "open_prs": [
     239,
@@ -367,7 +367,7 @@
   },
   "ebuild": {
    "last_worked": null,
-   "last_swept": "2026-12-19",
+   "last_swept": "2026-12-20",
    "default_branch": "master",
    "head": "d30ae52766",
    "head_date": "2026-12-15T18:04:33Z",
@@ -401,7 +401,7 @@
   },
   "eIPC": {
    "last_worked": "2026-11-24",
-   "last_swept": "2026-12-19",
+   "last_swept": "2026-12-20",
    "default_branch": "master",
    "head": "3634d3798a",
    "head_date": "2026-12-16T17:44:38Z",
@@ -473,7 +473,7 @@
   },
   "eSec": {
    "last_worked": null,
-   "last_swept": "2026-12-19",
+   "last_swept": "2026-12-20",
    "default_branch": "master",
    "head": "e2263533a9",
    "head_date": "2026-12-17T11:40:12Z",
@@ -499,7 +499,7 @@
   },
   "eNet": {
    "last_worked": null,
-   "last_swept": "2026-12-19",
+   "last_swept": "2026-12-20",
    "default_branch": "master",
    "head": "c005e99209",
    "head_date": "2026-12-17T11:32:30Z",
@@ -532,7 +532,7 @@
   },
   "eAI": {
    "last_worked": "2026-11-24",
-   "last_swept": "2026-12-19",
+   "last_swept": "2026-12-20",
    "default_branch": "master",
    "head": "f90c37462f",
    "head_date": "2026-12-14T18:48:58Z",
@@ -600,7 +600,7 @@
   },
   "eNI": {
    "last_worked": "2026-11-16",
-   "last_swept": "2026-12-19",
+   "last_swept": "2026-12-20",
    "default_branch": "master",
    "head": "8d4eb23465",
    "head_date": "2026-12-12T18:52:08Z",
@@ -659,7 +659,7 @@
   },
   "EoSim": {
    "last_worked": "2026-12-19",
-   "last_swept": "2026-12-19",
+   "last_swept": "2026-12-20",
    "default_branch": "master",
    "head": "9dbc07920d",
    "head_date": "2026-12-16T05:32:18Z",
@@ -727,7 +727,7 @@
   },
   "EoStudio": {
    "last_worked": null,
-   "last_swept": "2026-12-19",
+   "last_swept": "2026-12-20",
    "default_branch": "master",
    "head": "108a70372e",
    "head_date": "2026-12-16T11:30:35Z",
@@ -762,7 +762,7 @@
   },
   "eDB": {
    "last_worked": null,
-   "last_swept": "2026-12-19",
+   "last_swept": "2026-12-20",
    "default_branch": "master",
    "head": "262d28455c",
    "head_date": "2026-12-15T23:32:44Z",
@@ -790,7 +790,7 @@
   },
   "eApps": {
    "last_worked": null,
-   "last_swept": "2026-12-19",
+   "last_swept": "2026-12-20",
    "default_branch": "master",
    "head": "0cb927e2ad",
    "head_date": "2026-12-15T05:57:40Z",
@@ -816,7 +816,7 @@
   },
   "eOffice": {
    "last_worked": null,
-   "last_swept": "2026-12-19",
+   "last_swept": "2026-12-20",
    "default_branch": "master",
    "head": "c5e985a426",
    "head_date": "2026-12-14T08:01:30Z",
@@ -835,7 +835,7 @@
   },
   "eBrowser": {
    "last_worked": null,
-   "last_swept": "2026-12-19",
+   "last_swept": "2026-12-20",
    "default_branch": "master",
    "head": "2ee8d7a9ef",
    "head_date": "2026-12-16T17:38:47Z",
@@ -864,7 +864,7 @@
   },
   "eFlow": {
    "last_worked": null,
-   "last_swept": "2026-12-19",
+   "last_swept": "2026-12-20",
    "default_branch": "master",
    "head": "94eaea3f7e",
    "head_date": "2026-12-17T17:54:30Z",
@@ -883,7 +883,7 @@
   },
   "eVera": {
    "last_worked": "2026-12-19",
-   "last_swept": "2026-12-19",
+   "last_swept": "2026-12-20",
    "default_branch": "master",
    "head": "1eb4fa286a",
    "head_date": "2026-12-16T23:50:45Z",
@@ -926,7 +926,7 @@
   },
   "eFirmware": {
    "last_worked": null,
-   "last_swept": "2026-12-19",
+   "last_swept": "2026-12-20",
    "default_branch": "master",
    "head": "61e882767e",
    "head_date": "2026-12-15T01:15:37Z",
@@ -945,7 +945,7 @@
   },
   "eos-health": {
    "last_worked": null,
-   "last_swept": "2026-12-19",
+   "last_swept": "2026-12-20",
    "default_branch": "main",
    "head": "269623f568",
    "head_date": "2026-12-16T05:45:27Z",
@@ -974,7 +974,7 @@
   },
   "eos-aero": {
    "last_worked": null,
-   "last_swept": "2026-12-19",
+   "last_swept": "2026-12-20",
    "default_branch": "master",
    "head": "c4df0d5dc5",
    "head_date": "2026-12-12T18:04:17Z",
@@ -1087,7 +1087,7 @@
   },
   "embeddedos-stack": {
    "last_worked": "2026-11-16",
-   "last_swept": "2026-12-19",
+   "last_swept": "2026-12-20",
    "default_branch": "master",
    "head": "bf799e0a23",
    "head_date": "2026-12-13T18:53:16Z",
@@ -1146,7 +1146,7 @@
   },
   "www.embeddedos.org": {
    "last_worked": null,
-   "last_swept": "2026-12-19",
+   "last_swept": "2026-12-20",
    "default_branch": "master",
    "head": "e9445645b5",
    "head_date": "2026-12-16T11:43:25Z",
@@ -1180,7 +1180,7 @@
   },
   "embeddedos-org": {
    "last_worked": null,
-   "last_swept": "2026-12-19",
+   "last_swept": "2026-12-20",
    "default_branch": "master",
    "head": "cba2d280c9",
    "head_date": "2026-12-17T23:39:23Z",
@@ -2556,12 +2556,19 @@
    "cost": "unmeasured (no token meter); one fetch worker ~98k tokens by the harness usage line",
    "ended": "2026-12-20T01:29Z",
    "standup": "briefs/2026-12-19-domain-standup.md"
+  },
+  "2026-12-20": {
+   "slot": "main",
+   "started": "2026-12-20T20:46Z",
+   "status": "in-progress",
+   "signed": "av_grogu",
+   "resume": "state pulled at 8a42fbf; add_repo not a tool; live agrees with the note (eVera #221 2c35559 clean, eBoot #344 25d7abe clean, eBoot #256 fbaadf8 blocked)"
   }
  },
  "inventory": {
-  "taken_at": "2026-12-19T20:47:59Z",
-  "path": "inventory/2026-12-19/ (untracked; scripts/inventory.py, 178 API calls)",
-  "method": "script; 22 of 24 repositories (eosllm and the hardware repository refuse the old names); open PRs 803, open issues 1299 (mine, counted from the dumps); red default branches: eBoot (Static Analysis since #302), eVera (one time-of-day test), embeddedos-stack (bf799e0, unchanged), www"
+  "taken_at": "2026-12-20T20:48:07Z",
+  "path": "inventory/2026-12-20/ (untracked; scripts/inventory.py, 178 API calls)",
+  "method": "script; 22 of 24 repositories (eosllm and the hardware repository refuse the old names); open PRs 814, open issues 1314 (mine, counted from the dumps); red default branches: eBoot 7edfd00 (Static Analysis; the script printed green because it reads the first 100 check runs only - corrected by my read of page 2), eVera 1eb4fa2, embeddedos-stack bf799e0, www; ebuild pending"
  },
  "automation": {
   "_signed": "Signed: av_grogu",

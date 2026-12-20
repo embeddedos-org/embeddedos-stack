@@ -1,0 +1,1 @@
+{"ts": "2026-12-20T20:51:02Z", "run": "2026-12-20 main", "unit": "resume-inventory", "status": "done", "detail": "resume at 8a42fbf, live agrees (eVera #221, eBoot #344 clean; eBoot #256 blocked); inventory 22/24; red: eBoot (script missed it: >100 check runs), eVera, stack, www", "headroom": "plenty", "signed": "av_grogu"}
