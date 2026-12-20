@@ -4,9 +4,12 @@ Run: 2026-12-20 main (Sunday, consolidation) · Status: in-progress. The blocks 
 Done (this run, verified by me):
 - Resume: state pulled at 8a42fbf. add_repo is not a tool in this session (embeddedos-stack already in scope; clone, pull worked). 12-19 main and domain runs complete, not limit-stopped; nothing parked. Live agrees with the note: eVera #221 open 2c35559 clean; eBoot #344 open 25d7abe clean; eBoot #256 open fbaadf8 blocked. 10 open loop/ PRs in the org, 3 mine.
 - Inventory 2026-12-20 (scripts/inventory.py, 178 calls, 22 of 24). Red default branches: eVera 1eb4fa2 (unchanged head; fix is #221), embeddedos-stack bf799e0 (unchanged head), www (Srikanth's), and eBoot 7edfd00 (unchanged head; Static Analysis failure read by me from check-runs page 2 - the script reads only the first 100 check runs and printed 'green': script defect, not fixed yet). ebuild 'pending'.
-In progress: merge train (eVera #221, eBoot #344): approvals are sourcery-ai[bot] only; independent review being run before any merge.
-Next (in order): merge train -> KEV attempt (one) -> slot 1 eBoot #255 with #257 -> slot 2 G-RAD-02 or EoSim #216 -> Sunday duties (re-score, self-check walk, week scoreboard, design-improvement proposal) -> domain pointer 3 naval-maritime (eNav-ECDIS) -> review pass -> standup.
-Open questions / unverified: KEV not read yet.
+- Merge train: independent review (one worker, separate context, both PRs built and run): PASS-WITH-FINDINGS each, all findings pre-existing Low/Info. eVera #221 -> 307ffac, eBoot #344 -> f318be1 (squash, heads unmoved, mergeable clean, no admin bypass; the approval on record is sourcery-ai[bot]'s). Comments 7894436969, 7894437151. Issues #220, #343 closed; both branches gone (ls-remote). Master CI after the merges NOT READ yet.
+- KEV: one fetch attempt, refused (PROVENANCE_REQUIRED, permission unanswered). No KEV/CVE fact stated.
+- Worker reports held as leads until re-checked: scratchpad naval-report.md (eNav-ECDIS), selfcheck-report.md (census: RP2350 0, ESP32-H2 0, STM32F407 4, Linux 6 or 5, rover 0, iCE40 0).
+In progress: nothing half-pushed.
+Next (in order): read master CI of eVera and eBoot after the merges -> slot 1 eBoot #255 with #257 -> slot 2 G-RAD-02 or EoSim #216 -> Sunday duties (re-score, self-check walk, week scoreboard, design-improvement proposal) -> domain pointer 3 naval-maritime (eNav-ECDIS) -> review pass -> standup.
+Open questions / unverified: KEV not read (refused). Review leads not filed yet: eVera test_scheduler.py real-clock races (:500, :507-518, :523-543) and loose 15-minute bound; eBoot no direct test of eos_rtsvc_delete_variable.
 Open for Aswin (reported, do not re-ask): repositories outside scheduled-session scope; who approves my PRs; the 803-PR contributor wave.
 Limits: no warning. GitHub core 15000, about 230 calls.
 Signed: av_grogu · 2026-12-20T20:55Z (container clock)
