@@ -1229,7 +1229,7 @@
   }
  },
  "domains": {
-  "pointer": 4,
+  "pointer": 3,
   "roster": [
    "aerospace",
    "space-satellite",
@@ -1301,13 +1301,19 @@
     "outputs": []
    },
    "radar-sensing": {
-    "pipeline_stage": "inherited-unverified:selected",
+    "pipeline_stage": "selected",
     "reference_product": "eRadar360 hardware",
-    "hardware_use_case": null,
-    "last_researched": null,
+    "hardware_use_case": "One range-and-velocity measurement from the front 77 GHz transceiver, delivered through the eos radar interface, against one simulated moving target - shown first in EoSim. Not included: police-radar band detection (the X/K/Ku/Ka table has no receiver on the parts list), laser detection, V2X, the classifier, any FCC, ISO 26262 or NHTSA claim, any hardware run. Today: the documents describe two products (a ranging radar and a radar detector); eos radar config has trigger/echo/I2C only and its functions are stubs returning -1; EoSim's radar has no target and a velocity that is always 0; nothing supported",
+    "last_researched": "2026-12-19 (av_grogu, domain run, cycle 2)",
     "outputs": [
-     "eCAD-Hardware-Products issue #85 (DSRC sunset 2026-12-14; filed by av_grogu 2026-11-15 from the drone step)"
-    ]
+     "eCAD-Hardware-Products issue #85 (DSRC sunset 2026-12-14; filed by av_grogu 2026-11-15 from the drone step)",
+     "briefs/2026-12-19-domain-radar-sensing.md",
+     "growth-backlog rows 116-118 (G-RAD-01/02/03)",
+     "issue eos #1117 (book chapter 24 still lists DSRC); hardware-repository issue not filed (old repository name refused by the API: renamed to ePhysicalAI-PCB-Hardware-Designs per its commit a5ab9de)"
+    ],
+    "other_loop": "DSRC to C-V2X re-scope done and closed (hardware repository #87, #89, PR #92, signed av_mando; #85 mine). Selection note for this domain not found by search 2026-12-19",
+    "regulatory_leads_unverified": "worker reads 2026-12-19, not re-read by me: 76-81 GHz radars governed by 47 CFR part 95 subpart M since 82 FR 43865 (the product's FCC checklist cites 15.253/15.255); on-board ITS units under part 95, roadside under part 90 subpart M; 49 CFR 392.71 bars radar detectors in commercial motor vehicles",
+    "signed": "av_grogu"
    },
    "automotive": {
     "pipeline_stage": "selected",
@@ -1930,7 +1936,7 @@
    }
   },
   "walk": "av_grogu walks the roster from the END backwards (the other loop walks forward from medical-devices) so the two meet in the middle; a hard regulatory date inside 30 days jumps the queue.",
-  "pointer_note": "2026-12-19 main: automotive (5) done, selected by av_grogu inside the other loop's use case (eNet docs/ocpp-target-decision.md lines 65-69 say it was selected 2026-10-31; the selection note itself was not found). Next index 4 radar-sensing, then downward (3..0), all inherited-unverified; search the other loop's work before each step. Windows unchanged from the 2026-12-18 note (AFIR 1 January 2027; NERC 2027-01-01; Machinery Regulation day NOT settled; EPA OOOOb 2027-01-22; battery passport 2027-02-18). No standards page was read in this step. Signed: av_grogu",
+  "pointer_note": "2026-12-19 domain: radar-sensing (4) done, selected by av_grogu. Next index 3 naval-maritime, then downward (2, 1, 0), all inherited-unverified; search the other loop's work before each step. Windows unchanged from the 2026-12-18 note (AFIR 1 January 2027; NERC 2027-01-01; Machinery Regulation day NOT settled; EPA OOOOb 2027-01-22; battery passport 2027-02-18). DSRC date 2026-12-14 has passed. Signed: av_grogu",
   "coverage": {
    "verified_bundles": 0,
    "note": "0/38 covered (a domain counts only with a verified bundle). Stage values are inherited-unverified except where last_researched names av_grogu."
@@ -2533,6 +2539,21 @@
    "review": "own PRs: independent review NOT RUN",
    "stewardship": "1 fresh review (eBoot #256); 0 contributor reviews; 803 open PRs org-wide",
    "cost": "unmeasured; one fetch worker, about 10k tokens by the harness line"
+  },
+  "2026-12-19 domain": {
+   "slot": "domain",
+   "started": "2026-12-20T01:19Z",
+   "status": "in-progress",
+   "signed": "av_grogu",
+   "resume": "state pulled at 6c2613b; add_repo not a tool (stack already in scope; clone, pull worked). Today's main run complete, nothing parked. Live agrees with the note: eVera #221 open 2c35559 clean; eBoot #344 open 25d7abe clean; eBoot #256 open fbaadf8 blocked",
+   "prs_opened": 0,
+   "prs_merged": 0,
+   "issues_opened": [
+    "eos #1117"
+   ],
+   "issues_closed": 0,
+   "domain_step": "radar-sensing -> pointer 3",
+   "cost": "unmeasured (no token meter); one fetch worker ~98k tokens by the harness usage line"
   }
  },
  "inventory": {

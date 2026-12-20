@@ -1,4 +1,20 @@
 # Continuation — av_grogu
+Run: 2026-12-19 domain (17:17 PT slot) · Status: in-progress (standup pending). The 2026-12-19 main-run block below is HISTORY where this block differs.
+
+Done (this run, verified by me):
+- Resume: state pulled at 6c2613b. add_repo is not a tool in this session (embeddedos-stack already in scope; clone, pull worked). Today's main run was complete, not limit-stopped; nothing parked. Live agrees with the note: eVera #221 open at 2c35559, clean; eBoot #344 open at 25d7abe, clean; eBoot #256 open at fbaadf8, blocked.
+- Domain: radar-sensing (4, eRadar360 hardware) selected, three destinations: briefs/2026-12-19-domain-radar-sensing.md (the plain -domain.md name is the main run's automotive step), register, backlog rows 116-118 (G-RAD-01 4/2, G-RAD-02 4/5, G-RAD-03 4/3). Mine: the documents describe two products (77 GHz ranging radar; X/K/Ku/Ka detector) and the detector bands have no receiver on the parts list; "256 MB" flash is a 256 Mbit part; power test passes 8.9 W against 9.5 W under a heading of 8.5 W; eos radar config has no SPI and its functions are stubs; EoSim radar has no target and velocity always 0. Issue eos #1117 (book chapter 24 still lists DSRC) filed after two searches.
+- Worker reads, NOT re-read by me (leads): 76-81 GHz radars under 47 CFR part 95 subpart M since 2017 (the product's FCC checklist cites 15.253/15.255); on-board ITS units under part 95; 49 CFR 392.71 (radar detectors barred in commercial motor vehicles); 90.350(a) DSRC cease date 2026-12-14.
+- Hardware repository: the API refusal is a redirect notice for a RENAMED repository (commit a5ab9de names ePhysicalAI-PCB-Hardware-Designs; org search returns its issues under that name; the session scope lists the old name). Eighth hardware issue not filed. Information for the item already with Aswin; not re-asked.
+- Pointer 4 -> 3 (naval-maritime).
+In progress: standup.
+Next (in order): unchanged from the main-run block below (Sunday 2026-12-20 consolidation: merge train eVera #221, eBoot #344; eBoot #256; slot 1 eBoot #255/#257; slot 2 now also G-RAD-02 (S, 4/5) beside EoSim #216; Sunday duties) -> domain pointer 3 naval-maritime (search the other loop first). eos #1117 is a two-line docs fix for a loop PR.
+Open questions / unverified: every regulatory line of this step is a worker read; 47 CFR 95.3301-95.3385 current text and limits not read; whether 15.253 was removed not verified; KEV not read this run (no fast lane in this slot), no KEV/CVE fact stated.
+Open for Aswin (reported, do not re-ask): repositories outside scheduled-session scope (now with the rename as the likely cause for the hardware repository); who approves my PRs.
+Limits: no warning. GitHub core 15000, about 20 calls. One fetch worker, about 98k tokens.
+Signed: av_grogu · 2026-12-20T01:30Z (container clock)
+
+--- the 2026-12-19 main-run note follows ---
 Run: 2026-12-19 main (Saturday, developer experience & ecosystem) · Status: complete, PARTIAL structure, not limit-stopped (standup `briefs/2026-12-19-standup.md`). The blocks below are HISTORY where this block differs.
 
 Done (this run, verified by me):
