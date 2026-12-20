@@ -5,7 +5,7 @@
  "last_run": "2026-12-20",
  "repos": {
   "eos": {
-   "last_worked": "2026-12-06",
+   "last_worked": "2026-12-20",
    "last_swept": "2026-12-20",
    "default_branch": "master",
    "head": "f1c210cae7",
@@ -151,18 +151,17 @@
    "ci": "green",
    "open_prs_count": 160,
    "open_issues_count": 466,
-   "swept": "2026-12-19 (av_grogu, inventory script)"
+   "swept": "2026-12-19 (av_grogu, inventory script)",
+   "notes_2026_12_20": "#1118 (NMEA checksum), #1119 (GP talker only) filed; #1117 open"
   },
   "eBoot": {
-   "last_worked": "2026-12-19",
+   "last_worked": "2026-12-20",
    "last_swept": "2026-12-20",
    "default_branch": "master",
-   "head": "7edfd00ae6",
+   "head": "f318be1003",
    "head_date": "2026-12-18T23:40:17Z",
-   "ci_head": "red",
-   "ci_culprits": [
-    "Static Analysis (read from check-runs page 2; the inventory script reads 100 only)"
-   ],
+   "ci_head": "green",
+   "ci_culprits": [],
    "open_prs": [
     239,
     235,
@@ -363,7 +362,8 @@
    "ci": "red",
    "open_prs_count": 38,
    "open_issues_count": 36,
-   "swept": "2026-12-19 (av_grogu, inventory script)"
+   "swept": "2026-12-19 (av_grogu, inventory script)",
+   "notes_2026_12_20": "#344 merged f318be1 (master green, 28 success); #345 open 0f05357 (Fixes #257; CI 0 failed; stage-0 444 free; blocked on approval); #256 open fbaadf8 blocked; open and mine: #255, #258"
   },
   "ebuild": {
    "last_worked": null,
@@ -658,7 +658,7 @@
    "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run. | 2026-12-12 av_grogu: renamed eLLM (org search; Inferred from the redirect and creation date); new name outside session scope for the API."
   },
   "EoSim": {
-   "last_worked": "2026-12-19",
+   "last_worked": "2026-12-20",
    "last_swept": "2026-12-20",
    "default_branch": "master",
    "head": "9dbc07920d",
@@ -723,7 +723,8 @@
    "ci": "green",
    "open_prs_count": 21,
    "open_issues_count": 40,
-   "swept": "2026-12-19 (av_grogu, inventory script)"
+   "swept": "2026-12-19 (av_grogu, inventory script)",
+   "notes_2026_12_20": "#221 open 85af9ef (Fixes #216; CI 26 success 0 failed; blocked on approval); #222 filed (maritime heading); 65 of 272 scenarios no-op by scripts/noop_scenarios.py"
   },
   "EoStudio": {
    "last_worked": null,
@@ -882,20 +883,13 @@
    "swept": "2026-12-19 (av_grogu, inventory script)"
   },
   "eVera": {
-   "last_worked": "2026-12-19",
+   "last_worked": "2026-12-20",
    "last_swept": "2026-12-20",
    "default_branch": "master",
-   "head": "1eb4fa286a",
+   "head": "307ffac3ec",
    "head_date": "2026-12-16T23:50:45Z",
-   "ci_head": "red",
-   "ci_culprits": [
-    "🧪 Test — Python 3.11 / macos-latest",
-    "🧪 Test — Python 3.12 / windows-2022",
-    "🧪 Test — Python 3.12 / macos-latest",
-    "🧪 Test — Python 3.11 / windows-2022",
-    "🧪 Test — Python 3.11 / ubuntu-22.04",
-    "🧪 Test — Python 3.12 / ubuntu-22.04"
-   ],
+   "ci_head": "green",
+   "ci_culprits": [],
    "open_prs": [
     148,
     146,
@@ -922,7 +916,8 @@
    "issues_filed": [
     "#219 (2026-12-19) scheduler: event just after midnight gets no heads-up - av_grogu",
     "#220 (2026-12-19) upcoming-event test fails 23:50-23:59, master red at 1eb4fa2 - av_grogu"
-   ]
+   ],
+   "notes_2026_12_20": "#221 merged 307ffac (master green, 6 test jobs); #224 filed (two litellm ranges over four install paths); #219 unworked"
   },
   "eFirmware": {
    "last_worked": null,
@@ -2567,9 +2562,32 @@
   "2026-12-20": {
    "slot": "main",
    "started": "2026-12-20T20:46Z",
-   "status": "in-progress",
+   "status": "complete",
    "signed": "av_grogu",
-   "resume": "state pulled at 8a42fbf; add_repo not a tool; live agrees with the note (eVera #221 2c35559 clean, eBoot #344 25d7abe clean, eBoot #256 fbaadf8 blocked)"
+   "resume": "state pulled at 8a42fbf; add_repo not a tool; live agrees with the note (eVera #221 2c35559 clean, eBoot #344 25d7abe clean, eBoot #256 fbaadf8 blocked)",
+   "prs_opened": [
+    "eBoot #345 (0f05357, Fixes #257)",
+    "EoSim #221 (85af9ef, Fixes #216)"
+   ],
+   "prs_merged": [
+    "eVera #221 -> 307ffac",
+    "eBoot #344 -> f318be1"
+   ],
+   "issues_opened": [
+    "EoSim #222",
+    "eos #1118",
+    "eos #1119",
+    "eVera #224"
+   ],
+   "issues_closed": [
+    "eVera #220",
+    "eBoot #343"
+   ],
+   "domain_step": "naval-maritime (specified by the other loop; checks added) -> pointer 2",
+   "kev": "not read (fetch refused)",
+   "cost": "unmeasured (no token meter); six workers, about 741k tokens by the harness usage lines",
+   "standup": "briefs/2026-12-20-standup.md",
+   "ended": "2026-12-20T21:25Z (container clock; may under-read)"
   }
  },
  "inventory": {
@@ -2662,6 +2680,22 @@
    "shared_gap": "cloud messaging (eos MQTT publish/subscribe return -1, net.c:331-343) and monitoring absent for every target",
    "brief": "briefs/2026-12-13-research.md §B",
    "confidence": "worker census of 10 clones + my spot-checks (net.c, rp2350/esp32-h2/yosys greps, rpi4 flash stub)"
+  },
+  "2026-12-20": {
+   "signed": "av_grogu",
+   "walkable": "0 of 6",
+   "links_exist": {
+    "RP2350": "0/8",
+    "ESP32-H2": "0/8",
+    "STM32F407": "4/8",
+    "Linux-capable": "6/8 (5 on the RPi4 port)",
+    "Rover+Jetson": "0/8",
+    "iCE40": "0/8"
+   },
+   "counting": "EXISTS only; differences against 12-13 (STM32F407 -1, Linux +2, Rover -2) are this worker's counting rule, nothing landed or regressed; the weekly figures are not comparable",
+   "shared_gap": "cloud messaging (eos MQTT publish/subscribe return -1, net.c:331-343; no TLS in eos/net) and monitoring absent for every target",
+   "brief": "briefs/2026-12-20-research.md §B",
+   "confidence": "worker census of 8 clones + my spot-checks (rp2350, esp32-h2, ice40 greps; net.c; rpi4 flash; CAN stubs)"
   }
  },
  "new_repos_seen": [

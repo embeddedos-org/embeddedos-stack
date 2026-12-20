@@ -11,6 +11,7 @@ REPOS = ["eos","eBoot","ebuild","eIPC","eSec","eNet","eAI","eNI","eosllm","EoSim
 # directory is git-ignored: it is re-derivable and is not state.
 OUT = (pathlib.Path(__file__).resolve().parent.parent / "inventory"
        / datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d"))
+OUT.mkdir(parents=True, exist_ok=True)  # a fresh clone has no inventory/ directory
 calls = 0
 def api(path, paginate=False):
     global calls
@@ -51,7 +52,18 @@ for r in (sys.argv[1:] or REPOS):
     br = meta["default_branch"]
     head = api(f"{base}/commits/{br}")
     sha = head.get("sha", "")
-    cr = api(f"{base}/commits/{sha}/check-runs?per_page=100")
+    # Page through the check runs: a head with more than 100 of them (eBoot)
+    # read green on 2026-12-20 while a failed run sat on page 2.
+    cr = {"check_runs": []}
+    for page in range(1, 11):
+        part = api(f"{base}/commits/{sha}/check-runs?per_page=100&page={page}")
+        if "_error" in part:
+            cr = part if page == 1 else cr
+            break
+        runs = part.get("check_runs") or []
+        cr["check_runs"].extend(runs)
+        if len(runs) < 100:
+            break
     st = api(f"{base}/commits/{sha}/status")
     runs = api(f"{base}/actions/runs?branch={br}&per_page=30")
     pulls = api(f"{base}/pulls?state=open&per_page=100", paginate=True)

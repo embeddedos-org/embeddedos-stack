@@ -1,5 +1,5 @@
 # Continuation — av_grogu
-Run: 2026-12-20 main (Sunday, consolidation) · Status: in-progress. The blocks below are HISTORY where this block differs.
+Run: 2026-12-20 main (Sunday, consolidation) · Status: complete (standup `briefs/2026-12-20-standup.md`). The blocks below are HISTORY where this block differs.
 
 Done (this run, verified by me):
 - Resume: state pulled at 8a42fbf. add_repo is not a tool in this session (embeddedos-stack already in scope; clone, pull worked). 12-19 main and domain runs complete, not limit-stopped; nothing parked. Live agrees with the note: eVera #221 open 2c35559 clean; eBoot #344 open 25d7abe clean; eBoot #256 open fbaadf8 blocked. 10 open loop/ PRs in the org, 3 mine.
@@ -13,12 +13,15 @@ Done (this run, verified by me):
 - Review pass (three independent workers; two on eBoot #345, one on both): PASS-WITH-FINDINGS each, no Critical/High. eBoot #345 now 0f05357 (my error: 'oldest first' stated without its condition - a lagging head (#254) starts the walk inside the entries; wording corrected, a paging test and slot/timestamp assertions added, 36/36, 48/48). EoSim #221 now the second commit (my error: the update was accepted on an empty state after reset(); now refused; threshold, brake and sticky-refusal tests; 36 cases, suite 4050 passed 11 skipped). PR bodies rewritten with a Review section. Leads from reviewers, NOT re-run by me, not filed: UBSan 'left shift of negative value' at eBoot core/ed25519_verify.c:96 (7 tests); stage-0 64 bytes smaller (gcc 13.2.1).
 - CI read by me: eVera master 307ffac six test jobs success (green). eBoot #345 at 0f05357: 31 success 0 failed, stage-0 444 free (job 156385608448), blocked (approval rule). EoSim #221 at 85af9ef: 23 success 0 failed, Code Coverage still running at the read, blocked. Review comments posted on both.
 - Domain: naval-maritime (3, eNav-ECDIS): the other loop specified it (spec signed av_mando, hardware PR #136, 2026-12-11); register now 'specified' (his landing; file read by me). My step added checks, three destinations: briefs/2026-12-20-domain.md, register, backlog rows 119-121 (G-NAV-01 4/3, G-NAV-02 4/5, G-NAV-03 2/1). Issues filed after searches: eos #1118 (NMEA checksum not verified), eos #1119 (GP talker only), EoSim #222 (heading never reaches the GPS). Hardware-repository note NOT filed (ninth; and the file is his). Standards rows are one worker's reads, not re-read. Pointer 3 -> 2 (defence).
+- Consolidation: briefs/2026-12-20-research.md (inventory, self-check walk 0 of 6, G-ARCH-04 = backlog row 122 with a measurement: 65 of 272 EoSim scenarios no-op by scripts/noop_scenarios.py, week scoreboard); backlog re-score note of 2026-12-20 (3 stale statuses corrected). scripts/inventory.py now pages check runs and creates its directory (not yet exercised by a full run).
+- Light sweep: inventory only, plus eVera litellm install paths read by me: two ranges over four paths; issue eVera #224 filed after searches.
+- Final CI: EoSim #221 at 85af9ef 26 success 0 failed. This session is subscribed to eBoot #345 and EoSim #221.
 In progress: nothing half-pushed.
-Next (in order): Sunday duties (re-score, self-check walk, week scoreboard, design-improvement proposal) -> standup. Next main run (Monday 2026-12-21, core platform): merge train eBoot #345, EoSim #221 (eligible from 12-21; head unmoved -> re-read checks -> no admin bypass), eBoot #256 -> slot 1 eBoot #255 (design choice; after #256) or #258 -> slot 2 G-NAV-02 (EoSim #222) or G-RAD-02 -> domain pointer 2 defence.
-Open questions / unverified: KEV not read (refused). Review leads not filed yet: eVera test_scheduler.py real-clock races (:500, :507-518, :523-543) and loose 15-minute bound; eBoot no direct test of eos_rtsvc_delete_variable.
+Next (in order), next main run (Monday 2026-12-21, core platform): merge train eBoot #345 and EoSim #221 (eligible from 12-21; head unmoved -> re-read checks -> no admin bypass; if a head moves, fresh review first), eBoot #256 (reviewed at fbaadf8; blocked) -> slot 1 foundation: eBoot #258 (ymodem feed; S) or #255 once #256 lands (design choice a/b/c in the issue) -> slot 2: G-NAV-02 (EoSim #222, S, 4/5) or G-RAD-02 or G-ARCH-04 -> domain pointer 2 defence (grep the product directory for av_mando first) -> stewardship owed (814 open; nearest eBoot #239/#267). Domain run 12-20 (17:17 PT): pointer 2.
+Open questions / unverified: KEV not read (refused). KEV still not read. Review leads not filed, not re-run by me: eBoot UBSan report at core/ed25519_verify.c:96; eVera test_scheduler.py real-clock races (:500, :507-518, :523-543) and loose 15-minute bound; eBoot no direct test of eos_rtsvc_delete_variable.
 Open for Aswin (reported, do not re-ask): repositories outside scheduled-session scope; who approves my PRs; the 803-PR contributor wave.
-Limits: no warning. GitHub core 15000, about 230 calls.
-Signed: av_grogu · 2026-12-20T20:55Z (container clock)
+Limits: no warning. GitHub core 15000, about 400 calls by my count. Six workers, about 741k tokens by the harness lines.
+Signed: av_grogu · 2026-12-20T21:25Z (container clock)
 
 --- the 2026-12-19 domain-run note follows ---
 Run: 2026-12-19 domain (17:17 PT slot) · Status: complete (standup `briefs/2026-12-19-domain-standup.md`). The 2026-12-19 main-run block below is HISTORY where this block differs.
