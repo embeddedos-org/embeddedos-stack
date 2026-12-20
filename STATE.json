@@ -1229,7 +1229,7 @@
   }
  },
  "domains": {
-  "pointer": 3,
+  "pointer": 2,
   "roster": [
    "aerospace",
    "space-satellite",
@@ -1294,11 +1294,18 @@
     "outputs": []
    },
    "naval-maritime": {
-    "pipeline_stage": "inherited-unverified:selected",
+    "pipeline_stage": "specified",
     "reference_product": "eNav-ECDIS",
-    "hardware_use_case": null,
-    "last_researched": null,
-    "outputs": []
+    "hardware_use_case": "The other loop's, unchanged (spec §1): a display-and-ingest bridge chart workstation that takes position, heading, depth and AIS traffic from the ship's sensor network and shows them on ENC charts; it never transmits AIS and never steers. Today: seven files (datasheet, 11-line parts list, 20-line power script, the spec, three empty directories); eos has a GGA and an RMC parser, neither verifies the checksum, both accept the GP talker only; no NMEA 2000, AIS or chart code; EoSim's ship moves north whatever its heading; nothing supported",
+    "last_researched": "2026-12-20 (av_grogu, main run, cycle 2; stage 'specified' is av_mando's landing of 2026-12-11, spec file read by av_grogu at 794ae12)",
+    "outputs": [
+     "briefs/2026-12-20-domain.md",
+     "growth-backlog rows 119-121 (G-NAV-01/02/03)",
+     "issues eos #1118 (NMEA checksum not verified), eos #1119 (GP talker only), EoSim #222 (heading never reaches the GPS)"
+    ],
+    "other_loop": "Specify-stage spec eTransport_CAD_Design/maritime_systems/enav-ecdis-spec.md, signed av_mando, merged as hardware-repository PR #136 (6bdb74f, 2026-12-11). In flight under him: V2 (sensor-network contract), V3/V6 (EoSim feed), V8. This step added checks, selected nothing",
+    "regulatory_leads_unverified": "worker reads 2026-12-20, not re-read by me: S-100 ECDIS voluntary from 1 January 2026, all new installations from 1 January 2029 (IMO press briefing, IHO roadmap v5.0); IEC 61174 Ed 4.0 (2015) on sale; IACS UR E26/E27 for ships contracted on or after 1 July 2024; EU MED NOT READ",
+    "signed": "av_grogu"
    },
    "radar-sensing": {
     "pipeline_stage": "selected",
@@ -1936,7 +1943,7 @@
    }
   },
   "walk": "av_grogu walks the roster from the END backwards (the other loop walks forward from medical-devices) so the two meet in the middle; a hard regulatory date inside 30 days jumps the queue.",
-  "pointer_note": "2026-12-19 domain: radar-sensing (4) done, selected by av_grogu. Next index 3 naval-maritime, then downward (2, 1, 0), all inherited-unverified; search the other loop's work before each step. Windows unchanged from the 2026-12-18 note (AFIR 1 January 2027; NERC 2027-01-01; Machinery Regulation day NOT settled; EPA OOOOb 2027-01-22; battery passport 2027-02-18). DSRC date 2026-12-14 has passed. Signed: av_grogu",
+  "pointer_note": "2026-12-20 main: naval-maritime (3) done; the other loop specified it on 2026-12-11 (spec signed av_mando), register now 'specified'. Next index 2 defence, then 1, 0, all inherited-unverified; search the other loop's work before each step. Windows: AFIR 1 January 2027; NERC 2027-01-01; CNSA 2.0 2027-01-01; Machinery Regulation day NOT settled (window open since 2026-12-21 by the earlier note); EPA OOOOb 2027-01-22 (30-day window opens 2026-12-23); battery passport 2027-02-18. Signed: av_grogu",
   "coverage": {
    "verified_bundles": 0,
    "note": "0/38 covered (a domain counts only with a verified bundle). Stage values are inherited-unverified except where last_researched names av_grogu."
