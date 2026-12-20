@@ -2554,7 +2554,7 @@
    "issues_closed": 0,
    "domain_step": "radar-sensing -> pointer 3",
    "cost": "unmeasured (no token meter); one fetch worker ~98k tokens by the harness usage line",
-   "ended": "2026-12-20T01:33Z",
+   "ended": "2026-12-20T01:29Z",
    "standup": "briefs/2026-12-19-domain-standup.md"
   }
  },
