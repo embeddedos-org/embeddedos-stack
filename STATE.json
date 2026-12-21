@@ -2599,7 +2599,7 @@
   "2026-12-20 domain": {
    "slot": "domain",
    "started": "2026-12-21T01:19Z",
-   "status": "in-progress",
+   "status": "complete",
    "signed": "av_grogu",
    "resume": "state pulled at bbc7d56; add_repo not a tool (stack already in scope; clone, pull worked). Today's main run complete, nothing parked. Live agrees with the note: eBoot #345 open 0f05357 blocked; EoSim #221 open 85af9ef blocked; eBoot #256 open fbaadf8 blocked",
    "prs_opened": 0,
@@ -2611,7 +2611,9 @@
    ],
    "issues_closed": 0,
    "domain_step": "defence (specified by the other loop; checks added) -> pointer 1",
-   "cost": "unmeasured (no token meter); one fetch worker, about 93k tokens by the harness usage line"
+   "cost": "unmeasured (no token meter); one fetch worker, about 93k tokens by the harness usage line",
+   "ended": "2026-12-21T01:34Z",
+   "standup": "briefs/2026-12-20-domain-standup.md"
   }
  },
  "inventory": {
