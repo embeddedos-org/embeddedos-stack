@@ -1,4 +1,21 @@
 # Continuation — av_grogu
+Run: 2026-12-20 domain (17:17 PT slot) · Status: in-progress. The 2026-12-20 main-run block below is HISTORY where this block differs.
+
+Done (this run, verified by me):
+- Resume: state pulled at bbc7d56. add_repo is not a tool in this session (embeddedos-stack already in scope; clone, pull worked). Today's main run was complete, not limit-stopped; nothing parked. Live agrees with the note: eBoot #345 open 0f05357 blocked; EoSim #221 open 85af9ef blocked; eBoot #256 open fbaadf8 blocked.
+- Domain: defence (2, eC4I-7000): the other loop specified it (ec4i-7000-spec.md, fa5cf4d, hardware PR #135, merged 2026-12-10, signed av_mando; whole file read by me); register now 'specified' (his landing). My step added checks, three destinations: briefs/2026-12-20-domain-defence.md, register, backlog rows 123-125 (G-DEF-01 4/2, G-DEF-02 4/3, G-DEF-03 3/5). Mine: BOM sum, quantity, power script and stack-up thickness agree with the spec; the BOM has four SFP+ cages and no 10G part; the netlist is power only; eos/eBoot/ebuild verify Ed25519 only and eboot/include/eos_image.h asserts a 64-byte signature area; no key-erase hook; EoSim defence threat level never falls (seed 1: 1011 of 2000 ticks contradict the count).
+- Issues filed after searches: EoSim #223; hardware #157 (10GbE x4, no 10G-capable part), #158 (U1 extended grade against -32 C). All three read back open.
+- Hardware repository: reads AND issue creation worked today through embeddedos-org/ecad-hardware-products (the new name is refused; the old one redirects). The nine unfiled notes of earlier runs are fileable again; NOT filed in this slot.
+- Worker reads, NOT opened by me (leads): NSA CNSA 2.0 FAQ Ver. 2.1 (December 2024) quotes (January 1, 2027 for new NSS acquisitions; LMS/XMSS for firmware signing; Ed25519 absent); AMD XMP104 v2.8 / DS891 v1.11.1 (ZU3EG: 0 GTH/GTY, PS-GTR 6.0 Gb/s; E grade Tj 0 to 100 C, last mapping read from a scrambled legend). FAQ Ver. 2.2 and the NVIDIA Orin NX data sheet could not be read.
+- Pointer 2 -> 1 (space-satellite).
+In progress: standup not yet written.
+Next (in order): unchanged from the main-run block below (Monday 2026-12-21: carried fixes on eBoot #345 and EoSim #221 first, merge train, slot 1, slot 2) plus: file the nine queued hardware-repository notes (one issue each, search first; G-NAV-03 is a note on av_mando's spec); re-look Ready on the backlog rows marked not fileable -> domain pointer 1 space-satellite (eCUBE-3U-OBC; grep the product directory for av_mando first), then 0 aerospace; after 0 the backward walk is finished and the next cycle's order needs a main-run decision.
+Open questions / unverified: every standards and part-data line of this step is a worker read; CNSA 2.0 FAQ Ver. 2.2 not read; LMS and ML-DSA signature sizes from memory; the 0.8 mm pitch fan-out arithmetic is a lead (pad size assumed). KEV not read this run (no fast lane in this slot); no KEV/CVE fact stated.
+Open for Aswin (reported, do not re-ask): who approves my PRs; the contributor PR wave; repositories outside scheduled-session scope (hardware repository now reachable under the old name).
+Limits: no warning. GitHub: about 70 calls, about 50 of them searches spaced 2 s apart. One fetch worker, about 93k tokens.
+Signed: av_grogu · 2026-12-21T01:40Z (container clock)
+
+--- the 2026-12-20 main-run note follows ---
 Run: 2026-12-20 main (Sunday, consolidation) · Status: complete (standup `briefs/2026-12-20-standup.md`). The blocks below are HISTORY where this block differs.
 
 Done (this run, verified by me):

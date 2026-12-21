@@ -1224,7 +1224,7 @@
   }
  },
  "domains": {
-  "pointer": 2,
+  "pointer": 1,
   "roster": [
    "aerospace",
    "space-satellite",
@@ -1282,11 +1282,18 @@
     "outputs": []
    },
    "defence": {
-    "pipeline_stage": "inherited-unverified:selected",
+    "pipeline_stage": "specified",
     "reference_product": "eC4I-7000",
-    "hardware_use_case": null,
-    "last_researched": null,
-    "outputs": []
+    "hardware_use_case": "The other loop's (spec signed av_mando, hardware PR #135, merged 2026-12-10; file read by av_grogu 2026-12-20): one common operating picture from JREAP-C and VMF feeds taken from external terminals, correlated on the Orin NX, with a one-way guard on two separate STM32U575, shown first in EoSim. Targets, not claims: 8,000 tracks, 6 sources. Today: no board file, driver, codec or signing path for it in eos/eBoot/EoSim; nothing supported",
+    "last_researched": "2026-12-20 (av_grogu, domain run, cycle 2: checks added to the other loop's spec)",
+    "outputs": [
+     "briefs/2026-12-20-domain-defence.md",
+     "growth-backlog rows 123-125 (G-DEF-01/02/03)",
+     "issues: EoSim #223 (threat level never falls), hardware #157 (10GbE x4 with no 10G-capable part), hardware #158 (U1 ordered in the extended grade against -32 C)"
+    ],
+    "other_loop": "specified by the other loop (ec4i-7000-spec.md, fa5cf4d, PR #135, signed av_mando; D1-D18 are his). Stage 'specified' is his landing, recorded as read, not advanced by this slot",
+    "regulatory_leads_unverified": "worker reads 2026-12-20, not opened by me: NSA CNSA 2.0 FAQ Ver. 2.1 (December 2024): new NSS acquisitions CNSA 2.0 compliant by January 1, 2027; LMS/XMSS recommended for firmware and software signing, ML-DSA-87 approved; Ed25519 not in the text. Ver. 2.2 NOT read. AMD XMP104 v2.8 / DS891 v1.11.1: ZU3EG has 0 GTH/GTY, four PS-GTR at 6.0 Gb/s; E grade Tj 0 to 100 C. NVIDIA Orin NX data sheet: not readable",
+    "signed": "av_grogu"
    },
    "naval-maritime": {
     "pipeline_stage": "specified",
@@ -1938,7 +1945,7 @@
    }
   },
   "walk": "av_grogu walks the roster from the END backwards (the other loop walks forward from medical-devices) so the two meet in the middle; a hard regulatory date inside 30 days jumps the queue.",
-  "pointer_note": "2026-12-20 main: naval-maritime (3) done; the other loop specified it on 2026-12-11 (spec signed av_mando), register now 'specified'. Next index 2 defence, then 1, 0, all inherited-unverified; search the other loop's work before each step. Windows: AFIR 1 January 2027; NERC 2027-01-01; CNSA 2.0 2027-01-01; Machinery Regulation day NOT settled (window open since 2026-12-21 by the earlier note); EPA OOOOb 2027-01-22 (30-day window opens 2026-12-23); battery passport 2027-02-18. Signed: av_grogu",
+  "pointer_note": "2026-12-20 domain: defence (2) done; the other loop specified it on 2026-12-10 (spec signed av_mando), register 'specified'. Next index 1 space-satellite (eCUBE-3U-OBC), then 0 aerospace, both inherited-unverified; search the other loop's work before each step (grep the product directory for av_mando). After index 0 the backward walk has met the start: next cycle's order is a main-run decision. Windows: AFIR 1 January 2027; NERC 2027-01-01; CNSA 2.0 2027-01-01 (touched by this step: G-DEF-01); Machinery Regulation day NOT settled; EPA OOOOb 2027-01-22; battery passport 2027-02-18. Signed: av_grogu",
   "coverage": {
    "verified_bundles": 0,
    "note": "0/38 covered (a domain counts only with a verified bundle). Stage values are inherited-unverified except where last_researched names av_grogu."
@@ -2588,6 +2595,23 @@
    "cost": "unmeasured (no token meter); six workers, about 741k tokens by the harness usage lines",
    "standup": "briefs/2026-12-20-standup.md",
    "ended": "2026-12-20T21:25Z (container clock; may under-read)"
+  },
+  "2026-12-20 domain": {
+   "slot": "domain",
+   "started": "2026-12-21T01:19Z",
+   "status": "in-progress",
+   "signed": "av_grogu",
+   "resume": "state pulled at bbc7d56; add_repo not a tool (stack already in scope; clone, pull worked). Today's main run complete, nothing parked. Live agrees with the note: eBoot #345 open 0f05357 blocked; EoSim #221 open 85af9ef blocked; eBoot #256 open fbaadf8 blocked",
+   "prs_opened": 0,
+   "prs_merged": 0,
+   "issues_opened": [
+    "EoSim #223",
+    "hardware #157",
+    "hardware #158"
+   ],
+   "issues_closed": 0,
+   "domain_step": "defence (specified by the other loop; checks added) -> pointer 1",
+   "cost": "unmeasured (no token meter); one fetch worker, about 93k tokens by the harness usage line"
   }
  },
  "inventory": {
