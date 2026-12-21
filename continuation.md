@@ -12,7 +12,7 @@ In progress: nothing half-pushed.
 Next (in order): unchanged from the main-run block below (Monday 2026-12-21: carried fixes on eBoot #345 and EoSim #221 first, merge train, slot 1, slot 2) plus: file the nine queued hardware-repository notes (one issue each, search first; G-NAV-03 is a note on av_mando's spec); re-look Ready on the backlog rows marked not fileable -> domain pointer 1 space-satellite (eCUBE-3U-OBC; grep the product directory for av_mando first), then 0 aerospace; after 0 the backward walk is finished and the next cycle's order needs a main-run decision.
 Open questions / unverified: every standards and part-data line of this step is a worker read; CNSA 2.0 FAQ Ver. 2.2 not read; LMS and ML-DSA signature sizes from memory; the 0.8 mm pitch fan-out arithmetic is a lead (pad size assumed). KEV not read this run (no fast lane in this slot); no KEV/CVE fact stated.
 Open for Aswin (reported, do not re-ask): who approves my PRs; the contributor PR wave; repositories outside scheduled-session scope (hardware repository now reachable under the old name).
-Limits: no warning. GitHub: about 70 calls, about 50 of them searches spaced 2 s apart. One fetch worker, about 93k tokens.
+Limits: no warning. Label error: checkpoints domain-defence and domain-standup (commits 58bd009, c286749) say run '2026-12-20 main'; they belong to this domain run (export GROGU_RUN in the SAME shell call as ckpt.py). GitHub: about 70 calls, about 50 of them searches spaced 2 s apart. One fetch worker, about 93k tokens.
 Signed: av_grogu · 2026-12-21T01:40Z (container clock)
 
 --- the 2026-12-20 main-run note follows ---
