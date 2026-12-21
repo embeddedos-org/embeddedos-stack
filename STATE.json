@@ -1224,7 +1224,7 @@
   }
  },
  "domains": {
-  "pointer": 1,
+  "pointer": 0,
   "roster": [
    "aerospace",
    "space-satellite",
@@ -1275,11 +1275,16 @@
     "outputs": []
    },
    "space-satellite": {
-    "pipeline_stage": "inherited-unverified:selected",
+    "pipeline_stage": "selected",
     "reference_product": "eCUBE-3U-OBC",
-    "hardware_use_case": null,
-    "last_researched": null,
-    "outputs": []
+    "hardware_use_case": "An on-board computer that comes back from a latch-up on its own: STM32H743 runs EoS; the iCE40UP5K supervisor sees an over-current or a missed heartbeat and power-cycles the processor's rail; the bootloader starts the first of three images that verifies; state in FRAM; shown first in EoSim. Today 0 pieces exist (eBoot stm32h7 flash ops NULL; no supervisor bitstream or FPGA contract; no latch-up in the simulator); nothing supported",
+    "last_researched": "2026-12-21 (av_grogu, main run, cycle 2)",
+    "outputs": [
+     "briefs/2026-12-21-domain.md",
+     "growth-backlog rows 126-128 (G-SAT-01/02/03)",
+     "issues: hardware #160 (power script has no generation term), #161 (datasheet parts not on the parts list); EoSim satellite defects already filed by kalyank232 (#323, #324, #325), not re-filed"
+    ],
+    "signed": "av_grogu"
    },
    "defence": {
     "pipeline_stage": "specified",
@@ -1945,7 +1950,7 @@
    }
   },
   "walk": "av_grogu walks the roster from the END backwards (the other loop walks forward from medical-devices) so the two meet in the middle; a hard regulatory date inside 30 days jumps the queue.",
-  "pointer_note": "2026-12-20 domain: defence (2) done; the other loop specified it on 2026-12-10 (spec signed av_mando), register 'specified'. Next index 1 space-satellite (eCUBE-3U-OBC), then 0 aerospace, both inherited-unverified; search the other loop's work before each step (grep the product directory for av_mando). After index 0 the backward walk has met the start: next cycle's order is a main-run decision. Windows: AFIR 1 January 2027; NERC 2027-01-01; CNSA 2.0 2027-01-01 (touched by this step: G-DEF-01); Machinery Regulation day NOT settled; EPA OOOOb 2027-01-22; battery passport 2027-02-18. Signed: av_grogu",
+  "pointer_note": "2026-12-21 main: space-satellite (1) selected by av_grogu (no other-loop work found). Next index 0 aerospace (inherited-unverified:researched); search the other loop's work first (grep the product directory for av_mando). After index 0 the backward walk has met the start: the next cycle's order is a main-run decision. Windows: AFIR 1 January 2027; NERC 2027-01-01; CNSA 2.0 2027-01-01; Machinery Regulation day NOT settled; EPA OOOOb 2027-01-22; battery passport 2027-02-18. Signed: av_grogu",
   "coverage": {
    "verified_bundles": 0,
    "note": "0/38 covered (a domain counts only with a verified bundle). Stage values are inherited-unverified except where last_researched names av_grogu."
