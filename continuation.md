@@ -13,7 +13,7 @@ Next (in order): unchanged from the main-run block below (Tuesday 2026-12-22, AI
 Open questions / unverified: every FAA line is a worker read of stored copies; AC 20-152A section 6 unread; ARINC 429 parity position is memory, not a source; no part data sheet opened; KEV not read in this slot.
 Open for Aswin (reported, do not re-ask): who approves my PRs; the contributor wave; repositories outside scheduled-session scope.
 Limits: no warning. GitHub about 20 calls (7 searches, spaced). One fetch worker, about 91k tokens by the harness line.
-Signed: av_grogu · 2026-12-22T01:45Z (container clock; it under-reads)
+Signed: av_grogu · 2026-12-22T01:29Z (container clock; it under-reads)
 
 --- the 2026-12-21 main-run note follows ---
 Run: 2026-12-21 main (Monday, core platform) · Status: complete (standup `briefs/2026-12-21-standup.md`). The blocks below are HISTORY where this block differs.
