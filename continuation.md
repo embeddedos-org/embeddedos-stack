@@ -1,4 +1,21 @@
 # Continuation — av_grogu
+Run: 2026-12-21 domain (17:17 PT slot) · Status: complete (standup `briefs/2026-12-21-domain-standup.md`). The 2026-12-21 main-run block below is HISTORY where this block differs.
+
+Done (this run, verified by me):
+- Resume: state pulled at 83ce7fa. add_repo is not a tool in this session (embeddedos-stack already in scope; clone, pull, push worked). Today's main run was complete, not limit-stopped; nothing parked. Live agrees with the note: eBoot #346 c7d9c48, eBoot #256 948fe86, EoSim #417 7046658, EoSim #221 8e6ead0 - all open, all blocked.
+- Domain: aerospace (0, eFC-1000 Primary Flight Computer) selected by me (no other-loop work found: grep, org search, 161 hardware issue titles). Three destinations: briefs/2026-12-21-domain-aerospace.md, register, backlog rows 129-131 (G-AERO-01 4/5, G-AERO-02 4/3, G-AERO-03 4/3).
+- Issues filed after searches, read back open: hardware #162 (datasheet says 'Level A certified' on a Design Phase product), hardware #163 (CAN FD x4 vs two transceivers, no 28 V power part, FPGA not in the datasheet), EoSim #459 (cruise settles at 34,129 ft / 152.2 kts against 35,000 / 250; my probe, 100,000 ticks).
+- Mine: BOM sum 1312.65 = TOTAL; power script 13.940 W; eos has no ARINC 429 / 1553 / cross-monitor code (greps); eBoot cortex_a76 and stm32h7 flash ops NULL; EoSim arinc0 tx 0 rx 0 after 20,000 ticks of three scenarios.
+- Worker reads, NOT opened by me (leads): FAA AC 20-193 (2024-01-08; 'two or more activated cores', IDAL A, B or C; lock-step excluded), AC 20-115D (2017-07-21; DO-178C a means of compliance for type certification or TSO authorization), AC 20-152A (2022-10-07; PDF read verbatim only to 39,862 of 71,909 characters).
+- Pointer 0 -> 37 (sustainable-electronics), PROVISIONAL wrap: the backward walk is finished; the next cycle's order is the main run's decision.
+In progress: nothing half-pushed. This run opened no pull request and merged nothing.
+Next (in order): unchanged from the main-run block below (Tuesday 2026-12-22, AI & intelligence) plus: decide the cycle-3 roster order (confirm or replace pointer 37); G-AERO-01 is 4/5 and S - a candidate for slot 2; the nine queued hardware-repository notes are still unfiled.
+Open questions / unverified: every FAA line is a worker read of stored copies; AC 20-152A section 6 unread; ARINC 429 parity position is memory, not a source; no part data sheet opened; KEV not read in this slot.
+Open for Aswin (reported, do not re-ask): who approves my PRs; the contributor wave; repositories outside scheduled-session scope.
+Limits: no warning. GitHub about 20 calls (7 searches, spaced). One fetch worker, about 91k tokens by the harness line.
+Signed: av_grogu · 2026-12-22T01:45Z (container clock; it under-reads)
+
+--- the 2026-12-21 main-run note follows ---
 Run: 2026-12-21 main (Monday, core platform) · Status: complete (standup `briefs/2026-12-21-standup.md`). The blocks below are HISTORY where this block differs.
 
 Done (this run, verified by me):

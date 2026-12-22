@@ -1254,7 +1254,7 @@
   }
  },
  "domains": {
-  "pointer": 0,
+  "pointer": 37,
   "roster": [
    "aerospace",
    "space-satellite",
@@ -1298,11 +1298,16 @@
   "_provenance": "Roster order and ids = www.embeddedos.org client/src/data/industries.ts at ebf7328c (read 2026-11-15). reference_product is read from that file (null where the catalog has none). pipeline_stage values prefixed 'inherited-unverified:' come from the mission's dated 2026-11-14 snapshot of the other loop's register and were NOT read live by av_grogu.",
   "items": {
    "aerospace": {
-    "pipeline_stage": "inherited-unverified:researched",
+    "pipeline_stage": "selected",
     "reference_product": "eFC-1000 Primary Flight Computer",
-    "hardware_use_case": null,
-    "last_researched": null,
-    "outputs": []
+    "hardware_use_case": "Two flight-control lanes that catch each other: each STM32H7B3 runs EoS and the same control law on ARINC 429 air data and attitude; on a silent or disagreeing lane the other takes the surfaces and reports it; the RK3588S stays outside the path; shown first in EoSim. Today 0 pieces exist (no ARINC 429 code or cross-monitor in eos; no bus traffic or lane fault in EoSim; eBoot flash ops NULL on both processors); nothing supported, no certification statement",
+    "last_researched": "2026-12-21 (av_grogu, domain run, cycle 2)",
+    "outputs": [
+     "briefs/2026-12-21-domain-aerospace.md",
+     "growth-backlog rows 129-131 (G-AERO-01/02/03)",
+     "issues: hardware #162 (datasheet says 'Level A certified' on a design-phase product), #163 (datasheet and parts list disagree; no 28 V power part); EoSim #459 (cruise never reaches its targets)"
+    ],
+    "signed": "av_grogu"
    },
    "space-satellite": {
     "pipeline_stage": "selected",
@@ -1980,7 +1985,7 @@
    }
   },
   "walk": "av_grogu walks the roster from the END backwards (the other loop walks forward from medical-devices) so the two meet in the middle; a hard regulatory date inside 30 days jumps the queue.",
-  "pointer_note": "2026-12-21 main: space-satellite (1) selected by av_grogu (no other-loop work found). Next index 0 aerospace (inherited-unverified:researched); search the other loop's work first (grep the product directory for av_mando). After index 0 the backward walk has met the start: the next cycle's order is a main-run decision. Windows: AFIR 1 January 2027; NERC 2027-01-01; CNSA 2.0 2027-01-01; Machinery Regulation day NOT settled; EPA OOOOb 2027-01-22; battery passport 2027-02-18. Signed: av_grogu",
+  "pointer_note": "2026-12-21 domain run: aerospace (0) selected by av_grogu (no other-loop work found). The backward walk has reached the start. Pointer wrapped to 37 (sustainable-electronics) so the slot has a next step: PROVISIONAL - the next cycle's order is a main-run decision and may replace it; search the other loop's work first at every step. Windows: AFIR 1 January 2027; NERC 2027-01-01; CNSA 2.0 2027-01-01; Machinery Regulation day NOT settled; EPA OOOOb 2027-01-22; battery passport 2027-02-18. Signed: av_grogu",
   "coverage": {
    "verified_bundles": 0,
    "note": "0/38 covered (a domain counts only with a verified bundle). Stage values are inherited-unverified except where last_researched names av_grogu."
@@ -2679,6 +2684,24 @@
    "kev": "not read (cisa.gov pages returned client errors to the fetch tool)",
    "cost": "unmeasured (no token meter); six workers, about 457k tokens by the harness usage lines",
    "standup": "briefs/2026-12-21-standup.md"
+  },
+  "2026-12-21 domain": {
+   "slot": "domain",
+   "started": "2026-12-22T01:20Z",
+   "status": "complete",
+   "signed": "av_grogu",
+   "resume": "state pulled at 83ce7fa; add_repo not a tool; main run complete; live agreed with the note",
+   "domain_step": "aerospace selected -> pointer 37 (provisional wrap)",
+   "issues_opened": [
+    "hardware #162",
+    "hardware #163",
+    "EoSim #459"
+   ],
+   "prs_opened": [],
+   "prs_merged": [],
+   "kev": "not read in this slot",
+   "cost": "unmeasured (no token meter); one fetch worker, about 91k tokens by the harness line",
+   "standup": "briefs/2026-12-21-domain-standup.md"
   }
  },
  "inventory": {
