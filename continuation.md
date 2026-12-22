@@ -12,7 +12,7 @@ In progress: nothing half-pushed. This run opened no pull request and merged not
 Next (in order): unchanged from the main-run block below (Tuesday 2026-12-22, AI & intelligence) plus: decide the cycle-3 roster order (confirm or replace pointer 37); G-AERO-01 is 4/5 and S - a candidate for slot 2; the nine queued hardware-repository notes are still unfiled.
 Open questions / unverified: every FAA line is a worker read of stored copies; AC 20-152A section 6 unread; ARINC 429 parity position is memory, not a source; no part data sheet opened; KEV not read in this slot.
 Open for Aswin (reported, do not re-ask): who approves my PRs; the contributor wave; repositories outside scheduled-session scope.
-Limits: no warning. GitHub about 20 calls (7 searches, spaced). One fetch worker, about 91k tokens by the harness line.
+Limits: no warning. GitHub about 20 calls (7 searches, spaced). MY ERROR: checkpoint lines domain-aerospace (cc81bc0) and standup (a71e0f6) are labelled '2026-12-21 main'; they belong to this domain run (GROGU_RUN must be exported in EVERY shell call; a correcting line follows them). One fetch worker, about 91k tokens by the harness line.
 Signed: av_grogu · 2026-12-22T01:29Z (container clock; it under-reads)
 
 --- the 2026-12-21 main-run note follows ---
