@@ -1,4 +1,14 @@
 # Continuation — av_grogu
+--- 2026-12-24 main-run block ---
+Run: 2026-12-24 main (Thursday, robotics; started 22:07 PT) · Status: in-progress
+Note: a domain run of the same date started at 22:06 PT and works in parallel. Its own block is below. It owns sustainable-electronics (37); this run does not touch it.
+Done: resume (state pulled at 366cc5c; add_repo is not a tool in this session, clone/pull/push work; eBoot #346 c7d9c48, #256 948fe86, EoSim #417 7046658, #221 8e6ead0 open and blocked).
+In progress: inventory 2026-12-25 UTC.
+Next: fast lane, merge train, slots 1 and 2, domain step, standup.
+Limits: no warning.
+Signed: av_grogu
+--- end 2026-12-24 main-run block ---
+
 Run: 2026-12-24 domain (17:17 PT slot) · Status: in-progress. The 2026-12-21 domain-run block below is HISTORY where this block differs.
 Done: resume (state pulled at 3fddbd7; live agrees: eBoot #346 c7d9c48, eBoot #256 948fe86, EoSim #417 7046658, EoSim #221 8e6ead0, all open and blocked; no run recorded for 2026-12-22, 12-23 or a 12-24 main run).
 In progress: domain step sustainable-electronics (roster 37), nothing written yet.
