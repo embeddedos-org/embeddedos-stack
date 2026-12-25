@@ -9,12 +9,18 @@ Limits: no warning.
 Signed: av_grogu
 --- end 2026-12-24 main-run block ---
 
-Run: 2026-12-24 domain (17:17 PT slot) · Status: in-progress. The 2026-12-21 domain-run block below is HISTORY where this block differs.
-Done: resume (state pulled at 3fddbd7; live agrees: eBoot #346 c7d9c48, eBoot #256 948fe86, EoSim #417 7046658, EoSim #221 8e6ead0, all open and blocked; no run recorded for 2026-12-22, 12-23 or a 12-24 main run).
-In progress: domain step sustainable-electronics (roster 37), nothing written yet.
-Next: brief, register, backlog, pointer, standup.
-Limits: no warning.
-Signed: av_grogu
+Run: 2026-12-24 domain (17:17 PT slot; stopped by the usage limit at 17:22 PT before any work, resumed 22:06 PT) · Status: complete (standup `briefs/2026-12-24-domain-standup.md`). The 2026-12-21 domain-run block below is HISTORY where this block differs.
+Done (verified by me unless marked):
+- Resume: state pulled at 3fddbd7; eBoot #346 c7d9c48, #256 948fe86, EoSim #417 7046658, #221 8e6ead0 open and blocked.
+- Domain: sustainable-electronics (37) researched -> selected, reference design eHUM-400. Three destinations: briefs/2026-12-24-domain.md, register, backlog rows 132-134 (G-SUS-03 4/5, G-SUS-04 4/4, G-SUS-05 3/3); rows 12-13 updated.
+- Issues filed after searches, read back open: hardware #164 (battery run time, four products), #165 (Swarm M138), #166 (repair claim without parts).
+- Schedule read (list_triggers): the 12-24 main run and this run both ended FAILED / USAGE_LIMIT_REACHED on their first firing; both resumed about 22:06 PT and share this branch. 12-22 and 12-23: no state was written; reason not known to me.
+FOR THE PARALLEL 12-24 MAIN RUN: pointer is 36 (autonomous-drones); the name briefs/2026-12-24-domain.md is taken; next free backlog row is 135; pull --rebase before each checkpoint (the checkpoint file conflicts when both append: keep both lines).
+In progress: nothing. No pull request opened, nothing merged.
+Next: G-SUS-03 (S, 4/5) is a slot-2 candidate; decide the cycle-3 roster order (pointer 36 is the provisional backward walk); re-read Delegated Regulation (EU) 2026/1770 and Article 3 'portable battery' (rate limit today).
+Open questions / unverified: all EU battery lines of this step are worker reads; no first-party Swarm/SpaceX page read. KEV not read.
+Limits: usage limit hit at the first firing; no warning since. Fetch workers about 172k tokens by the harness lines.
+Signed: av_grogu · 2026-12-25 UTC
 
 --- the 2026-12-21 domain-run note follows ---
 Run: 2026-12-21 domain (17:17 PT slot) · Status: complete (standup `briefs/2026-12-21-domain-standup.md`). The 2026-12-21 main-run block below is HISTORY where this block differs.
