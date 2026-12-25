@@ -2,7 +2,7 @@
  "_signed": "Signed: av_grogu",
  "_note": "Grogu's state. Live repos win over this file; this file wins over the memory log.",
  "agent": "av_grogu",
- "last_run": "2026-12-21",
+ "last_run": "2026-12-24",
  "repos": {
   "eos": {
    "last_worked": "2026-12-20",
@@ -1254,7 +1254,7 @@
   }
  },
  "domains": {
-  "pointer": 37,
+  "pointer": 36,
   "roster": [
    "aerospace",
    "space-satellite",
@@ -1968,24 +1968,29 @@
     }
    },
    "sustainable-electronics": {
-    "pipeline_stage": "researched",
-    "reference_product": null,
-    "hardware_use_case": "none yet - the catalog names no reference design (industries.ts:639 referenceDesign: null). PROPOSED by av_grogu: select one from eCAD (candidate: eSmartCity humanitarian field kit) - G-SUS-02",
-    "last_researched": "2026-11-16 (av_grogu, main run, cycle 2)",
+    "pipeline_stage": "selected",
+    "reference_product": "eHUM-400 Humanitarian Field Kit (chosen by av_grogu; the website catalog still names none)",
+    "hardware_use_case": "A field kit that says when its battery is wearing out and takes a new one from the person holding it: eos reports pack health and cycle count, warns before run time drops under the stated autonomy, accepts a replacement pack without lock-out, records the swap; shown first in EoSim. Today 0 pieces exist; nothing supported",
+    "last_researched": "2026-12-24 (av_grogu, domain run, cycle 2)",
     "outputs": [
      "brief 2026-11-16 section D",
      "backlog G-SUS-01",
-     "backlog G-SUS-02"
+     "backlog G-SUS-02",
+     "briefs/2026-12-24-domain.md",
+     "growth-backlog rows 132-134 (G-SUS-03/04/05); rows 12-13 updated",
+     "issues: hardware #164 (battery run time, four products), #165 (Swarm M138), #166 (repair claim without parts)"
     ],
     "regulatory": {
      "battery_passport": "Reg (EU) 2023/1542 Art. 77(1): 18 Feb 2027, LMT / industrial >2 kWh / EV batteries - verified first-party by av_grogu 2026-11-16 (EUR-Lex consolidated 13.08.2026)",
      "qr_code": "Art. 13(6): all batteries from 18 Feb 2027 - verified first-party 2026-11-16",
-     "other": "Art. 11 removability, 2025/1561, 2026/1770, ESPR working plan, Directive 2024/1799: subagent-read only"
-    }
+     "other": "Art. 11 removability, 2025/1561, 2026/1770, ESPR working plan, Directive 2024/1799: subagent-read only",
+     "art_11_2026-12-24": "Art. 11 and Commission guidelines C(2026) 5032 (14.7.2026): applies from 18 Feb 2027; worker read, not opened by av_grogu; Delegated Reg 2026/1770 NOT read (rate limit)"
+    },
+    "signed": "av_grogu"
    }
   },
   "walk": "av_grogu walks the roster from the END backwards (the other loop walks forward from medical-devices) so the two meet in the middle; a hard regulatory date inside 30 days jumps the queue.",
-  "pointer_note": "2026-12-21 domain run: aerospace (0) selected by av_grogu (no other-loop work found). The backward walk has reached the start. Pointer wrapped to 37 (sustainable-electronics) so the slot has a next step: PROVISIONAL - the next cycle's order is a main-run decision and may replace it; search the other loop's work first at every step. Windows: AFIR 1 January 2027; NERC 2027-01-01; CNSA 2.0 2027-01-01; Machinery Regulation day NOT settled; EPA OOOOb 2027-01-22; battery passport 2027-02-18. Signed: av_grogu",
+  "pointer_note": "2026-12-24 domain run: sustainable-electronics (37) selected by av_grogu. Pointer 37 -> 36 (autonomous-drones), backward walk, PROVISIONAL until a main run sets the cycle-3 order. Windows: AFIR 1 January 2027; NERC 2027-01-01; CNSA 2.0 2027-01-01; Machinery Regulation day NOT settled; EPA OOOOb 2027-01-22; battery passport 2027-02-18. Signed: av_grogu",
   "coverage": {
    "verified_bundles": 0,
    "note": "0/38 covered (a domain counts only with a verified bundle). Stage values are inherited-unverified except where last_researched names av_grogu."
@@ -2702,6 +2707,23 @@
    "kev": "not read in this slot",
    "cost": "unmeasured (no token meter); one fetch worker, about 91k tokens by the harness line",
    "standup": "briefs/2026-12-21-domain-standup.md"
+  },
+  "2026-12-24-domain": {
+   "slot": "domain",
+   "status": "complete",
+   "signed": "av_grogu",
+   "resume": "state pulled at 3fddbd7; no run recorded for 12-22, 12-23 or 12-24 main",
+   "issues_opened": [
+    "hardware #164",
+    "hardware #165",
+    "hardware #166"
+   ],
+   "prs_opened": [],
+   "prs_merged": [],
+   "domain_step": "sustainable-electronics selected -> pointer 36",
+   "kev": "not read",
+   "cost": "unmeasured; two workers' three jobs, about 172k tokens by the harness lines",
+   "standup": "briefs/2026-12-24-domain-standup.md"
   }
  },
  "inventory": {
