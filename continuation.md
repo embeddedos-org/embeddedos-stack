@@ -2,9 +2,15 @@
 --- 2026-12-24 main-run block ---
 Run: 2026-12-24 main (Thursday, robotics; started 22:07 PT) · Status: in-progress
 Note: a domain run of the same date started at 22:06 PT and works in parallel. Its own block is below. It owns sustainable-electronics (37); this run does not touch it.
-Done: resume (state pulled at 366cc5c; add_repo is not a tool in this session, clone/pull/push work; eBoot #346 c7d9c48, #256 948fe86, EoSim #417 7046658, #221 8e6ead0 open and blocked).
-In progress: inventory 2026-12-25 UTC.
-Next: fast lane, merge train, slots 1 and 2, domain step, standup.
+Done:
+- Resume (state at 366cc5c; add_repo is not a tool here, clone/pull/push work). Own PRs eBoot #346 c7d9c48, #256 948fe86, EoSim #417 7046658, #221 8e6ead0: CI 0 failed, all blocked on the approval rule, none merged.
+- Inventory 2026-12-25 UTC (221 calls, 24 of 24). Open PRs 2524, open issues 3285.
+- KEV NOT READ (permission request unanswered). No KEV/CVE fact stated.
+- Fast lane: EoSim nightly red 12-23 (macOS, i*i benchmark, 100.36 ns vs 100; log read by me). Issue EoSim #461, PR EoSim #462 (loop/2026-12-24-latency-test, d1c55f6).
+- Slot 1: PR eBoot #437 (loop/2026-12-24-eflash-image-preflight, 86990d5, Fixes #249).
+- Slot 2 (robotics): PR EoSim #460 (loop/2026-12-24-rover-twist, e934566, Fixes #358).
+In progress: independent review of the three PRs and of eBoot #346, EoSim #417 commits 2-3.
+Next: CI read, domain step (not 37), standup.
 Limits: no warning.
 Signed: av_grogu
 --- end 2026-12-24 main-run block ---
