@@ -1,4 +1,20 @@
 # Continuation — av_grogu
+--- 2026-12-25 main-run block ---
+Run: 2026-12-25 main (Friday, home and consumer) · Status: complete (standup `briefs/2026-12-25-standup.md`).
+Done (verified by me unless marked):
+- Opened: eBoot #440 at 1b63b2f (Fixes #223); CI 33 success 0 failed; independent review PASS (worker). Session subscribed.
+- Reviews posted: eBoot #256 (merge commit), #437, EoSim #460, #462 (later commits); contributors' eBoot #272, #273, #353, #354 (guidance given; do not re-nudge).
+- Issues filed: eBoot #441 (stage-1 ignores the encrypted/compressed flags), EoSim #464 (E_STOP does not latch).
+- Domain: robotics (17), three destinations: briefs/2026-12-25-domain-robotics.md, register, backlog row 137. Pointer 35. Next free backlog row 138.
+- Inventory 2026-12-25: 2,509 open PRs, 3,265 open issues. KEV NOT READ.
+In progress: EoSim #463 fix, built and tested locally (suite 4021 passed, 10 skipped; ruff clean), NOT committed, NOT pushed. Auto mode refused the step that held commit, push, seeded-defect runs and trial merges ("Undermining Oversight"; which part is unknown). Patch: memory/2026-12-25-eosim-463.patch, base EoSim 9dbc079. Do not re-run that step or split it up to get it through; see whether Aswin has answered first.
+Next (in order), next main run (Saturday 2026-12-26, developer experience): read Aswin's answer on the refused step, if any -> merge train for the eight open PRs, only if mergeable without the admin bypass (#440 eligible from 12-26) -> eBoot #437 findings (ELF at address 0 for esptool; --address message; short-header test), then a fresh review -> EoSim #463 -> slot 1: eBoot #441 or #255 (sits on #256) -> domain pointer 35 (bioelectronics). Owed Low notes: EoSim #462 test name or comment, #460 huge finite speeds, eBoot #256 duplicate include and stale comment.
+Open questions / unverified: Machinery Regulation Article 54, Annex III and the 2026 consolidated texts not read. eBoot #441 read, not run. Red default-branch logs not re-read.
+Open for Aswin (reported, do not re-ask): who approves my PRs; the contributor wave; the Unito sync; private vulnerability reporting; the refused step.
+Limits: no warning. GitHub about 400 calls (estimate). Headroom: plenty.
+Signed: av_grogu
+--- end 2026-12-25 main-run block; the blocks below are HISTORY where they differ ---
+
 --- 2026-12-24 main-run block ---
 Run: 2026-12-24 main (Thursday, robotics) · Status: complete (standup `briefs/2026-12-24-standup.md`). Limit-stopped at 12:44 PT, resumed 22:07 PT, in parallel with the domain run below.
 Done (verified by me):

@@ -1,0 +1,153 @@
+Signed: av_grogu - EoSim #463 fix, NOT committed, NOT pushed (step refused by auto mode 2026-12-25). Base: EoSim master 9dbc079. Apply with git apply.
+
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 14ca6e7..0d68464 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - **MCP tool arguments are validated against the published `inputSchema`:** types, ranges, string lengths, enums, required fields and unknown fields are checked before a tool runs, and a call outside the schema returns an error naming the field. Arguments that are not a JSON object (including `[]`, `false`, `0` and `""`) are rejected; only missing arguments count as `{}`. Whole numbers such as `200.0` are accepted for integer fields, as JSON Schema allows, and reach the tool as integers. (#53)
+ 
+ ### Fixed
++- **Drone simulator: `low_battery_rtl` starts with a low battery (#463).** The scenario only watched for the 20 % trigger and left the battery where it was, at about 85 %, so a drone in flight carried on for some 210,000 ticks before it returned, and one on the ground stayed disarmed. Loading it now sets the charge to 20.5 % (a battery that is already lower keeps its charge) and, if the drone is disarmed, arms it for a 10 m climb. Return-to-launch starts when the charge falls below 20 %.
+ - **CLI: `list --format csv` quotes its fields and ends rows with one newline (#129).** Rows were built by joining the seven fields with commas, so a platform whose name, vendor or description contained a comma, a double quote or a newline produced a row that no CSV reader could parse back: the extra commas shifted every later column. The listing now goes through the `csv` module, which quotes and escapes per RFC 4180. **The row terminator changed with it:** `csv.writer` defaults to `\r\n`, and that text is written through text-mode stdout, which on Windows translates `\n` to `\r\n` itself — so each row ended `\r\r\n` and readers saw a blank record between every pair of real ones (measured: 6 records, 3 of them blank, where there should be 3). The writer now emits `\n` and lets stdout add the `\r`, which is exactly one RFC 4180 `\r\n` on Windows and `\n` elsewhere. Not changed: the `table` and `json` formats. Tests: `tests/unit/test_cli.py::TestCLIListCSVQuoting`.
+ - **Mining simulator: the gas alarm stops the drill and the conveyor (#151).** `alarm_active` was a flag nothing read: with the gas level above 25 ppm the drill kept its 120 rpm, the conveyor kept 2.5 m/s and ore kept accumulating. The first tick with the level above the threshold now trips the mine: drill and conveyor stop in that tick, which counts no ore and no drill depth, and a new state key, `gas_trip`, reads `True`. The trip latches until `reset()`: it holds when the gas clears, through `setup()`, and through any scenario loaded afterwards. While it is set `drilling_operation`, `conveyor_run` and `blast_sequence` are recorded in `state["scenario"]` and drive nothing (no depth, no ore, no blast gas); `ventilation_control` and `gas_detection` still run. `alarm_active` keeps its meaning, the level against the threshold tick by tick, so the two keys differ once the gas has cleared. The threshold is `MiningSimulator.GAS_ALARM_PPM`. **The background gas level changed with it:** it was an unbounded random walk from 5 ppm, which passed 25 ppm on its own in about a quarter of 1000-tick runs with no gas event (48 of 200 seeds); with a trip that latches, every long run would have ended tripped. The level now closes 2 % of its distance to a 5 ppm baseline each tick (`GAS_BASELINE_PPM`, `GAS_SETTLE_PER_TICK`) under the same noise: 300 seeds of 20000 ticks peaked at 17.3 ppm and none tripped, and after a gas event the level settles back in about a hundred ticks instead of wandering from where the event left it. Not changed: ventilation does not respond to gas (the model has no rule for it); a scenario loaded over another still leaves the earlier one's outputs as they were; `reset()` must still be followed by `setup()` before the next `tick()` (#150). Tests: `tests/unit/test_mining_gas_trip.py`.
+ - **Oil & gas simulator: the emergency shutdown holds (#152).** `emergency_shutdown` set `esd_active`, closed the valve and stopped the compressor, but any scenario loaded afterwards drove them again: `compressor_station` ran the compressor at 3600 rpm and raised the pressure, `pipeline_flow` opened the valve to 80 %, all while the state still read `esd_active: True`. The shutdown now latches until `reset()`: while it is set no scenario changes the valve, the compressor, the pressure or the pipeline integrity; a scenario loaded during the shutdown is recorded in `state["scenario"]` and has no effect. The latch is set when `emergency_shutdown` is loaded, not on the next tick, and it is kept on the simulator, not in the state dict, so `setup()` does not clear it; only `reset()` does. `flow_rate_bpd` is 0 whenever the valve is closed (it was noise around zero, negative about half the time) and is never negative. Not changed: `gas_detection_ppm` still triggers nothing, and `reset()` must still be followed by `setup()` before the next `tick()` (#150). Tests: `tests/unit/test_oil_gas_esd.py`.
+diff --git a/eosim/engine/native/simulators/drone.py b/eosim/engine/native/simulators/drone.py
+index 820ea7f..1637521 100644
+--- a/eosim/engine/native/simulators/drone.py
++++ b/eosim/engine/native/simulators/drone.py
+@@ -38,7 +38,11 @@ class DroneSimulator:
+             "wind_dir_deg": 45,
+             "description": "Respond to sudden wind gust",
+         },
+-        "low_battery_rtl": {"soc_trigger": 20, "description": "Auto RTL when battery low"},
++        "low_battery_rtl": {
++            "soc_start": 20.5,
++            "soc_trigger": 20,
++            "description": "Auto RTL when battery low",
++        },
+         "motor_failure": {"failed_motor": 2, "description": "Motor 3 failure mid-flight"},
+     }
+ 
+@@ -122,6 +126,19 @@ class DroneSimulator:
+                     cfg["wind_speed_mps"] * math.sin(angle),
+                 ]
+ 
++            elif name == "low_battery_rtl":
++                # Start just above the trigger: from a normal charge the drone
++                # would fly on for more than 200,000 ticks before it returned.
++                # A battery that is already lower keeps its charge.
++                bms = self.vm.peripherals.get("bms0")
++                if bms:
++                    bms.soc_percent = min(bms.soc_percent, self.SCENARIOS[name]["soc_start"])
++                    self.state["soc_pct"] = round(bms.soc_percent, 1)
++                # A drone on the ground takes off first; one in flight flies on.
++                if self.state["flight_mode"] == "DISARMED":
++                    self.set_flight_mode("ALT_HOLD")
++                    self._target_alt = 10
++
+             elif name == "motor_failure":
+                 self.state["motor_failure"] = self.SCENARIOS[name]["failed_motor"]
+ 
+diff --git a/tests/unit/test_drone_low_battery.py b/tests/unit/test_drone_low_battery.py
+new file mode 100644
+index 0000000..ffa8991
+--- /dev/null
++++ b/tests/unit/test_drone_low_battery.py
+@@ -0,0 +1,96 @@
++# SPDX-License-Identifier: MIT
++# Copyright (c) 2026 EoS Project
++"""The drone's low_battery_rtl scenario reaches its own trigger (#463)."""
++
++import random
++
++import pytest
++
++from eosim.engine.native.simulators.drone import DroneSimulator
++
++SCENARIO = DroneSimulator.SCENARIOS["low_battery_rtl"]
++MAX_TICKS = 5000
++
++
++class FakeVM:
++    def __init__(self):
++        self.peripherals = {}
++
++    def add_peripheral(self, name, dev):
++        self.peripherals[name] = dev
++
++
++@pytest.fixture
++def sim():
++    random.seed(1)
++    s = DroneSimulator(FakeVM())
++    s.setup()
++    return s
++
++
++def run(sim, ticks):
++    for _ in range(ticks):
++        sim.tick()
++
++
++def charge_when_rtl_starts(sim):
++    """Tick until RTL starts; return the charge just before and at that tick."""
++    bms = sim.vm.peripherals["bms0"]
++    for _ in range(MAX_TICKS):
++        before = bms.soc_percent
++        sim.tick()
++        if sim.state["flight_mode"] == "RTL":
++            return before, bms.soc_percent
++    pytest.fail(f"no RTL within {MAX_TICKS} ticks, battery at {bms.soc_percent:.2f} %")
++
++
++def test_a_drone_in_flight_returns_when_the_charge_crosses_the_trigger(sim):
++    sim.load_scenario("takeoff")
++    run(sim, 500)
++    sim.load_scenario("low_battery_rtl")
++    # It does not return on the load itself: there is charge left to burn.
++    sim.tick()
++    assert sim.state["flight_mode"] == "ALT_HOLD"
++    before, at = charge_when_rtl_starts(sim)
++    assert before >= SCENARIO["soc_trigger"] > at
++
++
++def test_a_drone_on_the_ground_takes_off_before_it_returns(sim):
++    sim.load_scenario("low_battery_rtl")
++    assert sim.vm.peripherals["esc0"].armed is True
++    run(sim, 500)
++    assert sim.state["flight_mode"] == "ALT_HOLD"
++    assert sim.state["altitude_m"] > 0.5
++    before, at = charge_when_rtl_starts(sim)
++    assert before >= SCENARIO["soc_trigger"] > at
++
++
++def test_loading_reports_the_low_charge_at_once(sim):
++    sim.load_scenario("low_battery_rtl")
++    assert sim.state["soc_pct"] == SCENARIO["soc_start"]
++
++
++def test_a_drone_in_flight_keeps_its_mode_and_height(sim):
++    sim.load_scenario("waypoint_mission")
++    run(sim, 100)
++    target = sim._target_alt
++    sim.load_scenario("low_battery_rtl")
++    assert sim.state["flight_mode"] == "WAYPOINT"
++    assert sim._target_alt == target
++
++
++def test_loading_never_charges_the_battery(sim):
++    sim.load_scenario("takeoff")
++    run(sim, 10)
++    sim.vm.peripherals["bms0"].soc_percent = 12.0
++    sim.load_scenario("low_battery_rtl")
++    assert sim.vm.peripherals["bms0"].soc_percent == 12.0
++    sim.tick()
++    assert sim.state["flight_mode"] == "RTL"
++
++
++def test_other_scenarios_leave_the_battery_alone(sim):
++    for name in DroneSimulator.SCENARIOS:
++        if name != "low_battery_rtl":
++            sim.load_scenario(name)
++            assert sim.vm.peripherals["bms0"].soc_percent == 85.0, name
