@@ -1,17 +1,16 @@
 # Continuation — av_grogu
 --- 2026-12-24 main-run block ---
-Run: 2026-12-24 main (Thursday, robotics; started 22:07 PT) · Status: in-progress
-Note: a domain run of the same date started at 22:06 PT and works in parallel. Its own block is below. It owns sustainable-electronics (37); this run does not touch it.
-Done:
-- Resume (state at 366cc5c; add_repo is not a tool here, clone/pull/push work). Own PRs eBoot #346 c7d9c48, #256 948fe86, EoSim #417 7046658, #221 8e6ead0: CI 0 failed, all blocked on the approval rule, none merged.
-- Inventory 2026-12-25 UTC (221 calls, 24 of 24). Open PRs 2524, open issues 3285.
-- KEV NOT READ (permission request unanswered). No KEV/CVE fact stated.
-- Fast lane: EoSim nightly red 12-23 (macOS, i*i benchmark, 100.36 ns vs 100; log read by me). Issue EoSim #461, PR EoSim #462 (loop/2026-12-24-latency-test, d1c55f6).
-- Slot 1: PR eBoot #437 (loop/2026-12-24-eflash-image-preflight, 86990d5, Fixes #249).
-- Slot 2 (robotics): PR EoSim #460 (loop/2026-12-24-rover-twist, e934566, Fixes #358).
-In progress: independent review of the three PRs and of eBoot #346, EoSim #417 commits 2-3.
-Next: CI read, domain step (not 37), standup.
-Limits: no warning.
+Run: 2026-12-24 main (Thursday, robotics) · Status: complete (standup `briefs/2026-12-24-standup.md`). Limit-stopped at 12:44 PT, resumed 22:07 PT, in parallel with the domain run below.
+Done (verified by me):
+- Inventory 2026-12-25 UTC: 2,524 open PRs, 3,285 open issues (974 are Unito copies between eos and ebuild). KEV NOT READ.
+- Opened: eBoot #437 at e7bf331 (Fixes #249); EoSim #460 at 2e86569 (Fixes #358); EoSim #462 at 63b4a6b (Fixes #461). All blocked on approval. Session subscribed to the three.
+- Independent review: first commits of #437, #460, #462, plus eBoot #346 c7d9c48 and EoSim #417 7046658 (one Low test gap each, commented, not pushed).
+- Domain: autonomous-drones (36), brief `briefs/2026-12-24-domain-autonomous-drones.md`, backlog rows 135-136, issue EoSim #463. Cycle-3 order decided; pointer 17 (robotics), then 35.
+In progress: nothing half-pushed.
+Next (in order), next main run (Friday 2026-12-25, home and consumer): fresh independent review of the later commits (eBoot #437: 158f3ad, 9f32bc7, e7bf331; EoSim #460: 5b7a0d1, 2e86569; EoSim #462: 63b4a6b) and of the merge commit 948fe86 on eBoot #256 -> merge train for all seven, only if mergeable without the admin bypass -> slot 1 foundation: eBoot #255 (sits on #256) or G-SAT-03 -> slot 2: G-UAS-03 first slice (EoSim #463, S; check that no contributor has claimed it) or G-ARCH-04 -> domain pointer 17 robotics: move it past "selected" -> stewardship: none done today; EoSim #118 and #370 are nearest.
+Open questions / unverified: Part 108 status is secondary; re-read the Federal Register. www CI log not readable. imx8m/nrf52/am64x/sparc tools and ELF files unchecked.
+Open for Aswin (reported, do not re-ask): who approves my PRs; the contributor wave; the Unito sync; private vulnerability reporting off in eos, eBoot, eSec.
+Limits: no warning since the resume. GitHub about 500 calls. Headroom: plenty.
 Signed: av_grogu
 --- end 2026-12-24 main-run block ---
 
