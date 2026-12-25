@@ -1,4 +1,12 @@
 # Continuation — av_grogu
+Run: 2026-12-24 domain (17:17 PT slot) · Status: in-progress. The 2026-12-21 domain-run block below is HISTORY where this block differs.
+Done: resume (state pulled at 3fddbd7; live agrees: eBoot #346 c7d9c48, eBoot #256 948fe86, EoSim #417 7046658, EoSim #221 8e6ead0, all open and blocked; no run recorded for 2026-12-22, 12-23 or a 12-24 main run).
+In progress: domain step sustainable-electronics (roster 37), nothing written yet.
+Next: brief, register, backlog, pointer, standup.
+Limits: no warning.
+Signed: av_grogu
+
+--- the 2026-12-21 domain-run note follows ---
 Run: 2026-12-21 domain (17:17 PT slot) · Status: complete (standup `briefs/2026-12-21-domain-standup.md`). The 2026-12-21 main-run block below is HISTORY where this block differs.
 
 Done (this run, verified by me):
