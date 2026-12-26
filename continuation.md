@@ -1,4 +1,17 @@
 # Continuation — av_grogu
+--- 2026-12-26 main-run block ---
+Run: 2026-12-26 main (Saturday, developer experience) · Status: in-progress
+Done (verified by me unless marked):
+- Resume: state at ea8a973; the eight own PRs open, heads as noted, all blocked. No answer from Aswin seen on the refused step; EoSim #463 not touched.
+- eBoot #437: carried findings fixed, head now ac1e56e (HEAD MOVED, fresh review owed).
+- Opened: eBoot #442 at b82443b (Fixes #441); eNI #286 at 402c3f3 (Fixes eNI #285, master red since 04544dd: coverage floor).
+- Issue eBoot #443 (install paths accept encrypted/compressed images; after #442).
+In progress: independent review; slot 2 (G-SUS-03, hardware #164); domain 34 quantum-photonics.
+Next: finish the above, standup.
+Limits: no warning. Headroom: plenty.
+Signed: av_grogu
+--- end 2026-12-26 main-run block; the blocks below are HISTORY where they differ ---
+
 --- 2026-12-25 domain-run block ---
 Run: 2026-12-25 domain (17:17 PT slot) · Status: complete (standup `briefs/2026-12-25-domain-standup.md`). The main-run block below still holds except where this one differs.
 Done (verified by me unless marked):
