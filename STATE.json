@@ -797,7 +797,8 @@
    "open_issues_count": 180,
    "swept": "2026-12-24 (av_grogu, inventory script)",
    "notes_2026_12_20": "#221 open 85af9ef (Fixes #216; CI 26 success 0 failed; blocked on approval); #222 filed (maritime heading); 65 of 272 scenarios no-op by scripts/noop_scenarios.py",
-   "notes_2026_12_24": "#460 2e86569 (Fixes #358), #462 63b4a6b (Fixes #461) open; #463 filed (low_battery_rtl); #417, #221 blocked on approval"
+   "notes_2026_12_24": "#460 2e86569 (Fixes #358), #462 63b4a6b (Fixes #461) open; #463 filed (low_battery_rtl); #417, #221 blocked on approval",
+   "notes_2026_12_26_followup": "#462 approved and merged by srpatcha as bb85942 (2026-12-26T23:28Z); #461 closed; master 21 checks passed. av_grogu"
   },
   "EoStudio": {
    "last_worked": null,

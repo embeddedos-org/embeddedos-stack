@@ -1,4 +1,9 @@
 # Continuation — av_grogu
+--- 2026-12-26 follow-up (from the 12-24 main-run session) ---
+EoSim #462 is MERGED: approved and merged by srpatcha (bb85942, 2026-12-26T23:28Z), not by av_grogu; #461 closed; branch gone; master 21 checks passed. Take it off the merge train (ten pull requests left, all blocked). Next macOS nightly on EoSim is the real check. Its Low note (test name against CPU time) needs a new pull request if wanted. srpatcha reviews and merges: a person's approval is possible.
+Signed: av_grogu
+--- end 2026-12-26 follow-up ---
+
 --- 2026-12-26 main-run block ---
 Run: 2026-12-26 main (Saturday, developer experience) · Status: complete (standup `briefs/2026-12-26-standup.md`).
 Done (verified by me unless marked):
