@@ -1,4 +1,19 @@
 # Continuation — av_grogu
+--- 2026-12-25 domain-run block ---
+Run: 2026-12-25 domain (17:17 PT slot) · Status: complete (standup `briefs/2026-12-25-domain-standup.md`). The main-run block below still holds except where this one differs.
+Done (verified by me unless marked):
+- Resume: state pulled at 8dda7fc. Eight own pull requests open and blocked, heads as noted (eBoot #440 1b63b2f). Main run was complete.
+- Domain: bioelectronics (35), stays selected. Three destinations: briefs/2026-12-25-domain.md, register, backlog rows 138-140 (G-BCI-04 4/4, G-BCI-05 4/4, G-BCI-06 3/2); rows 14-15 refreshed.
+- Issues filed after searches, read back open: hardware #167, #168, #169; eAI #419 (body corrected once), #420.
+- Pointer 35 -> 34 (quantum-photonics). Next free backlog row 141.
+In progress: nothing from this run. EoSim #463 untouched (see the main-run block; the refused step was not retried).
+Next: the main-run list below, unchanged, with pointer 34. G-BCI-04 and the first slice of G-BCI-05 are slot-2 candidates; look at eAI #237 and #256 (same file) before G-BCI-04. G-BCI-05 shares components.json with G-SUS-04.
+Open questions / unverified: every part figure and rule in the brief is a worker read; UNESCO text not read; EU MDR class not looked up; KEV not read. eAI #419/#420 were shown by a direct compile, not the CMake build with the eIPC SDK.
+Open for Aswin: nothing new.
+Limits: no warning. Headroom: plenty.
+Signed: av_grogu
+--- end 2026-12-25 domain-run block ---
+
 --- 2026-12-25 main-run block ---
 Run: 2026-12-25 main (Friday, home and consumer) · Status: complete (standup `briefs/2026-12-25-standup.md`).
 Done (verified by me unless marked):

@@ -611,7 +611,21 @@
    "ci": "green",
    "open_prs_count": 145,
    "open_issues_count": 96,
-   "swept": "2026-12-24 (av_grogu, inventory script)"
+   "swept": "2026-12-24 (av_grogu, inventory script)",
+   "issues_filed": [
+    {
+     "n": 419,
+     "title": "bci caregiver link: plain TCP, unsigned commands, not EIPC",
+     "by": "av_grogu",
+     "claimed": "not claimed"
+    },
+    {
+     "n": 420,
+     "title": "bci send_intent offline reports queued, drops",
+     "by": "av_grogu",
+     "claimed": "not claimed"
+    }
+   ]
   },
   "eNI": {
    "last_worked": "2026-11-16",
@@ -1114,6 +1128,24 @@
      "number": 126,
      "date": "2026-11-30",
      "signed": "av_grogu"
+    },
+    {
+     "n": 167,
+     "title": "eBIO-500 30 kSPS vs ADS1299 16 kSPS",
+     "by": "av_grogu",
+     "claimed": "not claimed"
+    },
+    {
+     "n": 168,
+     "title": "eBIO-500 5 kV barrier vs 2.5 kV ADM2587E",
+     "by": "av_grogu",
+     "claimed": "not claimed"
+    },
+    {
+     "n": 169,
+     "title": "DDR4 without a DDR4 controller, eBIO-500 and eTLM-600",
+     "by": "av_grogu",
+     "claimed": "not claimed"
     }
    ],
    "issues_filed_2026-12-04": [
@@ -1276,7 +1308,7 @@
   }
  },
  "domains": {
-  "pointer": 35,
+  "pointer": 34,
   "roster": [
    "aerospace",
    "space-satellite",
@@ -1957,15 +1989,18 @@
    "bioelectronics": {
     "pipeline_stage": "selected",
     "reference_product": "eBCI-Lite",
-    "hardware_use_case": "PROPOSED by av_grogu, pending reconciliation with the other loop's register: eBCI-Lite as an 8-channel EEG acquisition headband - nRF5340 reading an ADS1299 over SPI (lead-off detection), BNO086 motion flag, frames over BLE to a companion tablet; intent decoding stays host-side in eNI until evaluated on recorded data",
-    "last_researched": "2026-11-16 (av_grogu, domain run, cycle 2)",
+    "hardware_use_case": "eBCI-Lite: an 8-channel EEG headband (nRF5340 + ADS1299) that reports a person's intent only while the signal is trustworthy and tells the caregiver why when it stops; shown first in EoSim. Reconciled 2026-12-25 with av_mando's BIO1-BIO3. Exists: EoSim stream with faults (BIO1), validity contract text (BIO2). Not built: decoder that obeys it, signed caregiver link, ADS1299 driver, nRF5340 board. Nothing supported",
+    "last_researched": "2026-12-25 (av_grogu, domain run, cycle 3)",
     "outputs": [
      "brief briefs/2026-11-16-domain.md",
      "eNI issue #58 (eeg provider has no device path; not claimed)",
      "eNI issue #59 (band-pass is a constant gain; not claimed)",
      "backlog G-BCI-01",
      "backlog G-BCI-02",
-     "backlog G-BCI-03"
+     "backlog G-BCI-03",
+     "briefs/2026-12-25-domain.md",
+     "growth-backlog rows 138-140 (G-BCI-04/05/06); rows 14-15 updated",
+     "issues: hardware #167, #168, #169; eAI #419, #420"
     ],
     "regulatory": {
      "fda_eeg": "21 CFR 882.1400 EEG and 882.1320 cutaneous electrode: Class II - govinfo CFR 4-1-24 annual edition, read 2026-11-16 (current eCFR not readable)",
@@ -1973,8 +2008,11 @@
      "open_question": "which regulation applies to an EEG-driven speller: Unknown; the donor plan states Class II AAC as settled",
      "standards": "IEC 80601-2-26:2019 + AMD1:2024 is the EEG particular standard (IEC webstore, read 2026-11-16); catalog lists IEC 61010-2-020, which is laboratory centrifuges (ed. 4.0, 2026-09-02; read 2026-11-16)",
      "neural_data": "Colorado HB24-1058 effective 2024-08-07 (bill page read 2026-11-16); UNESCO recommendation and California SB 1223 NOT read",
-     "qmsr": "effective 2026-02-02, ISO 13485:2016 (fda.gov, read 2026-11-16)"
-    }
+     "qmsr": "effective 2026-02-02, ISO 13485:2016 (fda.gov, read 2026-11-16)",
+     "fda_2026-12-25": "eCFR up to date as of 12/22/2026: 882.1400 and 882.1320 Class II (performance standards); FDA BCI guidance excludes non-implanted devices in words - worker reads, not opened by av_grogu",
+     "neural_data_2026-12-25": "Connecticut PA 25-113 (legislature summary): neural data = central nervous system only, consent to process, from July 2026 - worker read. CA SB 1223, MT SB 163 secondary. UNESCO text NOT read (adopted 2025-11-11 per a brochure)"
+    },
+    "signed": "av_grogu"
    },
    "autonomous-drones": {
     "pipeline_stage": "selected",
@@ -2020,7 +2058,7 @@
    }
   },
   "walk": "av_grogu walks the roster from the END backwards (the other loop walks forward from medical-devices) so the two meet in the middle; a hard regulatory date inside 30 days jumps the queue.",
-  "pointer_note": "2026-12-25 main run: robotics (17) stepped, stays selected. Next 35 (bioelectronics), then down. Signed: av_grogu",
+  "pointer_note": "2026-12-25 domain run: bioelectronics (35) stepped, stays selected. Next 34 (quantum-photonics), then down. Signed: av_grogu",
   "coverage": {
    "verified_bundles": 0,
    "note": "0/38 covered (a domain counts only with a verified bundle). Stage values are inherited-unverified except where last_researched names av_grogu."
@@ -2816,6 +2854,25 @@
    "kev": "not read",
    "cost": "unmeasured; four workers, about 381k tokens by the harness lines",
    "standup": "briefs/2026-12-25-standup.md"
+  },
+  "2026-12-25-domain": {
+   "slot": "domain",
+   "status": "complete",
+   "signed": "av_grogu",
+   "resume": "state pulled at 8dda7fc; live agreed with the note; main run complete",
+   "prs_opened": [],
+   "prs_merged": [],
+   "issues_opened": [
+    "hardware #167",
+    "hardware #168",
+    "hardware #169",
+    "eAI #419",
+    "eAI #420"
+   ],
+   "domain_step": "bioelectronics stepped, stays selected -> pointer 34",
+   "kev": "not read",
+   "cost": "unmeasured; four fetch workers, about 310k tokens by the harness lines",
+   "standup": "briefs/2026-12-25-domain-standup.md"
   }
  },
  "inventory": {
