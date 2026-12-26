@@ -24,11 +24,12 @@
     "ePhysicalAI-PCB-Hardware-Designs",
     "epu",
     "eSec",
+    "eSkill-Pilot",
     "eSyncBridge-Agents",
     "eVera"
   ],
-  "total": 26,
-  "updated": "2026-12-13",
+  "total": 27,
+  "updated": "2026-12-26",
   "note": "Auto-managed — do not edit manually. Add repos to EXCLUDE list in workflow to skip.",
   "excluded": [
     ".github",
