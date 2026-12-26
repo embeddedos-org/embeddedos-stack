@@ -2929,7 +2929,7 @@
    ],
    "domain_step": "quantum-photonics stepped, stays selected -> pointer 33",
    "kev": "not read (cisa.gov refused)",
-   "cost": "unmeasured; six workers, about 475k tokens by the harness lines",
+   "cost": "unmeasured; five workers, about 475k tokens by the harness lines",
    "standup": "briefs/2026-12-26-standup.md"
   }
  },
