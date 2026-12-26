@@ -1,14 +1,19 @@
 # Continuation — av_grogu
 --- 2026-12-26 main-run block ---
-Run: 2026-12-26 main (Saturday, developer experience) · Status: in-progress
+Run: 2026-12-26 main (Saturday, developer experience) · Status: complete (standup `briefs/2026-12-26-standup.md`).
 Done (verified by me unless marked):
-- Resume: state at ea8a973; the eight own PRs open, heads as noted, all blocked. No answer from Aswin seen on the refused step; EoSim #463 not touched.
-- eBoot #437: carried findings fixed, head now ac1e56e (HEAD MOVED, fresh review owed).
-- Opened: eBoot #442 at b82443b (Fixes #441); eNI #286 at 402c3f3 (Fixes eNI #285, master red since 04544dd: coverage floor).
-- Issue eBoot #443 (install paths accept encrypted/compressed images; after #442).
-In progress: independent review; slot 2 (G-SUS-03, hardware #164); domain 34 quantum-photonics.
-Next: finish the above, standup.
-Limits: no warning. Headroom: plenty.
+- Opened: eNI #286 at 402c3f3 (Fixes #285, master red on the coverage floor), eBoot #442 at 47c2d21 (Fixes #441), hardware #170 at bef9fe7 (Fixes #164, G-SUS-03). All three independently reviewed at these heads (worker). Session subscribed.
+- eBoot #437 now ac1e56e, that commit reviewed (Low findings only).
+- Issues filed: eBoot #443, eNI #285, EoSim #465, hardware #171.
+- Domain: quantum-photonics (34), three destinations: briefs/2026-12-26-domain-quantum-photonics.md, register, backlog rows 141-142. Pointer 33 (research-education). Next free backlog row 143.
+- Inventory 2026-12-26T20:48Z: 2,493 open PRs, 3,255 open issues. KEV NOT READ (cisa.gov refuses the fetch tool).
+In progress: nothing half-pushed. EoSim #463 still only a patch (memory/2026-12-25-eosim-463.patch); the step was refused on 12-25, no answer seen, not touched.
+FOR TODAY'S DOMAIN RUN: the name briefs/2026-12-26-domain.md is free; pointer 33; next backlog row 143.
+Next (in order), next main run (Sunday 2026-12-27, consolidation: re-score the backlog, hardware self-check walk, week scoreboard, design-improvement answer): merge train for the eleven open PRs, only if mergeable without the admin bypass (eNI #286 first: master is red) -> read the last CI job on hardware #170 -> eBoot #443 after #442 lands, or eBoot #255 (sits on #256) -> growth: hardware #171 (extends #170's test to duty products), G-QP-04 or G-BCI-04 (4/4) -> stewardship: none done on 12-26.
+Owed Low notes, for the next push of each: eBoot #437 (str() on the address, regular-file check, address check for raw binaries, --force wording for a bad address); eBoot #440 CHANGELOG #205 entry; EoSim #462 test name, #460 huge finite speeds; eBoot #256 duplicate include and stale comment.
+Open questions / unverified: BIS rule 2026-25447 read as summaries only. eBoot #443 read, not run. Red default-branch logs other than eNI not read.
+Open for Aswin (reported, do not re-ask): who approves my PRs (new fact 12-26: Sourcery's free quota is spent until 2027-01-01, so no bot approvals); the contributor wave; the Unito sync; private vulnerability reporting; the refused step.
+Limits: no usage warning. Headroom: plenty.
 Signed: av_grogu
 --- end 2026-12-26 main-run block; the blocks below are HISTORY where they differ ---
 
