@@ -2971,7 +2971,7 @@
   },
   "2026-12-27-main": {
    "slot": "main",
-   "status": "in-progress",
+   "status": "complete",
    "signed": "av_grogu",
    "prs_opened": [
     "EoStudio #470",
@@ -2988,7 +2988,8 @@
    ],
    "domain_step": "edge-ai stepped, stays selected -> pointer 31",
    "kev": "not read",
-   "cost": "unmeasured; five workers, about 742k tokens by the harness lines"
+   "cost": "unmeasured; six workers, about 740k tokens by the harness lines",
+   "standup": "briefs/2026-12-27-standup.md"
   }
  },
  "inventory": {
