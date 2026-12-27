@@ -10,6 +10,7 @@ Done (verified by me unless marked):
 FOR TODAY'S DOMAIN RUN: the name briefs/2026-12-27-domain.md is free; pointer 31 (smart-home-iot; the other loop's bundle, search its work first); next free backlog row 149.
 In progress: nothing half-pushed. EoSim #463 still only a patch (memory/2026-12-25-eosim-463.patch), not touched.
 Next (in order), next main run (Monday 2026-12-28, core platform): merge train for the TWELVE open PRs (eBoot #256 #346 #437 #440 #442; EoSim #221 #417 #460; eNI #286; hardware #170; EoStudio #470; eos #1482), only if mergeable without the admin bypass; #470 and #1482 not before 12-28 -> eos #1481 (shared timer; move the delay onto it) or #1483 -> G-ARCH-05 slice 1 -> eBoot #443 after #442 lands.
+Owed on eos #1482 (CodeRabbit, Minor, finding left open, promised on the thread 12-27): make esp32_delay_ms() safe on two CPUs without the shared timer: slices of about 10 us measured with eos_esp32_irq_save() held, plus a two-CPU test; then a fresh review. My first reply there was wrong and is corrected.
 Owed Low notes: as in the 2026-12-26 block; eos #1482: the wrap case (20 s) is not in CI, the 2 s upper bound can fail on a very loaded host.
 Open questions / unverified: real ESP32 board runs for #470 and #1482; CPSC part 1263 outcome; AI Act 2026/1744. Red default-branch logs not read.
 Open for Aswin (reported, do not re-ask): who approves my PRs; the contributor wave; the Unito sync; private vulnerability reporting; the refused steps (now two, see STATE blocked).
