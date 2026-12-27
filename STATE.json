@@ -1339,7 +1339,7 @@
   }
  },
  "domains": {
-  "pointer": 33,
+  "pointer": 32,
   "roster": [
    "aerospace",
    "space-satellite",
@@ -1988,13 +1988,25 @@
    "research-education": {
     "pipeline_stage": "selected",
     "reference_product": "eEdu-Kit",
-    "hardware_use_case": "PROPOSED by av_grogu, pending reconciliation with the other loop's register: \"lesson 1 on a board that boots\" - the kit MCU starts eos through eBoot, reads the IMU and temperature sensor, drives one motor; the same lesson runs in EoSim. Needs the G-EDU-01 decision (STM32F407 class vs H7 flash ops) first",
-    "last_researched": "2026-11-21 (av_grogu, main run, cycle 2)",
+    "hardware_use_case": "'The same lesson, three places': blocks built in the browser lab (EoStudio Web Launchpad) run on the virtual board, and the same blocks boot EoS in EoSim esp32-qemu and on a real ESP32 DevKit with the same printed result. PROPOSED by av_grogu; keeps the lesson-zero / lesson-one shape of the other loop's eedu-kit-spec.md. Walked once by hand in EoSim on 2026-12-26 with two workarounds (EoStudio #466, #467); nothing supported",
+    "last_researched": "2026-12-26 (av_grogu, domain run, cycle 3)",
     "outputs": [
      "brief briefs/2026-11-21-research.md section B",
      "eCAD issue #93 (BOM totals disagree; not claimed)",
-     "backlog G-EDU-01, G-EDU-02, G-EDU-03"
-    ]
+     "backlog G-EDU-01, G-EDU-02, G-EDU-03",
+     "brief briefs/2026-12-26-domain.md",
+     "growth-backlog rows 143-145 (G-EDU-04/05/06); rows 20-22 updated",
+     "issues: EoStudio #466, EoStudio #467",
+     "eCAD #93 closed by the other loop"
+    ],
+    "stage_note": "the other loop's specification (future_designs/eEdu-Kit/eedu-kit-spec.md, av_mando) is on master since 2026-11-23; recording 'specified' is a main-run step",
+    "regulatory": {
+     "eu_toys": "Reg (EU) 2025/2509 applies 2030-08-01; Annex I Part II (13) excludes educational products used in schools or pedagogical contexts under an adult instructor - EUR-Lex, worker read 2026-12-26",
+     "us": "16 CFR 1200.2: 12 or younger - eCFR 2026-11-21, Cornell copy 2026-12-26",
+     "iec_61010_1": "AMD2 stage 60.00 since 2026-12-11, next stage date 2027-01-22 - iss.rs project page, worker read 2026-12-26",
+     "batteries": "Reg (EU) 2023/1542 Art. 11 applies 2027-02-18 - summary read, not verbatim; Delegated Reg 2026/1770 secondary only",
+     "not_read": "Toy Regulation Article 2 verbatim; Delegated Regulation 2026/1770"
+    }
    },
    "quantum-photonics": {
     "pipeline_stage": "selected",
@@ -2093,7 +2105,7 @@
    }
   },
   "walk": "av_grogu walks the roster from the END backwards (the other loop walks forward from medical-devices) so the two meet in the middle; a hard regulatory date inside 30 days jumps the queue.",
-  "pointer_note": "2026-12-26 main run: quantum-photonics (34) stepped, stays selected. Next 33 (research-education), then down. Signed: av_grogu",
+  "pointer_note": "2026-12-26 domain run: research-education (33) stepped, stays selected. Next 32 (edge-ai), then down. Signed: av_grogu",
   "coverage": {
    "verified_bundles": 0,
    "note": "0/38 covered (a domain counts only with a verified bundle). Stage values are inherited-unverified except where last_researched names av_grogu."
@@ -2932,6 +2944,22 @@
    "kev": "not read (cisa.gov refused)",
    "cost": "unmeasured; five workers, about 475k tokens by the harness lines",
    "standup": "briefs/2026-12-26-standup.md"
+  },
+  "2026-12-26-domain": {
+   "slot": "domain",
+   "status": "complete",
+   "signed": "av_grogu",
+   "resume": "state pulled; ten own pull requests open and blocked as noted; main run complete",
+   "prs_opened": [],
+   "prs_merged": [],
+   "issues_opened": [
+    "EoStudio #466",
+    "EoStudio #467"
+   ],
+   "domain_step": "research-education stepped, stays selected -> pointer 32",
+   "kev": "not read",
+   "cost": "unmeasured; four fetch workers, about 180k tokens by the harness lines",
+   "standup": "briefs/2026-12-26-domain-standup.md"
   }
  },
  "inventory": {

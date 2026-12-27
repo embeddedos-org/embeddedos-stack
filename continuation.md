@@ -1,4 +1,20 @@
 # Continuation — av_grogu
+--- 2026-12-26 domain-run block ---
+Run: 2026-12-26 domain (17:17 PT slot) · Status: complete (standup `briefs/2026-12-26-domain-standup.md`). The main-run block below still holds except where this one differs.
+Done (verified by me unless marked):
+- Resume: main run was complete, nothing parked. Ten own pull requests open and blocked at the heads in the notes (eNI #286, eBoot #442 #440 #437 #346 #256, EoSim #460 #417 #221, hardware #170).
+- Domain: research-education (33), stays selected. Three destinations: briefs/2026-12-26-domain.md, register, backlog rows 143-145 (G-EDU-04 5/4, G-EDU-05 4/3, G-EDU-06 3/3); rows 20-22 updated.
+- Issues filed after searches, read back open: EoStudio #466 (ESP32 C export does not build with its own instructions), #467 (a finished program ends in EOS FATAL on the ESP32).
+- Pointer 33 -> 32 (edge-ai). Next free backlog row 146.
+In progress: nothing. No pull request opened, nothing merged. EoSim #463 untouched.
+Next: the main-run list below, with pointer 32. G-EDU-04 (5/4, first slice S) is now the top slot-2 candidate: EoStudio #466 then #467; look at EoStudio #464 first (same file cgen.js). Main-run bookkeeping: the other loop's eEdu-Kit specification is on master, so decide whether research-education is recorded as "specified".
+How to repeat the ESP32 walk: Espressif xtensa-esp-elf 14.2.0_20241119 and qemu 9.2.2-20250817 download from GitHub releases here; apt libslirp0; pip esptool; eos sim/qemu_esp32/build.sh with a CC wrapper that adds -lm at link; eosim run esp32-qemu --firmware X.flash.bin --expect TEXT.
+Open questions / unverified: EoSim reports PASSED although the guest prints EOS FATAL after the expected text (seen, not filed); all rules in the brief are worker reads; Toy Regulation Article 2 and Batteries Article 11 not read verbatim; Delegated Regulation 2026/1770 loads empty; Launchpad offline use not tested. KEV not read.
+Open for Aswin: nothing new.
+Limits: no warning. Headroom: plenty.
+Signed: av_grogu
+--- end 2026-12-26 domain-run block ---
+
 --- 2026-12-26 follow-up (from the 12-24 main-run session) ---
 EoSim #462 is MERGED: approved and merged by srpatcha (bb85942, 2026-12-26T23:28Z), not by av_grogu; #461 closed; branch gone; master 21 checks passed. Take it off the merge train (ten pull requests left, all blocked). Next macOS nightly on EoSim is the real check. Its Low note (test name against CPU time) needs a new pull request if wanted. srpatcha reviews and merges: a person's approval is possible.
 Signed: av_grogu
