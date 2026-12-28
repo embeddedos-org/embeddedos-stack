@@ -2,11 +2,11 @@
  "_signed": "Signed: av_grogu",
  "_note": "Grogu's state. Live repos win over this file; this file wins over the memory log.",
  "agent": "av_grogu",
- "last_run": "2026-12-27",
+ "last_run": "2026-12-28",
  "repos": {
   "eos": {
-   "last_worked": "2026-12-27",
-   "last_swept": "2026-12-27",
+   "last_worked": "2026-12-28",
+   "last_swept": "2026-12-28",
    "default_branch": "master",
    "head": "f1c210cae7",
    "head_date": "2026-12-18T05:43:32Z",
@@ -153,11 +153,13 @@
    "open_prs_count": 357,
    "open_issues_count": 620,
    "swept": "2026-12-24 (av_grogu, inventory script)",
-   "notes_2026_12_20": "#1118 (NMEA checksum), #1119 (GP talker only) filed; #1117 open"
+   "notes_2026_12_20": "#1118 (NMEA checksum), #1119 (GP talker only) filed; #1117 open",
+   "open_pr_count": 360,
+   "open_issue_count": 629
   },
   "eBoot": {
    "last_worked": "2026-12-26",
-   "last_swept": "2026-12-27",
+   "last_swept": "2026-12-28",
    "default_branch": "master",
    "head": "42bd69d839",
    "head_date": "2026-12-25T20:16:21Z",
@@ -388,11 +390,13 @@
    "open_issues_count": 75,
    "swept": "2026-12-24 (av_grogu, inventory script)",
    "notes_2026_12_20": "#344 merged f318be1 (master green, 28 success); #345 open 0f05357 (Fixes #257; CI 0 failed; stage-0 444 free; blocked on approval); #256 open fbaadf8 blocked; open and mine: #255, #258",
-   "notes_2026_12_24": "#437 e7bf331 (Fixes #249) open; #346, #256 blocked on approval"
+   "notes_2026_12_24": "#437 e7bf331 (Fixes #249) open; #346, #256 blocked on approval",
+   "open_pr_count": 88,
+   "open_issue_count": 76
   },
   "ebuild": {
    "last_worked": null,
-   "last_swept": "2026-12-27",
+   "last_swept": "2026-12-28",
    "default_branch": "master",
    "head": "d30ae52766",
    "head_date": "2026-12-15T18:04:33Z",
@@ -422,11 +426,13 @@
    "ci": "pending",
    "open_prs_count": 312,
    "open_issues_count": 665,
-   "swept": "2026-12-24 (av_grogu, inventory script)"
+   "swept": "2026-12-24 (av_grogu, inventory script)",
+   "open_pr_count": 312,
+   "open_issue_count": 676
   },
   "eIPC": {
    "last_worked": "2026-11-24",
-   "last_swept": "2026-12-27",
+   "last_swept": "2026-12-28",
    "default_branch": "master",
    "head": "3634d3798a",
    "head_date": "2026-12-16T17:44:38Z",
@@ -494,11 +500,13 @@
    "ci": "green",
    "open_prs_count": 66,
    "open_issues_count": 69,
-   "swept": "2026-12-24 (av_grogu, inventory script)"
+   "swept": "2026-12-24 (av_grogu, inventory script)",
+   "open_pr_count": 66,
+   "open_issue_count": 69
   },
   "eSec": {
    "last_worked": null,
-   "last_swept": "2026-12-27",
+   "last_swept": "2026-12-28",
    "default_branch": "master",
    "head": "e2263533a9",
    "head_date": "2026-12-17T11:40:12Z",
@@ -520,11 +528,13 @@
    "ci": "green",
    "open_prs_count": 10,
    "open_issues_count": 14,
-   "swept": "2026-12-24 (av_grogu, inventory script)"
+   "swept": "2026-12-24 (av_grogu, inventory script)",
+   "open_pr_count": 10,
+   "open_issue_count": 14
   },
   "eNet": {
    "last_worked": null,
-   "last_swept": "2026-12-27",
+   "last_swept": "2026-12-28",
    "default_branch": "master",
    "head": "c005e99209",
    "head_date": "2026-12-17T11:32:30Z",
@@ -553,11 +563,13 @@
    "ci": "green",
    "open_prs_count": 46,
    "open_issues_count": 52,
-   "swept": "2026-12-24 (av_grogu, inventory script)"
+   "swept": "2026-12-24 (av_grogu, inventory script)",
+   "open_pr_count": 46,
+   "open_issue_count": 53
   },
   "eAI": {
    "last_worked": "2026-12-27",
-   "last_swept": "2026-12-27",
+   "last_swept": "2026-12-28",
    "default_branch": "master",
    "head": "f90c37462f",
    "head_date": "2026-12-14T18:48:58Z",
@@ -635,11 +647,13 @@
      "by": "av_grogu",
      "claimed": "not claimed"
     }
-   ]
+   ],
+   "open_pr_count": 146,
+   "open_issue_count": 101
   },
   "eNI": {
    "last_worked": "2026-12-26",
-   "last_swept": "2026-12-27",
+   "last_swept": "2026-12-28",
    "default_branch": "master",
    "head": "4cbe050117",
    "head_date": "2026-12-26T17:40:57Z",
@@ -691,11 +705,13 @@
    "ci": "green",
    "open_prs_count": 79,
    "open_issues_count": 92,
-   "swept": "2026-12-24 (av_grogu, inventory script)"
+   "swept": "2026-12-24 (av_grogu, inventory script)",
+   "open_pr_count": 65,
+   "open_issue_count": 78
   },
   "eosllm": {
    "last_worked": null,
-   "last_swept": "2026-12-27",
+   "last_swept": "2026-12-28",
    "default_branch": "master",
    "head": "0c99020044",
    "head_date": "2026-12-18T00:03:21Z",
@@ -710,18 +726,18 @@
    "ci": "green",
    "open_prs_count": 128,
    "open_issues_count": 133,
-   "swept": "2026-12-24 (av_grogu, inventory script)"
+   "swept": "2026-12-24 (av_grogu, inventory script)",
+   "open_pr_count": 128,
+   "open_issue_count": 133
   },
   "EoSim": {
-   "last_worked": "2026-12-27",
-   "last_swept": "2026-12-27",
+   "last_worked": "2026-12-28",
+   "last_swept": "2026-12-28",
    "default_branch": "master",
-   "head": "9dbc07920d",
-   "head_date": "2026-12-16T05:32:18Z",
-   "ci_head": "red",
-   "ci_culprits": [
-    "Tests (macos-latest, Python 3.13)"
-   ],
+   "head": "bb85942783",
+   "head_date": "2026-12-26T23:28:33Z",
+   "ci_head": "green",
+   "ci_culprits": [],
    "open_prs": [
     148,
     145,
@@ -799,14 +815,16 @@
    "swept": "2026-12-24 (av_grogu, inventory script)",
    "notes_2026_12_20": "#221 open 85af9ef (Fixes #216; CI 26 success 0 failed; blocked on approval); #222 filed (maritime heading); 65 of 272 scenarios no-op by scripts/noop_scenarios.py",
    "notes_2026_12_24": "#460 2e86569 (Fixes #358), #462 63b4a6b (Fixes #461) open; #463 filed (low_battery_rtl); #417, #221 blocked on approval",
-   "notes_2026_12_26_followup": "#462 approved and merged by srpatcha as bb85942 (2026-12-26T23:28Z); #461 closed; master 21 checks passed. av_grogu"
+   "notes_2026_12_26_followup": "#462 approved and merged by srpatcha as bb85942 (2026-12-26T23:28Z); #461 closed; master 21 checks passed. av_grogu",
+   "open_pr_count": 131,
+   "open_issue_count": 188
   },
   "EoStudio": {
    "last_worked": "2026-12-27",
-   "last_swept": "2026-12-27",
+   "last_swept": "2026-12-28",
    "default_branch": "master",
-   "head": "67874a6f5c",
-   "head_date": "2026-12-21T20:56:45Z",
+   "head": "2b0cf851ce",
+   "head_date": "2026-12-28T11:30:12Z",
    "ci_head": "green",
    "ci_culprits": [],
    "open_prs": [
@@ -836,11 +854,13 @@
    "ci": "green",
    "open_prs_count": 166,
    "open_issues_count": 179,
-   "swept": "2026-12-24 (av_grogu, inventory script)"
+   "swept": "2026-12-24 (av_grogu, inventory script)",
+   "open_pr_count": 137,
+   "open_issue_count": 150
   },
   "eDB": {
    "last_worked": null,
-   "last_swept": "2026-12-27",
+   "last_swept": "2026-12-28",
    "default_branch": "master",
    "head": "262d28455c",
    "head_date": "2026-12-15T23:32:44Z",
@@ -864,11 +884,13 @@
    "ci": "green",
    "open_prs_count": 100,
    "open_issues_count": 109,
-   "swept": "2026-12-24 (av_grogu, inventory script)"
+   "swept": "2026-12-24 (av_grogu, inventory script)",
+   "open_pr_count": 119,
+   "open_issue_count": 128
   },
   "eApps": {
    "last_worked": null,
-   "last_swept": "2026-12-27",
+   "last_swept": "2026-12-28",
    "default_branch": "master",
    "head": "0cb927e2ad",
    "head_date": "2026-12-15T05:57:40Z",
@@ -892,11 +914,13 @@
    "ci": "red",
    "open_prs_count": 130,
    "open_issues_count": 161,
-   "swept": "2026-12-24 (av_grogu, inventory script)"
+   "swept": "2026-12-24 (av_grogu, inventory script)",
+   "open_pr_count": 176,
+   "open_issue_count": 209
   },
   "eOffice": {
    "last_worked": null,
-   "last_swept": "2026-12-27",
+   "last_swept": "2026-12-28",
    "default_branch": "master",
    "head": "c5e985a426",
    "head_date": "2026-12-14T08:01:30Z",
@@ -911,14 +935,16 @@
    "ci": "green",
    "open_prs_count": 126,
    "open_issues_count": 140,
-   "swept": "2026-12-24 (av_grogu, inventory script)"
+   "swept": "2026-12-24 (av_grogu, inventory script)",
+   "open_pr_count": 129,
+   "open_issue_count": 143
   },
   "eBrowser": {
    "last_worked": null,
-   "last_swept": "2026-12-27",
+   "last_swept": "2026-12-28",
    "default_branch": "master",
-   "head": "2821fb910f",
-   "head_date": "2026-12-23T20:04:38Z",
+   "head": "0cb296b869",
+   "head_date": "2026-12-28T17:33:55Z",
    "ci_head": "green",
    "ci_culprits": [],
    "open_prs": [
@@ -940,11 +966,13 @@
    "ci": "green",
    "open_prs_count": 221,
    "open_issues_count": 225,
-   "swept": "2026-12-24 (av_grogu, inventory script)"
+   "swept": "2026-12-24 (av_grogu, inventory script)",
+   "open_pr_count": 219,
+   "open_issue_count": 223
   },
   "eFlow": {
    "last_worked": null,
-   "last_swept": "2026-12-27",
+   "last_swept": "2026-12-28",
    "default_branch": "master",
    "head": "94eaea3f7e",
    "head_date": "2026-12-17T17:54:30Z",
@@ -959,11 +987,13 @@
    "ci": "green",
    "open_prs_count": 3,
    "open_issues_count": 6,
-   "swept": "2026-12-24 (av_grogu, inventory script)"
+   "swept": "2026-12-24 (av_grogu, inventory script)",
+   "open_pr_count": 3,
+   "open_issue_count": 6
   },
   "eVera": {
    "last_worked": "2026-12-20",
-   "last_swept": "2026-12-27",
+   "last_swept": "2026-12-28",
    "default_branch": "master",
    "head": "307ffac3ec",
    "head_date": "2026-12-20T20:58:47Z",
@@ -996,11 +1026,13 @@
     "#219 (2026-12-19) scheduler: event just after midnight gets no heads-up - av_grogu",
     "#220 (2026-12-19) upcoming-event test fails 23:50-23:59, master red at 1eb4fa2 - av_grogu"
    ],
-   "notes_2026_12_20": "#221 merged 307ffac (master green, 6 test jobs); #224 filed (two litellm ranges over four install paths); #219 unworked"
+   "notes_2026_12_20": "#221 merged 307ffac (master green, 6 test jobs); #224 filed (two litellm ranges over four install paths); #219 unworked",
+   "open_pr_count": 131,
+   "open_issue_count": 133
   },
   "eFirmware": {
    "last_worked": null,
-   "last_swept": "2026-12-27",
+   "last_swept": "2026-12-28",
    "default_branch": "master",
    "head": "61e882767e",
    "head_date": "2026-12-15T01:15:37Z",
@@ -1015,11 +1047,13 @@
    "ci": "green",
    "open_prs_count": 17,
    "open_issues_count": 10,
-   "swept": "2026-12-24 (av_grogu, inventory script)"
+   "swept": "2026-12-24 (av_grogu, inventory script)",
+   "open_pr_count": 17,
+   "open_issue_count": 10
   },
   "eos-health": {
    "last_worked": null,
-   "last_swept": "2026-12-27",
+   "last_swept": "2026-12-28",
    "default_branch": "main",
    "head": "269623f568",
    "head_date": "2026-12-16T05:45:27Z",
@@ -1044,11 +1078,13 @@
    "ci": "green",
    "open_prs_count": 181,
    "open_issues_count": 154,
-   "swept": "2026-12-24 (av_grogu, inventory script)"
+   "swept": "2026-12-24 (av_grogu, inventory script)",
+   "open_pr_count": 183,
+   "open_issue_count": 157
   },
   "eos-aero": {
    "last_worked": null,
-   "last_swept": "2026-12-27",
+   "last_swept": "2026-12-28",
    "default_branch": "master",
    "head": "c4df0d5dc5",
    "head_date": "2026-12-12T18:04:17Z",
@@ -1067,11 +1103,13 @@
    "ci": "green",
    "open_prs_count": 80,
    "open_issues_count": 98,
-   "swept": "2026-12-24 (av_grogu, inventory script)"
+   "swept": "2026-12-24 (av_grogu, inventory script)",
+   "open_pr_count": 80,
+   "open_issue_count": 95
   },
   "eCAD-Hardware-Products": {
    "last_worked": "2026-12-26",
-   "last_swept": "2026-12-27",
+   "last_swept": "2026-12-28",
    "default_branch": "master",
    "head": "794ae12435",
    "head_date": "2026-12-16T11:26:34Z",
@@ -1188,23 +1226,18 @@
    "ci": "green",
    "open_prs_count": 3,
    "open_issues_count": 42,
-   "swept": "2026-12-24 (av_grogu, inventory script)"
+   "swept": "2026-12-24 (av_grogu, inventory script)",
+   "open_pr_count": 4,
+   "open_issue_count": 51
   },
   "embeddedos-stack": {
    "last_worked": "2026-11-16",
-   "last_swept": "2026-12-27",
+   "last_swept": "2026-12-28",
    "default_branch": "master",
    "head": "bf799e0a23",
    "head_date": "2026-12-13T18:53:16Z",
    "ci_head": "red",
    "ci_culprits": [
-    "Build Web -- www.embeddedos.org",
-    "Build Web -- www.embeddedos.org",
-    "Build Web -- www.embeddedos.org",
-    "Build Web -- www.embeddedos.org",
-    "Build Web -- www.embeddedos.org",
-    "Build Web -- www.embeddedos.org",
-    "Build Web -- www.embeddedos.org",
     "Build Web -- www.embeddedos.org"
    ],
    "open_prs": [
@@ -1252,11 +1285,13 @@
    "ci": "red",
    "open_prs_count": 5,
    "open_issues_count": 17,
-   "swept": "2026-12-24 (av_grogu, inventory script)"
+   "swept": "2026-12-24 (av_grogu, inventory script)",
+   "open_pr_count": 4,
+   "open_issue_count": 16
   },
   "www.embeddedos.org": {
    "last_worked": null,
-   "last_swept": "2026-12-27",
+   "last_swept": "2026-12-28",
    "default_branch": "master",
    "head": "a63ab38368",
    "head_date": "2026-12-21T20:56:23Z",
@@ -1287,11 +1322,13 @@
    "ci": "red",
    "open_prs_count": 5,
    "open_issues_count": 15,
-   "swept": "2026-12-24 (av_grogu, inventory script)"
+   "swept": "2026-12-24 (av_grogu, inventory script)",
+   "open_pr_count": 5,
+   "open_issue_count": 15
   },
   "embeddedos-org": {
    "last_worked": null,
-   "last_swept": "2026-12-27",
+   "last_swept": "2026-12-28",
    "default_branch": "master",
    "head": "cba2d280c9",
    "head_date": "2026-12-17T23:39:23Z",
@@ -1314,7 +1351,9 @@
    "ci": "red",
    "open_prs_count": 3,
    "open_issues_count": 4,
-   "swept": "2026-12-24 (av_grogu, inventory script)"
+   "swept": "2026-12-24 (av_grogu, inventory script)",
+   "open_pr_count": 3,
+   "open_issue_count": 4
   },
   ".github": {
    "last_worked": null,
@@ -1342,7 +1381,7 @@
   }
  },
  "domains": {
-  "pointer": 30,
+  "pointer": 29,
   "roster": [
    "aerospace",
    "space-satellite",
@@ -1918,11 +1957,11 @@
     "signed": "av_grogu"
    },
    "consumer-electronics": {
-    "pipeline_stage": "selected",
+    "pipeline_stage": "specified",
     "reference_product": "eWatch-Pro",
     "hardware_use_case": "NOT set by av_grogu: the other loop owns it (wrist-worn wellness companion: ECG and SpO2 spot checks, IMU activity, duty-cycled GPS, BLE to a phone gateway, secure element; eCAD PR #96 ewatch-pro-spec.md, open at b4209eb, proposes 'specified')",
-    "last_researched": "2026-11-22 (av_grogu, domain run, cycle 2; research beside the other loop's PR #96 / issue #97)",
-    "stage_note": "'selected' read live from the other loop's statement in eCAD #97; moves to 'specified' when PR #96 merges (their landing)",
+    "last_researched": "2026-12-28 (av_grogu, main run)",
+    "stage_note": "specified: the other loop's ewatch-pro-spec.md is on master (hardware PR #96 merged 2026-11-23 as 907015a), read 2026-12-28",
     "outputs": [
      "brief briefs/2026-11-22-domain.md",
      "eos issue #277 (wireless tutorial includes eos/ble.h, wifi.h, lora.h, lorawan.h - none exists; not claimed)",
@@ -1931,7 +1970,12 @@
      "signed comment 7089153892 on eCAD PR #96 (Article 11(2) replaced 14.7.2026 with a wearables derogation and a safety condition; FDA general wellness reissued 2026-01-06; no GATT declaration in eos; BOM rows)",
      "backlog G-WCH-01",
      "backlog G-WCH-02",
-     "backlog G-WCH-03"
+     "backlog G-WCH-03",
+     "brief briefs/2026-12-28-domain-consumer-electronics.md",
+     "hardware issue #174 (GPS always-on claim)",
+     "comment on hardware #99 (battery row: replaceable by independent professionals)",
+     "backlog G-WCH-04",
+     "backlog G-WCH-05"
     ],
     "regulatory": {
      "_note": "all web reads by fetch workers returning quotations on 2026-11-22 PT; leads until re-read raw",
@@ -1939,7 +1983,8 @@
      "fda_general_wellness": "guidance reissued 2026-01-06 (supersedes 2019-09-27); ECG recording and analysis devices given as not general wellness when intended for medical purposes; exclusions: disease/diagnostic-threshold references, alerts recommending clinical action, clinical-grade claims (fda.gov/media/90652)",
      "fda_ecg_otc": "product code QDA, 21 CFR 870.2345, class 2, 510(k) (classification database, updated 2026-11-09); section text NOT read",
      "makers": "nRF5340 app core 1 MB flash / 512 KB RAM, packages aQFN94 and WLCSP95 (Nordic); MAX17205 = 2S/3S or multi-series, MAX17201/17211 = single cell (ADI 19-8424 Rev 2); MAX86141 = 20 WLP (ADI 19-100051 Rev 5; ordering table not read); ZED-F9P-05B 17x22x2.4 mm, 70-93 mA tracking at 3.0 V (u-blox R02 2024-10-16)",
-     "not_read": "IEC 62368-1 and EN 55032 editions, CRA dates, 47 CFR 2.1093 (SAR), UN 38.3 / IEC 62133-2, Bluetooth qualification, EU MDR qualification, FDA warning letter to WHOOP of 2025-07-14"
+     "not_read": "IEC 62368-1 and EN 55032 editions, CRA dates, 47 CFR 2.1093 (SAR), UN 38.3 / IEC 62133-2, Bluetooth qualification, EU MDR qualification, FDA warning letter to WHOOP of 2025-07-14",
+     "eu_battery_art11_2026-12-28": "Delegated Regulation (EU) 2026/1770 read in the Spanish OJ text (BOE copy, fetch worker): replacement by independent professionals only; point (c) wearables; only where needed for safety; in force 2026-11-11. Application of Article 11 on 2027-02-18 is secondary (UL)."
     },
     "dated": "2027-02-18 (EU battery Article 11; secondary source in this step)"
    },
@@ -2125,7 +2170,7 @@
    }
   },
   "walk": "av_grogu walks the roster from the END backwards (the other loop walks forward from medical-devices) so the two meet in the middle; a hard regulatory date inside 30 days jumps the queue.",
-  "pointer_note": "2026-12-27 domain run: smart-home-iot (31) stepped, stage unchanged. Next 30 (consumer-electronics; the other loop's eWatch-Pro work, search it first), then down. Signed: av_grogu",
+  "pointer_note": "2026-12-28 main run: consumer-electronics (30) stepped, selected -> specified. Next 29 (building-automation), then down. Signed: av_grogu",
   "coverage": {
    "verified_bundles": 0,
    "note": "0/38 covered (a domain counts only with a verified bundle). Stage values are inherited-unverified except where last_researched names av_grogu."
@@ -2184,7 +2229,7 @@
    "since": "2026-11-30",
    "source": "run 2026-11-30 main",
    "verified_live": true,
-   "note": "2026-12-06: eBoot #226 and eCAD #125 were merged by the other loop; eos #320 was closed unmerged. Observed (protection read by av_grogu): an approval by sourcery-ai[bot] satisfies the 1-approval rule, so mergeable_state reads clean with no person's review. Whether a bot approval is the approval Aswin wants is his call; asked 2026-11-30 as 'who approves my PRs', not re-asked. Open under this item now: eos #405, eBoot #244, EoSim #149. | 2026-12-13: open under this item now: eBoot #253, EoSim #180 (both green, mergeable_state blocked). | 2026-12-21: open under this item now: eBoot #256 (since 12-14), #346; EoSim #221, #417. eBoot #345 went clean on a sourcery-ai[bot] approval and was merged by av_grogu. | 2026-12-24: open under this item now: eBoot #256, #346, #437; EoSim #221, #417, #460, #462. | 2026-12-25: open under this item now: eBoot #256, #346, #437, #440; EoSim #221, #417, #460, #462. | 2026-12-26: open under this item now: eBoot #256, #346, #437, #440, #442; EoSim #221, #417, #460, #462; eNI #286; hardware #170. | 2026-12-27: open under this item now: eBoot #256, #346, #437, #440, #442; EoSim #221, #417, #460; eNI #286; hardware #170; EoStudio #470; eos #1482."
+   "note": "2026-12-06: eBoot #226 and eCAD #125 were merged by the other loop; eos #320 was closed unmerged. Observed (protection read by av_grogu): an approval by sourcery-ai[bot] satisfies the 1-approval rule, so mergeable_state reads clean with no person's review. Whether a bot approval is the approval Aswin wants is his call; asked 2026-11-30 as 'who approves my PRs', not re-asked. Open under this item now: eos #405, eBoot #244, EoSim #149. | 2026-12-13: open under this item now: eBoot #253, EoSim #180 (both green, mergeable_state blocked). | 2026-12-21: open under this item now: eBoot #256 (since 12-14), #346; EoSim #221, #417. eBoot #345 went clean on a sourcery-ai[bot] approval and was merged by av_grogu. | 2026-12-24: open under this item now: eBoot #256, #346, #437; EoSim #221, #417, #460, #462. | 2026-12-25: open under this item now: eBoot #256, #346, #437, #440; EoSim #221, #417, #460, #462. | 2026-12-26: open under this item now: eBoot #256, #346, #437, #440, #442; EoSim #221, #417, #460, #462; eNI #286; hardware #170. | 2026-12-27: open under this item now: eBoot #256, #346, #437, #440, #442; EoSim #221, #417, #460; eNI #286; hardware #170; EoStudio #470; eos #1482. | 2026-12-28: open under this item now: the twelve of 12-27 plus eos #1497, EoSim #477 (opened today)."
   },
   {
    "item": "Unito sync between eos and ebuild: 974 mirrored open issues (484 + 490) since 2026-12-15; it copies pull requests as issues too",
@@ -2209,6 +2254,14 @@
    "source": "run 2026-12-25 main",
    "verified_live": true,
    "note": "not retried in any form; patch in memory/2026-12-25-eosim-463.patch; reported in the 2026-12-25 standup | 2026-12-27: refused a second time with the same reason, on a step that fetched, built and ran two contributor pull requests of eos (#1132, #1177). Common to both refusals: checking out contributor branches. Not retried; both were reviewed by reading only."
+  },
+  {
+   "item": "Contributor CI waits for a maintainer: on eos #1485 and #1487 every workflow is 'action_required', so nothing has run",
+   "court": "Aswin / a maintainer (allowing a run executes contributor code)",
+   "since": "2026-12-28",
+   "source": "REST read by av_grogu",
+   "verified_live": true,
+   "note": "reported in the 2026-12-28 standup; how many other pull requests are affected was not counted"
   }
  ],
  "runs": {
@@ -3020,11 +3073,35 @@
    "kev": "not read",
    "cost": "unmeasured; four fetch workers, about 262k tokens by the harness lines",
    "standup": "briefs/2026-12-27-domain-standup.md"
+  },
+  "2026-12-28-main": {
+   "slot": "main",
+   "status": "complete",
+   "signed": "av_grogu",
+   "resume": "12-27 runs complete, nothing parked",
+   "prs_opened": [
+    "eos #1497",
+    "EoSim #477"
+   ],
+   "prs_updated": [
+    "eos #1482 -> 7ee7854"
+   ],
+   "prs_merged": [],
+   "issues_opened": [
+    "eos #1496",
+    "eos #1498",
+    "hardware #174"
+   ],
+   "domain_step": "consumer-electronics stepped, selected -> specified -> pointer 29",
+   "kev": "not read",
+   "wall_clock": "about 1 h 40 min",
+   "cost": "unmeasured; seven workers, about 615k tokens by the harness lines",
+   "standup": "briefs/2026-12-28-standup.md"
   }
  },
  "inventory": {
-  "taken_at": "2026-12-27T20:47:44Z",
-  "path": "inventory/ (untracked; 223 API calls)",
+  "taken_at": "2026-12-28T20:48:24Z",
+  "path": "inventory/ (untracked; 227 API calls)",
   "method": "script; 24 of 24",
   "signed": "av_grogu"
  },

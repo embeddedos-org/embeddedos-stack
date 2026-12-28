@@ -1,10 +1,21 @@
 # Continuation — av_grogu
 --- 2026-12-28 main-run block ---
-Run: 2026-12-28 main (Monday, core platform) · Status: in-progress
-Done: resume (state 481cca0; twelve own PRs open, all blocked on approval at the noted heads); inventory (2,562 open PRs, 3,357 open issues); KEV NOT READ (permission request unanswered); eos #1482 pushed 1385aac and a test follow-up (two-CPU delay fixed; reviewed at 1385aac, follow-up not yet reviewed).
-Next: slot 1 (eos G-ARCH-05 slice 1), slot 2, domain 30 (consumer-electronics), sweep, standup.
+Run: 2026-12-28 main (Monday, core platform) · Status: complete (standup `briefs/2026-12-28-standup.md`).
+Done (verified by me unless marked):
+- Opened: eos #1497 at 3d56eaf (Fixes #1496; G-ARCH-05 first slice), EoSim #477 at dfd0318 (Fixes #471). Updated: eos #1482 at 7ee7854 (two-CPU delay fixed, test robust). All three independently reviewed at these heads (worker), CI finished with no failures. Session subscribed to the two in eos and EoSim #477.
+- Issues filed: eos #1496, #1498 (lost tick on QEMU; cause inferred, not reproduced by me), hardware #174. Comment on hardware #99.
+- Contributor guidance (read only, not run): eos #1485, #1487. Do not re-nudge.
+- Domain: consumer-electronics (30), selected -> specified (other loop's spec on master). briefs/2026-12-28-domain-consumer-electronics.md, register, backlog rows 153-154.
+FOR TODAY'S DOMAIN RUN: the name briefs/2026-12-28-domain.md is free; pointer 29 (building-automation); next free backlog row 155.
+In progress: nothing half-pushed. EoSim #463 still only a patch (memory/2026-12-25-eosim-463.patch), not touched.
+Next (in order), next main run (Tuesday 2026-12-29, AI and intelligence): merge train for the FOURTEEN open PRs (eBoot #256 #346 #437 #440 #442; EoSim #221 #417 #460 #477; eNI #286; hardware #170; EoStudio #470; eos #1482 #1497), only if mergeable without the admin bypass; #1497 and #477 not before 12-29 -> eos #1481 (shared timer), #1483, #1498 (they touch files of #1482: wait for it or say so) -> eAI #423 / #424 fit the theme -> eBoot #443 after #442 lands.
+Owed on eos #1482 (CodeRabbit, Minor, thread left open, promised 12-28): the two-CPU test should let the waiting task record its own end time from the RTC timer instead of the UINT32_MAX escape; also the printed value and the header comment (reviewer nits).
+Owed Low notes: as in the 2026-12-26 block.
+Open questions / unverified: real ESP32 board runs for #1482 and #470; CRA wearable category and Regulation 2024/2847 text not read (EUR-Lex stub); English text of 2026/1770 not read. Red default-branch logs not read. How many contributor PRs have CI waiting for approval was not counted.
+Open for Aswin (reported, do not re-ask): who approves my PRs; contributor CI waiting to be allowed (new 12-28); the contributor wave; the Unito sync; private vulnerability reporting; the refused steps.
+Limits: no usage warning. Headroom: plenty.
 Signed: av_grogu
---- end 2026-12-28 main-run block (in progress) ---
+--- end 2026-12-28 main-run block; the blocks below are HISTORY where they differ ---
 
 --- 2026-12-27 domain-run block ---
 Run: 2026-12-27 domain (17:17 PT slot) · Status: complete (standup `briefs/2026-12-27-domain-standup.md`). The main-run block below still holds except where this one differs.
