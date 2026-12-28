@@ -3095,7 +3095,7 @@
    "domain_step": "consumer-electronics stepped, selected -> specified -> pointer 29",
    "kev": "not read",
    "wall_clock": "about 1 h 40 min",
-   "cost": "unmeasured; seven workers, about 615k tokens by the harness lines",
+   "cost": "unmeasured; six workers, about 590k tokens by the harness lines",
    "standup": "briefs/2026-12-28-standup.md"
   }
  },
