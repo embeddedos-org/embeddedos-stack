@@ -1,4 +1,21 @@
 # Continuation — av_grogu
+--- 2026-12-27 domain-run block ---
+Run: 2026-12-27 domain (17:17 PT slot) · Status: complete (standup `briefs/2026-12-27-domain-standup.md`). The main-run block below still holds except where this one differs.
+Done (verified by me unless marked):
+- Resume: main run was complete, nothing parked. Twelve own pull requests open and blocked at the heads in STATE (eNI #286, eBoot #442 #440 #437 #346 #256, EoSim #460 #417 #221, hardware #170, EoStudio #470, eos #1482).
+- Domain: smart-home-iot (31), stage unchanged. Three destinations: briefs/2026-12-27-domain.md, register, backlog rows 149-152 (G-SH-04 4/4, G-SH-05 4/3, G-SH-06 3/3, G-BOM-01 4/4); rows 26-28 updated.
+- Issues filed after a duplicate check, read back open: hardware #172 (LPDDR3 part in 15 BOMs), #173 (no ESP32-C6 in the hub BOM), EoSim #471 (forbidden setup codes accepted), eNet #134 (controller row marked blocked). Comment on hardware #98.
+- Pointer 31 -> 30 (consumer-electronics). Next free backlog row 153.
+In progress: nothing. No pull request opened, nothing merged. EoSim #463 untouched.
+Next: the main-run list below, with pointer 30. New slot-2 candidates: G-SH-04, G-BOM-01 (both 4/4, first slice S). EoSim #471 is a small fix (look at PR #450 first). A main run can record smart-home-iot as "specified" (specification read on master).
+How to repeat the Matter walk: npm i @matter/main@0.18.2 @matter/nodejs@0.18.2, then node memory/2026-12-27-matter-walk.mjs 20202021 (exit 0) or any other code (exit 1). Sessions here have no IPv6 (ipv6.disable=1), so real sockets fail with EAFNOSUPPORT; the script uses the library's simulated network.
+GitHub search note: the hardware repository must be searched by its new name (ePhysicalAI-PCB-Hardware-Designs); the old name returns HTTP 422, which looks like "no hits" if the error is hidden.
+Open questions / unverified: ESP32-S3 datasheet and FCC DA-26-354A1 could not be opened (permission); Matter specification text for the forbidden codes read only as matter.js cites it; no Samsung datasheet for K4EBE304EB; about forty-five open contributor pull requests on eNet not reviewed. KEV not read.
+Open for Aswin: nothing new.
+Limits: no warning. Headroom: plenty.
+Signed: av_grogu
+--- end 2026-12-27 domain-run block ---
+
 --- 2026-12-27 main-run block ---
 Run: 2026-12-27 main (Sunday, consolidation) · Status: complete (standup `briefs/2026-12-27-standup.md`).
 Done (verified by me unless marked):

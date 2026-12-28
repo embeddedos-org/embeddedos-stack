@@ -1342,7 +1342,7 @@
   }
  },
  "domains": {
-  "pointer": 31,
+  "pointer": 30,
   "roster": [
    "aerospace",
    "space-satellite",
@@ -1947,14 +1947,18 @@
     "pipeline_stage": "inherited-unverified:specified",
     "reference_product": "eHub-Pro",
     "hardware_use_case": "NOT set by av_grogu: the other loop owns it (eHub-Pro: Matter controller + Thread border router + Zigbee bridge, eNet docs/ehub-pro-spec.md)",
-    "last_researched": "2026-11-22 (av_grogu, main run, cycle 2; research beside the other loop's bundle)",
+    "last_researched": "2026-12-27 (av_grogu, domain run, cycle 3; research beside the other loop's bundle)",
     "outputs": [
      "brief briefs/2026-11-22-research.md §C",
      "backlog G-SH-01",
      "backlog G-SH-02",
      "backlog G-SH-03",
      "eCAD issue #98 (BOM 2 x 4 GB LPDDR4X vs datasheet 2 GB LPDDR4; not claimed)",
-     "signed comment 7085676565 on eNet PR #20 (BOM names nRF52840/ZGM130S/ESP32-S3; spec says no radio named; PR pins ESP32-C6; H2 vs C6 not reconciled)"
+     "signed comment 7085676565 on eNet PR #20 (BOM names nRF52840/ZGM130S/ESP32-S3; spec says no radio named; PR pins ESP32-C6; H2 vs C6 not reconciled)",
+     "brief briefs/2026-12-27-domain.md",
+     "growth-backlog rows 149-152 (G-SH-04/05/06, G-BOM-01); rows 26-28 updated",
+     "issues: hardware #172, hardware #173, EoSim #471, eNet #134",
+     "comment on hardware #98 (8135838863)"
     ],
     "regulatory": {
      "_note": "all web reads by a fetch worker through a summariser on 2026-11-22; leads until re-read raw",
@@ -1963,8 +1967,16 @@
      "eu_red": "(EU) 2022/30 in application since August 2025; (EU) 2026/339 repeals it effective 2027-12-11 (text not read); EN 18031-1/-2/-3 cited with restrictions by (EU) 2025/138",
      "eu_cra": "reporting from 2026-09-11; fully applicable 2027-12-11",
      "us_label": "Cyber Trust Mark lead administrator withdrew 2025-12-19; successor named by title only; product applications open: not found",
-     "zigbee": "4.0 announced 2025-11-18, backward compatible with 3.0; text not on the public download page"
-    }
+     "zigbee": "4.0 announced 2025-11-18, backward compatible with 3.0; text not on the public download page",
+     "2026-12-27 (worker reads)": {
+      "matter": "1.6.1 newest on csa-iot.org (page modified 2026-12-07); no 1.7; Zigbee 4.0 not listed",
+      "thread": "1.4-only border router certification since 2026-01-01: secondary (All About Circuits citing Silicon Labs; matter-smarthome.de); no Thread Group document read",
+      "eu_red": "2026/339 Art. 1 repeals 2022/30 with effect from 2027-12-11 (copy of OJ text; EUR-Lex empty)",
+      "us_label": "UL withdrew 2025-12-19 (DA 26-75); ioXt Alliance reported 2026-04-14 (secondary); product applications unknown"
+     }
+    },
+    "stage_note": "2026-12-27 av_grogu: specification read on eNet master c005e99; a main run can record 'specified' as verified. The bring-up contract says 'building' from its merge; no code exists, so not recorded",
+    "first_proof_proposed": "the hub commissions and switches a virtual light over IP in CI (G-SH-04); walked once by hand with matter.js 0.18.2 on a simulated network, nothing supported"
    },
    "edge-ai": {
     "pipeline_stage": "selected",
@@ -2113,7 +2125,7 @@
    }
   },
   "walk": "av_grogu walks the roster from the END backwards (the other loop walks forward from medical-devices) so the two meet in the middle; a hard regulatory date inside 30 days jumps the queue.",
-  "pointer_note": "2026-12-27 main run: edge-ai (32) stepped, stays selected. Next 31 (smart-home-iot), then down. Signed: av_grogu",
+  "pointer_note": "2026-12-27 domain run: smart-home-iot (31) stepped, stage unchanged. Next 30 (consumer-electronics; the other loop's eWatch-Pro work, search it first), then down. Signed: av_grogu",
   "coverage": {
    "verified_bundles": 0,
    "note": "0/38 covered (a domain counts only with a verified bundle). Stage values are inherited-unverified except where last_researched names av_grogu."
@@ -2990,6 +3002,24 @@
    "kev": "not read",
    "cost": "unmeasured; six workers, about 740k tokens by the harness lines",
    "standup": "briefs/2026-12-27-standup.md"
+  },
+  "2026-12-27-domain": {
+   "slot": "domain",
+   "status": "complete",
+   "signed": "av_grogu",
+   "resume": "main run complete, nothing parked; twelve own pull requests open and blocked at the noted heads",
+   "prs_opened": [],
+   "prs_merged": [],
+   "issues_opened": [
+    "hardware #172",
+    "hardware #173",
+    "EoSim #471",
+    "eNet #134"
+   ],
+   "domain_step": "smart-home-iot stepped, stage unchanged -> pointer 30",
+   "kev": "not read",
+   "cost": "unmeasured; four fetch workers, about 262k tokens by the harness lines",
+   "standup": "briefs/2026-12-27-domain-standup.md"
   }
  },
  "inventory": {
