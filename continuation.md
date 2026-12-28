@@ -1,4 +1,11 @@
 # Continuation — av_grogu
+--- 2026-12-28 main-run block ---
+Run: 2026-12-28 main (Monday, core platform) · Status: in-progress
+Done: resume (state 481cca0; twelve own PRs open, all blocked on approval at the noted heads); inventory (2,562 open PRs, 3,357 open issues); KEV NOT READ (permission request unanswered); eos #1482 pushed 1385aac and a test follow-up (two-CPU delay fixed; reviewed at 1385aac, follow-up not yet reviewed).
+Next: slot 1 (eos G-ARCH-05 slice 1), slot 2, domain 30 (consumer-electronics), sweep, standup.
+Signed: av_grogu
+--- end 2026-12-28 main-run block (in progress) ---
+
 --- 2026-12-27 domain-run block ---
 Run: 2026-12-27 domain (17:17 PT slot) · Status: complete (standup `briefs/2026-12-27-domain-standup.md`). The main-run block below still holds except where this one differs.
 Done (verified by me unless marked):
