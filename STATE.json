@@ -3112,7 +3112,7 @@
   },
   "2026-12-28-domain": {
    "slot": "domain",
-   "status": "in progress",
+   "status": "complete",
    "signed": "av_grogu",
    "resume": "main run complete, nothing parked; fourteen own pull requests open at the noted heads",
    "prs_opened": [],
@@ -3124,7 +3124,8 @@
    "domain_step": "building-automation stepped, stage unchanged -> pointer 28",
    "kev": "not read",
    "cost": "unmeasured; six fetch workers, about 462k tokens by the harness lines",
-   "standup": "briefs/2026-12-28-domain-standup.md"
+   "standup": "briefs/2026-12-28-domain-standup.md",
+   "found": "eight own pull requests conflict in CHANGELOG.md only since about 17:07 PT: eBoot #442 #440 #437 #346, EoSim #477 #460 #221, EoStudio #470"
   }
  },
  "inventory": {
