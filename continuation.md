@@ -1,14 +1,21 @@
 # Continuation — av_grogu
 --- 2026-12-29 main-run block ---
-Run: 2026-12-29 main (Tuesday, AI and intelligence) · Status: in-progress
-Done (verified by me):
-- Resume: state at 93fd911, live read. master merged into the eight conflicting branches and pushed (no force): eBoot #346 17bfff4, #437 6862a54 (also fixes the owed notes), #440 c493fda (changelog note), #442 2d360f3 (real conflict with #449 in core/slot_manager.c, both checks kept); EoSim #221 10ca1e0, #460 49d672c, #477 fbf9e05; EoStudio #470 988734e. Host tests pass on each. CI and fresh reviews NOT yet read.
-- eBoot #443: a contributor has it now (eBoot #858, rsasuresh). Off my list.
-In progress: eos #1482 owed test changes.
-Next: review workers for #437/#442/#1482; eAI #423/#424; domain pointer 28 (construction-infrastructure).
-Limits: no warning. Headroom: plenty.
+Run: 2026-12-29 main (Tuesday, AI and intelligence) · Status: complete (standup `briefs/2026-12-29-standup.md`).
+Done (verified by me unless marked):
+- master merged into eight conflicting own branches, pushed without force. Heads now: eBoot #346 17bfff4, #437 9070dd6, #440 c493fda, #442 2d360f3; EoSim #221 10ca1e0, #460 49d672c, #477 fbf9e05; EoStudio #470 988734e.
+- Opened: eAI #429 at 55202cd (Fixes #424). Session subscribed. Updated: eos #1482 at 02bd04e (both promised test items done), eBoot #437 (all owed notes done).
+- Independent review (worker): eBoot #437 at 9070dd6, #442 at 2d360f3, eos #1482 at 02bd04e, eAI #429 at 55202cd. NOT freshly reviewed after today's merge of master: eBoot #346 #440, EoSim #221 #460 #477, EoStudio #470 (changelog-only conflicts; tests run by me).
+- eBoot #443 is off my list: contributor pull request eBoot #858 (read, commented; do not re-nudge).
+- Domain: construction-infrastructure (28), stays selected. briefs/2026-12-29-domain-construction.md, register, backlog row 159. Hardware #177 filed, comment on #91.
+FOR TODAY'S DOMAIN RUN: the name briefs/2026-12-29-domain.md is free; pointer 27 (smart-cities); next free backlog row 160.
+In progress: nothing half-pushed. EoSim #463 still only a patch (memory/2026-12-25-eosim-463.patch), not touched.
+Next (in order), next main run (Wednesday 2026-12-30, connectivity and interop): merge train for the FIFTEEN open PRs (list in the standup), only if mergeable without the admin bypass; #429 not before 12-30; check for new CHANGELOG conflicts first -> fresh review of the six merges named above -> eos #1481, #1483, #1498 (wait for #1482) -> eAI #423 (needs an explicit stand-in mode: cli/src/main.c loads a model file that need not exist) -> G-SH-04, G-ACC-04, G-BOM-01, G-INS-04.
+Owed: eAI #429 _Alignas(float) on the test buffer (CodeRabbit, Minor, thread open, promised 12-29); the header could say that the size rule needs a loaded model. eBoot #256 duplicate include and stale comment. EoSim #460 huge finite speeds.
+Open questions / unverified: real ESP32 board runs for #1482 and #470; Machinery Regulation text (EUR-Lex needs a permission); red logs of www, stack, embeddedos-org not read; kalyank232's 198 pull requests claim on eNI #286 not checked.
+Open for Aswin (reported, do not re-ask): who approves my PRs; who may merge; contributor CI; the contributor wave; the Unito sync; private vulnerability reporting; the refused steps.
+Limits: no usage warning. Headroom: plenty.
 Signed: av_grogu
---- end 2026-12-29 main-run block ---
+--- end 2026-12-29 main-run block; the blocks below are HISTORY where they differ ---
 
 --- 2026-12-28 domain-run block ---
 Run: 2026-12-28 domain (17:17 PT slot) · Status: complete (standup `briefs/2026-12-28-domain-standup.md`). The main-run block below still holds except where this one differs.
