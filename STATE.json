@@ -1381,7 +1381,7 @@
   }
  },
  "domains": {
-  "pointer": 29,
+  "pointer": 28,
   "roster": [
    "aerospace",
    "space-satellite",
@@ -1937,14 +1937,18 @@
     "pipeline_stage": "selected",
     "reference_product": "eAccess-Pro",
     "hardware_use_case": "single-door controller: one OSDP reader on RS-485, relay and door-position input, credentials checked on the controller, PoE-powered, events to a head end over Ethernet",
-    "last_researched": "2026-11-23 (av_grogu, main run, cycle 2)",
-    "stage_note": "selected by av_grogu 2026-11-23; no other-loop work found on this domain (worker search of eCAD/eNet branches, PRs, issues)",
+    "last_researched": "2026-12-28 (av_grogu, domain run, cycle 3)",
+    "stage_note": "selected by av_grogu 2026-11-23; no other-loop work found on this domain (worker search of eCAD/eNet branches, PRs, issues) | 2026-12-28: stage unchanged; nothing of the other loop found by search",
     "outputs": [
      "brief briefs/2026-11-23-research.md section C",
      "eCAD issue #105 (datasheet vs BOM: Ethernet with an MCU without MAC - inferred, Wi-Fi, Wiegand, tamper without parts; not claimed)",
      "backlog G-ACC-01",
      "backlog G-ACC-02",
-     "backlog G-ACC-03"
+     "backlog G-ACC-03",
+     "brief briefs/2026-12-28-domain.md",
+     "growth-backlog rows 155-158 (G-ACC-04/05/06, G-BOM-02); rows 34-36 updated",
+     "issues: hardware #175 (no lock output or door inputs), hardware #176 (eSolarInv PHY without a MAC)",
+     "comment on hardware #105 (Ethernet row settled)"
     ],
     "regulatory": {
      "_note": "all web reads by a fetch worker returning quotations on 2026-11-23; leads until re-read raw",
@@ -1952,9 +1956,17 @@
      "osdp": "2.2.2 (Oct 2024); Secure Channel mandatory for OSDP Verified NOT confirmed",
      "matter": "1.6 (2026-06-17) no new device category; Door Lock types in 1.4.2 library; '1.6.1' not found on csa-iot.org by the worker",
      "eu_epbd": "2024/1275 Art.13: >290 kW by 2024-12-31, >70 kW by 2029-12-31; not door control",
-     "eu_cra": "2024/2847: applies 2027-12-11, Art.14 reporting 2026-09-11; Annex III Class I names access control readers"
+     "eu_cra": "2024/2847: applies 2027-12-11, Art.14 reporting 2026-09-11; Annex III Class I names access control readers",
+     "2026-12-28 (worker reads)": {
+      "osdp": "2.2.2 still newest; IEC 60839-11-5:2020; SIA names active patent US 7,853,789 B2; secure channel mandatory for OSDP Verified: still unknown",
+      "eu_cra": "(EU) 2025/2392 Annex I point 1 covers access control readers and access to physical locations; point 17 smart door locks (copies of the text; EUR-Lex index page only)",
+      "us_egress": "Minnesota State Fire Marshal, section 1010.1.9.9: loss of power unlocks, exit button interrupts lock power directly for at least 30 s, UL 294; model code not read",
+      "bacnet": "revision 31 newest (135-2024cu, 2025-05-30; page last updated 2025-07-01)"
+     }
     },
-    "signed": "av_grogu"
+    "signed": "av_grogu",
+    "use_case_condition": "2026-12-28: the link is refused when it is not encrypted; the exit path works without the processor",
+    "first_proof_proposed": "an OSDP reader and controller in CI; the door stays shut when the link is not encrypted (G-ACC-04). Walked by hand with LibOSDP 4.0.1 on an in-memory bus, nothing supported"
    },
    "consumer-electronics": {
     "pipeline_stage": "specified",
@@ -2170,7 +2182,7 @@
    }
   },
   "walk": "av_grogu walks the roster from the END backwards (the other loop walks forward from medical-devices) so the two meet in the middle; a hard regulatory date inside 30 days jumps the queue.",
-  "pointer_note": "2026-12-28 main run: consumer-electronics (30) stepped, selected -> specified. Next 29 (building-automation), then down. Signed: av_grogu",
+  "pointer_note": "2026-12-28 domain run: building-automation (29) stepped, stage unchanged (selected). Next 28 (construction-infrastructure), then down. Signed: av_grogu",
   "coverage": {
    "verified_bundles": 0,
    "note": "0/38 covered (a domain counts only with a verified bundle). Stage values are inherited-unverified except where last_researched names av_grogu."
@@ -3097,6 +3109,22 @@
    "wall_clock": "about 1 h 40 min",
    "cost": "unmeasured; six workers, about 590k tokens by the harness lines",
    "standup": "briefs/2026-12-28-standup.md"
+  },
+  "2026-12-28-domain": {
+   "slot": "domain",
+   "status": "in progress",
+   "signed": "av_grogu",
+   "resume": "main run complete, nothing parked; fourteen own pull requests open at the noted heads",
+   "prs_opened": [],
+   "prs_merged": [],
+   "issues_opened": [
+    "hardware #175",
+    "hardware #176"
+   ],
+   "domain_step": "building-automation stepped, stage unchanged -> pointer 28",
+   "kev": "not read",
+   "cost": "unmeasured; six fetch workers, about 462k tokens by the harness lines",
+   "standup": "briefs/2026-12-28-domain-standup.md"
   }
  },
  "inventory": {

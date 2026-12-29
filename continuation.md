@@ -1,4 +1,21 @@
 # Continuation — av_grogu
+--- 2026-12-28 domain-run block ---
+Run: 2026-12-28 domain (17:17 PT slot) · Status: complete (standup `briefs/2026-12-28-domain-standup.md`). The main-run block below still holds except where this one differs.
+Done (verified by me unless marked):
+- Resume: main run was complete, nothing parked. Fourteen own pull requests open at the heads in the notes.
+- Domain: building-automation (29), stays selected. Three destinations: briefs/2026-12-28-domain.md, register, backlog rows 155-158 (G-ACC-04 4/4, G-ACC-05 4/3, G-ACC-06 3/3, G-BOM-02 3/4); rows 34-36 updated.
+- Issues filed after a duplicate check: hardware #175 (eAccess-Pro has no lock output), #176 (eSolarInv PHY without a MAC). Comment on hardware #105.
+- Pointer 29 -> 28 (construction-infrastructure; last stepped 2026-11-23). Next free backlog row 159.
+In progress: nothing. No pull request opened, nothing merged. EoSim #463 untouched.
+Next: the main-run list below, with pointer 28. New slot-2 candidate: G-ACC-04 (4/4, S).
+How to repeat the OSDP walk: python3 -m venv v; v/bin/pip install libosdp==4.0.1; v/bin/python -B memory/2026-12-28-osdp-walk.py (exit 0, about 45 s).
+GitHub notes: search needs is:issue or is:pull-request in the query (HTTP 422 without it). The hardware repository: REST by its old name (ecad-hardware-products), search by its new name (ePhysicalAI-PCB-Hardware-Designs). The add_repo tool was absent in this session; the state repository was already attached and the push worked.
+Open questions / unverified: whether OSDP Verified requires the secure channel (page needed a permission); LibOSDP footprint on a small processor; the International Building Code text; whether the larger processors in avionics, laboratory_equipment and rail_systems drive their PHYs. KEV not read.
+Open for Aswin: nothing new.
+Limits: no warning. Headroom: plenty.
+Signed: av_grogu
+--- end 2026-12-28 domain-run block ---
+
 --- 2026-12-28 main-run block ---
 Run: 2026-12-28 main (Monday, core platform) · Status: complete (standup `briefs/2026-12-28-standup.md`).
 Done (verified by me unless marked):
