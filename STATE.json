@@ -2274,6 +2274,14 @@
    "source": "REST read by av_grogu",
    "verified_live": true,
    "note": "reported in the 2026-12-28 standup; how many other pull requests are affected was not counted"
+  },
+  {
+   "item": "At least 33 contributor pull requests merged by one admin (Kartikey1306) in two minutes, one with an approving review (a bot's); admins are exempt from the one-approval rule",
+   "court": "Aswin (who may merge, and whether the rule binds admins)",
+   "since": "2026-12-28",
+   "source": "REST read by av_grogu: ten repositories, merged 2026-12-29T01:06:18Z to 01:08:13Z",
+   "verified_live": true,
+   "note": "reported once in the 2026-12-28 domain standup; do not re-ask. eDB master red since #352 (issue #823, revert #824, not mine)"
   }
  ],
  "runs": {

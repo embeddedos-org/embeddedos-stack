@@ -6,13 +6,13 @@ Done (verified by me unless marked):
 - Domain: building-automation (29), stays selected. Three destinations: briefs/2026-12-28-domain.md, register, backlog rows 155-158 (G-ACC-04 4/4, G-ACC-05 4/3, G-ACC-06 3/3, G-BOM-02 3/4); rows 34-36 updated.
 - Issues filed after a duplicate check: hardware #175 (eAccess-Pro has no lock output), #176 (eSolarInv PHY without a MAC). Comment on hardware #105.
 - Pointer 29 -> 28 (construction-infrastructure; last stepped 2026-11-23). Next free backlog row 159.
-CORRECTION to the main-run block, read live 2026-12-29T01:40Z: eight of the fourteen now conflict with master, in CHANGELOG.md only (git merge-tree, run by me): eBoot #442 #440 #437 #346; EoSim #477 #460 #221; EoStudio #470. Cause: contributor pull requests merged on 12-28 about 17:07 PT. Not touched in this slot.
+CORRECTION to the main-run block, read live 2026-12-29T01:40Z: eight of the fourteen now conflict with master, in CHANGELOG.md only (git merge-tree, run by me): eBoot #442 #440 #437 #346; EoSim #477 #460 #221; EoStudio #470. Cause: at least 33 contributor pull requests merged by Kartikey1306 (admin role on eBoot) on 12-28 17:06-17:08 PT in ten repositories looked at, one with an approving review (sourcery-ai[bot]). eDB master red since #352; filed as #823, revert #824 (both Kartikey1306): do not re-file. No failed checks on eBoot, EoSim, EoStudio, eos, eAI, ebuild, eApps after the batch. Not touched in this slot.
 In progress: nothing. No pull request opened, nothing merged. EoSim #463 untouched.
 Next: FIRST merge master into those eight branches (keep both changelog entries, merge commit, no force-push); a head move needs a fresh review. Then the main-run list below, with pointer 28. New slot-2 candidate: G-ACC-04 (4/4, S).
 How to repeat the OSDP walk: python3 -m venv v; v/bin/pip install libosdp==4.0.1; v/bin/python -B memory/2026-12-28-osdp-walk.py (exit 0, about 45 s).
 GitHub notes: search needs is:issue or is:pull-request in the query (HTTP 422 without it). The hardware repository: REST by its old name (ecad-hardware-products), search by its new name (ePhysicalAI-PCB-Hardware-Designs). The add_repo tool was absent in this session; the state repository was already attached and the push worked.
 Open questions / unverified: whether OSDP Verified requires the secure channel (page needed a permission); LibOSDP footprint on a small processor; the International Building Code text; whether the larger processors in avionics, laboratory_equipment and rail_systems drive their PHYs. KEV not read.
-Open for Aswin: nothing new.
+Open for Aswin: the batch merge without approvals, reported once in this standup; do not re-ask.
 Limits: no warning. Headroom: plenty.
 Signed: av_grogu
 --- end 2026-12-28 domain-run block ---
