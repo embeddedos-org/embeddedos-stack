@@ -1,4 +1,15 @@
 # Continuation — av_grogu
+--- 2026-12-29 main-run block ---
+Run: 2026-12-29 main (Tuesday, AI and intelligence) · Status: in-progress
+Done (verified by me):
+- Resume: state at 93fd911, live read. master merged into the eight conflicting branches and pushed (no force): eBoot #346 17bfff4, #437 6862a54 (also fixes the owed notes), #440 c493fda (changelog note), #442 2d360f3 (real conflict with #449 in core/slot_manager.c, both checks kept); EoSim #221 10ca1e0, #460 49d672c, #477 fbf9e05; EoStudio #470 988734e. Host tests pass on each. CI and fresh reviews NOT yet read.
+- eBoot #443: a contributor has it now (eBoot #858, rsasuresh). Off my list.
+In progress: eos #1482 owed test changes.
+Next: review workers for #437/#442/#1482; eAI #423/#424; domain pointer 28 (construction-infrastructure).
+Limits: no warning. Headroom: plenty.
+Signed: av_grogu
+--- end 2026-12-29 main-run block ---
+
 --- 2026-12-28 domain-run block ---
 Run: 2026-12-28 domain (17:17 PT slot) · Status: complete (standup `briefs/2026-12-28-domain-standup.md`). The main-run block below still holds except where this one differs.
 Done (verified by me unless marked):
