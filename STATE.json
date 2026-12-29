@@ -2,14 +2,14 @@
  "_signed": "Signed: av_grogu",
  "_note": "Grogu's state. Live repos win over this file; this file wins over the memory log.",
  "agent": "av_grogu",
- "last_run": "2026-12-28",
+ "last_run": "2026-12-29",
  "repos": {
   "eos": {
-   "last_worked": "2026-12-28",
-   "last_swept": "2026-12-28",
+   "last_worked": "2026-12-29",
+   "last_swept": "2026-12-29",
    "default_branch": "master",
-   "head": "f1c210cae7",
-   "head_date": "2026-12-18T05:43:32Z",
+   "head": "33e97ccd82",
+   "head_date": "2026-12-29T01:06:35Z",
    "ci_head": "green",
    "ci_culprits": [],
    "open_prs": [
@@ -116,7 +116,7 @@
     },
     1482
    ],
-   "notes": "2026-11-16: #261 merged a7489b6 by the other loop (issue #260 closed). Issue #264 filed (posix_ipc.h ssize_t; claimed, next run slot 1 = G-API-01 slice 2 with a standalone-compile test). Measured: 59/60 public headers compile alone; 22/60 lack extern C. 2026-11-23: eos #286 (other loop) rewrites the wireless tutorial and adds the docs-include test: G-WCH-01 claimed by it; master b0f44f9. | 2026-11-24 domain run: issue #288 filed (power stub returns success; not claimed). | 2026-11-28 domain: issue #316 filed (RTC to Unix conversion), not claimed. av_grogu | 2026-12-05: issue #404 + PR #405 open (head a21b9bc, 34 checks success 0 failed, review PASS-WITH-FINDINGS); #316 now under the other loop's #402 | 2026-12-06: #405 open at 3b56fe4 (the other loop merged master in; back on its train for 12-07); CI 32 success 0 failed (mine); mergeable_state clean on a sourcery-ai[bot] approval. #402 (other loop) merged 5b226fc, closing #316. | 2026-12-27: #1482 opened (ESP32 delay, Fixes #1480); issues #1480 #1481 #1483; guidance on contributor #1132, #1177",
+   "notes": "2026-11-16: #261 merged a7489b6 by the other loop (issue #260 closed). Issue #264 filed (posix_ipc.h ssize_t; claimed, next run slot 1 = G-API-01 slice 2 with a standalone-compile test). Measured: 59/60 public headers compile alone; 22/60 lack extern C. 2026-11-23: eos #286 (other loop) rewrites the wireless tutorial and adds the docs-include test: G-WCH-01 claimed by it; master b0f44f9. | 2026-11-24 domain run: issue #288 filed (power stub returns success; not claimed). | 2026-11-28 domain: issue #316 filed (RTC to Unix conversion), not claimed. av_grogu | 2026-12-05: issue #404 + PR #405 open (head a21b9bc, 34 checks success 0 failed, review PASS-WITH-FINDINGS); #316 now under the other loop's #402 | 2026-12-06: #405 open at 3b56fe4 (the other loop merged master in; back on its train for 12-07); CI 32 success 0 failed (mine); mergeable_state clean on a sourcery-ai[bot] approval. #402 (other loop) merged 5b226fc, closing #316. | 2026-12-27: #1482 opened (ESP32 delay, Fixes #1480); issues #1480 #1481 #1483; guidance on contributor #1132, #1177 | 2026-12-29: #1482 at 02bd04e (test times itself, counts rounds on CPU 1). av_grogu",
    "issues_filed": [
     {
      "n": 260,
@@ -154,15 +154,15 @@
    "open_issues_count": 620,
    "swept": "2026-12-24 (av_grogu, inventory script)",
    "notes_2026_12_20": "#1118 (NMEA checksum), #1119 (GP talker only) filed; #1117 open",
-   "open_pr_count": 360,
-   "open_issue_count": 629
+   "open_pr_count": 361,
+   "open_issue_count": 681
   },
   "eBoot": {
-   "last_worked": "2026-12-26",
-   "last_swept": "2026-12-28",
+   "last_worked": "2026-12-29",
+   "last_swept": "2026-12-29",
    "default_branch": "master",
-   "head": "42bd69d839",
-   "head_date": "2026-12-25T20:16:21Z",
+   "head": "11eb3ae2d2",
+   "head_date": "2026-12-29T01:55:17Z",
    "ci_head": "green",
    "ci_culprits": [],
    "open_prs": [
@@ -326,7 +326,7 @@
      "state": "open - blocked on approval"
     }
    ],
-   "notes": "5a53746 and #177 merged 2fcc9a9 by the other loop. PR #185 OPEN for #179 (loop/2026-11-16-eboot-flash-stubs-fail-closed @6d1a37d, 4 commits; CI 31 success/0 fail per subagent; independent review NEEDS-WORK on changelog only -> fixed in 6d1a37d, fix not independently reviewed). Overlaps generated docs/board-ops-status.* and CHANGELOG with av_mando's open #181: second to merge must re-run tools/board_ops_status.py. Not filed: classifier evasions in board_ops_status.py; uart stubs (am64x, esp32, samd51); stm32mp1.h:22 overflow. av_mando issues #182 #183 #184 open. | 2026-11-21: memory-map census of 83 ports -> issues #194 (stm32mp1, fixed by #198), #195 samd51, #196 x86, #197 powerpc (open, each needs a layout decision; proposals in the issues). av_grogu | #199 filed (8 small-flash ports, slots outside flash). 12 of 83 ports had a contradiction; 11 tracked in KNOWN. 2026-11-23: master beb5080 (#200 bootloader replacement merged by the other loop; #203 open, theirs). No .gitattributes; git ls-files --eol: 555 lf, 15 crlf, 9 mixed (G-DX-02). Edit CRLF files in bytes mode only. | 2026-11-28: #207 closed by #212 (size gate, 16-byte minimum). #206 head e45f916 red at the gate (4 bytes free, worker read of the log); #214 (srpatcha) and #218 (av_mando) blocked on the same room. Issue #219 + PR #220 (stage-0 own memcpy/memset, 424 bytes locally). arm-none-eabi-gcc 13.2.1 installs by apt after apt-get update. | 2026-12-05: #226 master merged in, head 68d5d00, 0 failed checks, 0 approvals | 2026-12-06: #226 merged af8ce06 by the other loop (#225 closed). PR #244 opened (loop/2026-12-06-factory-command-feed, head 2ab4ed1, Fixes #227): CI 29 success 0 failed, stage-0 380 free (mine); review PASS-WITH-FINDINGS, fixed; threads resolved; merge not before 2026-12-07. Issue #245 filed (failed FACTORY save, RAM vs flash). | 2026-12-13: #252 merged 819212f by the other loop (master 29 success 1 skipped). PR #253 opened (loop/2026-12-13-factory-reset-failure-log, head d29a755, Fixes #246): one helper for both factory-reset paths, EOS_LOG_FACTORY_RESET detail = 0 or EOS_FACTORY_RESET_FAIL_ERASE_A/ERASE_B/SAVE; recovery 29/29, ctest 47/47, pytest 419 passed 1 xfailed, 5 seeded defects caught (mine); Contract-change yes; CI not read; merge not before 2026-12-14. | 2026-12-14 (13 main session, PR event): srpatcha review 6327276967 on #253 taken in 410bf67 - failures are EOS_LOG_FACTORY_RESET_FAILED (0x0D), 0x0A keeps its meaning; watchdog fed before the failure entry; recovery 30/30, ctest 47/47, pytest 420 passed 1 xfailed, 3 seeded defects caught (mine); CI 35 success 0 failed, stage-0 380 free; his finding 3 (append ignores a failed write) does not match core/boot_log.c, answered. | 2026-12-19: master 7edfd00 red on Static Analysis (build.yml cppcheck, constVariablePointer runtime_services.c:84) since 1a8eb63 (#302); #343/#344. #256 head fbaadf8 (srpatcha commit on my branch), fresh review owed. 38 open PRs (29 tharundharavath92). av_grogu | 2026-12-25: PR #440 opened (Fixes #223), issue #441 filed; reviews posted on #256 #437 #440 and contributors #272 #273 #353 #354",
+   "notes": "5a53746 and #177 merged 2fcc9a9 by the other loop. PR #185 OPEN for #179 (loop/2026-11-16-eboot-flash-stubs-fail-closed @6d1a37d, 4 commits; CI 31 success/0 fail per subagent; independent review NEEDS-WORK on changelog only -> fixed in 6d1a37d, fix not independently reviewed). Overlaps generated docs/board-ops-status.* and CHANGELOG with av_mando's open #181: second to merge must re-run tools/board_ops_status.py. Not filed: classifier evasions in board_ops_status.py; uart stubs (am64x, esp32, samd51); stm32mp1.h:22 overflow. av_mando issues #182 #183 #184 open. | 2026-11-21: memory-map census of 83 ports -> issues #194 (stm32mp1, fixed by #198), #195 samd51, #196 x86, #197 powerpc (open, each needs a layout decision; proposals in the issues). av_grogu | #199 filed (8 small-flash ports, slots outside flash). 12 of 83 ports had a contradiction; 11 tracked in KNOWN. 2026-11-23: master beb5080 (#200 bootloader replacement merged by the other loop; #203 open, theirs). No .gitattributes; git ls-files --eol: 555 lf, 15 crlf, 9 mixed (G-DX-02). Edit CRLF files in bytes mode only. | 2026-11-28: #207 closed by #212 (size gate, 16-byte minimum). #206 head e45f916 red at the gate (4 bytes free, worker read of the log); #214 (srpatcha) and #218 (av_mando) blocked on the same room. Issue #219 + PR #220 (stage-0 own memcpy/memset, 424 bytes locally). arm-none-eabi-gcc 13.2.1 installs by apt after apt-get update. | 2026-12-05: #226 master merged in, head 68d5d00, 0 failed checks, 0 approvals | 2026-12-06: #226 merged af8ce06 by the other loop (#225 closed). PR #244 opened (loop/2026-12-06-factory-command-feed, head 2ab4ed1, Fixes #227): CI 29 success 0 failed, stage-0 380 free (mine); review PASS-WITH-FINDINGS, fixed; threads resolved; merge not before 2026-12-07. Issue #245 filed (failed FACTORY save, RAM vs flash). | 2026-12-13: #252 merged 819212f by the other loop (master 29 success 1 skipped). PR #253 opened (loop/2026-12-13-factory-reset-failure-log, head d29a755, Fixes #246): one helper for both factory-reset paths, EOS_LOG_FACTORY_RESET detail = 0 or EOS_FACTORY_RESET_FAIL_ERASE_A/ERASE_B/SAVE; recovery 29/29, ctest 47/47, pytest 419 passed 1 xfailed, 5 seeded defects caught (mine); Contract-change yes; CI not read; merge not before 2026-12-14. | 2026-12-14 (13 main session, PR event): srpatcha review 6327276967 on #253 taken in 410bf67 - failures are EOS_LOG_FACTORY_RESET_FAILED (0x0D), 0x0A keeps its meaning; watchdog fed before the failure entry; recovery 30/30, ctest 47/47, pytest 420 passed 1 xfailed, 3 seeded defects caught (mine); CI 35 success 0 failed, stage-0 380 free; his finding 3 (append ignores a failed write) does not match core/boot_log.c, answered. | 2026-12-19: master 7edfd00 red on Static Analysis (build.yml cppcheck, constVariablePointer runtime_services.c:84) since 1a8eb63 (#302); #343/#344. #256 head fbaadf8 (srpatcha commit on my branch), fresh review owed. 38 open PRs (29 tharundharavath92). av_grogu | 2026-12-25: PR #440 opened (Fixes #223), issue #441 filed; reviews posted on #256 #437 #440 and contributors #272 #273 #353 #354 | 2026-12-29: master merged into #346 17bfff4, #437 9070dd6, #440 c493fda, #442 2d360f3; #443 taken by contributor PR #858 (read, comment posted). av_grogu",
    "issues_filed": [
     {
      "n": 178,
@@ -391,16 +391,16 @@
    "swept": "2026-12-24 (av_grogu, inventory script)",
    "notes_2026_12_20": "#344 merged f318be1 (master green, 28 success); #345 open 0f05357 (Fixes #257; CI 0 failed; stage-0 444 free; blocked on approval); #256 open fbaadf8 blocked; open and mine: #255, #258",
    "notes_2026_12_24": "#437 e7bf331 (Fixes #249) open; #346, #256 blocked on approval",
-   "open_pr_count": 88,
-   "open_issue_count": 76
+   "open_pr_count": 290,
+   "open_issue_count": 277
   },
   "ebuild": {
    "last_worked": null,
-   "last_swept": "2026-12-28",
+   "last_swept": "2026-12-29",
    "default_branch": "master",
-   "head": "d30ae52766",
-   "head_date": "2026-12-15T18:04:33Z",
-   "ci_head": "pending",
+   "head": "d0bef89791",
+   "head_date": "2026-12-29T01:07:42Z",
+   "ci_head": "green",
    "ci_culprits": [
     "EoSim imx8m"
    ],
@@ -427,15 +427,15 @@
    "open_prs_count": 312,
    "open_issues_count": 665,
    "swept": "2026-12-24 (av_grogu, inventory script)",
-   "open_pr_count": 312,
-   "open_issue_count": 676
+   "open_pr_count": 355,
+   "open_issue_count": 720
   },
   "eIPC": {
    "last_worked": "2026-11-24",
-   "last_swept": "2026-12-28",
+   "last_swept": "2026-12-29",
    "default_branch": "master",
-   "head": "3634d3798a",
-   "head_date": "2026-12-16T17:44:38Z",
+   "head": "b65dc127f5",
+   "head_date": "2026-12-29T01:06:47Z",
    "ci_head": "green",
    "ci_culprits": [],
    "open_prs": [
@@ -501,12 +501,12 @@
    "open_prs_count": 66,
    "open_issues_count": 69,
    "swept": "2026-12-24 (av_grogu, inventory script)",
-   "open_pr_count": 66,
-   "open_issue_count": 69
+   "open_pr_count": 64,
+   "open_issue_count": 67
   },
   "eSec": {
    "last_worked": null,
-   "last_swept": "2026-12-28",
+   "last_swept": "2026-12-29",
    "default_branch": "master",
    "head": "e2263533a9",
    "head_date": "2026-12-17T11:40:12Z",
@@ -534,10 +534,10 @@
   },
   "eNet": {
    "last_worked": null,
-   "last_swept": "2026-12-28",
+   "last_swept": "2026-12-29",
    "default_branch": "master",
-   "head": "c005e99209",
-   "head_date": "2026-12-17T11:32:30Z",
+   "head": "4ca0b14666",
+   "head_date": "2026-12-29T00:18:10Z",
    "ci_head": "green",
    "ci_culprits": [],
    "open_prs": [
@@ -564,15 +564,15 @@
    "open_prs_count": 46,
    "open_issues_count": 52,
    "swept": "2026-12-24 (av_grogu, inventory script)",
-   "open_pr_count": 46,
-   "open_issue_count": 53
+   "open_pr_count": 45,
+   "open_issue_count": 52
   },
   "eAI": {
-   "last_worked": "2026-12-27",
-   "last_swept": "2026-12-28",
+   "last_worked": "2026-12-29",
+   "last_swept": "2026-12-29",
    "default_branch": "master",
-   "head": "f90c37462f",
-   "head_date": "2026-12-14T18:48:58Z",
+   "head": "c88baef637",
+   "head_date": "2026-12-29T01:06:28Z",
    "ci_head": "green",
    "ci_culprits": [],
    "open_prs": [
@@ -625,7 +625,7 @@
      "tests": "by me at ac11df4: ctest 26/26 plain and ASan; accel backend 30/30"
     }
    ],
-   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run. | 2026-12-27: issues #423, #424",
+   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run. | 2026-12-27: issues #423, #424 | 2026-12-29: PR #429 opened at 55202cd (Fixes #424); #423 open. av_grogu",
    "issues_filed_2026-12-04": [
     136,
     137
@@ -648,15 +648,15 @@
      "claimed": "not claimed"
     }
    ],
-   "open_pr_count": 146,
-   "open_issue_count": 101
+   "open_pr_count": 145,
+   "open_issue_count": 100
   },
   "eNI": {
    "last_worked": "2026-12-26",
-   "last_swept": "2026-12-28",
+   "last_swept": "2026-12-29",
    "default_branch": "master",
-   "head": "4cbe050117",
-   "head_date": "2026-12-26T17:40:57Z",
+   "head": "558625be06",
+   "head_date": "2026-12-29T01:07:02Z",
    "ci_head": "red",
    "ci_culprits": [
     "Python Tests"
@@ -706,15 +706,15 @@
    "open_prs_count": 79,
    "open_issues_count": 92,
    "swept": "2026-12-24 (av_grogu, inventory script)",
-   "open_pr_count": 65,
-   "open_issue_count": 78
+   "open_pr_count": 265,
+   "open_issue_count": 277
   },
   "eosllm": {
    "last_worked": null,
-   "last_swept": "2026-12-28",
+   "last_swept": "2026-12-29",
    "default_branch": "master",
-   "head": "0c99020044",
-   "head_date": "2026-12-18T00:03:21Z",
+   "head": "5ddafcb67d",
+   "head_date": "2026-12-29T00:18:11Z",
    "ci_head": "green",
    "ci_culprits": [],
    "open_prs": [],
@@ -727,15 +727,15 @@
    "open_prs_count": 128,
    "open_issues_count": 133,
    "swept": "2026-12-24 (av_grogu, inventory script)",
-   "open_pr_count": 128,
-   "open_issue_count": 133
+   "open_pr_count": 127,
+   "open_issue_count": 132
   },
   "EoSim": {
-   "last_worked": "2026-12-28",
-   "last_swept": "2026-12-28",
+   "last_worked": "2026-12-29",
+   "last_swept": "2026-12-29",
    "default_branch": "master",
-   "head": "bb85942783",
-   "head_date": "2026-12-26T23:28:33Z",
+   "head": "a2ad97ea3a",
+   "head_date": "2026-12-29T01:07:45Z",
    "ci_head": "green",
    "ci_culprits": [],
    "open_prs": [
@@ -795,7 +795,7 @@
      "signed": "av_grogu"
     }
    ],
-   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: PR #16 (srpatcha, from 2026-08-28) held: needs rebase + lint; guidance posted 2026-11-01 and 2026-11-06. Platforms: 161 dirs; rp2040 yes, rp2350 no; esp32-h2 no. | 2026-11-21 domain: head 28705e6 (ls-remote). 159 platform.yml; Cortex-M33: nrf5340, nrf9160; no STM32U5/L5. Issue #95 filed. | 2026-11-24: issues #106, #107 filed (TrafficSimulator), not claimed. | 2026-12-05: issue #139 + PR #140 open (head 269f448); issue #141 (E_STOP label only) | 2026-12-06: #140 merged 371e8ca by the other loop (#139 closed). PR #149 opened (loop/2026-12-06-robot-estop-holds, head 05f117b, Fixes #141): CI 25 success 0 failed (mine); review PASS-WITH-FINDINGS, fixed; threads resolved. Issues #150 (reset+tick KeyError, 40 of 51 simulators), #151 (mining alarm inert) filed. #148 is the other loop's (closes #143). | 2026-12-06 domain: issue #152 filed (oil & gas shutdown does not hold); master c3d621f (av_grogu) | 2026-12-13: #179 merged deb7111 by the other loop (master 21 success). PR #180 opened (loop/2026-12-13-oil-gas-esd-holds, head 272a99f, Fixes #152, G-OG-01): ESD latches until reset(), set at load; pytest 3754 passed 11 skipped, 6 new tests, 3 seeded defects caught, ruff clean (mine); CI not read; merge not before 2026-12-14. | 2026-12-14 (13 main session, PR event): srpatcha review 6336575595 on #180 taken in f01cee8 - latch on the instance (only reset() clears it), flow 0 through a closed valve, step counter advances; 8 tests, suite 3756 passed 11 skipped, ruff clean, 3 seeded defects caught (mine); CI 27 success 0 failed. | 2026-12-25: issue #464 filed; reviews posted on #460 #462; #463 fix built, not committed (memory/2026-12-25-eosim-463.patch) | 2026-12-27: issue #470",
+   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: PR #16 (srpatcha, from 2026-08-28) held: needs rebase + lint; guidance posted 2026-11-01 and 2026-11-06. Platforms: 161 dirs; rp2040 yes, rp2350 no; esp32-h2 no. | 2026-11-21 domain: head 28705e6 (ls-remote). 159 platform.yml; Cortex-M33: nrf5340, nrf9160; no STM32U5/L5. Issue #95 filed. | 2026-11-24: issues #106, #107 filed (TrafficSimulator), not claimed. | 2026-12-05: issue #139 + PR #140 open (head 269f448); issue #141 (E_STOP label only) | 2026-12-06: #140 merged 371e8ca by the other loop (#139 closed). PR #149 opened (loop/2026-12-06-robot-estop-holds, head 05f117b, Fixes #141): CI 25 success 0 failed (mine); review PASS-WITH-FINDINGS, fixed; threads resolved. Issues #150 (reset+tick KeyError, 40 of 51 simulators), #151 (mining alarm inert) filed. #148 is the other loop's (closes #143). | 2026-12-06 domain: issue #152 filed (oil & gas shutdown does not hold); master c3d621f (av_grogu) | 2026-12-13: #179 merged deb7111 by the other loop (master 21 success). PR #180 opened (loop/2026-12-13-oil-gas-esd-holds, head 272a99f, Fixes #152, G-OG-01): ESD latches until reset(), set at load; pytest 3754 passed 11 skipped, 6 new tests, 3 seeded defects caught, ruff clean (mine); CI not read; merge not before 2026-12-14. | 2026-12-14 (13 main session, PR event): srpatcha review 6336575595 on #180 taken in f01cee8 - latch on the instance (only reset() clears it), flow 0 through a closed valve, step counter advances; 8 tests, suite 3756 passed 11 skipped, ruff clean, 3 seeded defects caught (mine); CI 27 success 0 failed. | 2026-12-25: issue #464 filed; reviews posted on #460 #462; #463 fix built, not committed (memory/2026-12-25-eosim-463.patch) | 2026-12-27: issue #470 | 2026-12-29: master merged into #221 10ca1e0, #460 49d672c, #477 fbf9e05. av_grogu",
    "issues_filed": [
     {
      "n": 95,
@@ -816,15 +816,15 @@
    "notes_2026_12_20": "#221 open 85af9ef (Fixes #216; CI 26 success 0 failed; blocked on approval); #222 filed (maritime heading); 65 of 272 scenarios no-op by scripts/noop_scenarios.py",
    "notes_2026_12_24": "#460 2e86569 (Fixes #358), #462 63b4a6b (Fixes #461) open; #463 filed (low_battery_rtl); #417, #221 blocked on approval",
    "notes_2026_12_26_followup": "#462 approved and merged by srpatcha as bb85942 (2026-12-26T23:28Z); #461 closed; master 21 checks passed. av_grogu",
-   "open_pr_count": 131,
-   "open_issue_count": 188
+   "open_pr_count": 310,
+   "open_issue_count": 328
   },
   "EoStudio": {
-   "last_worked": "2026-12-27",
-   "last_swept": "2026-12-28",
+   "last_worked": "2026-12-29",
+   "last_swept": "2026-12-29",
    "default_branch": "master",
-   "head": "2b0cf851ce",
-   "head_date": "2026-12-28T11:30:12Z",
+   "head": "51b4d15181",
+   "head_date": "2026-12-29T01:07:25Z",
    "ci_head": "green",
    "ci_culprits": [],
    "open_prs": [
@@ -850,21 +850,21 @@
    "prs": [
     470
    ],
-   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run. | 2026-11-15: eostudio/codegen/hardware.py:178 emits a header guarded EOS_CONFIG_H. | 2026-12-27: #470 opened (Fixes #466, #467), two commits",
+   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run. | 2026-11-15: eostudio/codegen/hardware.py:178 emits a header guarded EOS_CONFIG_H. | 2026-12-27: #470 opened (Fixes #466, #467), two commits | 2026-12-29: master merged into #470 988734e. av_grogu",
    "ci": "green",
    "open_prs_count": 166,
    "open_issues_count": 179,
    "swept": "2026-12-24 (av_grogu, inventory script)",
-   "open_pr_count": 137,
-   "open_issue_count": 150
+   "open_pr_count": 132,
+   "open_issue_count": 145
   },
   "eDB": {
    "last_worked": null,
-   "last_swept": "2026-12-28",
+   "last_swept": "2026-12-29",
    "default_branch": "master",
-   "head": "262d28455c",
-   "head_date": "2026-12-15T23:32:44Z",
-   "ci_head": "green",
+   "head": "e7c80ff4e0",
+   "head_date": "2026-12-29T01:06:29Z",
+   "ci_head": "red",
    "ci_culprits": [],
    "open_prs": [
     352,
@@ -885,16 +885,16 @@
    "open_prs_count": 100,
    "open_issues_count": 109,
    "swept": "2026-12-24 (av_grogu, inventory script)",
-   "open_pr_count": 119,
-   "open_issue_count": 128
+   "open_pr_count": 228,
+   "open_issue_count": 237
   },
   "eApps": {
    "last_worked": null,
-   "last_swept": "2026-12-28",
+   "last_swept": "2026-12-29",
    "default_branch": "master",
-   "head": "0cb927e2ad",
-   "head_date": "2026-12-15T05:57:40Z",
-   "ci_head": "red",
+   "head": "3781d5df11",
+   "head_date": "2026-12-29T01:06:55Z",
+   "ci_head": "green",
    "ci_culprits": [
     "Android Emulator Test"
    ],
@@ -915,15 +915,15 @@
    "open_prs_count": 130,
    "open_issues_count": 161,
    "swept": "2026-12-24 (av_grogu, inventory script)",
-   "open_pr_count": 176,
-   "open_issue_count": 209
+   "open_pr_count": 297,
+   "open_issue_count": 325
   },
   "eOffice": {
    "last_worked": null,
-   "last_swept": "2026-12-28",
+   "last_swept": "2026-12-29",
    "default_branch": "master",
-   "head": "c5e985a426",
-   "head_date": "2026-12-14T08:01:30Z",
+   "head": "83090d256a",
+   "head_date": "2026-12-29T01:08:12Z",
    "ci_head": "green",
    "ci_culprits": [],
    "open_prs": [],
@@ -936,15 +936,15 @@
    "open_prs_count": 126,
    "open_issues_count": 140,
    "swept": "2026-12-24 (av_grogu, inventory script)",
-   "open_pr_count": 129,
-   "open_issue_count": 143
+   "open_pr_count": 123,
+   "open_issue_count": 137
   },
   "eBrowser": {
    "last_worked": null,
-   "last_swept": "2026-12-28",
+   "last_swept": "2026-12-29",
    "default_branch": "master",
-   "head": "0cb296b869",
-   "head_date": "2026-12-28T17:33:55Z",
+   "head": "65e30990b8",
+   "head_date": "2026-12-29T17:33:20Z",
    "ci_head": "green",
    "ci_culprits": [],
    "open_prs": [
@@ -967,12 +967,12 @@
    "open_prs_count": 221,
    "open_issues_count": 225,
    "swept": "2026-12-24 (av_grogu, inventory script)",
-   "open_pr_count": 219,
-   "open_issue_count": 223
+   "open_pr_count": 198,
+   "open_issue_count": 202
   },
   "eFlow": {
    "last_worked": null,
-   "last_swept": "2026-12-28",
+   "last_swept": "2026-12-29",
    "default_branch": "master",
    "head": "94eaea3f7e",
    "head_date": "2026-12-17T17:54:30Z",
@@ -993,10 +993,10 @@
   },
   "eVera": {
    "last_worked": "2026-12-20",
-   "last_swept": "2026-12-28",
+   "last_swept": "2026-12-29",
    "default_branch": "master",
-   "head": "307ffac3ec",
-   "head_date": "2026-12-20T20:58:47Z",
+   "head": "98594666d2",
+   "head_date": "2026-12-29T00:19:33Z",
    "ci_head": "green",
    "ci_culprits": [],
    "open_prs": [
@@ -1027,12 +1027,12 @@
     "#220 (2026-12-19) upcoming-event test fails 23:50-23:59, master red at 1eb4fa2 - av_grogu"
    ],
    "notes_2026_12_20": "#221 merged 307ffac (master green, 6 test jobs); #224 filed (two litellm ranges over four install paths); #219 unworked",
-   "open_pr_count": 131,
-   "open_issue_count": 133
+   "open_pr_count": 124,
+   "open_issue_count": 126
   },
   "eFirmware": {
    "last_worked": null,
-   "last_swept": "2026-12-28",
+   "last_swept": "2026-12-29",
    "default_branch": "master",
    "head": "61e882767e",
    "head_date": "2026-12-15T01:15:37Z",
@@ -1053,10 +1053,10 @@
   },
   "eos-health": {
    "last_worked": null,
-   "last_swept": "2026-12-28",
+   "last_swept": "2026-12-29",
    "default_branch": "main",
-   "head": "269623f568",
-   "head_date": "2026-12-16T05:45:27Z",
+   "head": "972882cdcc",
+   "head_date": "2026-12-29T00:18:21Z",
    "ci_head": "green",
    "ci_culprits": [],
    "open_prs": [
@@ -1079,12 +1079,12 @@
    "open_prs_count": 181,
    "open_issues_count": 154,
    "swept": "2026-12-24 (av_grogu, inventory script)",
-   "open_pr_count": 183,
-   "open_issue_count": 157
+   "open_pr_count": 194,
+   "open_issue_count": 156
   },
   "eos-aero": {
    "last_worked": null,
-   "last_swept": "2026-12-28",
+   "last_swept": "2026-12-29",
    "default_branch": "master",
    "head": "c4df0d5dc5",
    "head_date": "2026-12-12T18:04:17Z",
@@ -1108,8 +1108,8 @@
    "open_issue_count": 95
   },
   "eCAD-Hardware-Products": {
-   "last_worked": "2026-12-26",
-   "last_swept": "2026-12-28",
+   "last_worked": "2026-12-29",
+   "last_swept": "2026-12-29",
    "default_branch": "master",
    "head": "794ae12435",
    "head_date": "2026-12-16T11:26:34Z",
@@ -1163,7 +1163,7 @@
      "state": "open - blocked on approval"
     }
    ],
-   "notes": "5.2 GB clone; local checkout shows ~153 unrelated dirty files (LFS/line endings) - never git add -A here. PR #88 OPEN for #85 (loop/2026-11-16-ecad-v2x-dsrc-sunset @1ddb0e2, 3 commits, 6 docs; CI 19 success/0 fail per subagent; review NEEDS-WORK -> fixed). Issue #87 filed (scripts assert DSRC; not claimed). Other eRadar360 files still say DSRC (listed in PR comment). NEXT: G-UAS-02; G-SUS-02. | 2026-11-21: issue #93 filed (eEdu-Kit BOM). eCAD #92 (av_mando) covers #87/#89. | 2026-11-21 domain: head 2595a2a (ls-remote). Issues #94, #95 filed from the edge-ai step. PR #92 open (loop/2026-11-21-ecad-cv2x, not mine). 2026-11-23: issue #105 filed (eAccess-Pro datasheet vs BOM), signed av_grogu, not claimed. master 907015a. | 2026-11-23 domain run: issues #106 (BQ40Z80 vs 48 V pack) and #107 (eInspect-Site is one table row) filed, not claimed; head 907015a. | 2026-11-24 domain run: issue #111 filed (eHydro BOM vs datasheet/catalog; not claimed). | 2026-11-28: issue #118 filed (eWM-DN50 documents disagree), not claimed. Queued, not filed: eLeakDetect row only; taxonomy.json l.209-228 -> eWater_CAD_Design (no directory). | 2026-11-28 domain: issue #119 filed (eHUM-400 IPC class), not claimed. av_grogu | 2026-12-05: #125 head fc97e93 (footnote); waiver sentence and Part 108 recheck still owed | 2026-12-06: #125 merged 89a5cdd by the other loop (#124 closed) WITHOUT the Part 107 waiver sentence and the Part 108 re-check: follow-up owed after a raw first-party read. Issue #132 filed (eHaul-Auto claims without BOM parts). | 2026-12-06 domain: issues #133, #134 filed (industrial_safety); master 89a5cdd (av_grogu) | 2026-12-12 av_grogu: renamed ePhysicalAI-PCB-Hardware-Designs (org search); new name outside session scope, not read.",
+   "notes": "5.2 GB clone; local checkout shows ~153 unrelated dirty files (LFS/line endings) - never git add -A here. PR #88 OPEN for #85 (loop/2026-11-16-ecad-v2x-dsrc-sunset @1ddb0e2, 3 commits, 6 docs; CI 19 success/0 fail per subagent; review NEEDS-WORK -> fixed). Issue #87 filed (scripts assert DSRC; not claimed). Other eRadar360 files still say DSRC (listed in PR comment). NEXT: G-UAS-02; G-SUS-02. | 2026-11-21: issue #93 filed (eEdu-Kit BOM). eCAD #92 (av_mando) covers #87/#89. | 2026-11-21 domain: head 2595a2a (ls-remote). Issues #94, #95 filed from the edge-ai step. PR #92 open (loop/2026-11-21-ecad-cv2x, not mine). 2026-11-23: issue #105 filed (eAccess-Pro datasheet vs BOM), signed av_grogu, not claimed. master 907015a. | 2026-11-23 domain run: issues #106 (BQ40Z80 vs 48 V pack) and #107 (eInspect-Site is one table row) filed, not claimed; head 907015a. | 2026-11-24 domain run: issue #111 filed (eHydro BOM vs datasheet/catalog; not claimed). | 2026-11-28: issue #118 filed (eWM-DN50 documents disagree), not claimed. Queued, not filed: eLeakDetect row only; taxonomy.json l.209-228 -> eWater_CAD_Design (no directory). | 2026-11-28 domain: issue #119 filed (eHUM-400 IPC class), not claimed. av_grogu | 2026-12-05: #125 head fc97e93 (footnote); waiver sentence and Part 108 recheck still owed | 2026-12-06: #125 merged 89a5cdd by the other loop (#124 closed) WITHOUT the Part 107 waiver sentence and the Part 108 re-check: follow-up owed after a raw first-party read. Issue #132 filed (eHaul-Auto claims without BOM parts). | 2026-12-06 domain: issues #133, #134 filed (industrial_safety); master 89a5cdd (av_grogu) | 2026-12-12 av_grogu: renamed ePhysicalAI-PCB-Hardware-Designs (org search); new name outside session scope, not read. | 2026-12-29: issue #177 (eRadar360 RK3588S package); comment on #91. av_grogu",
    "issues_filed": [
     {
      "n": 85,
@@ -1228,11 +1228,11 @@
    "open_issues_count": 42,
    "swept": "2026-12-24 (av_grogu, inventory script)",
    "open_pr_count": 4,
-   "open_issue_count": 51
+   "open_issue_count": 54
   },
   "embeddedos-stack": {
    "last_worked": "2026-11-16",
-   "last_swept": "2026-12-28",
+   "last_swept": "2026-12-29",
    "default_branch": "master",
    "head": "bf799e0a23",
    "head_date": "2026-12-13T18:53:16Z",
@@ -1291,7 +1291,7 @@
   },
   "www.embeddedos.org": {
    "last_worked": null,
-   "last_swept": "2026-12-28",
+   "last_swept": "2026-12-29",
    "default_branch": "master",
    "head": "a63ab38368",
    "head_date": "2026-12-21T20:56:23Z",
@@ -1328,7 +1328,7 @@
   },
   "embeddedos-org": {
    "last_worked": null,
-   "last_swept": "2026-12-28",
+   "last_swept": "2026-12-29",
    "default_branch": "master",
    "head": "cba2d280c9",
    "head_date": "2026-12-17T23:39:23Z",
@@ -1381,7 +1381,7 @@
   }
  },
  "domains": {
-  "pointer": 28,
+  "pointer": 27,
   "roster": [
    "aerospace",
    "space-satellite",
@@ -1911,7 +1911,7 @@
     "pipeline_stage": "selected",
     "reference_product": "eInspect-Site",
     "hardware_use_case": "georeferenced inspection record on a ground carrier: ZED-F9P class receiver with RTCM corrections read by the EoS tier; each camera trigger stamped with position, fix quality and time-pulse time, handed to a Jetson-class brain; first carrier = the self-check rover; airborne carrier waits on autonomous-drones; structural health monitoring not included (open catalog question, eCAD #107)",
-    "last_researched": "2026-11-23 (av_grogu, domain run, cycle 2)",
+    "last_researched": "2026-12-29 (av_grogu, main run)",
     "stage_note": "selected by av_grogu 2026-11-23; no other-loop work found on this domain (my read of eCAD open PRs/issues, eCAD and eNet branch names, six searches); their cycle-1 use case is Unknown to me",
     "outputs": [
      "brief briefs/2026-11-23-domain.md",
@@ -1919,7 +1919,11 @@
      "eCAD issue #107 (catalog reference design eInspect-Site is one table row; datasheet table, BOM and power script describe eSiteSurvey; no thermal part; three standards lines; not claimed)",
      "backlog G-INS-01",
      "backlog G-INS-02",
-     "backlog G-INS-03"
+     "backlog G-INS-03",
+     "brief briefs/2026-12-29-domain-construction.md",
+     "hardware issue #177 (eRadar360 RK3588S package)",
+     "comment on hardware #91 (8 cores, 6 TOPS; 8 bom.csv files repeat 6-core/32-TOPS)",
+     "backlog G-INS-04"
     ],
     "regulatory": {
      "_note": "all web reads by fetch workers returning quotations on 2026-11-23 PT; leads until re-read raw",
@@ -1928,7 +1932,8 @@
      "faa_bvlos": "90 FR 38212 (2025-08-07) is a Proposed Rule; comment period reopened by notice of 2026-02-10; no final rule listed on the page read; 'aerial surveying' is a named operation type; Unified Agenda 2026-08-14 lists RIN 1652-AA80 (stage and target date not read verbatim)",
      "iec_61010_1": "edition 3.0 (2010-06-10), consolidated 3.1 (2017-01-10), stability date 2026 (webstore.iec.ch); edition-4 project Unknown (TC 66 dashboard did not load)",
      "makers": "BQ40Z80 2-series to 6-series, 2.2-32 V recommended, VQFN 32 (TI SLUSBV4D May 2026); ZED-F9P-05B RTK 0.01 m + 1 ppm, 1 km baseline condition, LGA 54 pins, RTCM 3.4 and SPARTN 2.0.1 (u-blox R02 2024-10-16); Livox Mid-360 6.5 W average, 9-27 V, 100BASE-TX, IP67; DW1000 3.5-6.5 GHz, store status 'Standard', DWM1004C module discontinued (EOL 2022-04-20)",
-     "not_read": "ISO 17757 (iso.org did not load), Rockchip RK3588S, ISO 10218 editions, IEC 62061, EU drone rules, FAA parts 107/89, RTCM 10403/NTRIP, any SHM standard"
+     "not_read": "ISO 17757 (iso.org did not load), Rockchip RK3588S, ISO 10218 editions, IEC 62061, EU drone rules, FAA parts 107/89, RTCM 10403/NTRIP, any SHM standard",
+     "update_2026_12_29": "EU pages not readable (permission). A vendor blog (grecta.com, worker read) says 2027-01-20 has not been postponed: secondary only."
     },
     "dated": "2027-01-20 (EU Machinery Regulation application; agency summary, not the legal text)",
     "signed": "av_grogu"
@@ -2241,7 +2246,7 @@
    "since": "2026-11-30",
    "source": "run 2026-11-30 main",
    "verified_live": true,
-   "note": "2026-12-06: eBoot #226 and eCAD #125 were merged by the other loop; eos #320 was closed unmerged. Observed (protection read by av_grogu): an approval by sourcery-ai[bot] satisfies the 1-approval rule, so mergeable_state reads clean with no person's review. Whether a bot approval is the approval Aswin wants is his call; asked 2026-11-30 as 'who approves my PRs', not re-asked. Open under this item now: eos #405, eBoot #244, EoSim #149. | 2026-12-13: open under this item now: eBoot #253, EoSim #180 (both green, mergeable_state blocked). | 2026-12-21: open under this item now: eBoot #256 (since 12-14), #346; EoSim #221, #417. eBoot #345 went clean on a sourcery-ai[bot] approval and was merged by av_grogu. | 2026-12-24: open under this item now: eBoot #256, #346, #437; EoSim #221, #417, #460, #462. | 2026-12-25: open under this item now: eBoot #256, #346, #437, #440; EoSim #221, #417, #460, #462. | 2026-12-26: open under this item now: eBoot #256, #346, #437, #440, #442; EoSim #221, #417, #460, #462; eNI #286; hardware #170. | 2026-12-27: open under this item now: eBoot #256, #346, #437, #440, #442; EoSim #221, #417, #460; eNI #286; hardware #170; EoStudio #470; eos #1482. | 2026-12-28: open under this item now: the twelve of 12-27 plus eos #1497, EoSim #477 (opened today)."
+   "note": "2026-12-06: eBoot #226 and eCAD #125 were merged by the other loop; eos #320 was closed unmerged. Observed (protection read by av_grogu): an approval by sourcery-ai[bot] satisfies the 1-approval rule, so mergeable_state reads clean with no person's review. Whether a bot approval is the approval Aswin wants is his call; asked 2026-11-30 as 'who approves my PRs', not re-asked. Open under this item now: eos #405, eBoot #244, EoSim #149. | 2026-12-13: open under this item now: eBoot #253, EoSim #180 (both green, mergeable_state blocked). | 2026-12-21: open under this item now: eBoot #256 (since 12-14), #346; EoSim #221, #417. eBoot #345 went clean on a sourcery-ai[bot] approval and was merged by av_grogu. | 2026-12-24: open under this item now: eBoot #256, #346, #437; EoSim #221, #417, #460, #462. | 2026-12-25: open under this item now: eBoot #256, #346, #437, #440; EoSim #221, #417, #460, #462. | 2026-12-26: open under this item now: eBoot #256, #346, #437, #440, #442; EoSim #221, #417, #460, #462; eNI #286; hardware #170. | 2026-12-27: open under this item now: eBoot #256, #346, #437, #440, #442; EoSim #221, #417, #460; eNI #286; hardware #170; EoStudio #470; eos #1482. | 2026-12-28: open under this item now: the twelve of 12-27 plus eos #1497, EoSim #477 (opened today). | 2026-12-29: fifteen own pull requests wait (eAI #429 added)."
   },
   {
    "item": "Unito sync between eos and ebuild: 974 mirrored open issues (484 + 490) since 2026-12-15; it copies pull requests as issues too",
@@ -3137,8 +3142,8 @@
   }
  },
  "inventory": {
-  "taken_at": "2026-12-28T20:48:24Z",
-  "path": "inventory/ (untracked; 227 API calls)",
+  "taken_at": "2026-12-29T20:50:14Z",
+  "path": "inventory/ (untracked; 198 API calls)",
   "method": "script; 24 of 24",
   "signed": "av_grogu"
  },
