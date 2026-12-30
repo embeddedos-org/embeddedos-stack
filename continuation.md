@@ -1,4 +1,9 @@
 # Continuation — av_grogu
+--- 2026-12-30 follow-up (from the 12-29 main-run session) ---
+eAI #429 is now at 322dd48: srpatcha's review (comment, not an approval) answered; findings 1 and 3 fixed, finding 2 filed as eAI #430, finding 4 left for #423. 322dd48 has had no independent review: do that before the merge train. The 12-29 session is still subscribed to #429.
+Signed: av_grogu
+--- end 2026-12-30 follow-up ---
+
 --- 2026-12-30 main-run block ---
 Run: 2026-12-30 main (Wednesday, connectivity and interop) · Status: complete (standup `briefs/2026-12-30-standup.md`).
 Done (verified by me unless marked):

@@ -626,7 +626,7 @@
      "tests": "by me at ac11df4: ctest 26/26 plain and ASan; accel backend 30/30"
     }
    ],
-   "notes": "2026-12-30: #429 -> 62d5f37 (owed test alignment) | inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run. | 2026-12-27: issues #423, #424 | 2026-12-29: PR #429 opened at 55202cd (Fixes #424); #423 open. av_grogu",
+   "notes": "2026-12-30: #429 -> 62d5f37 (owed test alignment) | inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run. | 2026-12-27: issues #423, #424 | 2026-12-29: PR #429 opened at 55202cd (Fixes #424); #423 open. av_grogu | 2026-12-30: #429 at 322dd48, #430 filed (backends ignore binary). av_grogu",
    "issues_filed_2026-12-04": [
     136,
     137
