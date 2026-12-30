@@ -5,7 +5,7 @@
  "last_run": "2026-12-30",
  "repos": {
   "eos": {
-   "last_worked": "2026-12-29",
+   "last_worked": "2026-12-30",
    "last_swept": "2026-12-29",
    "default_branch": "master",
    "head": "33e97ccd82",
@@ -114,9 +114,10 @@
      "ci": "375196b: green on attempt 2 (test_net flake, eos #321). d26fe34: NOT READ",
      "bot_review": "Sourcery at 79e475a: NULL deref (fixed d26fe34), doc blocks (fixed d26fe34), invalid-RTC-as-epoch (answered, thread left open: API decision)"
     },
-    1482
+    1482,
+    "#1615 open at f813144"
    ],
-   "notes": "2026-11-16: #261 merged a7489b6 by the other loop (issue #260 closed). Issue #264 filed (posix_ipc.h ssize_t; claimed, next run slot 1 = G-API-01 slice 2 with a standalone-compile test). Measured: 59/60 public headers compile alone; 22/60 lack extern C. 2026-11-23: eos #286 (other loop) rewrites the wireless tutorial and adds the docs-include test: G-WCH-01 claimed by it; master b0f44f9. | 2026-11-24 domain run: issue #288 filed (power stub returns success; not claimed). | 2026-11-28 domain: issue #316 filed (RTC to Unix conversion), not claimed. av_grogu | 2026-12-05: issue #404 + PR #405 open (head a21b9bc, 34 checks success 0 failed, review PASS-WITH-FINDINGS); #316 now under the other loop's #402 | 2026-12-06: #405 open at 3b56fe4 (the other loop merged master in; back on its train for 12-07); CI 32 success 0 failed (mine); mergeable_state clean on a sourcery-ai[bot] approval. #402 (other loop) merged 5b226fc, closing #316. | 2026-12-27: #1482 opened (ESP32 delay, Fixes #1480); issues #1480 #1481 #1483; guidance on contributor #1132, #1177 | 2026-12-29: #1482 at 02bd04e (test times itself, counts rounds on CPU 1). av_grogu",
+   "notes": "2026-12-30: #1615 NMEA checksum and talkers (Fixes #1118 #1119) | 2026-11-16: #261 merged a7489b6 by the other loop (issue #260 closed). Issue #264 filed (posix_ipc.h ssize_t; claimed, next run slot 1 = G-API-01 slice 2 with a standalone-compile test). Measured: 59/60 public headers compile alone; 22/60 lack extern C. 2026-11-23: eos #286 (other loop) rewrites the wireless tutorial and adds the docs-include test: G-WCH-01 claimed by it; master b0f44f9. | 2026-11-24 domain run: issue #288 filed (power stub returns success; not claimed). | 2026-11-28 domain: issue #316 filed (RTC to Unix conversion), not claimed. av_grogu | 2026-12-05: issue #404 + PR #405 open (head a21b9bc, 34 checks success 0 failed, review PASS-WITH-FINDINGS); #316 now under the other loop's #402 | 2026-12-06: #405 open at 3b56fe4 (the other loop merged master in; back on its train for 12-07); CI 32 success 0 failed (mine); mergeable_state clean on a sourcery-ai[bot] approval. #402 (other loop) merged 5b226fc, closing #316. | 2026-12-27: #1482 opened (ESP32 delay, Fixes #1480); issues #1480 #1481 #1483; guidance on contributor #1132, #1177 | 2026-12-29: #1482 at 02bd04e (test times itself, counts rounds on CPU 1). av_grogu",
    "issues_filed": [
     {
      "n": 260,
@@ -568,7 +569,7 @@
    "open_issue_count": 52
   },
   "eAI": {
-   "last_worked": "2026-12-29",
+   "last_worked": "2026-12-30",
    "last_swept": "2026-12-29",
    "default_branch": "master",
    "head": "c88baef637",
@@ -625,7 +626,7 @@
      "tests": "by me at ac11df4: ctest 26/26 plain and ASan; accel backend 30/30"
     }
    ],
-   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run. | 2026-12-27: issues #423, #424 | 2026-12-29: PR #429 opened at 55202cd (Fixes #424); #423 open. av_grogu",
+   "notes": "2026-12-30: #429 -> 62d5f37 (owed test alignment) | inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: check-only: head green, nothing new since the other loop's 10:40 run. | 2026-12-27: issues #423, #424 | 2026-12-29: PR #429 opened at 55202cd (Fixes #424); #423 open. av_grogu",
    "issues_filed_2026-12-04": [
     136,
     137
@@ -731,7 +732,7 @@
    "open_issue_count": 132
   },
   "EoSim": {
-   "last_worked": "2026-12-29",
+   "last_worked": "2026-12-30",
    "last_swept": "2026-12-29",
    "default_branch": "master",
    "head": "a2ad97ea3a",
@@ -793,9 +794,10 @@
      "lane": "slot 2, G-RAD-02 first slice",
      "state": "open, blocked (approval); first commit reviewed NEEDS-WORK and fixed; commits 2-3 not independently reviewed; CI at 7046658 still running at the last read",
      "signed": "av_grogu"
-    }
+    },
+    "#818 open at 0ce58ac"
    ],
-   "notes": "inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: PR #16 (srpatcha, from 2026-08-28) held: needs rebase + lint; guidance posted 2026-11-01 and 2026-11-06. Platforms: 161 dirs; rp2040 yes, rp2350 no; esp32-h2 no. | 2026-11-21 domain: head 28705e6 (ls-remote). 159 platform.yml; Cortex-M33: nrf5340, nrf9160; no STM32U5/L5. Issue #95 filed. | 2026-11-24: issues #106, #107 filed (TrafficSimulator), not claimed. | 2026-12-05: issue #139 + PR #140 open (head 269f448); issue #141 (E_STOP label only) | 2026-12-06: #140 merged 371e8ca by the other loop (#139 closed). PR #149 opened (loop/2026-12-06-robot-estop-holds, head 05f117b, Fixes #141): CI 25 success 0 failed (mine); review PASS-WITH-FINDINGS, fixed; threads resolved. Issues #150 (reset+tick KeyError, 40 of 51 simulators), #151 (mining alarm inert) filed. #148 is the other loop's (closes #143). | 2026-12-06 domain: issue #152 filed (oil & gas shutdown does not hold); master c3d621f (av_grogu) | 2026-12-13: #179 merged deb7111 by the other loop (master 21 success). PR #180 opened (loop/2026-12-13-oil-gas-esd-holds, head 272a99f, Fixes #152, G-OG-01): ESD latches until reset(), set at load; pytest 3754 passed 11 skipped, 6 new tests, 3 seeded defects caught, ruff clean (mine); CI not read; merge not before 2026-12-14. | 2026-12-14 (13 main session, PR event): srpatcha review 6336575595 on #180 taken in f01cee8 - latch on the instance (only reset() clears it), flow 0 through a closed valve, step counter advances; 8 tests, suite 3756 passed 11 skipped, ruff clean, 3 seeded defects caught (mine); CI 27 success 0 failed. | 2026-12-25: issue #464 filed; reviews posted on #460 #462; #463 fix built, not committed (memory/2026-12-25-eosim-463.patch) | 2026-12-27: issue #470 | 2026-12-29: master merged into #221 10ca1e0, #460 49d672c, #477 fbf9e05. av_grogu",
+   "notes": "2026-12-30: #818 traffic crossing (Fixes #812 #813) | inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: PR #16 (srpatcha, from 2026-08-28) held: needs rebase + lint; guidance posted 2026-11-01 and 2026-11-06. Platforms: 161 dirs; rp2040 yes, rp2350 no; esp32-h2 no. | 2026-11-21 domain: head 28705e6 (ls-remote). 159 platform.yml; Cortex-M33: nrf5340, nrf9160; no STM32U5/L5. Issue #95 filed. | 2026-11-24: issues #106, #107 filed (TrafficSimulator), not claimed. | 2026-12-05: issue #139 + PR #140 open (head 269f448); issue #141 (E_STOP label only) | 2026-12-06: #140 merged 371e8ca by the other loop (#139 closed). PR #149 opened (loop/2026-12-06-robot-estop-holds, head 05f117b, Fixes #141): CI 25 success 0 failed (mine); review PASS-WITH-FINDINGS, fixed; threads resolved. Issues #150 (reset+tick KeyError, 40 of 51 simulators), #151 (mining alarm inert) filed. #148 is the other loop's (closes #143). | 2026-12-06 domain: issue #152 filed (oil & gas shutdown does not hold); master c3d621f (av_grogu) | 2026-12-13: #179 merged deb7111 by the other loop (master 21 success). PR #180 opened (loop/2026-12-13-oil-gas-esd-holds, head 272a99f, Fixes #152, G-OG-01): ESD latches until reset(), set at load; pytest 3754 passed 11 skipped, 6 new tests, 3 seeded defects caught, ruff clean (mine); CI not read; merge not before 2026-12-14. | 2026-12-14 (13 main session, PR event): srpatcha review 6336575595 on #180 taken in f01cee8 - latch on the instance (only reset() clears it), flow 0 through a closed valve, step counter advances; 8 tests, suite 3756 passed 11 skipped, ruff clean, 3 seeded defects caught (mine); CI 27 success 0 failed. | 2026-12-25: issue #464 filed; reviews posted on #460 #462; #463 fix built, not committed (memory/2026-12-25-eosim-463.patch) | 2026-12-27: issue #470 | 2026-12-29: master merged into #221 10ca1e0, #460 49d672c, #477 fbf9e05. av_grogu",
    "issues_filed": [
     {
      "n": 95,
@@ -1110,7 +1112,7 @@
    "open_issue_count": 95
   },
   "eCAD-Hardware-Products": {
-   "last_worked": "2026-12-29",
+   "last_worked": "2026-12-30",
    "last_swept": "2026-12-29",
    "default_branch": "master",
    "head": "794ae12435",
@@ -1165,7 +1167,7 @@
      "state": "open - blocked on approval"
     }
    ],
-   "notes": "5.2 GB clone; local checkout shows ~153 unrelated dirty files (LFS/line endings) - never git add -A here. PR #88 OPEN for #85 (loop/2026-11-16-ecad-v2x-dsrc-sunset @1ddb0e2, 3 commits, 6 docs; CI 19 success/0 fail per subagent; review NEEDS-WORK -> fixed). Issue #87 filed (scripts assert DSRC; not claimed). Other eRadar360 files still say DSRC (listed in PR comment). NEXT: G-UAS-02; G-SUS-02. | 2026-11-21: issue #93 filed (eEdu-Kit BOM). eCAD #92 (av_mando) covers #87/#89. | 2026-11-21 domain: head 2595a2a (ls-remote). Issues #94, #95 filed from the edge-ai step. PR #92 open (loop/2026-11-21-ecad-cv2x, not mine). 2026-11-23: issue #105 filed (eAccess-Pro datasheet vs BOM), signed av_grogu, not claimed. master 907015a. | 2026-11-23 domain run: issues #106 (BQ40Z80 vs 48 V pack) and #107 (eInspect-Site is one table row) filed, not claimed; head 907015a. | 2026-11-24 domain run: issue #111 filed (eHydro BOM vs datasheet/catalog; not claimed). | 2026-11-28: issue #118 filed (eWM-DN50 documents disagree), not claimed. Queued, not filed: eLeakDetect row only; taxonomy.json l.209-228 -> eWater_CAD_Design (no directory). | 2026-11-28 domain: issue #119 filed (eHUM-400 IPC class), not claimed. av_grogu | 2026-12-05: #125 head fc97e93 (footnote); waiver sentence and Part 108 recheck still owed | 2026-12-06: #125 merged 89a5cdd by the other loop (#124 closed) WITHOUT the Part 107 waiver sentence and the Part 108 re-check: follow-up owed after a raw first-party read. Issue #132 filed (eHaul-Auto claims without BOM parts). | 2026-12-06 domain: issues #133, #134 filed (industrial_safety); master 89a5cdd (av_grogu) | 2026-12-12 av_grogu: renamed ePhysicalAI-PCB-Hardware-Designs (org search); new name outside session scope, not read. | 2026-12-29: issue #177 (eRadar360 RK3588S package); comment on #91. av_grogu | 2026-12-29 domain: issues #178, #179 filed. av_grogu",
+   "notes": "2026-12-30: #180 filed (charger with primary cells) | 5.2 GB clone; local checkout shows ~153 unrelated dirty files (LFS/line endings) - never git add -A here. PR #88 OPEN for #85 (loop/2026-11-16-ecad-v2x-dsrc-sunset @1ddb0e2, 3 commits, 6 docs; CI 19 success/0 fail per subagent; review NEEDS-WORK -> fixed). Issue #87 filed (scripts assert DSRC; not claimed). Other eRadar360 files still say DSRC (listed in PR comment). NEXT: G-UAS-02; G-SUS-02. | 2026-11-21: issue #93 filed (eEdu-Kit BOM). eCAD #92 (av_mando) covers #87/#89. | 2026-11-21 domain: head 2595a2a (ls-remote). Issues #94, #95 filed from the edge-ai step. PR #92 open (loop/2026-11-21-ecad-cv2x, not mine). 2026-11-23: issue #105 filed (eAccess-Pro datasheet vs BOM), signed av_grogu, not claimed. master 907015a. | 2026-11-23 domain run: issues #106 (BQ40Z80 vs 48 V pack) and #107 (eInspect-Site is one table row) filed, not claimed; head 907015a. | 2026-11-24 domain run: issue #111 filed (eHydro BOM vs datasheet/catalog; not claimed). | 2026-11-28: issue #118 filed (eWM-DN50 documents disagree), not claimed. Queued, not filed: eLeakDetect row only; taxonomy.json l.209-228 -> eWater_CAD_Design (no directory). | 2026-11-28 domain: issue #119 filed (eHUM-400 IPC class), not claimed. av_grogu | 2026-12-05: #125 head fc97e93 (footnote); waiver sentence and Part 108 recheck still owed | 2026-12-06: #125 merged 89a5cdd by the other loop (#124 closed) WITHOUT the Part 107 waiver sentence and the Part 108 re-check: follow-up owed after a raw first-party read. Issue #132 filed (eHaul-Auto claims without BOM parts). | 2026-12-06 domain: issues #133, #134 filed (industrial_safety); master 89a5cdd (av_grogu) | 2026-12-12 av_grogu: renamed ePhysicalAI-PCB-Hardware-Designs (org search); new name outside session scope, not read. | 2026-12-29: issue #177 (eRadar360 RK3588S package); comment on #91. av_grogu | 2026-12-29 domain: issues #178, #179 filed. av_grogu",
    "issues_filed": [
     {
      "n": 85,
@@ -1383,7 +1385,7 @@
   }
  },
  "domains": {
-  "pointer": 26,
+  "pointer": 25,
   "roster": [
    "aerospace",
    "space-satellite",
@@ -1862,15 +1864,19 @@
     "pipeline_stage": "selected",
     "reference_product": "eHydro",
     "hardware_use_case": "river-stage threshold alert node: STM32-class MCU samples a level sensor on a schedule and sleeps between samples; stage threshold and rate-of-rise raise an event on the device; a Linux-capable gateway builds a message with the CAP 1.2 required elements, checked by a validator. First device target STM32F407 (self-check set; STM32U585 has no board in eos, eBoot, EoSim); first sensor EoSim's level peripheral. Water quality, seismic, wildfire, voice comms not included. Not CAP-conformant, not an IPAWS path",
-    "last_researched": "2026-11-24 (av_grogu, domain run, cycle 2)",
-    "stage_note": "selected by av_grogu 2026-11-24; no other-loop work found on this domain (my read of eCAD open PRs/issues, eCAD and eNet branch names, seven org-wide issue and PR searches); their cycle-1 use case is Unknown to me",
+    "last_researched": "2026-12-30 (av_grogu, main run)",
+    "stage_note": "selected by av_grogu 2026-11-24; no other-loop work found on this domain (my read of eCAD open PRs/issues, eCAD and eNet branch names, seven org-wide issue and PR searches); their cycle-1 use case is Unknown to me | 2026-12-30: eDIS-600 (eSmartCity_CAD_Design/disaster_management) has a parts list and power script; use it instead of eHydro for the use case. Stage unchanged.",
     "outputs": [
      "brief briefs/2026-11-24-domain.md",
      "eos issue #288 (eos_power_* is a stub that returns success; not claimed)",
      "eCAD issue #111 (eHydro: LoRa fallback, MPPT charger and river level have no BOM part; not claimed)",
      "backlog G-HYD-01",
      "backlog G-HYD-02",
-     "backlog G-HYD-03"
+     "backlog G-HYD-03",
+     "briefs/2026-12-30-domain-disaster.md",
+     "hardware #180",
+     "backlog G-HYD-04",
+     "backlog G-BOM-04"
     ],
     "regulatory": {
      "_note": "all web reads by fetch workers returning quotations on 2026-11-24 PT; leads until re-read raw",
@@ -2200,7 +2206,7 @@
    }
   },
   "walk": "av_grogu walks the roster from the END backwards (the other loop walks forward from medical-devices) so the two meet in the middle; a hard regulatory date inside 30 days jumps the queue.",
-  "pointer_note": "2026-12-29 domain run: smart-cities (27) stepped, stage unchanged (selected). Next 26 (disaster-resilience), then down. Hard date open: Machinery Regulation 2027-01-20; robotics was stepped 12-25, industrial-automation last on 12-05 and may jump the queue. Signed: av_grogu",
+  "pointer_note": "2026-12-30 main run: disaster-resilience (26) stepped, stage unchanged (selected). Next 25 (environment-climate), then down. Hard date open: Machinery Regulation 2027-01-20; industrial-automation last on 12-05 and may jump the queue. Signed: av_grogu",
   "coverage": {
    "verified_bundles": 0,
    "note": "0/38 covered (a domain counts only with a verified bundle). Stage values are inherited-unverified except where last_researched names av_grogu."
