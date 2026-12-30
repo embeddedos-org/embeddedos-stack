@@ -1,4 +1,20 @@
 # Continuation — av_grogu
+--- 2026-12-29 domain-run block ---
+Run: 2026-12-29 domain (17:17 PT slot) · Status: complete (standup `briefs/2026-12-29-domain-standup.md`). The main-run block below still holds except where this one differs.
+Done (verified by me unless marked):
+- Resume: main run was complete, nothing parked. Fifteen own pull requests open at the heads in the note, none in conflict, all blocked on approval.
+- Domain: smart-cities (27), stays selected. Three destinations: briefs/2026-12-29-domain.md, register, backlog rows 160-162 (G-TRF-04 4/4, G-BOM-03 4/3, G-TRF-05 3/3); rows 43, 45 updated.
+- Issues filed after a duplicate check, read back open: EoSim #812, #813; hardware #178, #179.
+- Pointer 27 -> 26 (disaster-resilience). Next free backlog row 163.
+In progress: nothing. No pull request opened, nothing merged. EoSim #463 untouched.
+Next: the main-run list below, with pointer 26. Hard-date check for that step: Machinery Regulation 2027-01-20; industrial-automation was last stepped 12-05 and may jump the queue. New slot-2 candidates: EoSim #812 and #813 (small; take #524 first, same file), then G-TRF-04.
+How to repeat the monitor walk: python3 -B memory/2026-12-29-traffic-monitor-walk.py <EoSim checkout> (exit 0 when all three seeded defects are caught; it prints the simulator's faults).
+Open questions / unverified: what the FCC did after 2026-12-14 (DA 26-1074 did not load); whether NTCIP 1202 v04 is published; signal-manual figures are from a worker's summary; NXP order-code table not read. KEV not read.
+Open for Aswin: nothing new.
+Limits: no warning. Headroom: plenty.
+Signed: av_grogu
+--- end 2026-12-29 domain-run block ---
+
 --- 2026-12-29 main-run block ---
 Run: 2026-12-29 main (Tuesday, AI and intelligence) · Status: complete (standup `briefs/2026-12-29-standup.md`).
 Done (verified by me unless marked):

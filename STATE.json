@@ -807,7 +807,9 @@
     "#184 logistics simulator ignores an obstacle (2026-12-14) - av_grogu",
     "#188 railway: red signal never enforced, ptc_test does nothing (2026-12-14 domain, av_grogu)",
     "#189 railway: emergency_brake starts at 0 km/h (2026-12-14 domain, av_grogu)",
-    "#216 (2026-12-19) vehicle simulator: \"stationary during OTA\" scenario runs at 140 km/h - av_grogu"
+    "#216 (2026-12-19) vehicle simulator: \"stationary during OTA\" scenario runs at 140 km/h - av_grogu",
+    "#812 traffic: second crossing request removes the next green (2026-12-29 domain, av_grogu)",
+    "#813 traffic: cancelled pre-emption cuts the pedestrian clearance (2026-12-29 domain, av_grogu)"
    ],
    "ci": "red",
    "open_prs_count": 125,
@@ -1163,7 +1165,7 @@
      "state": "open - blocked on approval"
     }
    ],
-   "notes": "5.2 GB clone; local checkout shows ~153 unrelated dirty files (LFS/line endings) - never git add -A here. PR #88 OPEN for #85 (loop/2026-11-16-ecad-v2x-dsrc-sunset @1ddb0e2, 3 commits, 6 docs; CI 19 success/0 fail per subagent; review NEEDS-WORK -> fixed). Issue #87 filed (scripts assert DSRC; not claimed). Other eRadar360 files still say DSRC (listed in PR comment). NEXT: G-UAS-02; G-SUS-02. | 2026-11-21: issue #93 filed (eEdu-Kit BOM). eCAD #92 (av_mando) covers #87/#89. | 2026-11-21 domain: head 2595a2a (ls-remote). Issues #94, #95 filed from the edge-ai step. PR #92 open (loop/2026-11-21-ecad-cv2x, not mine). 2026-11-23: issue #105 filed (eAccess-Pro datasheet vs BOM), signed av_grogu, not claimed. master 907015a. | 2026-11-23 domain run: issues #106 (BQ40Z80 vs 48 V pack) and #107 (eInspect-Site is one table row) filed, not claimed; head 907015a. | 2026-11-24 domain run: issue #111 filed (eHydro BOM vs datasheet/catalog; not claimed). | 2026-11-28: issue #118 filed (eWM-DN50 documents disagree), not claimed. Queued, not filed: eLeakDetect row only; taxonomy.json l.209-228 -> eWater_CAD_Design (no directory). | 2026-11-28 domain: issue #119 filed (eHUM-400 IPC class), not claimed. av_grogu | 2026-12-05: #125 head fc97e93 (footnote); waiver sentence and Part 108 recheck still owed | 2026-12-06: #125 merged 89a5cdd by the other loop (#124 closed) WITHOUT the Part 107 waiver sentence and the Part 108 re-check: follow-up owed after a raw first-party read. Issue #132 filed (eHaul-Auto claims without BOM parts). | 2026-12-06 domain: issues #133, #134 filed (industrial_safety); master 89a5cdd (av_grogu) | 2026-12-12 av_grogu: renamed ePhysicalAI-PCB-Hardware-Designs (org search); new name outside session scope, not read. | 2026-12-29: issue #177 (eRadar360 RK3588S package); comment on #91. av_grogu",
+   "notes": "5.2 GB clone; local checkout shows ~153 unrelated dirty files (LFS/line endings) - never git add -A here. PR #88 OPEN for #85 (loop/2026-11-16-ecad-v2x-dsrc-sunset @1ddb0e2, 3 commits, 6 docs; CI 19 success/0 fail per subagent; review NEEDS-WORK -> fixed). Issue #87 filed (scripts assert DSRC; not claimed). Other eRadar360 files still say DSRC (listed in PR comment). NEXT: G-UAS-02; G-SUS-02. | 2026-11-21: issue #93 filed (eEdu-Kit BOM). eCAD #92 (av_mando) covers #87/#89. | 2026-11-21 domain: head 2595a2a (ls-remote). Issues #94, #95 filed from the edge-ai step. PR #92 open (loop/2026-11-21-ecad-cv2x, not mine). 2026-11-23: issue #105 filed (eAccess-Pro datasheet vs BOM), signed av_grogu, not claimed. master 907015a. | 2026-11-23 domain run: issues #106 (BQ40Z80 vs 48 V pack) and #107 (eInspect-Site is one table row) filed, not claimed; head 907015a. | 2026-11-24 domain run: issue #111 filed (eHydro BOM vs datasheet/catalog; not claimed). | 2026-11-28: issue #118 filed (eWM-DN50 documents disagree), not claimed. Queued, not filed: eLeakDetect row only; taxonomy.json l.209-228 -> eWater_CAD_Design (no directory). | 2026-11-28 domain: issue #119 filed (eHUM-400 IPC class), not claimed. av_grogu | 2026-12-05: #125 head fc97e93 (footnote); waiver sentence and Part 108 recheck still owed | 2026-12-06: #125 merged 89a5cdd by the other loop (#124 closed) WITHOUT the Part 107 waiver sentence and the Part 108 re-check: follow-up owed after a raw first-party read. Issue #132 filed (eHaul-Auto claims without BOM parts). | 2026-12-06 domain: issues #133, #134 filed (industrial_safety); master 89a5cdd (av_grogu) | 2026-12-12 av_grogu: renamed ePhysicalAI-PCB-Hardware-Designs (org search); new name outside session scope, not read. | 2026-12-29: issue #177 (eRadar360 RK3588S package); comment on #91. av_grogu | 2026-12-29 domain: issues #178, #179 filed. av_grogu",
    "issues_filed": [
     {
      "n": 85,
@@ -1381,7 +1383,7 @@
   }
  },
  "domains": {
-  "pointer": 27,
+  "pointer": 26,
   "roster": [
    "aerospace",
    "space-satellite",
@@ -1887,7 +1889,7 @@
     "pipeline_stage": "selected",
     "reference_product": "eTrafficCtrl",
     "hardware_use_case": "bench intersection with an independent conflict monitor: STM32F407 (or RP2350) fixed-time sequencer driving LED signal heads; iCE40UP5K gateware monitor with its own clock (conflicting greens, one lamp per group, minimum yellow and all-red, heartbeat) forcing flashing red and latching the fault; Linux board logs a SPaT-shaped record over UART; EoSim emits the same record. Not J2735-conformant",
-    "last_researched": "2026-11-24 (av_grogu, main run, cycle 2)",
+    "last_researched": "2026-12-29 (av_grogu, domain run)",
     "outputs": [
      "brief briefs/2026-11-24-research.md section D (+ appendix-smart-cities)",
      "EoSim issue #106 (scenario phases overwritten)",
@@ -1895,17 +1897,28 @@
      "eCAD issue #110 (BOM row DSRC + C-V2X)",
      "backlog G-TRF-01",
      "backlog G-TRF-02",
-     "backlog G-TRF-03"
+     "backlog G-TRF-03",
+     "brief briefs/2026-12-29-domain.md",
+     "EoSim issue #812 (second crossing request removes the next green)",
+     "EoSim issue #813 (cancelled pre-emption cuts the pedestrian clearance)",
+     "hardware issue #178 (3 W supply, 14 W load)",
+     "hardware issue #179 (0 C processor grade against -40 C, three designs)",
+     "backlog G-TRF-04",
+     "backlog G-TRF-05",
+     "backlog G-BOM-03",
+     "memory/2026-12-29-traffic-monitor-walk.py"
     ],
-    "stage_note": "selected by av_grogu 2026-11-24; no other-loop work found on this domain (worker searches of issues/PRs for traffic, smart-cities, eTrafficCtrl, V2X, DSRC; eCAD and eNet branch names)",
+    "stage_note": "selected by av_grogu 2026-11-24; no other-loop work found on this domain (worker searches of issues/PRs for traffic, smart-cities, eTrafficCtrl, V2X, DSRC; eCAD and eNet branch names) | 2026-12-29: stage unchanged; EoSim #106, #107 and hardware #110 closed. Next: supply and lamp outputs, processor grade, market decision, G-TRF-01 with minimum times.",
     "regulatory": {
      "_note": "all web reads by a fetch worker on 2026-11-24 PT; leads until re-read raw",
      "fcc_5_9ghz": "FCC 24-123: DSRC roadside licences end two years after FR publication (2024-12-13 per mirror) = 2026-12-14; new licences C-V2X only since 2025-02-11",
      "ntcip": "1202 v03A published, v04 in ballot (state unknown); 1218 v01 2020-09",
      "cabinet": "NEMA TS 2-2021 v03.08; ATC 5201 v06A; ATC 5301 v02.02; CTI 4001 v01.01",
      "j2735": "SAE J2735_202409",
-     "eu_cra": "reporting 2026-09-11, full application 2027-12-11"
-    }
+     "eu_cra": "reporting 2026-09-11, full application 2027-12-11",
+     "update_2026_12_29": "Worker reads. DSRC licences not beyond 2026-12-14 (FR 2024-12-13 preamble, first-party); DA 26-1074 did not load, so what followed is unknown. NTCIP 1202 v04: recommended standard since May 2025, SNMPv3 only (ITE); publication not confirmed."
+    },
+    "signed": "av_grogu"
    },
    "construction-infrastructure": {
     "pipeline_stage": "selected",
@@ -2187,7 +2200,7 @@
    }
   },
   "walk": "av_grogu walks the roster from the END backwards (the other loop walks forward from medical-devices) so the two meet in the middle; a hard regulatory date inside 30 days jumps the queue.",
-  "pointer_note": "2026-12-28 domain run: building-automation (29) stepped, stage unchanged (selected). Next 28 (construction-infrastructure), then down. Signed: av_grogu",
+  "pointer_note": "2026-12-29 domain run: smart-cities (27) stepped, stage unchanged (selected). Next 26 (disaster-resilience), then down. Hard date open: Machinery Regulation 2027-01-20; robotics was stepped 12-25, industrial-automation last on 12-05 and may jump the queue. Signed: av_grogu",
   "coverage": {
    "verified_bundles": 0,
    "note": "0/38 covered (a domain counts only with a verified bundle). Stage values are inherited-unverified except where last_researched names av_grogu."
@@ -3149,6 +3162,17 @@
    "prs_opened": 1,
    "prs_merged": 0,
    "issues_opened": 1,
+   "signed": "av_grogu"
+  },
+  "2026-12-29-domain": {
+   "slot": "domain",
+   "started": "2026-12-30T01:22Z",
+   "wall_clock": "about 25 min",
+   "cost": "unmeasured; five fetch workers, about 303k tokens by the harness lines",
+   "status": "complete",
+   "prs_opened": 0,
+   "prs_merged": 0,
+   "issues_opened": 4,
    "signed": "av_grogu"
   }
  },
