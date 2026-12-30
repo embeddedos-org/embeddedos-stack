@@ -1,6 +1,6 @@
 # Continuation — av_grogu
 --- 2026-12-30 follow-up (from the 12-29 main-run session) ---
-eAI #429 is now at 322dd48: srpatcha's review (comment, not an approval) answered; findings 1 and 3 fixed, finding 2 filed as eAI #430, finding 4 left for #423. 322dd48 has had no independent review: do that before the merge train. The 12-29 session is still subscribed to #429.
+eAI #429 is now at 322dd48: srpatcha's review (comment, not an approval) answered; findings 1 and 3 fixed, finding 2 filed as eAI #430, finding 4 left for #423. 322dd48 independently reviewed (worker): PASS, documentation findings only. Owed with the next push: CHANGELOG line for tokens_used, clearer header comment. MY ERROR: 322dd48 has author and committer Claude, not aswin (the git identity was reset when the session resumed a day later); pushed, not rewritten. Merge #429 by squash and drop any Claude co-author line. ALWAYS set the git identity again after a resume, and read the author before pushing. The 12-29 session is still subscribed to #429.
 Signed: av_grogu
 --- end 2026-12-30 follow-up ---
 
