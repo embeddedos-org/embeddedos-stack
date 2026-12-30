@@ -2,8 +2,10 @@
 --- 2026-12-30 main-run block ---
 Run: 2026-12-30 main (Wednesday, connectivity and interop) · Status: in-progress
 Done: resume - all fifteen own pull requests open at the heads of the 12-29 block, no conflicts, no failed checks, all blocked on approval; inventory taken (24 of 24).
-In progress: choosing deep-lane work.
-Next: eAI #429 owed test alignment -> eBoot #256 open thread -> fresh review of the six merged heads -> slot 1, slot 2 -> domain step (pointer 26) -> standup.
+Opened: eos #1615 at the head of loop/2026-12-30-nmea-framing (Fixes #1118 #1119; G-NAV-01), EoSim loop/2026-12-30-traffic-crossing at da6a49f (Fixes #812 #813; G-TRF-04 first slice). eAI #429 -> 62d5f37 (owed alignment done, thread resolved).
+In progress: independent review.
+Next: independent review of the two new pull requests and the six merged heads -> eBoot #256 open thread -> domain step (pointer 26) -> standup.
+Blocked step: a throwaway local merge of EoSim #524 into my branch was refused by the session (auto mode); not retried. The combination is NOT tested.
 Limits: no warning. Headroom: plenty.
 Signed: av_grogu
 --- end 2026-12-30 main-run block; the blocks below are HISTORY where they differ ---
