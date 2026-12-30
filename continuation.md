@@ -1,12 +1,20 @@
 # Continuation — av_grogu
 --- 2026-12-30 main-run block ---
-Run: 2026-12-30 main (Wednesday, connectivity and interop) · Status: in-progress
-Done: resume - all fifteen own pull requests open at the heads of the 12-29 block, no conflicts, no failed checks, all blocked on approval; inventory taken (24 of 24).
-Opened: eos #1615 at the head of loop/2026-12-30-nmea-framing (Fixes #1118 #1119; G-NAV-01), EoSim loop/2026-12-30-traffic-crossing at da6a49f (Fixes #812 #813; G-TRF-04 first slice). eAI #429 -> 62d5f37 (owed alignment done, thread resolved).
-In progress: independent review.
-Next: independent review of the two new pull requests and the six merged heads -> eBoot #256 open thread -> domain step (pointer 26) -> standup.
-Blocked step: a throwaway local merge of EoSim #524 into my branch was refused by the session (auto mode); not retried. The combination is NOT tested.
-Limits: no warning. Headroom: plenty.
+Run: 2026-12-30 main (Wednesday, connectivity and interop) · Status: complete (standup `briefs/2026-12-30-standup.md`).
+Done (verified by me unless marked):
+- Opened: eos #1615 at f813144 (Fixes #1118 #1119; G-NAV-01), EoSim #818 at 0ce58ac (Fixes #812 #813; G-TRF-04 first slice). Session subscribed to both. eAI #429 -> 62d5f37 (owed items done, thread resolved). eBoot #256: open thread answered (full ring = #255), left open.
+- Independent review (worker), no High or Medium: eos #1615 at d546920, EoSim #818 at da6a49f (the last commit on each only adds tests and is NOT reviewed); eBoot #346 #440, EoSim #221 #460 #477, EoStudio #470 at the heads of the 12-29 block.
+- Domain: disaster-resilience (26), stays selected. briefs/2026-12-30-domain-disaster.md, register, backlog rows 163-164. Hardware #180 filed.
+FOR TODAY'S DOMAIN RUN: the name briefs/2026-12-30-domain.md is free; pointer 25 (environment-climate); next free backlog row 165. Industrial-automation may jump the queue (Machinery Regulation 2027-01-20).
+In progress: nothing half-pushed.
+Next, main run Thursday 2026-12-31 (robotics): merge train for the SEVENTEEN open PRs (list in the standup), only if mergeable without the admin bypass; #1615 and #818 not before 12-31; read the last commit of each -> after a merge in eBoot or EoSim, update the others (changelog conflicts) -> eos #1481, #1483, #1498 (wait for #1482) -> G-INS-04 (waits for #1615, same files) -> eAI #423, G-BOM-04, G-BOM-01, G-SH-04, G-HYD-04. EoSim #464 (robot-arm emergency stop does not latch, G-ROB-04) is free and fits the robotics day.
+EoSim #463: contributor pull request #474 (RinZ27) covers it; my patch is not needed unless that stalls.
+Owed: eBoot #256 duplicate include and stale comment. eBoot #346 watchdog comment is false for a copy of block 0 (Low). EoSim #460 huge finite speeds. EoStudio #470: exported README does not say "wait" does not wait on the ESP32 (Low, worker).
+Known, not filed: in the traffic simulator a controller fault also cuts the pedestrian clearance (worker's finding; going to flash is arguably right).
+Stopped step: one shell command with a local trial merge of EoSim #524 was refused by the session; the trial merge was not retried. The reviewer applied #524's code to a copy on its own and reports 291 traffic tests pass; not checked by me.
+Open questions / unverified: real ESP32 and GPS receiver runs; Machinery Regulation text; www log.
+Open for Aswin (reported, do not re-ask): who approves my PRs; who may merge; contributor CI; the contributor wave; the Unito sync; private vulnerability reporting; stack #60; the refused steps.
+Limits: no usage warning. Headroom: plenty.
 Signed: av_grogu
 --- end 2026-12-30 main-run block; the blocks below are HISTORY where they differ ---
 

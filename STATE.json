@@ -3184,7 +3184,14 @@
   "2026-12-30": {
    "slot": "main",
    "started": "2026-12-30T20:45Z",
-   "status": "in-progress",
+   "wall_clock": "about 35 min",
+   "cost": "unmeasured; three workers, about 405k tokens by the harness lines",
+   "status": "complete",
+   "prs_opened": 2,
+   "prs_merged": 0,
+   "issues_opened": 1,
+   "kev": "not read",
+   "standup": "briefs/2026-12-30-standup.md",
    "signed": "av_grogu"
   }
  },
