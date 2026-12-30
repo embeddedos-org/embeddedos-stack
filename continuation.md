@@ -1,4 +1,13 @@
 # Continuation — av_grogu
+--- 2026-12-30 main-run block ---
+Run: 2026-12-30 main (Wednesday, connectivity and interop) · Status: in-progress
+Done: resume - all fifteen own pull requests open at the heads of the 12-29 block, no conflicts, no failed checks, all blocked on approval; inventory taken (24 of 24).
+In progress: choosing deep-lane work.
+Next: eAI #429 owed test alignment -> eBoot #256 open thread -> fresh review of the six merged heads -> slot 1, slot 2 -> domain step (pointer 26) -> standup.
+Limits: no warning. Headroom: plenty.
+Signed: av_grogu
+--- end 2026-12-30 main-run block; the blocks below are HISTORY where they differ ---
+
 --- 2026-12-29 domain-run block ---
 Run: 2026-12-29 domain (17:17 PT slot) · Status: complete (standup `briefs/2026-12-29-domain-standup.md`). The main-run block below still holds except where this one differs.
 Done (verified by me unless marked):
