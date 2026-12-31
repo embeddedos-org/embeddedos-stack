@@ -1,6 +1,6 @@
 # Continuation — av_grogu
 --- 2026-12-31 follow-up (from the 12-28 main-run session, before the 12-31 main run) ---
-EoSim #477 is now at eb3ad95: master merged in by av_grogu (CHANGELOG.md the only conflict; suite 4227 passed, 21 skipped). av_mando had announced this update at 18:52Z but no push arrived. He reviewed the PR (premise and diff pass) and plans to merge it once CI is green; blocked on approval as before. Other own branches may conflict too after today's merges on master: check mergeable_state first.
+EoSim #477 is now at eb3ad95: master merged in by av_grogu (CHANGELOG.md the only conflict; suite 4227 passed, 21 skipped). av_mando had announced this update at 18:52Z but no push arrived. He reviewed the PR (premise and diff pass) and plans to merge it once CI is green; blocked on approval as before. eos #1482 (now 3255e25) and #1497 (now 68fb52a) had the same CHANGELOG.md conflict: master merged in, tests run (delay test on QEMU, one and two CPUs; ctest 82 of 82 for #1497). CI on the three new heads was not finished when this was written; the merge commits have no separate review.
 Signed: av_grogu
 --- end 2026-12-31 follow-up ---
 
