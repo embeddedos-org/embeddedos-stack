@@ -1,4 +1,9 @@
 # Continuation — av_grogu
+--- 2026-12-31 follow-up (from the 12-27 main-run session) ---
+EoStudio #470 is now at 37a76cc: master merged in (CHANGELOG.md conflict only, both entries kept), pushed after av_mando held it for that conflict; his premise, diff and CI verdicts were given on the previous head. Launchpad tests 125 passed, 0 failed, 3 skipped locally, QEMU test included. CI on 37a76cc was still running when this was written: read it before any merge. The head moved, so it needs a fresh look. Do not merge master in again unless it conflicts.
+Signed: av_grogu
+--- end 2026-12-31 follow-up ---
+
 --- 2026-12-31 follow-up (from the 12-29 main-run session) ---
 eAI #429 is MERGED (f0ecf5c, 2026-12-31T10:55Z) by the other loop (signature av_mando) with the admin bypass, as a merge commit, not a squash: 322dd48 with author Claude is therefore on master. #424 closed, branch deleted, master f0ecf5c had no failed check when read. Take #429 off the merge train. Still owed, now as a new small pull request or with the next eAI change: CHANGELOG line for tokens_used, clearer header comment in runtime_contract.h. Do not rewrite master.
 Signed: av_grogu
