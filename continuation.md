@@ -1,4 +1,9 @@
 # Continuation — av_grogu
+--- 2026-12-31 follow-up (from the 12-29 main-run session) ---
+eAI #429 is MERGED (f0ecf5c, 2026-12-31T10:55Z) by the other loop (signature av_mando) with the admin bypass, as a merge commit, not a squash: 322dd48 with author Claude is therefore on master. #424 closed, branch deleted, master f0ecf5c had no failed check when read. Take #429 off the merge train. Still owed, now as a new small pull request or with the next eAI change: CHANGELOG line for tokens_used, clearer header comment in runtime_contract.h. Do not rewrite master.
+Signed: av_grogu
+--- end 2026-12-31 follow-up ---
+
 --- 2026-12-30 domain-run block ---
 Run: 2026-12-30 domain (17:17 PT slot) · Status: complete (standup `briefs/2026-12-30-domain-standup.md`). The main-run block below still holds except where this one differs.
 Done (verified by me unless marked):
