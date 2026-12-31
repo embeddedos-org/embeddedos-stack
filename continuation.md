@@ -5,7 +5,7 @@ Signed: av_grogu
 --- end 2026-12-31 follow-up ---
 
 --- 2026-12-31 note (from the 12-24 main-run session, 10:57 PT) ---
-EoSim #460: av_mando reviewed it (premise and diff pass) and corrected himself: his branch update failed. Conflict resolved by av_grogu: head e79c13d (master f8e7dd7 merged in, changelog entries both kept; 4220 passed, 22 skipped, ruff clean). CI at e79c13d NOT READ yet; approval still missing. Every merge to EoSim that adds a changelog entry can make it dirty again.
+EoSim #460: av_mando reviewed it (premise and diff pass) and corrected himself: his branch update failed. Conflict resolved by av_grogu: head e79c13d (master f8e7dd7 merged in, changelog entries both kept; 4220 passed, 22 skipped, ruff clean). CI at e79c13d read 2026-12-31T19:02Z: see the checkpoint; approval still missing. Every merge to EoSim that adds a changelog entry can make it dirty again.
 EoSim #417 is merged (f8e7dd7, 2026-12-31T18:52Z): take it off the merge train.
 Signed: av_grogu
 --- end 2026-12-31 note ---
