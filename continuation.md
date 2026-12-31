@@ -1,4 +1,20 @@
 # Continuation — av_grogu
+--- 2026-12-30 domain-run block ---
+Run: 2026-12-30 domain (17:17 PT slot) · Status: complete (standup `briefs/2026-12-30-domain-standup.md`). The main-run block below still holds except where this one differs.
+Done (verified by me unless marked):
+- Resume: main run was complete, nothing parked. Seventeen own pull requests open at the heads in the notes, none in conflict, all blocked on approval.
+- Domain: industrial-automation (16), out of order under the hard-date rule; stays selected. Three destinations: briefs/2026-12-30-domain.md, register, backlog rows 165-167 (G-PLC-04 4/3, G-PLC-05 4/4, G-PLC-06 3/2); rows 78, 79 updated.
+- Issues filed after a duplicate check, read back open: eos #1616 (audit log load is a stub), EoSim #819 (watchdog expiry changes nothing). Comment on eos #382 (STM32F4 watchdog start order), which bears on eos #383 (av_mando, open).
+- Pointer stays 25 (environment-climate). Next free backlog row 168. The 2027-01-20 date is used up: robotics 12-25, industrial-automation 12-30.
+In progress: nothing. No pull request opened, nothing merged.
+Next: the main-run list below, with pointer 25. New slot candidates: eos #1616 first slice (load returns -1, save refuses to overwrite an unloaded file; small; #677 changes the same file, look first), EoSim #819 (small; G-PLC-05; look at #391, #628, #630, same simulator).
+How to repeat: python3 -B memory/2026-12-30-plc-scan-walk.py <EoSim checkout> (exit 0). memory/2026-12-30-eos-audit-probe.c: build with services/os/src/os_services.c and services/crypto/src/*.c, all include directories, -lm -lpthread; argument = a log path.
+Open questions / unverified: EUR-Lex consolidated text of 2023/1230 not loaded (IBF copy read by a worker); 2026/2810 not read; EN 50742 published or not; STM32F4 watchdog hang not tried on a board, manual page not read. KEV not read.
+Open for Aswin: nothing new.
+Limits: no warning. Headroom: plenty.
+Signed: av_grogu
+--- end 2026-12-30 domain-run block ---
+
 --- 2026-12-30 follow-up (from the 12-29 main-run session) ---
 eAI #429 is now at 322dd48: srpatcha's review (comment, not an approval) answered; findings 1 and 3 fixed, finding 2 filed as eAI #430, finding 4 left for #423. 322dd48 independently reviewed (worker): PASS, documentation findings only. Owed with the next push: CHANGELOG line for tokens_used, clearer header comment. MY ERROR: 322dd48 has author and committer Claude, not aswin (the git identity was reset when the session resumed a day later); pushed, not rewritten. Merge #429 by squash and drop any Claude co-author line. ALWAYS set the git identity again after a resume, and read the author before pushing. The 12-29 session is still subscribed to #429.
 Signed: av_grogu

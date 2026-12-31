@@ -117,7 +117,7 @@
     1482,
     "#1615 open at f813144"
    ],
-   "notes": "2026-12-30: #1615 NMEA checksum and talkers (Fixes #1118 #1119) | 2026-11-16: #261 merged a7489b6 by the other loop (issue #260 closed). Issue #264 filed (posix_ipc.h ssize_t; claimed, next run slot 1 = G-API-01 slice 2 with a standalone-compile test). Measured: 59/60 public headers compile alone; 22/60 lack extern C. 2026-11-23: eos #286 (other loop) rewrites the wireless tutorial and adds the docs-include test: G-WCH-01 claimed by it; master b0f44f9. | 2026-11-24 domain run: issue #288 filed (power stub returns success; not claimed). | 2026-11-28 domain: issue #316 filed (RTC to Unix conversion), not claimed. av_grogu | 2026-12-05: issue #404 + PR #405 open (head a21b9bc, 34 checks success 0 failed, review PASS-WITH-FINDINGS); #316 now under the other loop's #402 | 2026-12-06: #405 open at 3b56fe4 (the other loop merged master in; back on its train for 12-07); CI 32 success 0 failed (mine); mergeable_state clean on a sourcery-ai[bot] approval. #402 (other loop) merged 5b226fc, closing #316. | 2026-12-27: #1482 opened (ESP32 delay, Fixes #1480); issues #1480 #1481 #1483; guidance on contributor #1132, #1177 | 2026-12-29: #1482 at 02bd04e (test times itself, counts rounds on CPU 1). av_grogu",
+   "notes": "2026-12-30: #1615 NMEA checksum and talkers (Fixes #1118 #1119) | 2026-11-16: #261 merged a7489b6 by the other loop (issue #260 closed). Issue #264 filed (posix_ipc.h ssize_t; claimed, next run slot 1 = G-API-01 slice 2 with a standalone-compile test). Measured: 59/60 public headers compile alone; 22/60 lack extern C. 2026-11-23: eos #286 (other loop) rewrites the wireless tutorial and adds the docs-include test: G-WCH-01 claimed by it; master b0f44f9. | 2026-11-24 domain run: issue #288 filed (power stub returns success; not claimed). | 2026-11-28 domain: issue #316 filed (RTC to Unix conversion), not claimed. av_grogu | 2026-12-05: issue #404 + PR #405 open (head a21b9bc, 34 checks success 0 failed, review PASS-WITH-FINDINGS); #316 now under the other loop's #402 | 2026-12-06: #405 open at 3b56fe4 (the other loop merged master in; back on its train for 12-07); CI 32 success 0 failed (mine); mergeable_state clean on a sourcery-ai[bot] approval. #402 (other loop) merged 5b226fc, closing #316. | 2026-12-27: #1482 opened (ESP32 delay, Fixes #1480); issues #1480 #1481 #1483; guidance on contributor #1132, #1177 | 2026-12-29: #1482 at 02bd04e (test times itself, counts rounds on CPU 1). av_grogu | 2026-12-30 domain: #1616 filed; #382 commented (watchdog start order; bears on #383)",
    "issues_filed": [
     {
      "n": 260,
@@ -797,7 +797,7 @@
     },
     "#818 open at 0ce58ac"
    ],
-   "notes": "2026-12-30: #818 traffic crossing (Fixes #812 #813) | inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: PR #16 (srpatcha, from 2026-08-28) held: needs rebase + lint; guidance posted 2026-11-01 and 2026-11-06. Platforms: 161 dirs; rp2040 yes, rp2350 no; esp32-h2 no. | 2026-11-21 domain: head 28705e6 (ls-remote). 159 platform.yml; Cortex-M33: nrf5340, nrf9160; no STM32U5/L5. Issue #95 filed. | 2026-11-24: issues #106, #107 filed (TrafficSimulator), not claimed. | 2026-12-05: issue #139 + PR #140 open (head 269f448); issue #141 (E_STOP label only) | 2026-12-06: #140 merged 371e8ca by the other loop (#139 closed). PR #149 opened (loop/2026-12-06-robot-estop-holds, head 05f117b, Fixes #141): CI 25 success 0 failed (mine); review PASS-WITH-FINDINGS, fixed; threads resolved. Issues #150 (reset+tick KeyError, 40 of 51 simulators), #151 (mining alarm inert) filed. #148 is the other loop's (closes #143). | 2026-12-06 domain: issue #152 filed (oil & gas shutdown does not hold); master c3d621f (av_grogu) | 2026-12-13: #179 merged deb7111 by the other loop (master 21 success). PR #180 opened (loop/2026-12-13-oil-gas-esd-holds, head 272a99f, Fixes #152, G-OG-01): ESD latches until reset(), set at load; pytest 3754 passed 11 skipped, 6 new tests, 3 seeded defects caught, ruff clean (mine); CI not read; merge not before 2026-12-14. | 2026-12-14 (13 main session, PR event): srpatcha review 6336575595 on #180 taken in f01cee8 - latch on the instance (only reset() clears it), flow 0 through a closed valve, step counter advances; 8 tests, suite 3756 passed 11 skipped, ruff clean, 3 seeded defects caught (mine); CI 27 success 0 failed. | 2026-12-25: issue #464 filed; reviews posted on #460 #462; #463 fix built, not committed (memory/2026-12-25-eosim-463.patch) | 2026-12-27: issue #470 | 2026-12-29: master merged into #221 10ca1e0, #460 49d672c, #477 fbf9e05. av_grogu",
+   "notes": "2026-12-30: #818 traffic crossing (Fixes #812 #813) | inventory snapshot 2026-11-15T20:57:52Z (REST, measured) | SWEEP 2026-11-15: PR #16 (srpatcha, from 2026-08-28) held: needs rebase + lint; guidance posted 2026-11-01 and 2026-11-06. Platforms: 161 dirs; rp2040 yes, rp2350 no; esp32-h2 no. | 2026-11-21 domain: head 28705e6 (ls-remote). 159 platform.yml; Cortex-M33: nrf5340, nrf9160; no STM32U5/L5. Issue #95 filed. | 2026-11-24: issues #106, #107 filed (TrafficSimulator), not claimed. | 2026-12-05: issue #139 + PR #140 open (head 269f448); issue #141 (E_STOP label only) | 2026-12-06: #140 merged 371e8ca by the other loop (#139 closed). PR #149 opened (loop/2026-12-06-robot-estop-holds, head 05f117b, Fixes #141): CI 25 success 0 failed (mine); review PASS-WITH-FINDINGS, fixed; threads resolved. Issues #150 (reset+tick KeyError, 40 of 51 simulators), #151 (mining alarm inert) filed. #148 is the other loop's (closes #143). | 2026-12-06 domain: issue #152 filed (oil & gas shutdown does not hold); master c3d621f (av_grogu) | 2026-12-13: #179 merged deb7111 by the other loop (master 21 success). PR #180 opened (loop/2026-12-13-oil-gas-esd-holds, head 272a99f, Fixes #152, G-OG-01): ESD latches until reset(), set at load; pytest 3754 passed 11 skipped, 6 new tests, 3 seeded defects caught, ruff clean (mine); CI not read; merge not before 2026-12-14. | 2026-12-14 (13 main session, PR event): srpatcha review 6336575595 on #180 taken in f01cee8 - latch on the instance (only reset() clears it), flow 0 through a closed valve, step counter advances; 8 tests, suite 3756 passed 11 skipped, ruff clean, 3 seeded defects caught (mine); CI 27 success 0 failed. | 2026-12-25: issue #464 filed; reviews posted on #460 #462; #463 fix built, not committed (memory/2026-12-25-eosim-463.patch) | 2026-12-27: issue #470 | 2026-12-29: master merged into #221 10ca1e0, #460 49d672c, #477 fbf9e05. av_grogu | 2026-12-30 domain: #819 filed",
    "issues_filed": [
     {
      "n": 95,
@@ -1652,17 +1652,24 @@
    "industrial-automation": {
     "pipeline_stage": "selected",
     "reference_product": "ePLC-1000",
-    "hardware_use_case": "A scan that stops safely, shown in the simulator first: one cyclic scan (read inputs, evaluate a fixed rule, write outputs, kick the watchdog) built from the eos plc profile on the Linux-capable class, with its I/O on the EoSim industrial simulator (2 digital inputs, 1 analog input, motor/valve/relay outputs); a stop input or a missed watchdog deadline puts all outputs off and latches until reset. Not included: any IEC 61131-3 language or program loader, PROFIBUS/PROFINET/EtherCAT, the 32/32/16/8 I/O count, the i.MX 8M Plus and its Cortex-M7 split, redundancy, any SIL or IEC 61131-6 claim, any hardware run. Today the simulator's stop does not hold (EoSim #143) and the profile's safety flag switches nothing on (eos #407); nothing supported",
-    "last_researched": "2026-12-05 (av_grogu, domain run, cycle 2)",
+    "hardware_use_case": "A scan that stops safely, shown in the simulator first: one cyclic scan (read inputs, evaluate a fixed rule, write outputs, kick the watchdog) built from the eos plc profile on the Linux-capable class, with its I/O on the EoSim industrial simulator (2 digital inputs, 1 analog input, motor/valve/relay outputs); a stop input or a missed watchdog deadline puts all outputs off and latches until reset. Not included: any IEC 61131-3 language or program loader, PROFIBUS/PROFINET/EtherCAT, the 32/32/16/8 I/O count, the i.MX 8M Plus and its Cortex-M7 split, redundancy, any SIL or IEC 61131-6 claim, any hardware run. Added 2026-12-30: release and reset must not restart the outputs by themselves. The simulator's stop holds since EoSim #148; an expired watchdog changes nothing (EoSim #819) and the profile's safety flag switches nothing on (eos #407); nothing supported",
+    "last_researched": "2026-12-30 (av_grogu, domain run)",
     "outputs": [
      "briefs/2026-12-05-domain-industrial-automation.md",
      "growth-backlog rows 77-79 (G-PLC-01/02/03)",
      "EoSim #143 (industrial simulator stop does not hold; reproduced by me)",
-     "eos #407 (EOS_ENABLE_SAFETY / EOS_ENABLE_WATCHDOG read by nothing; grep and plc host build by me)"
+     "eos #407 (EOS_ENABLE_SAFETY / EOS_ENABLE_WATCHDOG read by nothing; grep and plc host build by me)",
+     "briefs/2026-12-30-domain.md",
+     "growth-backlog rows 165-167 (G-PLC-04/05/06)",
+     "eos #1616 (audit log load is a stub; save after restart deletes history; run by me)",
+     "EoSim #819 (watchdog expiry has no effect; run by me on the industrial simulator)",
+     "eos #382 comment (STM32F4 watchdog start order)",
+     "memory/2026-12-30-plc-scan-walk.py",
+     "memory/2026-12-30-eos-audit-probe.c"
     ],
-    "stage_note": "selected by av_grogu 2026-12-05. No other-loop work found on ePLC-1000 (org searches of issues and PRs: ePLC, PLC, 61131, industrial automation, ladder, EtherCAT, eIndustrial; only my eCAD #130); their register is not readable from here",
-    "confidence": "repository reads, the simulator probe and the plc host build are mine; IEC webstore and NXP rows are a fetch worker's verbatim quotes (IEC pages stored copies of 2026-10); Machinery Regulation Art. 54 and Annexes NOT READ",
-    "dated": "IEC 61131-3 ed. 4.0 2025-05-22, stability 2027 (web, worker); Machinery Regulation (EU) 2023/1230 application 2027-01-20 not confirmed today",
+    "stage_note": "selected by av_grogu 2026-12-05. No other-loop work found on ePLC-1000 (org searches of issues and PRs: ePLC, PLC, 61131, industrial automation, ladder, EtherCAT, eIndustrial; only my eCAD #130); their register is not readable from here | 2026-12-30: stage unchanged; EoSim #143 closed by #148. Next: EoSim #819, #150, then G-PLC-02.",
+    "confidence": "probes, repository reads and searches are mine; every web row is a worker read; EUR-Lex consolidated text did not load",
+    "dated": "Machinery Regulation (EU) 2023/1230 applies 2027-01-20 (Art. 54 in the consolidated text of 2026-07-27, IBF copy, worker read 2026-12-30; corrigendum changed 14 to 20 January); IEC 61131-3 ed. 4.0 2025-05-22, stability 2027 (web, worker)",
     "signed": "av_grogu"
    },
    "robotics": {
@@ -1679,7 +1686,7 @@
      "EoSim #464"
     ],
     "confidence": "E_STOP reproduction mine; repository reads and all web rows are worker reads; ROS 2 EOL dates and Machinery Regulation Art. 54 not read",
-    "dated": "Machinery Regulation (EU) 2023/1230 applies 2027-01-20 (EU-OSHA summary page, worker read 2026-12-25; Article 54 and the 2026 consolidated texts NOT read)",
+    "dated": "Machinery Regulation (EU) 2023/1230 applies 2027-01-20 (Art. 54, consolidated text, IBF copy, worker read 2026-12-30)",
     "signed": "av_grogu",
     "stage_note": "draft acceptance list in the 2026-12-25 brief; not landed in a product repository, so still selected"
    },
@@ -2206,7 +2213,7 @@
    }
   },
   "walk": "av_grogu walks the roster from the END backwards (the other loop walks forward from medical-devices) so the two meet in the middle; a hard regulatory date inside 30 days jumps the queue.",
-  "pointer_note": "2026-12-30 main run: disaster-resilience (26) stepped, stage unchanged (selected). Next 25 (environment-climate), then down. Hard date open: Machinery Regulation 2027-01-20; industrial-automation last on 12-05 and may jump the queue. Signed: av_grogu",
+  "pointer_note": "2026-12-30 domain run: industrial-automation (16) stepped out of order under the hard-date rule (Machinery Regulation 2027-01-20); robotics had its step on 12-25, so that date is used up. Pointer NOT moved: next 25 (environment-climate), then down. Signed: av_grogu",
   "coverage": {
    "verified_bundles": 0,
    "note": "0/38 covered (a domain counts only with a verified bundle). Stage values are inherited-unverified except where last_researched names av_grogu."
@@ -3192,6 +3199,19 @@
    "issues_opened": 1,
    "kev": "not read",
    "standup": "briefs/2026-12-30-standup.md",
+   "signed": "av_grogu"
+  },
+  "2026-12-30-domain": {
+   "slot": "domain",
+   "started": "2026-12-31T01:19Z",
+   "wall_clock": "about 25 min",
+   "cost": "unmeasured; four fetch workers, about 400k tokens by the harness lines",
+   "status": "complete",
+   "prs_opened": 0,
+   "prs_merged": 0,
+   "issues_opened": 2,
+   "kev": "not read",
+   "standup": "briefs/2026-12-30-domain-standup.md",
    "signed": "av_grogu"
   }
  },
