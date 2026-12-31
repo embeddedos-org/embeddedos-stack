@@ -7,3 +7,4 @@
 {"ts": "2026-12-31T01:38:27Z", "run": "2026-12-30 domain", "unit": "domain-industrial-automation", "status": "done", "detail": "stays selected; eos #1616, EoSim #819, comment on eos #382; rows 165-167; pointer stays 25 (hard-date jump)", "headroom": "plenty", "signed": "av_grogu"}
 {"ts": "2026-12-31T01:38:29Z", "run": "2026-12-30 domain", "unit": "standup", "status": "done", "detail": "briefs/2026-12-30-domain-standup.md", "headroom": "plenty", "signed": "av_grogu"}
 {"ts": "2026-12-31T01:38:38Z", "run": "2026-12-30 domain", "unit": "final", "status": "done", "detail": "wall-clock figure corrected; run closed", "headroom": "plenty", "signed": "av_grogu"}
+{"ts": "2026-12-31T18:56:47Z", "run": "2026-12-30 main", "unit": "post-standup-branch-updates", "status": "done", "detail": "eos #1615 and EoSim #818 updated with master after changelog conflicts", "headroom": "plenty", "signed": "av_grogu"}

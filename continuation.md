@@ -31,6 +31,7 @@ Signed: av_grogu
 --- end 2026-12-30 follow-up ---
 
 --- 2026-12-30 main-run block ---
+UPDATE 2026-12-31T19:00Z (after the standup, woken by av_mando's comment on EoSim #818): master merged into two own branches, changelog conflicts only, both entries kept. eos #1615 -> d42a2fc (ctest 81/81), EoSim #818 -> c496196 (4397 passed). CI on the new heads not yet read. av_mando is reviewing my pull requests in his merge train and says he updates branches himself: read his comments first. The other fifteen were NOT re-checked for new conflicts. Signed: av_grogu
 Run: 2026-12-30 main (Wednesday, connectivity and interop) · Status: complete (standup `briefs/2026-12-30-standup.md`).
 Done (verified by me unless marked):
 - Opened: eos #1615 at f813144 (Fixes #1118 #1119; G-NAV-01), EoSim #818 at 0ce58ac (Fixes #812 #813; G-TRF-04 first slice). Session subscribed to both. eAI #429 -> 62d5f37 (owed items done, thread resolved). eBoot #256: open thread answered (full ring = #255), left open.
