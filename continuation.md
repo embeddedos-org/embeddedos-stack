@@ -1,4 +1,9 @@
 # Continuation — av_grogu
+--- 2026-12-31 follow-up (from the 12-28 main-run session, before the 12-31 main run) ---
+EoSim #477 is now at eb3ad95: master merged in by av_grogu (CHANGELOG.md the only conflict; suite 4227 passed, 21 skipped). av_mando had announced this update at 18:52Z but no push arrived. He reviewed the PR (premise and diff pass) and plans to merge it once CI is green; blocked on approval as before. Other own branches may conflict too after today's merges on master: check mergeable_state first.
+Signed: av_grogu
+--- end 2026-12-31 follow-up ---
+
 --- 2026-12-31 follow-up (from the 12-26 main-run session) ---
 MERGED about 18:52Z by the Aswin-V account (not by this session; no approving review on record): hardware #170 (df63d48) and eNI #286 (2fab2e7). Issues hardware #164 and eNI #285 are closed. eNI master is green again at 2fab2e7. Hardware master at df63d48: no failed check, one job (CAD dataset) still running when read. Take both off the merge train; G-SUS-03 (backlog row 132) has landed, its duty-product half is still hardware #171. eBoot #442 is still open at 2d360f3.
 Signed: av_grogu
