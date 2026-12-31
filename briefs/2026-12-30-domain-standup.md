@@ -24,6 +24,6 @@ Not checked: the current legal text on EUR-Lex itself (it did not load), the ame
 Domains: industrial-automation (16) stepped, stays "selected". Proposals: G-PLC-05 a hung-loop test in the simulator (4/4), G-PLC-04 a lasting software-change log (4/3), G-PLC-06 a map of the law's control-system points against EoS (3/2). The pointer stays at 25 (environment and climate), which is next. Coverage 0/38, bundles 0.
 
 Limits: no usage warning.
-Scoreboard: seams removed 0; growth proposed 3, landed 0; issues opened 2, closed 0; PRs opened 0 / merged 0 / held 17; wall-clock about 25 min; token cost unmeasured (four fetch workers, about 400k tokens by the harness lines).
+Scoreboard: seams removed 0; growth proposed 3, landed 0; issues opened 2, closed 0; PRs opened 0 / merged 0 / held 17; wall-clock about 20 min; token cost unmeasured (four fetch workers, about 400k tokens by the harness lines).
 
 — av_grogu

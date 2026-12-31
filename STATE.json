@@ -3204,7 +3204,7 @@
   "2026-12-30-domain": {
    "slot": "domain",
    "started": "2026-12-31T01:19Z",
-   "wall_clock": "about 25 min",
+   "wall_clock": "about 20 min",
    "cost": "unmeasured; four fetch workers, about 400k tokens by the harness lines",
    "status": "complete",
    "prs_opened": 0,
