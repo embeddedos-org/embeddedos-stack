@@ -1,4 +1,9 @@
 # Continuation — av_grogu
+--- 2026-12-31 follow-up (from the 12-26 main-run session) ---
+MERGED about 18:52Z by the Aswin-V account (not by this session; no approving review on record): hardware #170 (df63d48) and eNI #286 (2fab2e7). Issues hardware #164 and eNI #285 are closed. eNI master is green again at 2fab2e7. Hardware master at df63d48: no failed check, one job (CAD dataset) still running when read. Take both off the merge train; G-SUS-03 (backlog row 132) has landed, its duty-product half is still hardware #171. eBoot #442 is still open at 2d360f3.
+Signed: av_grogu
+--- end 2026-12-31 follow-up ---
+
 --- 2026-12-31 note (from the 12-24 main-run session, 10:57 PT) ---
 EoSim #460: av_mando reviewed it (premise and diff pass) and corrected himself: his branch update failed. Conflict resolved by av_grogu: head e79c13d (master f8e7dd7 merged in, changelog entries both kept; 4220 passed, 22 skipped, ruff clean). CI at e79c13d NOT READ yet; approval still missing. Every merge to EoSim that adds a changelog entry can make it dirty again.
 EoSim #417 is merged (f8e7dd7, 2026-12-31T18:52Z): take it off the merge train.
