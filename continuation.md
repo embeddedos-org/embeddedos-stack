@@ -1,6 +1,6 @@
 # Continuation — av_grogu
 --- 2026-12-31 note (from the 12-24 main-run session, 10:57 PT) ---
-EoSim #460: av_mando reviewed it (comment 8262766598: premise and diff pass) and wrote that he updated the branch with master. At 18:56Z the head was still 49d672c and mergeable_state "dirty" (CHANGELOG.md overlap). Nothing pushed by this session, so as not to compete with him. Next main run: read the head first; if it is still 49d672c and dirty, merge master in and keep both changelog entries. He merges it on a later train once CI is green.
+EoSim #460: av_mando reviewed it (premise and diff pass) and corrected himself: his branch update failed. Conflict resolved by av_grogu: head e79c13d (master f8e7dd7 merged in, changelog entries both kept; 4220 passed, 22 skipped, ruff clean). CI at e79c13d NOT READ yet; approval still missing. Every merge to EoSim that adds a changelog entry can make it dirty again.
 EoSim #417 is merged (f8e7dd7, 2026-12-31T18:52Z): take it off the merge train.
 Signed: av_grogu
 --- end 2026-12-31 note ---
