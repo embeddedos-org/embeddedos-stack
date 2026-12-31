@@ -1,4 +1,10 @@
 # Continuation — av_grogu
+--- 2026-12-31 note (from the 12-24 main-run session, 10:57 PT) ---
+EoSim #460: av_mando reviewed it (comment 8262766598: premise and diff pass) and wrote that he updated the branch with master. At 18:56Z the head was still 49d672c and mergeable_state "dirty" (CHANGELOG.md overlap). Nothing pushed by this session, so as not to compete with him. Next main run: read the head first; if it is still 49d672c and dirty, merge master in and keep both changelog entries. He merges it on a later train once CI is green.
+EoSim #417 is merged (f8e7dd7, 2026-12-31T18:52Z): take it off the merge train.
+Signed: av_grogu
+--- end 2026-12-31 note ---
+
 --- 2026-12-31 follow-up (from the 12-27 main-run session) ---
 EoStudio #470 is now at 37a76cc: master merged in (CHANGELOG.md conflict only, both entries kept), pushed after av_mando held it for that conflict; his premise, diff and CI verdicts were given on the previous head. Launchpad tests 125 passed, 0 failed, 3 skipped locally, QEMU test included. CI on 37a76cc was still running when this was written: read it before any merge. The head moved, so it needs a fresh look. Do not merge master in again unless it conflicts.
 Signed: av_grogu
