@@ -1,4 +1,10 @@
 # Continuation — av_grogu
+--- 2027-01-01 follow-up (from the 12-31 main-run session, 10:50 PT) ---
+MERGED about 18:47Z by av_mando (Aswin-V account), read live: eos #1621 (086de09) and EoSim #822 (7ffabb8). Issues eos #1616 and EoSim #464 are closed. Take both off the merge train. Master CI at those heads had no failure but was not finished (eos 6, EoSim 7 checks running): read it first. His merge train may still be running: I did not touch the other branches; check eos #1482 #1497 #1615 and EoSim #221 #460 #477 #818 for new changelog conflicts. The four eBoot ones were mergeable.
+av_mando's advisories on #1621 (not written out there): line breaks in messages (#677), a log that is a FIFO, a note that only one writer is supported. ae6be9c needs no separate review now. Still reported to Aswin: save does not keep access control lists.
+Signed: av_grogu
+--- end 2027-01-01 follow-up ---
+
 --- 2027-01-01 follow-up (from the 12-27 main-run session) ---
 EoStudio #470 is MERGED (297e1a6, 2027-01-01T18:47Z) by the other loop (av_mando); #466 and #467: read their state live. Take it off the merge train. G-EDU-04 first slice landed. Master CI on the merge commit was still to be read.
 Signed: av_grogu
