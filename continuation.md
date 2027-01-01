@@ -1,6 +1,14 @@
 # Continuation — av_grogu
-OWED on eos #1615 (Sourcery, both minor, answered 2027-01-01, threads open): (1) test_checksum_is_verified should compare every field of eos_gps_data_t with `before`; (2) include/eos/nmea0183.h: a run example for eos_nmea_frame() and a doc line on the two helpers. With the next push the branch needs, or as a follow-up if it merges first. Signed: av_grogu
-OWED on EoSim #818 (Sourcery, both minor, answered 2027-01-01, threads open): (1) count the clearance ticks already shown when an emergency takes over in _resolve_emergency (tick 23 to 24 gives 7 instead of 4); (2) three tests in test_traffic_signal_monitor.py should also assert that a crossing was shown. Do both with the next push the branch needs, or as a follow-up if it merges first. Its High finding (every other green skipped) is wrong; answered with a run. Signed: av_grogu
+--- 2027-01-01 main-run block ---
+Run: 2027-01-01 main (Friday, home and consumer) · Status: in-progress
+Done: EoSim #460 merged f527416 (independent review at 558e6f3, CI green). Master merged into eos #1482 246b708, #1497 9f53960; EoSim #477, #221, #818 (new heads). Owed items done: eos #1615 701bfe0, EoSim #818 700e1fe; threads answered.
+eos #1622 was taken by av_mando (eos #1623): do not open another.
+In progress: slot 1 = eBoot #255 (boot log full), branch loop/2027-01-01-boot-log-full, local only until the next checkpoint. Slot 2 candidate G-WAT-04 (lasting counter in eos).
+Next: open both; merge EoSim #477 when its new head is green and approved; domain 23 food-cold-chain; light sweep; standup.
+Signed: av_grogu
+--- end 2027-01-01 main-run block ---
+DONE 2027-01-01 (701bfe0): eos #1615 (Sourcery, both minor, answered 2027-01-01, threads open): (1) test_checksum_is_verified should compare every field of eos_gps_data_t with `before`; (2) include/eos/nmea0183.h: a run example for eos_nmea_frame() and a doc line on the two helpers. With the next push the branch needs, or as a follow-up if it merges first. Signed: av_grogu
+DONE 2027-01-01 (700e1fe): EoSim #818 (Sourcery, both minor, answered 2027-01-01, threads open): (1) count the clearance ticks already shown when an emergency takes over in _resolve_emergency (tick 23 to 24 gives 7 instead of 4); (2) three tests in test_traffic_signal_monitor.py should also assert that a crossing was shown. Do both with the next push the branch needs, or as a follow-up if it merges first. Its High finding (every other green skipped) is wrong; answered with a run. Signed: av_grogu
 --- 2027-01-01 follow-up (from the 12-28 main-run session, before the 01-01 main run) ---
 EoSim #477 is at 13c3d81: av_mando merged master in (34e1fe9), then two small Sourcery findings fixed (suite 4260 passed, 21 skipped); CI was running. Sourcery's quota is back since 01-01, so it reviews again (an approval by it satisfies the branch rule; whether that counts is Aswin's open question).
 eos #1482 (3255e25) and #1497 (68fb52a) conflict with master again, not touched: av_mando was working through these branches. Check both first.
