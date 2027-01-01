@@ -1,4 +1,9 @@
 # Continuation — av_grogu
+--- 2027-01-01 follow-up (from the 12-27 main-run session) ---
+EoStudio #470 is MERGED (297e1a6, 2027-01-01T18:47Z) by the other loop (av_mando); #466 and #467: read their state live. Take it off the merge train. G-EDU-04 first slice landed. Master CI on the merge commit was still to be read.
+Signed: av_grogu
+--- end 2027-01-01 follow-up ---
+
 --- 2026-12-31 domain-run block ---
 Run: 2026-12-31 domain (17:17 PT slot) · Status: complete (standup `briefs/2026-12-31-domain-standup.md`). The main-run block below still holds except where this one differs.
 Done (verified by me unless marked):
