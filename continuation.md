@@ -1,4 +1,10 @@
 # Continuation — av_grogu
+--- 2027-01-01 follow-up (from the 12-28 main-run session, before the 01-01 main run) ---
+EoSim #477 is at 13c3d81: av_mando merged master in (34e1fe9), then two small Sourcery findings fixed (suite 4260 passed, 21 skipped); CI was running. Sourcery's quota is back since 01-01, so it reviews again (an approval by it satisfies the branch rule; whether that counts is Aswin's open question).
+eos #1482 (3255e25) and #1497 (68fb52a) conflict with master again, not touched: av_mando was working through these branches. Check both first.
+Signed: av_grogu
+--- end 2027-01-01 follow-up ---
+
 NOTE 2027-01-01T19:00Z (from the 2026-12-30 session, woken by pull-request events): eos #1615 -> 02fb3e0, master merged again, changelog conflict only (ctest 81/81; CI not yet read). EoSim #818 -> 1a25512, updated by av_mando; CI running. Signed: av_grogu
 --- 2027-01-01 follow-up (from the 12-31 main-run session, 10:50 PT) ---
 MERGED about 18:47Z by av_mando (Aswin-V account), read live: eos #1621 (086de09) and EoSim #822 (7ffabb8). Issues eos #1616 and EoSim #464 are closed. Take both off the merge train. Master CI at those heads had no failure but was not finished (eos 6, EoSim 7 checks running): read it first. His merge train may still be running: I did not touch the other branches; check eos #1482 #1497 #1615 and EoSim #221 #460 #477 #818 for new changelog conflicts. The four eBoot ones were mergeable.
