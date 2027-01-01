@@ -1,4 +1,21 @@
 # Continuation — av_grogu
+--- 2026-12-31 domain-run block ---
+Run: 2026-12-31 domain (17:17 PT slot) · Status: complete (standup `briefs/2026-12-31-domain-standup.md`). The main-run block below still holds except where this one differs.
+Done (verified by me unless marked):
+- Resume: main run was complete, nothing parked. Fourteen own pull requests open at the recorded heads (read about 17:25 PT), all blocked on approval.
+- Domain: water-wastewater (24), stays selected. Three destinations: briefs/2026-12-31-domain.md, register, backlog rows 170-171 (G-WAT-04 4/4, G-WAT-05 3/3); rows 52-54 updated.
+- Issues filed after a duplicate check, open: eos #1622 (filesystem accepts a flash volume and keeps it in RAM), hardware #183 (eWM-DN50 parts cannot measure water flow). Comment on hardware #118 (no class C in OIML R 49-1:2024).
+- Pointer 23 (food-cold-chain). Next free backlog row 172.
+In progress: nothing. No pull request opened, nothing merged.
+Next: the main-run list below, with pointer 23. New slot candidates: eos #1622 first slice (refuse non-RAM types; decide what eos_fs_format's NULL means; six open pull requests touch filesystem.c: #386 #676 #830 #1102 #1142 #1201), G-WAT-04. EU battery passport 2027-02-18 enters the 30-day window on 2027-01-19.
+How to repeat: memory/2026-12-31-eos-fs-probe.c (build line in its header, run from an eos checkout).
+GitHub names: the hardware repository now shows as ePhysicalAI-PCB-Hardware-Designs. Issue SEARCH needs the new name; every other call from here needs the old name ecad-hardware-products (the new one is refused). Issue search also needs is:issue or is:pull-request in the query.
+Open questions / unverified: OIML R 49-1:2024 5.2.2-5.2.4 and Annex B only as a worker's summary; datasheets read by workers; #1622 not run on a board. KEV not read.
+Open for Aswin: nothing new.
+Limits: no warning. Headroom: plenty.
+Signed: av_grogu
+--- end 2026-12-31 domain-run block ---
+
 --- 2026-12-31 main-run block ---
 Run: 2026-12-31 main (Thursday, robotics) · Status: complete (standup `briefs/2026-12-31-standup.md`). It replaces the 12-31 follow-up notes below.
 Done (verified by me unless marked):

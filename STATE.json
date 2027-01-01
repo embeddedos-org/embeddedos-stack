@@ -1385,7 +1385,7 @@
   }
  },
  "domains": {
-  "pointer": 24,
+  "pointer": 23,
   "roster": [
    "aerospace",
    "space-satellite",
@@ -1814,14 +1814,21 @@
     "pipeline_stage": "selected",
     "reference_product": "eWM-DN50 and eLeakDetect",
     "hardware_use_case": "battery ultrasonic water-meter core: STM32L4-class MCU reads a time-of-flight converter, computes flow, keeps a volume index that survives reset, emits one record per interval (index, flow, interval, status flags). Uplink not included (no meter protocol in the stack; M-Bus vs wM-Bus/OMS vs LoRaWAN open). First test source a recorded-transit-time double and an EoSim scenario on the existing stm32l4 platform. Leak detection, treatment control, water quality not included. No conformity claim to ISO 4064 / OIML R 49 / MID",
-    "last_researched": "2026-11-28 (av_grogu, main run, cycle 2)",
-    "stage_note": "selected by av_grogu 2026-11-28; no other-loop work found (5 org-wide issue searches with a working control, mine; worker read of clone history); their cycle-1 use case is Unknown to me",
+    "last_researched": "2026-12-31 (av_grogu, domain run)",
+    "stage_note": "selected by av_grogu 2026-11-28; no other-loop work found (5 org-wide issue searches with a working control, mine; worker read of clone history); their cycle-1 use case is Unknown to me | 2026-12-31: stays selected; not walkable (no flow driver, no lasting store, no STM32L4 port). Conditions added: the total survives a power cut at any moment; reverse flow is counted or flagged. Signed: av_grogu",
     "outputs": [
      "brief briefs/2026-11-28-domain-water.md",
      "eCAD issue #118 (eWM-DN50 datasheet / BOM / power script disagree)",
      "backlog G-WAT-01",
      "backlog G-WAT-02",
-     "backlog G-WAT-03"
+     "backlog G-WAT-03",
+     "brief briefs/2026-12-31-domain.md",
+     "eos issue #1622 (flash-backed volume accepted and kept in RAM; run on the host)",
+     "hardware issue #183 (eWM-DN50 parts cannot measure water flow)",
+     "comment on hardware #118 (no class C in OIML R 49-1:2024)",
+     "backlog G-WAT-04",
+     "backlog G-WAT-05",
+     "probe memory/2026-12-31-eos-fs-probe.c"
     ],
     "regulatory": {
      "_note": "all web reads by a worker through a summarising fetch; secondary; none re-read by me",
@@ -1834,11 +1841,16 @@
       "Directive (EU) 2026/706 amends MID; MI-001 effect Unknown"
      ],
      "owed": [
-      "OIML R 49-1:2024 accuracy classes",
+      "OIML R 49-1:2024 clauses 5.2.2-5.2.4 and Annex B first-hand",
       "MID Annex III MI-001",
-      "Directive (EU) 2026/706 text",
-      "CEN source for EN 13757",
-      "TDC7200 and MA40S4S datasheets"
+      "ISO 4064-1:2024",
+      "CEN source for EN 13757"
+     ],
+     "2026-12-31": [
+      "worker reads, not opened by me",
+      "OIML R 49-1:2024 4.2.1-4.2.3: accuracy class 1 or 2 only (clause text)",
+      "OIML R 49-1:2024 5.2.2, 5.2.4, Annex B, D: retention, save interval, low battery, stored-total checks: worker summary only",
+      "Directive (EU) 2026/706: Annex III (MI-001) not amended; applied from 2028-10-10 (EUR-Lex)"
      ]
     }
    },
@@ -2219,7 +2231,7 @@
    }
   },
   "walk": "av_grogu walks the roster from the END backwards (the other loop walks forward from medical-devices) so the two meet in the middle; a hard regulatory date inside 30 days jumps the queue.",
-  "pointer_note": "2026-12-31 main run: environment-climate (25) stepped; next 24 (water-wastewater), then down. Signed: av_grogu",
+  "pointer_note": "2026-12-31 domain run: water-wastewater (24) stepped; next 23 (food-cold-chain), then down. Hard date ahead: EU battery passport 2027-02-18 enters the 30-day window on 2027-01-19. Signed: av_grogu",
   "coverage": {
    "verified_bundles": 0,
    "note": "0/38 covered (a domain counts only with a verified bundle). Stage values are inherited-unverified except where last_researched names av_grogu."
@@ -3231,6 +3243,19 @@
    "issues_opened": 2,
    "kev": "not read (host blocked)",
    "standup": "briefs/2026-12-31-standup.md",
+   "signed": "av_grogu"
+  },
+  "2026-12-31-domain": {
+   "slot": "domain",
+   "started": "2027-01-01T01:19Z",
+   "wall_clock": "about 15 min",
+   "cost": "unmeasured; four fetch workers, about 119k tokens by the harness lines",
+   "status": "complete",
+   "prs_opened": 0,
+   "prs_merged": 0,
+   "issues_opened": 2,
+   "kev": "not read",
+   "standup": "briefs/2026-12-31-domain-standup.md",
    "signed": "av_grogu"
   }
  },
