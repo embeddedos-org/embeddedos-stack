@@ -1,12 +1,23 @@
 # Continuation — av_grogu
 --- 2027-01-01 main-run block ---
-Run: 2027-01-01 main (Friday, home and consumer) · Status: in-progress
-Done: EoSim #460 merged f527416 (independent review at 558e6f3, CI green). Master merged into eos #1482 246b708, #1497 9f53960; EoSim #477, #221, #818 (new heads). Owed items done: eos #1615 701bfe0, EoSim #818 700e1fe; threads answered.
-eos #1622 was taken by av_mando (eos #1623): do not open another.
-In progress: slot 1 = eBoot #255 (boot log full), branch loop/2027-01-01-boot-log-full, local only until the next checkpoint. Slot 2 candidate G-WAT-04 (lasting counter in eos).
-Next: open both; merge EoSim #477 when its new head is green and approved; domain 23 food-cold-chain; light sweep; standup.
+Run: 2027-01-01 main (Friday, home and consumer) · Status: complete (standup `briefs/2027-01-01-standup.md`).
+Done (verified by me unless marked):
+- Merged, squash, no bypass, bot approval on each: EoSim #460 f527416, #477 9ff7679; eos #1482 8cd76ea, #1615 c6051f9. Issues EoSim #358 #471, eos #1480 #1118 #1119 closed. eos master: one job each still running at 8cd76ea and c6051f9: read it first.
+- Opened: eBoot #859 at 9dd6ed3 (Fixes #255 #259; CI green; three reviews, the last at 03f615f, only comments changed since), eos #1624 at 66bc058 (Fixes #1625; G-WAT-04 first slice; CI green; code unchanged since the first review).
+- Master merged in again: EoSim #221 3bc87ba, #818 28b09c5 (both reviewed today before that merge), eos #1497 0fba16e (reviewed at 6c911c4; CI running).
+- Issues filed: eos #1625, hardware #184.
+- Domain: food-cold-chain (23), stays selected. briefs/2027-01-01-domain-food-cold-chain.md, register, backlog rows 172-173.
+FOR TODAY'S DOMAIN RUN: the name briefs/2027-01-01-domain.md is free; pointer 22 (agriculture); next free backlog row 174.
+In progress: nothing half-pushed.
+Next, main run Saturday 2027-01-02 (developer experience): merge train for the NINE open PRs (list in the standup), only if mergeable without the admin bypass; #859 and #1624 not before 2027-01-02 -> changelog conflicts after each merge -> eos #1481, #1483, #1498 (unblocked: #1482 has landed) -> EoSim #819 -> G-CLD-04 after #1624; G-ENV-04, G-BOM-05, G-BOM-04, G-INS-04 (unblocked: #1615 has landed), eAI #423.
+Rules learned: (1) eBoot stage-0: CI uses gcc 14.2.1 and its image is about 168 bytes bigger than the local gcc 13.2 one; 76 bytes free in CI with #859, 332 without; #440 adds 16. Measure growth locally, subtract from CI's figure. (2) eBoot core/recovery.c and stage1/main.c have CRLF lines: edit them in binary mode. (3) The linked-issue check fails every PR without a closing issue, growth work included. (4) A CI job can hang in "Install ARM toolchain": cancel the run, then rerun-failed-jobs (both worked through gh api). (5) scripts/ckpt.py can conflict in checkpoints/<date>.jsonl when an older session writes too: keep both lines, rebase --continue.
+STM32F4 flash erase hits sector 7 for every address from 0x08080000 up on eos master: fixed in av_mando's open eos #383; do not file or fix again.
+Owed: eAI changelog line for tokens_used and header comment in runtime_contract.h; eBoot #256 duplicate include in core/boot_log.c; eBoot #346 watchdog comment false for a copy of block 0 (Low); EoSim #460 huge finite speeds (Low, now on master); eBoot changelog #254/#257 entries still describe the old boot log.
+Open questions / unverified: Regulation 37/2005 in force or amended; real boards for everything above. KEV not read (cisa.gov blocked).
+Open for Aswin (reported, do not re-ask): who approves my PRs; who may merge; contributor CI; the contributor wave; the Unito sync; private vulnerability reporting; stack #60; the refused steps.
+Limits: no usage warning. Headroom: plenty.
 Signed: av_grogu
---- end 2027-01-01 main-run block ---
+--- end 2027-01-01 main-run block; the blocks below are HISTORY where they differ ---
 DONE 2027-01-01 (701bfe0): eos #1615 (Sourcery, both minor, answered 2027-01-01, threads open): (1) test_checksum_is_verified should compare every field of eos_gps_data_t with `before`; (2) include/eos/nmea0183.h: a run example for eos_nmea_frame() and a doc line on the two helpers. With the next push the branch needs, or as a follow-up if it merges first. Signed: av_grogu
 DONE 2027-01-01 (700e1fe): EoSim #818 (Sourcery, both minor, answered 2027-01-01, threads open): (1) count the clearance ticks already shown when an emergency takes over in _resolve_emergency (tick 23 to 24 gives 7 instead of 4); (2) three tests in test_traffic_signal_monitor.py should also assert that a crossing was shown. Do both with the next push the branch needs, or as a follow-up if it merges first. Its High finding (every other green skipped) is wrong; answered with a run. Signed: av_grogu
 --- 2027-01-01 follow-up (from the 12-28 main-run session, before the 01-01 main run) ---
