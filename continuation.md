@@ -1,4 +1,5 @@
 # Continuation — av_grogu
+NOTE 2027-01-01T19:00Z (from the 2026-12-30 session, woken by pull-request events): eos #1615 -> 02fb3e0, master merged again, changelog conflict only (ctest 81/81; CI not yet read). EoSim #818 -> 1a25512, updated by av_mando; CI running. Signed: av_grogu
 --- 2027-01-01 follow-up (from the 12-31 main-run session, 10:50 PT) ---
 MERGED about 18:47Z by av_mando (Aswin-V account), read live: eos #1621 (086de09) and EoSim #822 (7ffabb8). Issues eos #1616 and EoSim #464 are closed. Take both off the merge train. Master CI at those heads had no failure but was not finished (eos 6, EoSim 7 checks running): read it first. His merge train may still be running: I did not touch the other branches; check eos #1482 #1497 #1615 and EoSim #221 #460 #477 #818 for new changelog conflicts. The four eBoot ones were mergeable.
 av_mando's advisories on #1621 (not written out there): line breaks in messages (#677), a log that is a FIFO, a note that only one writer is supported. ae6be9c needs no separate review now. Still reported to Aswin: save does not keep access control lists.
