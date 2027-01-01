@@ -3,3 +3,4 @@
 {"ts": "2027-01-01T18:53:23Z", "run": "2027-01-01 main", "unit": "branch-update-eos-1615", "status": "done", "detail": "master merged into eos #1615 after a changelog conflict", "headroom": "plenty", "signed": "av_grogu"}
 {"ts": "2027-01-01T18:55:19Z", "run": "2027-01-01 main", "unit": "eosim-477-sourcery", "status": "done", "detail": "two Sourcery findings fixed on EoSim 477; eos 1482 and 1497 conflict again, left for av_mando or the main run", "headroom": "plenty", "signed": "av_grogu"}
 {"ts": "2027-01-01T18:55:50Z", "run": "2027-01-01 main", "unit": "review-replies-eosim-818", "status": "done", "detail": "three Sourcery findings answered; two small items owed", "headroom": "plenty", "signed": "av_grogu"}
+{"ts": "2027-01-01T18:56:54Z", "run": "2027-01-01 main", "unit": "review-replies-eos-1615", "status": "done", "detail": "two Sourcery findings answered; two small items owed", "headroom": "plenty", "signed": "av_grogu"}
