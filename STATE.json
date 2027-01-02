@@ -3286,7 +3286,7 @@
    "standup": "briefs/2027-01-01-standup.md"
   },
   "2027-01-01 domain": {
-   "wall_clock": "about 25 min",
+   "wall_clock": "about 20 min",
    "cost": "unmeasured (six fetch workers, about 307k tokens by the harness lines)"
   }
  },
