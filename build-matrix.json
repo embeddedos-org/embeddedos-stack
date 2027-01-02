@@ -1,6 +1,5 @@
 {
   "repos": [
-    "CLI-Agentic-Pilot-Skills",
     "eAI",
     "eApps",
     "eBooks",
@@ -25,11 +24,12 @@
     "ePhysicalAI-PCB-Hardware-Designs",
     "epu",
     "eSec",
+    "eSkillPilot",
     "eSyncBridge-Agents",
     "eVera"
   ],
   "total": 27,
-  "updated": "2026-12-31",
+  "updated": "2027-01-02",
   "note": "Auto-managed — do not edit manually. Add repos to EXCLUDE list in workflow to skip.",
   "excluded": [
     ".github",

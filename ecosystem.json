@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
   "org": "embeddedos-org",
-  "generatedAt": "2026-12-31T03:02:10.122Z",
+  "generatedAt": "2027-01-02T03:01:44.705Z",
   "totalRepos": 30,
-  "lastUpdated": "2026-12-31",
+  "lastUpdated": "2027-01-02",
   "defaults": {
     "branch": "master",
     "nodeVersion": "22",
@@ -52,31 +52,6 @@
       "archived": false,
       "stars": 0,
       "updatedAt": "2026-12-21T23:27:37Z"
-    },
-    {
-      "name": "CLI-Agentic-Pilot-Skills",
-      "repo": "embeddedos-org/CLI-Agentic-Pilot-Skills",
-      "path": "web/CLI-Agentic-Pilot-Skills",
-      "type": "web",
-      "platform": "web",
-      "stack": [
-        "javascript"
-      ],
-      "tier": 5,
-      "description": "ePilot-Skill",
-      "language": "JavaScript",
-      "defaultBranch": "master",
-      "testCommand": "echo \"No test command defined\"",
-      "buildCommand": "echo \"No build command defined\"",
-      "installCommand": "echo \"No install command defined\"",
-      "releaseTarget": [],
-      "ciRunner": "ubuntu-latest",
-      "requiresSecrets": [],
-      "tags": [],
-      "eosConfig": false,
-      "archived": false,
-      "stars": 0,
-      "updatedAt": "2026-12-29T02:15:18Z"
     },
     {
       "name": "eAI",
@@ -1173,6 +1148,31 @@
       "updatedAt": "2026-12-12T01:04:12Z",
       "status": "planned",
       "implementedIn": "eos"
+    },
+    {
+      "name": "eSkillPilot",
+      "repo": "embeddedos-org/eSkillPilot",
+      "path": "web/eSkillPilot",
+      "type": "web",
+      "platform": "web",
+      "stack": [
+        "javascript"
+      ],
+      "tier": 5,
+      "description": "Agentic AI Skills for EoS Platform",
+      "language": "JavaScript",
+      "defaultBranch": "master",
+      "testCommand": "echo \"No test command defined\"",
+      "buildCommand": "echo \"No build command defined\"",
+      "installCommand": "echo \"No install command defined\"",
+      "releaseTarget": [],
+      "ciRunner": "ubuntu-latest",
+      "requiresSecrets": [],
+      "tags": [],
+      "eosConfig": false,
+      "archived": false,
+      "stars": 0,
+      "updatedAt": "2026-12-31T19:52:15Z"
     },
     {
       "name": "eSyncBridge-Agents",
