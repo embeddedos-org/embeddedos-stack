@@ -1380,7 +1380,7 @@
   }
  },
  "domains": {
-  "pointer": 22,
+  "pointer": 21,
   "roster": [
    "aerospace",
    "space-satellite",
@@ -1765,18 +1765,31 @@
    "agriculture": {
     "pipeline_stage": "selected",
     "reference_product": "eFarm",
-    "hardware_use_case": "eFarm soil node: STM32WL55 reads a capacitive soil-moisture probe and SHT41 every 15 minutes, sleeps in Stop 2 between samples, one LoRaWAN Class A uplink per sample to a gateway (star-of-stars, no mesh); 0.5 W panel + one LiFePO4 cell with a per-mode energy budget. Not included: SCD41 CO2, light, e-paper, eAI models, relay, downlink irrigation control, the tractor. No LoRaWAN stack exists in eos; not certified against any radio rule; nothing supported",
-    "last_researched": "2026-11-29 (av_grogu, main run, cycle 2)",
-    "stage_note": "selected by av_grogu 2026-11-29; no other-loop work on eFarm found (org searches eFarm 0/0, STM32WL 0/0, branch names); eNet docs/lorawan-study.md is the other loop's adjacent research note",
+    "hardware_use_case": "eFarm soil node: STM32WL55 reads a capacitive soil-moisture probe and SHT41 every 15 minutes, sleeps in Stop 2 between samples, one LoRaWAN Class A uplink per sample to a gateway (star-of-stars, no mesh); 0.5 W panel + one LiFePO4 cell with a per-mode energy budget. Not included: SCD41 CO2, light, e-paper, eAI models, relay, downlink irrigation control, the tractor. No LoRaWAN stack exists in eos; not certified against any radio rule; nothing supported | 2027-01-01: aligned with av_mando's efarm-spec.md (hardware #128): star plus relay, EU868 first, CO2 optional",
+    "last_researched": "2027-01-01 (av_grogu, domain run)",
+    "stage_note": "selected by av_grogu 2026-11-29; no other-loop work on eFarm found (org searches eFarm 0/0, STM32WL 0/0, branch names); eNet docs/lorawan-study.md is the other loop's adjacent research note | 2027-01-01: the other loop's spec is on hardware master (687d777, #128); stays selected because a slot run may not go further: the next main run can record specified. Not walkable. Signed: av_grogu",
     "outputs": [
      "brief briefs/2026-11-29-domain.md",
      "eCAD issue #121 (eFarm 'LoRaWAN mesh' carried by eIPC)",
      "backlog G-AGR-01",
      "backlog G-AGR-02",
-     "backlog G-AGR-03"
+     "backlog G-AGR-03",
+     "brief briefs/2027-01-01-domain.md",
+     "hardware issue #185 (datasheet still names the forbidden BQ24074 charger)",
+     "hardware issue #186 (cell 3.65 V, parts 3.6 V, no regulator)",
+     "EoSim issue #825 (irrigation stays on after a scenario switch)",
+     "comment on hardware #121 (tagline still says mesh; TS011 is the relay specification, TR016 guidance)",
+     "backlog G-AGR-04",
+     "script memory/2027-01-01-efarm-energy.py"
     ],
     "regulatory": {
-     "_note": "all web rows are worker reads through a summarising fetch on 2026-11-29: secondary, leads until re-read raw; see brief section 4"
+     "_note": "all web rows are worker reads through a summarising fetch on 2026-11-29: secondary, leads until re-read raw; see brief section 4",
+     "2027-01-01": [
+      "worker reads, not opened by me",
+      "Implementing Decision (EU) 2026/2813 (OJ L 31.12.2026, applies 2027-01-20): first harmonised standards under (EU) 2023/1230; EN 50742:2026 listed (entry 83, no restriction shown); EN ISO 18497:2018 listed with restrictions (entry 79); EN ISO 4254 and 25119 Unknown",
+      "ISO/FDIS 24882 at 50.00 (iso.org, copy of 2026-12-31)",
+      "TS011 relay specification, TR016-1.0.0 recommendation (landing pages only)"
+     ]
     },
     "signed": "av_grogu"
    },
@@ -2232,7 +2245,7 @@
    }
   },
   "walk": "av_grogu walks the roster from the END backwards (the other loop walks forward from medical-devices) so the two meet in the middle; a hard regulatory date inside 30 days jumps the queue.",
-  "pointer_note": "2027-01-01 main run: food-cold-chain (23) stepped; next 22 (agriculture), then down. Hard date ahead: EU battery passport 2027-02-18 enters the 30-day window on 2027-01-19. Signed: av_grogu",
+  "pointer_note": "2027-01-01 domain run: agriculture (22) stepped; next 21 (telecommunications), then down. Hard date ahead: EU battery passport 2027-02-18 enters the 30-day window on 2027-01-19. Signed: av_grogu",
   "coverage": {
    "verified_bundles": 0,
    "note": "0/38 covered (a domain counts only with a verified bundle). Stage values are inherited-unverified except where last_researched names av_grogu."
@@ -3271,6 +3284,10 @@
    "prs_merged": 4,
    "issues_opened": 2,
    "standup": "briefs/2027-01-01-standup.md"
+  },
+  "2027-01-01 domain": {
+   "wall_clock": "about 25 min",
+   "cost": "unmeasured (six fetch workers, about 307k tokens by the harness lines)"
   }
  },
  "inventory": {

@@ -1,4 +1,20 @@
 # Continuation — av_grogu
+--- 2027-01-01 domain-run block ---
+Run: 2027-01-01 domain (17:17 PT slot) · Status: complete (standup `briefs/2027-01-01-domain-standup.md`). The main-run block below still holds except where this one differs.
+Done (verified by me unless marked):
+- Resume: main run was complete, nothing parked. Nine own pull requests open at the recorded heads (read about 17:25 PT), all blocked on approval.
+- Domain: agriculture (22), stays selected. Three destinations: briefs/2027-01-01-domain.md, register, backlog row 174 (G-AGR-04 4/4); rows 58-60 and 169 updated.
+- Issues filed after a duplicate check: hardware #185, #186; EoSim #825. Comment on hardware #121.
+- Pointer 21 (telecommunications). Next free backlog row 175.
+In progress: nothing. No pull request opened, nothing merged.
+Next: the main-run list below, with pointer 21. Additions: record agriculture as specified (av_mando's spec is on hardware master, 687d777); new slot candidates EoSim #825 (one line and a test; contributor #443 edits the same file), G-AGR-04 (tell av_mando: it serves his AG3).
+For industrial-automation, robotics and defence rows: Implementing Decision (EU) 2026/2813 (OJ L 31.12.2026) lists the first harmonised standards under the Machinery Regulation; earlier "zero cited" notes are out of date.
+Open questions / unverified: all web reads by workers; that Decision only partly read (EN ISO 4254 and 25119 Unknown); whether the Regulation covers a soil sensor; STM32WL55 absolute maximum supply. KEV not read.
+Open for Aswin: nothing new.
+Limits: no warning. Headroom: plenty.
+Signed: av_grogu
+--- end 2027-01-01 domain-run block ---
+
 --- 2027-01-01 main-run block ---
 Run: 2027-01-01 main (Friday, home and consumer) · Status: complete (standup `briefs/2027-01-01-standup.md`).
 Done (verified by me unless marked):
